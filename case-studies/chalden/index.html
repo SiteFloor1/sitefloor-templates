@@ -12,7 +12,7 @@
 <link rel="preload" href="media/hero.webp" as="image" media="(min-width: 761px)">
 <style>
 /* Layout: the run. A pop-up's website read across the nineteen days it lasts. The page opens on Chalden's own first
-   screen, the lit bottle and the double-ruled invitation, and six moments from the life of the pop-up beneath the card:
+   screen, the lit bottle and the double-ruled invitation, and seven moments from the life of the pop-up beneath the card:
    choose one and the card, and the phone bar's open-or-closed line, are worked out again for that moment by the kit's
    own rules (src/kits/popup/lib: runLine, stateWords, currentStop, entryTimes; core statusLabel) on the demo's own
    stops and hours. Then the run in order, one part of the site to each stretch of it: weeks before (the countdown and
@@ -61,7 +61,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.01
 @media (max-width: 760px) { .sfbar nav { display: none; } }
 @media (max-width: 420px) { .sfbar .sfbtn { display: none; } }
 
-/* ------------------------------------------------------------------ the first screen: the bottle, the card, six moments */
+/* ------------------------------------------------------------------ the first screen: the bottle, the card, seven moments */
 .run { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; height: calc(100svh - var(--bar)); min-height: 680px; max-height: 960px; padding-top: var(--edge); padding-bottom: var(--edge); }
 .slab { position: relative; overflow: hidden; background: var(--slab); }
 .slab img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
@@ -78,6 +78,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.01
 .inv .now { margin-top: 22px; font-size: 18px; color: var(--quince-ink); min-height: 1.6em; }
 .inv .queue { font-size: 15px; color: var(--muted); min-height: 1.5em; margin-top: 4px; }
 .inv .when-is { margin-top: 22px; font-size: 13px; color: var(--muted); }
+@media (max-width: 760px) { .inv .place { min-height: 2.6em; } .inv .now { min-height: 3.2em; } .inv .queue { min-height: 3.2em; } .inv .when-is { min-height: 3em; } .bar { min-height: 90px; } } /* the moments stay put under a finger */
 .fade { transition: opacity .45s ease; }
 .fade.out { opacity: 0; }
 .moments { margin-top: 12px; }
@@ -232,7 +233,7 @@ footer p { max-width: 112ch; }
 <main id="top">
 
 <!-- ================================================================ the run -->
-<section class="run gut" aria-label="Chalden's first screen, at six moments of its run">
+<section class="run gut" aria-label="Chalden's first screen, at seven moments of its run">
   <figure class="slab"><picture><source media="(max-width: 760px)" srcset="media/hero-small.webp"><img src="media/hero.webp" width="1000" height="1960" alt="A bottle of sparkling wine lit from behind, glowing gold" fetchpriority="high"></picture></figure>
   <div class="side">
     <div class="inv" aria-live="polite">
@@ -349,7 +350,7 @@ footer p { max-width: 112ch; }
         <ul><li>Your product, lit, beside the invitation</li><li>Your dates, your place and the days left</li><li>Open now, or when it opens, from your own hours</li><li>Directions and Add to calendar</li><li>Plan your visit</li></ul>
         <p class="pages-n">Home and Plan your visit</p></article>
       <article class="plan"><h3>Plus</h3><p class="price">£199 <small>then £30 a month</small></p>
-        <ul><li>Everything on Starter</li><li>The rooms, and how long a visit takes</li><li>The countdown and your waitlist</li><li>Your Instagram</li><li>What's on, only here, private hire and groups</li></ul>
+        <ul><li>Everything on Starter</li><li>The rooms, and how long a visit takes</li><li>The countdown and your waitlist</li><li>What's on, only here, private hire and groups</li></ul>
         <p class="pages-n">Up to five pages, including home</p></article>
       <article class="plan"><h3>Signature</h3><p class="price">£349 <small>then £35 a month</small></p>
         <ul><li>Everything on Plus</li><li>Timed entry to your booking page</li><li>The invitation, to send a friend</li><li>The queue now, from your door</li><li>The tour, past pop-ups, your city</li><li>Your press and collaborations</li></ul>
@@ -415,7 +416,8 @@ const STOPS = [
 const L = STOPS[0];
 const state = (s, d) => d < s.start ? { kind: "soon", days: diff(d, s.start) } : d > s.end ? { kind: "ended", days: diff(s.end, d) } : { kind: "on", days: diff(d, s.end) };
 const current = (d) => STOPS.find((s) => state(s, d).kind === "on") ?? STOPS.filter((s) => s.start > d).sort((a, b) => a.start.localeCompare(b.start))[0];
-const ranges = (s, d) => (d < s.start || d > s.end || !HOURS[wday(d)]) ? [] : [HOURS[wday(d)]];
+const CLOSED = new Set(["2026-12-25"]); // the demo's exceptions: closed for Christmas Day
+const ranges = (s, d) => (d < s.start || d > s.end || CLOSED.has(d) || !HOURS[wday(d)]) ? [] : [HOURS[wday(d)]];
 const anyRanges = (d) => STOPS.flatMap((s) => ranges(s, d)).slice(0, 1);
 const words = (st, s) => st.kind === "on" ? (st.days === 0 ? "On now, last day today" : `On now, ${st.days} ${st.days === 1 ? "day" : "days"} left`) : st.kind === "soon" ? (st.days === 1 ? "Opens tomorrow" : `Opens in ${st.days} days`) : `Ended ${long(s.end)}`;
 function runLine(s, d, m) {
@@ -437,9 +439,10 @@ function barLine(d, m) { // core statusLabel on hours that only count the stops'
 }
 const firstOn = (from, day) => { for (let d = from; d <= L.end; d = add(d, 1)) if (wday(d) === day) return d; return L.end; };
 const sat = firstOn(add(L.start, 1), 6), mon = firstOn(L.start, 1);
+const firstOpen = (() => { for (let d = L.start; d <= L.end; d = add(d, 1)) if (ranges(L, d).length) return d; return L.start; })();
 const MOMENTS = [
   { name: "Ten days before", d: add(L.start, -10), m: 11 * 60 },
-  { name: "Opening day, 2pm", d: L.start, m: 14 * 60 },
+  { name: "Opening day, 2pm", d: firstOpen, m: 14 * 60 },
   { name: "A Saturday, 2:30pm", d: sat, m: 14 * 60 + 30, queue: "Queue about 20 minutes (at 2:20pm)" },
   { name: "A Monday", d: mon, m: 13 * 60 },
   { name: "The last day, 5pm", d: L.end, m: 17 * 60 },

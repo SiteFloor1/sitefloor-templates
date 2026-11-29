@@ -9,6 +9,6 @@
   only here), after (an ink band: the tour, past pop-ups, your city), twelve pages and the question each answers
   (linked to the demo), three invitations (the plans, double-ruled cards over three laptop screens) and the small print
   (the numbers). Chalden's chalk, ink and quince; Bona Nova and Inclusive Sans, the demo's own, self-hosted with
-  size-matched stand-ins). Media (eleven phone stills at 780×1688, three laptop screens at 1440×900, eleven of the
+  size-matched stand-ins). Media (eleven phone stills at 780×1688, three laptop screens at 1440×900, ten of the
   demo's photographs, the fonts) live in `media/` and the published artifact. Phone stills from the built demo at
   390×844 and 2x in Chromium with `--lang=en-GB`, the demo bar hidden, the clock at a Saturday 2:32pm.
