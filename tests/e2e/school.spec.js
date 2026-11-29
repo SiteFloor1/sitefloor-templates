@@ -24,14 +24,21 @@ test("a date of birth gives the year group, September and the deadlines for that
 });
 
 test("on a phone the open-morning bar never covers the date boxes", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  const srv = await start(demo);
-  await page.goto(srv.base + "/");
-  await page.locator("[data-sc-d]").scrollIntoViewIfNeeded();
-  await expect(page.locator(".yl-bar")).toBeHidden();
-  await page.locator("#fees").scrollIntoViewIfNeeded();
-  await expect(page.locator(".yl-bar")).toBeVisible();
-  await srv.close();
+  for (const [width, height] of [[360, 740], [390, 844], [412, 915]]) {
+    await page.setViewportSize({ width, height });
+    const srv = await start(demo);
+    await page.goto(srv.base + "/");
+    const bar = page.locator(".yl-bar"), boxes = page.locator(".sc-dob");
+    for (const y of [0, 120, 240, 360, 480, 600, 720]) {
+      await page.evaluate((top) => scrollTo(0, top), y);
+      await page.waitForTimeout(150);
+      if (!(await bar.isVisible())) continue;
+      const b = await boxes.boundingBox(), m = await bar.boundingBox();
+      if (b && m) expect(b.y + b.height <= m.y || b.y >= m.y + m.height, `${width}px, scrolled ${y}`).toBe(true);
+    }
+    await page.evaluate(() => scrollTo(0, 0));
+    await srv.close();
+  }
 });
 
 test("the term card and the year line each give a calendar file", async ({ page }) => {

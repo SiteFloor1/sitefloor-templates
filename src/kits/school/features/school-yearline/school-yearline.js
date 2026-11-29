@@ -65,8 +65,17 @@ export function init(root, ctx) {
   draw();
   // While the date boxes are on screen the look's phone bar steps aside, so it can never cover them.
   const dob = root.querySelector("[data-sc-dob]");
-  if (dob && "IntersectionObserver" in window) {
-    document.body.classList.add("sc-dob-in-view");
-    new IntersectionObserver(([e]) => document.body.classList.toggle("sc-dob-in-view", e.isIntersecting || e.boundingClientRect.top > 0)).observe(dob);
+  // The phone bar steps aside only while the date boxes reach down into the strip it covers, so it never sits on them.
+  const bar = /** @type {HTMLElement|null} */ (document.querySelector(".mbar"));
+  if (dob && bar && "IntersectionObserver" in window) {
+    /** @type {IntersectionObserver|null} */ let seen = null;
+    const watch = () => {
+      seen?.disconnect();
+      const strip = Math.max(bar.offsetHeight, 56) + 8;
+      seen = new IntersectionObserver(([e]) => document.body.classList.toggle("sc-dob-in-view", e.isIntersecting), { rootMargin: `-${Math.max(0, innerHeight - strip)}px 0px 0px 0px` });
+      seen.observe(dob);
+    };
+    watch();
+    addEventListener("resize", watch);
   }
 }

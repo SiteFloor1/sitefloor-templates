@@ -25,7 +25,7 @@
 .sc-ep.first .sc-lab { transform: none; left: -6px; text-align: left; } .sc-ep.last .sc-lab { transform: translateX(-100%); text-align: right; }
 .sc-ep button { all: unset; cursor: pointer; display: block; padding: 2px 4px; font-size: 16px; line-height: 1.2; }
 .sc-ep button i, .sc-was { display: block; font-style: italic; font-size: 14px; line-height: 1.25; color: var(--muted); }
-.sc-ep.past { opacity: .75; } .sc-ep.past .sc-dot { border-color: var(--muted); }
+.sc-ep.past, .sc-ep.past .sc-lab { color: var(--muted); } .sc-ep.past .sc-dot { border-color: var(--muted); }
 .sc-ep.on .sc-dot { background: var(--accent); border-color: var(--bg); border-width: 2.5px; width: 15px; height: 15px; left: -7px; top: 91px; }
 .sc-ep.on button { color: var(--accent); }
 .sc-dates { display: flex; flex-wrap: wrap; gap: 10px 36px; align-items: baseline; border-top: 1px solid var(--line); padding: 16px 0 0; font-size: 17px; }
@@ -35,7 +35,10 @@
 @media (prefers-reduced-motion: reduce) { .sc-span { transition: none; } }
 @media (max-width: 760px) {
   .sc-dob { margin-top: 20px; } .sc-dob label + label { padding-left: 12px; }
-  .sc-answer { margin-top: 16px; min-height: 0; }
+  .sc-answer { margin-top: 16px; min-height: 4.5em; } /* three lines, the answer's length on a phone, so its first draw moves nothing */
+}
+@media (max-width: 374px) { .sc-answer { min-height: 6em; } }
+@media (max-width: 760px) {
   .sc-line { height: auto; margin-top: 26px; }
   .sc-rule, .sc-span, .sc-tick, .sc-yend { display: none; }
   .sc-ep, .sc-ep.up, .sc-ep.down { position: relative; left: auto !important; width: auto; top: auto; bottom: auto; border-left: 1px solid var(--text); margin-left: 6px; padding: 0 0 16px 22px; }
