@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kerrow Case Study</title>
+<meta name="description" content="Kerrow, a website for a car film studio: its own film under a camera's frame lines, tonight's light on every road, prices that include everything, and the day each film arrives.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/fonts/trirong-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/drive-poster.webp" as="image">
+<style>
+/* Layout: the edit. The site is laid out the way its maker works, on a timeline: a viewer above, and below it the
+   site's features as numbered clips, one track per plan (V1 Starter, V2 Plus, V3 Signature) and one column per page of
+   the demo, in the order a customer usually walks them. Choosing a clip puts it in the viewer, with what it does for
+   the studio. Then the clips opened up, with the kit's own rules running live (src/kits/carfilm/lib/carfilm.js: the
+   frame maths, the sun's position, working days and bank holidays), the pages, the plans as three tracks, the numbers
+   as a render summary. Ground: a grading suite, near black. Accent: Kerrow's low sun. Type: the demo's own, Trirong,
+   Wix Madefor Text, and Martian Mono only for timecodes and the viewer. */
+@font-face { font-family: "Trirong"; font-weight: 500; font-display: swap; src: url("media/fonts/trirong-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Wix Madefor Text"; font-weight: 400; font-display: swap; src: url("media/fonts/wix-madefor-text-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Wix Madefor Text"; font-weight: 600; font-display: swap; src: url("media/fonts/wix-madefor-text-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Martian Mono"; font-weight: 400; font-display: swap; src: url("media/fonts/martian-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Trirong Fallback"; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 119.6%; ascent-override: 100.3%; descent-override: 44.7%; line-gap-override: 0%; }
+@font-face { font-family: "Wix Fallback"; font-weight: 100 500; src: local("Arial"), local("Liberation Sans"); size-adjust: 103.0%; ascent-override: 97.9%; descent-override: 24.4%; line-gap-override: 0%; }
+@font-face { font-family: "Wix Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 98.3%; ascent-override: 102.6%; descent-override: 25.6%; line-gap-override: 0%; }
+@font-face { font-family: "Martian Fallback"; src: local("Courier New"), local("Liberation Mono"); size-adjust: 116.6%; ascent-override: 85.7%; descent-override: 17.1%; line-gap-override: 0%; }
+:root {
+  --sf-paper: #FBFAF7; --sf-ink: #0E0F11; --sf-tomato: #E8613C; --sf-line: rgba(14,15,17,.12);
+  --brand: "Manrope", Arial, sans-serif;
+  --suite: #121210; --panel: #1A1A18; --well: #0A0A09; --text: #ECE8E0; --muted: #A9A49B; --rule: rgba(236,232,224,.13);
+  --sun: #D9783F; --sun-ink: #1A0F08; --v1: #34332F; --v2: #4B4840; --v3: #D9783F;
+  --display: "Trirong", "Trirong Fallback", Georgia, serif; --body: "Wix Madefor Text", "Wix Fallback", system-ui, sans-serif;
+  --mono: "Martian Mono", "Martian Fallback", ui-monospace, monospace;
+  --edge: clamp(20px, 4vw, 56px); --bar: 64px; --ease: cubic-bezier(.2,.7,.1,1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 12px); }
+body { margin: 0; background: var(--suite); color: var(--text); font: 400 17px/1.55 var(--body); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+.gut { padding-left: max(var(--edge), env(safe-area-inset-left, 0px)); padding-right: max(var(--edge), env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1360px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+
+/* Sitefloor's own bar */
+.sfbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--sf-paper); color: var(--sf-ink); border-bottom: 1px solid var(--sf-line); }
+.sfbar .wrap { display: flex; justify-content: space-between; align-items: center; height: var(--bar); gap: 16px; max-width: 1440px; }
+.wm { display: inline-flex; align-items: center; font: 700 22px var(--brand); letter-spacing: -.04em; text-decoration: none; color: var(--sf-ink); }
+.wm svg { margin: 0 1px; transform: translateY(1px); }
+.sfbar nav { display: flex; gap: 28px; font-family: var(--brand); font-size: 14px; font-weight: 600; }
+.sfbar nav a { text-decoration: none; color: var(--sf-ink); }
+.sfbar nav a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--sf-ink); }
+.sfbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: var(--sf-ink); color: var(--sf-paper); font: 700 14px var(--brand); text-decoration: none; }
+.sfbar :focus-visible { outline-color: var(--sf-ink); }
+@media (max-width: 760px) { .sfbar nav { display: none; } }
+@media (max-width: 420px) { .sfbar .sfbtn { display: none; } }
+
+/* The edit: viewer and inspector, then the timeline */
+.edit { padding-top: clamp(16px, 2vw, 28px); padding-bottom: clamp(36px, 5vw, 64px); }
+.edit .wrap { max-width: 1440px; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 410px); gap: clamp(20px, 2.4vw, 36px); align-items: stretch; }
+.viewer { margin: 0; background: var(--well); border: 1px solid var(--rule); }
+.screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.screen > img, .screen > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.screen > .cover { object-fit: cover; }
+.screen > .tall { left: 50%; right: auto; width: auto; height: 92%; top: 4%; transform: translateX(-50%); aspect-ratio: 780 / 1688; object-fit: cover; box-shadow: 0 0 0 1px rgba(236,232,224,.18); }
+.screen > .flat { left: 6%; right: 6%; width: 88%; height: auto; top: 50%; transform: translateY(-50%); aspect-ratio: 16 / 10; object-fit: cover; box-shadow: 0 0 0 1px rgba(236,232,224,.18); }
+.lines { position: absolute; pointer-events: none; transition: left .7s var(--ease), top .7s var(--ease), width .7s var(--ease), height .7s var(--ease), opacity .4s; }
+.lines i { position: absolute; width: 18px; height: 18px; border: 0 solid rgba(255,255,255,.92); }
+.lines i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px; } .lines i:nth-child(2) { right: 0; top: 0; border-width: 2px 2px 0 0; }
+.lines i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 2px 2px; } .lines i:nth-child(4) { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+.lines u { position: absolute; background: rgba(255,255,255,.34); }
+.lines u:nth-of-type(1), .lines u:nth-of-type(2) { top: 0; bottom: 0; width: 1px; } .lines u:nth-of-type(1) { left: 33.333%; } .lines u:nth-of-type(2) { left: 66.666%; }
+.lines u:nth-of-type(3), .lines u:nth-of-type(4) { left: 0; right: 0; height: 1px; } .lines u:nth-of-type(3) { top: 33.333%; } .lines u:nth-of-type(4) { top: 66.666%; }
+.lines b { position: absolute; inset: 0; box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
+.screen[data-kind="phone"] .lines, .screen[data-kind="laptop"] .lines, .screen[data-kind="film"]:not([data-media="drive"]) .lines { opacity: 0; }
+.vbar { display: flex; align-items: center; gap: 18px; min-height: 44px; padding: 0 0 0 14px; border-top: 1px solid var(--rule); color: var(--muted); }
+.vbar .tc { color: var(--text); min-width: 12ch; }
+.vbar .src { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.play { align-self: stretch; width: 68px; flex: none; border: 0; border-left: 1px solid var(--rule); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.play[hidden] { display: none; }
+.play:hover { background: rgba(236,232,224,.06); }
+.inspector { display: flex; flex-direction: column; gap: 18px; padding: clamp(4px, 1vw, 12px) 0; }
+.inspector h1 { font-size: clamp(52px, 6.2vw, 104px); line-height: .9; letter-spacing: -.035em; }
+.inspector .lede { font-size: 18px; color: var(--muted); max-width: 30em; }
+.now { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 8px; min-height: 190px; }
+.now .mono { color: var(--muted); }
+.now h2 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.05; }
+.now p { color: var(--text); }
+.now a { justify-self: start; font-weight: 600; text-underline-offset: 4px; }
+.now a[hidden] { display: none; }
+
+.timeline { margin-top: clamp(14px, 1.6vw, 22px); border: 1px solid var(--rule); background: var(--panel); overflow-x: auto; }
+.tl { min-width: 980px; position: relative; }
+.ruler, .track { display: grid; grid-template-columns: var(--cols); }
+.ruler { list-style: none; margin: 0; padding: 0; height: 34px; border-bottom: 1px solid var(--rule); font: 400 11px/34px var(--mono); color: var(--muted);
+  background: repeating-linear-gradient(90deg, transparent 0 23px, rgba(236,232,224,.12) 23px 24px) 112px 100% / calc(100% - 112px) 7px no-repeat; }
+.ruler li { grid-column: var(--c); padding-left: 8px; border-left: 1px solid var(--rule); white-space: nowrap; overflow: hidden; }
+.ruler .ruler-h { grid-column: 1; border: 0; padding-left: 14px; }
+.track { min-height: 54px; border-bottom: 1px solid var(--rule); }
+.track:last-child { border-bottom: 0; }
+.track-h { grid-column: 1; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-right: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+.track-h b { font: 400 12px var(--mono); color: var(--text); }
+.cell { grid-column: var(--c); display: flex; gap: 3px; padding: 5px 3px; min-width: 0; border-left: 1px solid rgba(236,232,224,.05); }
+.clip { flex: 1 1 0; min-width: 0; height: 58px; padding: 5px 9px; border: 0; border-radius: 0; text-align: left; font: 600 13px/1.2 var(--body); color: var(--text); background: var(--v1); cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 4px; box-shadow: inset 2px 0 0 rgba(236,232,224,.28); overflow: hidden; }
+.clip-n { font: 400 10px var(--mono); color: #D8D3CA; }
+.t-plus .clip { background: var(--v2); }
+.t-sig .clip { background: var(--v3); color: var(--sun-ink); box-shadow: inset 2px 0 0 rgba(26,15,8,.35); }
+.t-sig .clip .clip-n { color: var(--sun-ink); }
+.clip:hover { filter: brightness(1.12); }
+.clip[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: -2px; }
+.head { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--sun); left: 0; pointer-events: none; transition: transform .6s var(--ease); }
+.head::before { content: ""; position: absolute; top: 0; left: -6px; border: 6px solid transparent; border-top: 9px solid var(--sun); }
+.tl-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+/* The clips, opened up */
+.part { padding-top: clamp(72px, 9vw, 140px); padding-bottom: clamp(24px, 3vw, 40px); }
+.slate { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 24px; align-items: start; margin-bottom: clamp(28px, 4vw, 52px); }
+.slate .tc { font: 400 12px/1 var(--mono); color: var(--sun); padding-top: 1.2em; border-top: 1px solid var(--sun); white-space: nowrap; }
+.slate h2 { font-size: clamp(40px, 5.4vw, 84px); line-height: .96; letter-spacing: -.03em; max-width: 14em; }
+.slate p { grid-column: 2; margin-top: 18px; max-width: 34em; color: var(--muted); font-size: 18px; }
+.twin { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+.phone { width: min(100%, 360px); aspect-ratio: 780 / 1688; height: auto; object-fit: cover; border: 1px solid var(--rule); }
+.phones { display: flex; gap: clamp(12px, 2vw, 24px); justify-content: flex-end; }
+.phones .phone { width: min(48%, 300px); }
+.cap { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 40em; }
+.kit { display: block; margin-top: 10px; font: 400 11px/1.5 var(--mono); color: var(--muted); }
+
+/* 001 the frame, live */
+.stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--rule); }
+.stage img { width: 100%; height: 100%; object-fit: cover; }
+.fmts { display: flex; border: 1px solid var(--rule); border-top: 0; }
+.fmts button { flex: 1; min-height: 48px; border: 0; border-right: 1px solid var(--rule); background: var(--panel); color: var(--muted); font: 400 12px var(--mono); cursor: pointer; }
+.fmts button:last-child { border-right: 0; }
+.fmts button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--sun); }
+.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-top: 0; }
+.readout div { padding: 14px 16px; border-right: 1px solid var(--rule); }
+.readout div:last-child { border-right: 0; }
+.readout .mono { display: block; color: var(--muted); }
+.readout b { display: block; margin-top: 4px; font: 400 15px var(--mono); color: var(--text); }
+.readout .gold b { color: var(--sun); }
+
+/* 005 the roads, live */
+.roads { width: 100%; border-collapse: collapse; font-size: 16px; }
+.roads th { text-align: left; font: 400 11px var(--mono); color: var(--muted); padding: 0 12px 12px 0; border-bottom: 1px solid var(--rule); }
+.roads td { padding: 16px 12px 16px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.roads td small { display: block; color: var(--muted); font-size: 13px; }
+.roads .t { font: 400 14px var(--mono); white-space: nowrap; }
+.roads .g { color: var(--sun); }
+.bar { position: relative; height: 10px; min-width: 120px; background: rgba(236,232,224,.07); }
+.bar span { position: absolute; top: 0; bottom: 0; background: var(--sun); }
+.longest { margin-top: 20px; font-family: var(--display); font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; max-width: 22em; }
+.scroll { overflow-x: auto; }
+
+/* 004 prices */
+.prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.prices article { padding: 24px 24px 28px 0; border-bottom: 1px solid var(--rule); }
+.prices article + article { padding-left: 24px; border-left: 1px solid var(--rule); }
+.prices .for { font-size: 13px; color: var(--muted); }
+.prices h3 { font-size: 30px; margin-top: 6px; }
+.prices .p { font-family: var(--display); font-size: clamp(48px, 5vw, 72px); line-height: 1; margin: 14px 0 16px; color: var(--sun); }
+.prices ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+.fine { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 46em; }
+.refuse { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px; font: 400 13px var(--mono); color: var(--muted); }
+.refuse s { text-decoration-color: var(--sun); text-decoration-thickness: 2px; color: var(--text); }
+
+/* 008 when it arrives, live */
+.arrive { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.arrive label { display: grid; gap: 8px; padding: 20px 0; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+.arrive input { font: 400 16px var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--rule); min-height: 48px; padding: 0 12px; max-width: 260px; color-scheme: dark; }
+.arrive table { width: 100%; border-collapse: collapse; }
+.arrive th { text-align: left; font: 400 11px var(--mono); color: var(--muted); padding: 16px 12px 10px 0; }
+.arrive td { padding: 14px 12px 14px 0; border-top: 1px solid var(--rule); }
+.arrive td b { font-family: var(--display); font-weight: 500; font-size: 22px; }
+.arrive td.d { font: 400 14px var(--mono); color: var(--sun); white-space: nowrap; }
+
+/* 007 the listing set */
+.set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.twelve { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); columns: 2; column-gap: clamp(20px, 3vw, 48px); }
+.twelve li { break-inside: avoid; display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-family: var(--display); font-size: clamp(22px, 2vw, 30px); line-height: 1.15; }
+.twelve span { font: 400 11px/1.9 var(--mono); color: var(--sun); }
+.set figure { margin: 0; position: relative; aspect-ratio: 4 / 3; background: var(--panel); overflow: hidden; }
+.set img { width: 100%; height: 100%; object-fit: cover; }
+.set figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; font-size: 12px; line-height: 1.25; background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+.set figure.blank { display: flex; align-items: flex-end; padding: 10px; font-size: 12px; color: var(--muted); border: 1px dashed var(--rule); background: transparent; }
+.set .n { font: 400 10px var(--mono); display: block; color: rgba(236,232,224,.78); }
+
+/* 012 plan the light */
+.sun { background: var(--sun); color: var(--sun-ink); }
+.sun .slate .tc { color: var(--sun-ink); border-color: var(--sun-ink); }
+.sun .slate p, .sun .cap { color: var(--sun-ink); }
+.sun :focus-visible { outline-color: var(--sun-ink); }
+.sun .part { padding-bottom: clamp(72px, 8vw, 120px); }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 36px); align-items: start; }
+.trio figure { margin: 0; }
+.trio .phone { width: 100%; border-color: rgba(26,15,8,.25); }
+.trio figcaption { margin-top: 14px; font-size: 15px; }
+.trio figcaption b { display: block; font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.1; margin-bottom: 4px; }
+.filmbox { position: relative; }
+.filmbox button { position: absolute; left: 12px; bottom: 9%; min-height: 44px; padding: 0 16px; border: 0; background: var(--sun-ink); color: var(--sun); font: 400 12px var(--mono); cursor: pointer; }
+
+/* 009 by car */
+.laptop { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--rule); }
+.cars { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 3px; margin-top: 3px; }
+.cars img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* pages */
+.pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.pages li { border-bottom: 1px solid var(--rule); }
+.pages li:not(:nth-child(3n + 1)) { border-left: 1px solid var(--rule); }
+.pages a { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; padding: 18px 18px 20px 0; text-decoration: none; min-height: 100%; }
+.pages li:not(:nth-child(3n + 1)) a { padding-left: 18px; }
+.pages .n { font: 400 11px/1.9 var(--mono); color: var(--muted); grid-row: span 2; }
+.pages b { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.15; }
+.pages span:last-child { color: var(--muted); font-size: 15px; }
+.pages a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+/* plans, as three tracks */
+.plans { border: 1px solid var(--rule); background: var(--panel); }
+.plan { display: grid; grid-template-columns: 112px minmax(220px, 300px) minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+.plan:last-child { border-bottom: 0; }
+.plan .v { padding: 22px 14px; font: 400 12px var(--mono); border-right: 1px solid var(--rule); }
+.plan .who { padding: 20px 22px; border-right: 1px solid var(--rule); }
+.plan h3 { font-size: 34px; line-height: 1; }
+.plan .price { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.plan .price b { font-family: var(--display); font-weight: 500; font-size: 30px; color: var(--text); margin-right: 6px; }
+.plan .pages-n { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.plan ul { list-style: none; margin: 0; padding: 12px; display: flex; flex-wrap: wrap; gap: 3px; align-content: center; }
+.plan li { padding: 10px 12px; font-size: 14px; font-weight: 600; background: var(--v1); box-shadow: inset 2px 0 0 rgba(236,232,224,.28); }
+.plan.p-plus li { background: var(--v2); }
+.plan.p-sig li { background: var(--v3); color: var(--sun-ink); }
+.plan li.all { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); color: var(--muted); font-weight: 400; }
+
+/* numbers, as a render summary */
+.render { border: 1px solid var(--rule); }
+.render-h { display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.render-h .done { color: var(--sun); }
+.render dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.render dl div { padding: 22px 16px 26px; border-bottom: 1px solid var(--rule); }
+.render dl div:not(:nth-child(3n + 1)) { border-left: 1px solid var(--rule); }
+.render dt { font-family: var(--display); font-size: clamp(40px, 4.6vw, 66px); line-height: 1; letter-spacing: -.02em; }
+.render dd { margin: 10px 0 0; color: var(--muted); font-size: 15px; max-width: 22em; }
+
+/* close */
+.close { position: relative; margin-top: clamp(72px, 9vw, 140px); min-height: min(86vh, 820px); display: grid; align-items: end; overflow: hidden; }
+.close > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.close::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,16,.1) 30%, rgba(18,18,16,.9)); }
+.close .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: clamp(40px, 6vw, 80px); }
+.close h2 { font-size: clamp(56px, 8vw, 132px); line-height: .9; letter-spacing: -.04em; max-width: 10em; }
+.close p { margin-top: 20px; max-width: 34em; font-size: 18px; }
+.acts { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--sun); color: var(--sun-ink); font-weight: 600; text-decoration: none; }
+.txt { font-weight: 600; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.mail { display: block; margin-top: 22px; font: 400 13px var(--mono); color: var(--muted); }
+footer { padding-top: 32px; padding-bottom: 40px; background: var(--suite); color: var(--muted); border-top: 1px solid var(--rule); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; font-size: 13px; max-width: 1440px; }
+footer p { max-width: 112ch; }
+
+@media (max-width: 1080px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .inspector { order: -1; }
+  .now { min-height: 0; }
+  .twin { grid-template-columns: minmax(0, 1fr); }
+  .phones { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .slate { grid-template-columns: minmax(0, 1fr); }
+  .slate .tc { margin-bottom: 18px; width: 9em; }
+  .slate p { grid-column: 1; }
+  .prices, .trio { grid-template-columns: minmax(0, 1fr); }
+  .prices article + article { padding-left: 0; border-left: 0; }
+  .set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pages { grid-template-columns: minmax(0, 1fr); }
+  .pages li:not(:nth-child(3n + 1)) { border-left: 0; }
+  .pages li:not(:nth-child(3n + 1)) a { padding-left: 0; }
+  .plan { grid-template-columns: 64px minmax(0, 1fr); }
+  .plan ul { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
+  .plan .who { border-right: 0; }
+  .render dl { grid-template-columns: minmax(0, 1fr); }
+  .render dl div:not(:nth-child(3n + 1)) { border-left: 0; }
+  .readout { grid-template-columns: minmax(0, 1fr); }
+  .readout div { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .cars { grid-template-columns: 1fr 1fr; }
+  .cars img:first-child { grid-column: 1 / -1; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .phones .phone { width: 48%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="sfbar gut"><div class="wrap">
+  <a class="wm" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su" aria-label="Sitefloor home">sitefl<svg width="28" height="14" viewBox="0 0 42 21" aria-hidden="true"><rect x="1.9" y="1.9" width="38.2" height="17.2" rx="8.6" fill="none" stroke="#0E0F11" stroke-width="3.8"/><circle cx="31.5" cy="10.5" r="5.2" fill="#E8613C"/></svg>r</a>
+  <nav aria-label="Main"><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#live">Features</a><a href="#top" aria-current="page">Work</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#pricing">Pricing</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#guides">Guides</a></nav>
+  <a class="sfbtn" href="#mockup"><span>Free mockup</span><span aria-hidden="true">→</span></a>
+</div></div>
+
+<main id="top">
+
+<!-- ================================================================ the edit -->
+<section class="edit gut" aria-labelledby="h-kerrow">
+  <div class="wrap">
+    <div class="top">
+      <figure class="viewer" aria-label="Viewer">
+        <div class="screen" data-screen data-kind="film" data-media="drive">
+          <img class="cover" src="media/drive-poster.webp" width="1600" height="900" alt="The Kerrow home page: the studio&#x27;s film under a camera&#x27;s frame lines, corner marks and a thirds grid" data-pic>
+          <div class="lines" data-lines aria-hidden="true" style="left:6%;top:17.222%;width:88%;height:65.444%"><b></b><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u></div>
+        </div>
+        <figcaption class="vbar mono"><span class="tc" data-tc>00:00:00:00</span><span class="src" data-src>Kerrow home, the studio's film, 2.39:1</span><button class="play" type="button" data-play aria-label="Play the film">Play</button></figcaption>
+      </figure>
+      <div class="inspector">
+        <h1 id="h-kerrow">Kerrow</h1>
+        <p class="lede">A website for a car film studio, laid out the way its maker works: every feature a clip, every plan a track.</p>
+        <div class="now" aria-live="polite">
+          <span class="mono" data-now-n>Clip 001 · Starter · Home</span>
+          <h2 data-now-name>The frame</h2>
+          <p data-now-line>The studio&#x27;s own film opens the site, under the frame lines of a camera monitor.</p>
+          <a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/" data-now-link>Open it in the demo</a>
+        </div>
+      </div>
+    </div>
+    <div class="timeline" role="region" aria-label="The site's features as clips: one track per plan, one column per page" tabindex="0">
+      <div class="tl" data-tl>
+        <div class="tl-grid" style="--cols:112px minmax(0, 4fr) minmax(0, 1fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)"><ol class="ruler" aria-hidden="true"><li class="ruler-h">Page</li><li style="--c:2">Home</li><li style="--c:3">Showreel</li><li style="--c:4">Golden hour</li><li style="--c:5">Packages</li><li style="--c:6">By car</li><li style="--c:7">Book</li></ol><div class="track t-sig" role="group" aria-label="V3, Signature"><div class="track-h"><b>V3</b><span>Signature</span></div><div class="cell" style="--c:2"><button type="button" class="clip" data-clip="formats" data-kind="film" data-media="film-formats" data-poster="film-formats-poster" data-alt="On a phone: the frame changes from cinema to wide, vertical and listing over the moving car" data-line="Choose cinema, wide, vertical or listing and the frame redraws over the moving car." data-page="" data-plan="Signature" data-n="006" aria-pressed="false"><span class="clip-n">006 </span>The format switch</button></div><div class="cell" style="--c:4"><button type="button" class="clip" data-clip="planner" data-kind="film" data-media="film-planner" data-poster="film-planner-poster" data-alt="On a phone: choosing a road and a date, and the golden hour changing with it" data-line="Any road, any date: golden hour, sunset and blue hour, worked out from the sun." data-page="golden-hour" data-plan="Signature" data-n="008" aria-pressed="false"><span class="clip-n">008 </span>The planner</button><button type="button" class="clip" data-clip="forecast" data-kind="phone" data-media="ph-planner2" data-poster="ph-planner2" data-alt="The planner with the cloud forecast for golden hour, credited to MET Norway" data-line="Within nine days, the cloud cover forecast for that golden hour, called a forecast and credited." data-page="golden-hour" data-plan="Signature" data-n="009" aria-pressed="false"><span class="clip-n">009 </span>The cloud forecast</button><button type="button" class="clip" data-clip="share" data-kind="phone" data-media="ph-share" data-poster="ph-share" data-alt="Hold this light and Share this plan, under the golden-hour planner" data-line="The plan on one picture, to send the person bringing the car." data-page="golden-hour" data-plan="Signature" data-n="010" aria-pressed="false"><span class="clip-n">010 </span>The share card</button></div><div class="cell" style="--c:6"><button type="button" class="clip" data-clip="guides" data-kind="phone" data-media="ph-deliveries" data-poster="ph-deliveries" data-alt="The deliveries page: every format, its size and where it&#x27;s used" data-line="Pages for dealers, owners, rolling shots, deliveries and the questions people ask." data-page="deliveries" data-plan="Signature" data-n="014" aria-pressed="false"><span class="clip-n">014 </span>The guide pages</button></div></div><div class="track t-plus" role="group" aria-label="V2, Plus"><div class="track-h"><b>V2</b><span>Plus</span></div><div class="cell" style="--c:2"><button type="button" class="clip" data-clip="roads" data-kind="phone" data-media="ph-locations" data-poster="ph-locations" data-alt="The roads list: tonight&#x27;s golden hour on Box Hill, Cheddar Gorge, Snake Pass and more" data-line="Every road the studio films on, with tonight&#x27;s light on each." data-page="locations" data-plan="Plus" data-n="005" aria-pressed="false"><span class="clip-n">005 </span>The roads</button></div><div class="cell" style="--c:3"><button type="button" class="clip" data-clip="showreel" data-kind="phone" data-media="ph-showreel" data-poster="ph-showreel" data-alt="The showreel page: films with their runtime and the kind of car" data-line="Every film with its runtime and the kind of car. Each one loads only when played." data-page="showreel" data-plan="Plus" data-n="007" aria-pressed="false"><span class="clip-n">007 </span>Showreel</button></div><div class="cell" style="--c:5"><button type="button" class="clip" data-clip="listing" data-kind="phone" data-media="ph-listing" data-poster="ph-listing" data-alt="The listing set: twelve photographs every car gets, in order" data-line="The twelve photographs every car gets for a sale, so a forecourt reads as one." data-page="packages" data-plan="Plus" data-n="011" aria-pressed="false"><span class="clip-n">011 </span>The listing set</button><button type="button" class="clip" data-clip="arrives" data-kind="phone" data-media="ph-turnaround" data-poster="ph-turnaround" data-alt="When it arrives: choose a shoot date, see the working days for photographs and film" data-line="Pick a shoot date: the day the photographs and the film arrive, counted in working days." data-page="packages" data-plan="Plus" data-n="012" aria-pressed="false"><span class="clip-n">012 </span>When it arrives</button></div><div class="cell" style="--c:6"><button type="button" class="clip" data-clip="bycar" data-kind="laptop" data-media="lt-portfolio" data-poster="lt-portfolio" data-alt="The portfolio on a laptop: photographs sorted by coupés, saloons, classics and details" data-line="The photographs sorted by kind of car, the way buyers search." data-page="portfolio" data-plan="Plus" data-n="013" aria-pressed="false"><span class="clip-n">013 </span>The work, by car</button></div><div class="cell" style="--c:7"><button type="button" class="clip" data-clip="shots" data-kind="phone" data-media="ph-book" data-poster="ph-book" data-alt="Plan the shots: tap the shots you want and send the list on WhatsApp" data-line="Tick the shots that matter, then send the list on WhatsApp before the day." data-page="book" data-plan="Plus" data-n="015" aria-pressed="false"><span class="clip-n">015 </span>The shot list</button></div></div><div class="track t-start" role="group" aria-label="V1, Starter"><div class="track-h"><b>V1</b><span>Starter</span></div><div class="cell" style="--c:2"><button type="button" class="clip" data-clip="frame" data-kind="film" data-media="drive" data-poster="drive-poster" data-alt="The Kerrow home page: the studio&#x27;s film under a camera&#x27;s frame lines, corner marks and a thirds grid" data-line="The studio&#x27;s own film opens the site, under the frame lines of a camera monitor." data-page="" data-plan="Starter" data-n="001" aria-pressed="true"><span class="clip-n">001 </span>The frame</button><button type="button" class="clip" data-clip="tonight" data-kind="phone" data-media="ph-tonight" data-poster="ph-tonight" data-alt="The readout under the film: tonight&#x27;s golden hour, sunset and blue hour on Box Hill" data-line="Under the film, tonight&#x27;s golden hour, sunset and blue hour on the studio&#x27;s road, from the sun&#x27;s position." data-page="" data-plan="Starter" data-n="002" aria-pressed="false"><span class="clip-n">002 </span>Tonight&#x27;s light</button><button type="button" class="clip" data-clip="reel" data-kind="phone" data-media="ph-reel" data-poster="ph-reel" data-alt="Three films in a row on the home page, each with its runtime" data-line="Three films on the home page, each with its runtime. Nothing plays until it&#x27;s asked to." data-page="" data-plan="Starter" data-n="003" aria-pressed="false"><span class="clip-n">003 </span>The reel</button><button type="button" class="clip" data-clip="price" data-kind="phone" data-media="ph-packages" data-poster="ph-packages" data-alt="The packages on the home page: The drive £650, The evening £1,150" data-line="Each package at one price, and what that price includes." data-page="" data-plan="Starter" data-n="004" aria-pressed="false"><span class="clip-n">004 </span>Prices, all in</button></div></div></div>
+        <span class="head" data-head aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="tl-note">Choose a clip to see it in the viewer. Fifteen clips, six pages, three plans.</p>
+  </div>
+</section>
+
+<!-- ================================================================ 001 the frame -->
+<section class="part gut" id="frame" aria-labelledby="h-frame">
+  <div class="wrap">
+    <div class="slate"><span class="tc">001 · 006</span><h2 id="h-frame">The first frame is the studio's own.</h2>
+      <p>A car film studio sells a look. So the site opens on its film, under the frame lines of a camera monitor, and the first thing you do is choose the shape it'll be delivered in.</p></div>
+    <div class="twin">
+      <div>
+        <div class="stage" data-stage>
+          <img src="media/drive-poster.webp" width="1600" height="900" alt="A red sports car on a curving road in low sun, under Kerrow's frame lines" loading="lazy" decoding="async">
+          <div class="lines" data-stage-lines aria-hidden="true" style="left:6%;top:17.222%;width:88%;height:65.444%"><b></b><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u></div>
+        </div>
+        <div class="fmts" role="group" aria-label="Delivery format">
+          <button type="button" data-r="2.39" aria-pressed="true">2.39:1</button><button type="button" data-r="1.7778" aria-pressed="false">16:9</button><button type="button" data-r="0.5625" aria-pressed="false">9:16</button><button type="button" data-r="1.3333" aria-pressed="false">Listing 4:3</button>
+        </div>
+        <div class="readout">
+          <div><span class="mono" data-t-when>Tonight</span><b data-t-day>–</b></div>
+          <div class="gold"><span class="mono">Golden hour</span><b data-t-gold>–</b></div>
+          <div><span class="mono">Sunset · blue hour</span><b data-t-sun>–</b></div>
+        </div>
+        <p class="cap">Live: the frame is placed by the kit's own frame maths, and tonight's light at the studio's yard in E14 is worked out from the sun's position, here, now.</p>
+      </div>
+      <div class="phones">
+        <img class="phone" src="media/ph-home.webp" width="780" height="1688" alt="Kerrow's home page on a phone: Shot in the last hour of light, the film under the frame lines" loading="lazy" decoding="async">
+        <img class="phone" src="media/ph-home-916.webp" width="780" height="1688" alt="The same screen with the vertical 9:16 frame chosen" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 004 prices -->
+<section class="part gut" id="prices" aria-labelledby="h-prices">
+  <div class="wrap">
+    <div class="slate"><span class="tc">004</span><h2 id="h-prices">One price, and what's in it.</h2>
+      <p>The first thing a customer wants is the number. Each package shows the whole price, with travel, the edit, the music licence and VAT inside it.</p></div>
+    <div class="prices">
+      <article><span class="for">For owners</span><h3>The drive</h3><p class="p">£650</p><ul><li>Two hours on one road</li><li>25 graded photographs</li><li>A 60-second film and a vertical cut</li></ul></article><article><span class="for">For owners</span><h3>The evening</h3><p class="p">£1,150</p><ul><li>Golden hour to blue hour, rolling shots</li><li>40 graded photographs</li><li>A two-minute film and three vertical cuts</li></ul></article><article><span class="for">For dealers</span><h3>Dealer day</h3><p class="p">£2,400</p><ul><li>A full day at your site</li><li>The listing set for up to six cars</li><li>One hero film and social cuts</li></ul></article>
+    </div>
+    <p class="fine">Sample prices for the demo. Each includes travel within 40 miles of E14, the edit, licensed music and VAT.</p>
+    <p class="refuse"><span>The kit won't publish:</span><s>from £650</s><s>starting at £1,150</s><s>a price with no note of what's in it</s></p>
+  </div>
+</section>
+
+<!-- ================================================================ 005 the roads -->
+<section class="part gut" id="roads" aria-labelledby="h-roads">
+  <div class="wrap">
+    <div class="slate"><span class="tc">005</span><h2 id="h-roads">Seven roads, tonight.</h2>
+      <p>Owners ask where, and when the light is right there. Every road the studio films on, with tonight's golden hour on each, from Box Hill to Wester Ross.</p></div>
+    <div class="twin">
+      <div>
+        <div class="scroll" role="region" aria-label="Tonight's golden hour on each road (scrolls sideways)" tabindex="0">
+          <table class="roads">
+            <thead><tr><th scope="col">Road</th><th scope="col">Golden hour</th><th scope="col">Sunset</th><th scope="col"><span class="sr">Golden hour on a 3pm to 6pm scale</span></th></tr></thead>
+            <tbody data-roads><tr data-lat="51.2557" data-lon="-0.3075"><td>Box Hill, Zig Zag Road<small>Surrey</small></td><td class="t g">–</td><td class="t">–</td><td><div class="bar"><span></span></div></td></tr><tr data-lat="51.283" data-lon="-2.764"><td>Cheddar Gorge<small>Somerset</small></td><td class="t g">–</td><td class="t">–</td><td><div class="bar"><span></span></div></td></tr><tr data-lat="53.433" data-lon="-1.867"><td>Snake Pass<small>Derbyshire</small></td><td class="t g">–</td><td class="t">–</td><td><div class="bar"><span></span></div></td></tr><tr data-lat="51.858" data-lon="-3.79"><td>Black Mountain Pass<small>Carmarthenshire</small></td><td class="t g">–</td><td class="t">–</td><td><div class="bar"><span></span></div></td></tr><tr data-lat="54.403" data-lon="-3.205"><td>Hardknott Pass<small>Cumbria</small></td><td class="t g">–</td><td class="t">–</td><td><div class="bar"><span></span></div></td></tr><tr data-lat="57.418" data-lon="-5.711"><td>Bealach na Bà<small>Wester Ross</small></td><td class="t g">–</td><td class="t">–</td><td><div class="bar"><span></span></div></td></tr><tr data-lat="51.5054" data-lon="-0.0235"><td>Canary Wharf<small>London</small></td><td class="t g">–</td><td class="t">–</td><td><div class="bar"><span></span></div></td></tr></tbody>
+          </table>
+        </div>
+        <p class="longest" data-longest>&nbsp;</p>
+      </div>
+      <div class="phones"><img class="phone" src="media/ph-locations.webp" width="780" height="1688" alt="The roads on Kerrow's home page, each with tonight's golden hour and sunset" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 012 plan the light -->
+<div class="sun">
+<section class="part gut" id="light" aria-labelledby="h-light">
+  <div class="wrap">
+    <div class="slate"><span class="tc">008 · 009 · 010</span><h2 id="h-light">Any road, any date.</h2>
+      <p>On Signature, the owner plans the shoot with the studio: a road and a date give the golden hour; within nine days, the cloud forecast for it; then the plan goes to whoever is bringing the car.</p></div>
+    <div class="trio">
+      <figure><div class="filmbox"><video class="phone" data-film src="media/film-planner.mp4" poster="media/film-planner-poster.webp" width="780" height="1688" muted playsinline preload="none" aria-label="On a phone: choosing Snake Pass, Bealach na Bà and Hardknott Pass, and the golden hour changing with each"></video><button type="button" data-film-play>Play</button></div>
+        <figcaption><b>Golden hour, any road</b>Choose a road and a date; the times come from the sun's position there.</figcaption></figure>
+      <figure><img class="phone" src="media/ph-planner2.webp" width="780" height="1688" alt="The planner showing the cloud forecast at golden hour, credited to MET Norway, CC BY 4.0" loading="lazy" decoding="async">
+        <figcaption><b>The cloud forecast</b>From MET Norway, named as a forecast, with its source and the time it was fetched. No line at all when it can't be read.</figcaption></figure>
+      <figure><img class="phone" src="media/ph-share.webp" width="780" height="1688" alt="Hold this light and Share this plan, under the planner" loading="lazy" decoding="async">
+        <figcaption><b>The share card</b>The road, the date and the light on one picture, to send or save.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ================================================================ 007 the listing set -->
+<section class="part gut" id="listing" aria-labelledby="h-listing">
+  <div class="wrap">
+    <div class="slate"><span class="tc">011</span><h2 id="h-listing">Twelve photographs, every car.</h2>
+      <p>For dealers, the same set in the same light, so a forecourt reads as one. The site lists it in order, delivered in the listing's own 4:3.</p></div>
+    <div class="twin">
+      <ol class="twelve"><li><span>01</span>Front three-quarter</li><li><span>02</span>Side profile</li><li><span>03</span>Rear three-quarter</li><li><span>04</span>Front</li><li><span>05</span>Rear</li><li><span>06</span>Dashboard</li><li><span>07</span>Front seats</li><li><span>08</span>Rear seats</li><li><span>09</span>Boot</li><li><span>10</span>Wheel</li><li><span>11</span>Engine bay</li><li><span>12</span>Mileage on the clock</li></ol>
+      <div class="phones"><img class="phone" src="media/ph-listing.webp" width="780" height="1688" alt="The listing set on Kerrow's packages page: twelve photographs in order, delivered at 4:3, 2400 × 1800" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 008 when it arrives -->
+<section class="part gut" id="arrives" aria-labelledby="h-arrives">
+  <div class="wrap">
+    <div class="slate"><span class="tc">012</span><h2 id="h-arrives">The day it arrives.</h2>
+      <p>A dealer needs the photographs before the car sells. Pick a shoot date and every package gives its delivery day, counted in working days and stepping over bank holidays.</p></div>
+    <div class="twin">
+      <div class="arrive">
+        <label>Shoot date<input type="date" data-shoot></label>
+        <table>
+          <thead><tr><th scope="col">Package</th><th scope="col">Photographs</th><th scope="col">Film</th></tr></thead>
+          <tbody data-arrive><tr data-ph="5" data-fi="10"><td><b>The drive</b></td><td class="d">–</td><td class="d">–</td></tr><tr data-ph="5" data-fi="10"><td><b>The evening</b></td><td class="d">–</td><td class="d">–</td></tr><tr data-ph="2" data-fi="10"><td><b>Dealer day</b></td><td class="d">–</td><td class="d">–</td></tr></tbody>
+        </table>
+        <p class="cap">Live: the kit's working-day count, Monday to Friday, with England's bank holidays for a studio in E14. The site calls it an estimate, confirmed when the shoot is booked.</p>
+      </div>
+      <div class="phones"><img class="phone" src="media/ph-turnaround.webp" width="780" height="1688" alt="When it arrives on a phone: a shoot date and the working days for each package" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 009 by car -->
+<section class="part gut" id="bycar" aria-labelledby="h-bycar">
+  <div class="wrap">
+    <div class="slate"><span class="tc">013</span><h2 id="h-bycar">Sorted the way buyers search.</h2>
+      <p>Nobody looks for "work". They look for a car like theirs: coupés, saloons, classics, details.</p></div>
+    <img class="laptop" src="media/lt-portfolio.webp" width="1440" height="900" alt="The work, by car, on a laptop: filters for coupés, saloons, classics and details above the photographs" loading="lazy" decoding="async">
+    <div class="cars">
+      <img src="media/coast-coupe.webp" width="1600" height="853" alt="A coupé on a coast road at dusk" loading="lazy" decoding="async">
+      <img src="media/matte-coupe.webp" width="1600" height="800" alt="A matte coupé, side on" loading="lazy" decoding="async">
+      <img src="media/classic-saloon.webp" width="1600" height="1000" alt="A classic saloon on a road in low sun" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ pages -->
+<section class="part gut" id="pages" aria-labelledby="h-pages">
+  <div class="wrap">
+    <div class="slate"><span class="tc">014</span><h2 id="h-pages">Fifteen pages, fifteen questions.</h2>
+      <p>Each page answers one thing people ask before they book. Every link opens the demo.</p></div>
+    <ol class="pages">
+      <li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/"><span class="n">01</span><b>Home</b><span>Is this the light I want for my car?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/showreel"><span class="n">02</span><b>Showreel</b><span>What do their films look like?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/golden-hour"><span class="n">03</span><b>Golden hour</b><span>When is the light on that road, on that day?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/packages"><span class="n">04</span><b>Packages</b><span>What does it cost, all in?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/portfolio"><span class="n">05</span><b>The work, by car</b><span>Have they shot a car like mine?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/book"><span class="n">06</span><b>Book a shoot</b><span>How do I ask for a date?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/locations"><span class="n">07</span><b>Locations</b><span>Which roads, and how far?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/dealers"><span class="n">08</span><b>For dealers</b><span>Can they do a forecourt in a day?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/owners"><span class="n">09</span><b>For owners</b><span>Is it worth it for one car?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/rolling-shots"><span class="n">10</span><b>Rolling shots</b><span>How do they film it moving, safely?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/social-media-packs"><span class="n">11</span><b>Social media packs</b><span>Will I get vertical cuts?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/behind-the-shoot"><span class="n">12</span><b>Behind the shoot</b><span>What happens on the day?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/deliveries"><span class="n">13</span><b>Deliveries</b><span>What files, what sizes, by when?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/questions"><span class="n">14</span><b>Questions</b><span>Rain, plates, drones, music?</span></a></li><li><a href="https://sitefloor1.github.io/sitefloor-templates/kerrow/visit"><span class="n">15</span><b>Mast Yard</b><span>Where do we meet, and where do I park?</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================================================================ plans -->
+<section class="part gut" id="plans" aria-labelledby="h-plans">
+  <div class="wrap">
+    <div class="slate"><span class="tc">V1 · V2 · V3</span><h2 id="h-plans">Three tracks.</h2>
+      <p>The same design on every plan. Each one lays another track over the last.</p></div>
+    <div class="plans">
+      <article class="plan p-sig"><div class="v">V3</div><div class="who"><h3>Signature</h3><p class="price"><b>£349</b>then £35 a month</p><p class="pages-n">Up to twenty pages</p></div><ul><li class="all">Everything on Plus</li><li>The format switch</li><li>Golden hour, any road</li><li>The cloud forecast</li><li>The share card</li><li>The guide pages</li></ul></article><article class="plan p-plus"><div class="v">V2</div><div class="who"><h3>Plus</h3><p class="price"><b>£199</b>then £30 a month</p><p class="pages-n">Up to five pages</p></div><ul><li class="all">Everything on Starter</li><li>The roads</li><li>Showreel</li><li>The listing set</li><li>When it arrives</li><li>The work, by car</li><li>The shot list</li></ul></article><article class="plan p-start"><div class="v">V1</div><div class="who"><h3>Starter</h3><p class="price"><b>£99</b>then £25 a month</p><p class="pages-n">Home and Plan your visit</p></div><ul><li>The frame</li><li>Tonight&#x27;s light</li><li>The reel</li><li>Prices, all in</li><li>Plan your visit</li></ul></article>
+    </div>
+    <p class="fine">Every plan: a 12-month minimum, then month to month. Any feature can be added to any plan on its own.</p>
+  </div>
+</section>
+
+<!-- ================================================================ numbers -->
+<section class="part gut" id="numbers" aria-labelledby="h-numbers">
+  <div class="wrap">
+    <div class="slate"><span class="tc">Render</span><h2 id="h-numbers">Measured on the demo.</h2></div>
+    <div class="render">
+      <div class="render-h mono"><span>Kerrow · Signature · 16 pages</span><span class="done">Complete</span></div>
+      <dl>
+        <div><dt>98</dt><dd>Lighthouse performance on a phone; 100 on a laptop</dd></div>
+        <div><dt>11 KB</dt><dd>of JavaScript for the whole site, compressed</dd></div>
+        <div><dt>0.016</dt><dd>layout shift at worst, on any page, at any of four widths</dd></div>
+        <div><dt>31 KB</dt><dd>poster paints first; the film follows once the page has loaded, never with reduced motion</dd></div>
+        <div><dt>£0</dt><dd>a month to run, beyond hosting and the domain, forecast included</dd></div>
+        <div><dt>0</dt><dd>calls from a visitor's browser to a weather service</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ close -->
+<section class="close gut" id="mockup" aria-labelledby="h-close">
+  <img src="media/farm-lane.webp" width="1000" height="1170" alt="" loading="lazy" decoding="async">
+  <div class="wrap">
+    <h2 id="h-close">Your car, your light.</h2>
+    <p>Send us one of your films and the roads you shoot on. We'll make a free mockup of your home page, with your own film under the frame.</p>
+    <div class="acts"><a class="btn" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#free">Get a free mockup</a><a class="txt" href="https://sitefloor1.github.io/sitefloor-templates/kerrow/">Try the demo first</a></div>
+    <span class="mail">hello@sitefloor.com</span>
+  </div>
+</section>
+
+</main>
+
+<footer class="gut"><div class="wrap">
+  <p>Kerrow is a fictional car film studio made to show the Sitefloor car film kit. Its address, phone number, roads, packages, prices and timings are demo data. The light on this page is worked out from today, and the forecast in the demo comes from MET Norway (CC BY 4.0). The screens are of the Kerrow demo. Films from Mixkit (Mixkit Stock Video Free License); photographs by Václav Pechar, Jack White, Zieben VH, Jaredd Craig, Andras Vas and atelierbyvineeth (Unsplash); number plates and badges blurred. Every credit is in the demo.</p>
+  <span>© 2026 Sitefloor</span>
+</div></footer>
+
+<script>(()=>{var i=Math.PI/180;function O(t,e,n){let o=(t/864e5+24405875e-1-2451545)/36525,d=(280.46646+o*(36000.76983+o*3032e-7))%360,s=357.52911+o*(35999.05029-1537e-7*o),r=.016708634-o*(42037e-9+1267e-10*o),u=Math.sin(s*i)*(1.914602-o*(.004817+14e-6*o))+Math.sin(2*s*i)*(.019993-101e-6*o)+Math.sin(3*s*i)*289e-6,f=125.04-1934.136*o,c=d+u-.00569-.00478*Math.sin(f*i),m=23+(26+(21.448-o*(46.815+o*(59e-5-o*.001813)))/60)/60+.00256*Math.cos(f*i),D=Math.asin(Math.sin(m*i)*Math.sin(c*i)),y=Math.tan(m/2*i)**2,H=4/i*(y*Math.sin(2*d*i)-2*r*Math.sin(s*i)+4*r*y*Math.sin(s*i)*Math.cos(2*d*i)-.5*y*y*Math.sin(4*d*i)-1.25*r*r*Math.sin(2*s*i)),T=new Date(t),$=((T.getUTCHours()*60+T.getUTCMinutes()+T.getUTCSeconds()/60+H+4*n)%1440+1440)%1440,E=$/4<0?$/4+180:$/4-180,G=Math.sin(e*i)*Math.sin(D)+Math.cos(e*i)*Math.cos(D)*Math.cos(E*i),A=Math.acos(Math.min(1,Math.max(-1,G))),K=90-A/i,N=Math.acos(Math.min(1,Math.max(-1,(Math.sin(e*i)*Math.cos(A)-Math.sin(D))/(Math.cos(e*i)*Math.sin(A))))),R=E>0?(N/i+180)%360:(540-N/i)%360;return{elevation:K,azimuth:R}}var z=(t,e,n)=>new Date(Date.UTC(t,e-1,n,12)).toISOString().slice(0,10);function U(t){let e=t%19,n=Math.floor(t/100),a=t%100,o=Math.floor(n/4),d=n%4,s=Math.floor((n+8)/25),r=Math.floor((n-s+1)/3),u=(19*e+n-o-r+15)%30,f=Math.floor(a/4),c=a%4,l=(32+2*d+2*f-u-c)%7,m=Math.floor((e+11*u+22*l)/451),D=Math.floor((u+l-7*m+114)/31),y=(u+l-7*m+114)%31+1;return z(t,D,y)}function p(t,e){let n=new Date(`${t}T12:00:00Z`);return n.setUTCDate(n.getUTCDate()+e),n.toISOString().slice(0,10)}var I=t=>String(t).padStart(2,"0"),h=(t,e,n)=>`${t}-${I(e)}-${I(n)}`,b=t=>new Date(`${t}T12:00:00Z`).getUTCDay();function x(t,e,n){if(n===1){let o=h(t,e,1);for(;b(o)!==1;)o=p(o,1);return o}let a=p(h(e===12?t+1:t,e===12?1:e+1,1),-1);for(;b(a)!==1;)a=p(a,-1);return a}function _(t,e){let n=U(t),a=[p(n,-2),x(t,5,1),x(t,5,-1)];e!=="scotland"?a.push(p(n,1),x(t,8,-1)):a.push(x(t,8,1));let o=[h(t,1,1),h(t,12,25),h(t,12,26)];e==="scotland"&&o.push(h(t,1,2),h(t,11,30)),e==="northern-ireland"&&o.push(h(t,3,17),h(t,7,12));let d=new Set([...a,...o.filter(s=>b(s)%6!==0)]);for(let s of o.filter(r=>b(r)%6===0).sort()){let r=p(s,1);for(;b(r)%6===0||d.has(r);)r=p(r,1);d.add(r)}return[...d].sort()}function C(t){let e=(/^[A-Z]{1,2}/i.exec(t.trim())?.[0]??"").toUpperCase();return e==="BT"?"northern-ireland":["AB","DD","DG","EH","FK","G","HS","IV","KA","KW","KY","ML","PA","PH","TD","ZE"].includes(e)?"scotland":"england-wales"}var g={goldTop:6,sunset:-.833,goldBottom:-4,blueBottom:-6},k=864e5,J=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}),W=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}),j=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",hourCycle:"h23"}),S=t=>{let e=Object.fromEntries(J.formatToParts(t).map(n=>[n.type,n.value]));return`${e.year}-${e.month}-${e.day}`},M=t=>t===null?"\u2013":W.format(t);function Y(t){let e=Date.parse(`${t}T00:00:00Z`),n=Number(j.format(e));return e-(n>12?n-24:n)*36e5}function w(t,e,n){let a=Y(t),o=Y(new Date(Date.parse(`${t}T12:00:00Z`)+k).toISOString().slice(0,10)),d=Math.round((o-a)/6e4),s=[];for(let u=0;u<=d;u++)s.push(O(a+u*6e4,e,n).elevation);let r=(u,f)=>{for(let c=1;c<=d;c++){let l=s[c-1],m=s[c];if(f?l<u&&m>=u:l>=u&&m<u)return Math.round(a+(c-1+(u-l)/(m-l))*6e4)}return null};return{ymd:t,max:Math.max(...s),goldAmStart:r(g.goldBottom,!0),sunrise:r(g.sunset,!0),goldAmEnd:r(g.goldTop,!0),goldPmStart:r(g.goldTop,!1),sunset:r(g.sunset,!1),goldPmEnd:r(g.goldBottom,!1),bluePmEnd:r(g.blueBottom,!1)}}function B(t,e,n){let a=w(S(t),e,n),o=a.bluePmEnd??a.goldPmEnd??a.sunset;return o!==null&&t<o?{when:"tonight",light:a}:{when:"tomorrow",light:w(S(t+k),e,n)}}function F(t){let e=t.max<g.goldTop;return{low:e,gold:e?`${M(t.sunrise)} \u2013 ${M(t.sunset)}`:`${M(t.goldPmStart)} \u2013 ${M(t.goldPmEnd)}`,sunset:M(t.sunset),blue:`${M(t.goldPmEnd)} \u2013 ${M(t.bluePmEnd)}`}}function P(t,e){let n=Math.max(0,Math.floor(t*e+1e-6)),a=Math.floor(n/e),o=d=>String(d).padStart(2,"0");return`${o(Math.floor(a/3600))}:${o(Math.floor(a/60)%60)}:${o(a%60)}:${o(n%e)}`}var V=["sun","mon","tue","wed","thu","fri","sat"];function v(t,e,n,a){let o=C(a),d=new Set([0,1].flatMap(u=>_(Number(t.slice(0,4))+u,o))),s=Date.parse(`${t}T12:00:00Z`),r=e;for(;r>0;){s+=k;let u=new Date(s).toISOString().slice(0,10);n.includes(V[new Date(s).getUTCDay()])&&!d.has(u)&&r--}return new Date(s).toISOString().slice(0,10)}function L(t,e,n,a,o,d=.88){let s=e*d,r=s/t;r>n*d&&(r=n*d,s=r*t);let u=Math.min(Math.max(a*e-s/2,0),e-s),f=Math.min(Math.max(o*n-r/2,0),n-r);return{left:Math.round(u),top:Math.round(f),width:Math.round(s),height:Math.round(r)}}var X=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],q=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function Z(t){let e=new Date(`${t}T12:00:00Z`);return`${X[e.getUTCDay()]} ${e.getUTCDate()} ${q[e.getUTCMonth()]}`}window.K={dayLight:w,evening:B,eveningLine:F,deliveryDate:v,frameBox:L,ukYmd:S,shortDay:Z,timecode:P};})();</script>
+<script>
+{
+const K = window.K, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const DEMO = "https://sitefloor1.github.io/sitefloor-templates/kerrow/";
+const today = K.ukYmd(Date.now());
+
+/* the frame lines, placed by the kit's frameBox over a 16:9 picture */
+const place = (lines, box, r) => { const W = 1600, H = 900, b = K.frameBox(r, W, H, 0.5, 0.5); Object.assign(lines.style, { left: b.left / W * 100 + "%", top: b.top / H * 100 + "%", width: b.width / W * 100 + "%", height: b.height / H * 100 + "%" }); };
+
+/* the viewer and the timeline */
+const screen = $("[data-screen]"), lines = $("[data-lines]"), tc = $("[data-tc]"), src = $("[data-src]"), play = $("[data-play]");
+const head = $("[data-head]"), tl = $("[data-tl]");
+let video = null, raf = 0;
+const SRC = { phone: "Phone, 390 × 844", laptop: "Laptop, 1440 × 900", film: "Phone, 390 × 844, screen recording" };
+const stopFilm = () => { cancelAnimationFrame(raf); if (video) video.pause(); };
+const tick = () => { if (video) tc.textContent = K.timecode(video.currentTime, 25); raf = requestAnimationFrame(tick); };
+function setPlaying(on) { if (!video) return; if (on) { video.play().catch(() => {}); tick(); } else stopFilm(); play.textContent = on ? "Pause" : "Play"; play.setAttribute("aria-label", on ? "Pause the film" : "Play the film"); }
+play.addEventListener("click", () => setPlaying(video ? video.paused : false));
+function show(btn, start) {
+  const d = btn.dataset; stopFilm(); video = null;
+  $$(".clip").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  const old = $("[data-pic]", screen); let el;
+  const drive = d.media === "drive";
+  if (d.kind === "film") {
+    el = document.createElement("video"); el.muted = true; el.playsInline = true; el.loop = true; el.preload = "metadata";
+    el.src = "media/" + d.media + ".mp4"; el.poster = "media/" + d.poster + ".webp"; el.className = drive ? "cover" : "tall"; el.setAttribute("aria-label", d.alt);
+    video = el; play.hidden = false;
+  } else {
+    el = new Image(); el.src = "media/" + d.media + ".webp"; el.alt = d.alt; el.className = d.kind === "laptop" ? "flat" : "tall"; el.decoding = "async"; play.hidden = true;
+  }
+  el.setAttribute("data-pic", ""); old.replaceWith(el);
+  screen.dataset.kind = d.kind; screen.dataset.media = d.media;
+  tc.textContent = d.kind === "film" ? "00:00:00:00" : "STILL";
+  src.textContent = drive ? "Kerrow home, the studio's film, 2.39:1" : SRC[d.kind];
+  $("[data-now-n]").textContent = "Clip " + d.n + " · " + d.plan + " · " + btn.closest(".cell").dataset.reel;
+  $("[data-now-name]").textContent = btn.lastChild.textContent;
+  $("[data-now-line]").textContent = d.line;
+  $("[data-now-link]").href = DEMO + d.page;
+  moveHead(btn);
+  if (video && start) setPlaying(true); else { play.textContent = "Play"; play.setAttribute("aria-label", "Play the film"); }
+}
+function moveHead(btn) { const a = tl.getBoundingClientRect(), b = btn.getBoundingClientRect(); head.style.transform = "translateX(" + (b.left - a.left + 1) + "px)"; }
+$$(".cell").forEach((c) => { const i = +getComputedStyle(c).getPropertyValue("--c") - 2; c.dataset.reel = ["Home", "Showreel", "Golden hour", "Packages", "By car", "Book"][i]; });
+const clips = $$(".clip").sort((a, b) => a.dataset.n.localeCompare(b.dataset.n));
+clips.forEach((b, i) => {
+  b.addEventListener("click", () => show(b, true));
+  b.addEventListener("keydown", (ev) => { const k = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0; if (!k) return; ev.preventDefault(); const n = clips[(i + k + clips.length) % clips.length]; n.focus(); show(n, false); });
+});
+place(lines, null, 2.39);
+moveHead(clips[0]);
+addEventListener("resize", () => moveHead($(".clip[aria-pressed='true']")));
+/* the first clip is the demo's own film: it starts once the page has loaded, as on the demo, never with reduced motion */
+const first = $(".clip[data-clip='frame']");
+addEventListener("load", () => { if (!RM.matches && !navigator.connection?.saveData) show(first, true); });
+
+/* 001 the frame, live */
+const stageLines = $("[data-stage-lines]");
+$$(".fmts button").forEach((b) => b.addEventListener("click", () => { $$(".fmts button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); place(stageLines, null, +b.dataset.r); }));
+place(stageLines, null, 2.39);
+/* "tonight" as the kit means it: tonight's light until blue hour is over, then tomorrow's */
+const ev = K.evening(Date.now(), 51.5054, -0.0235), yard = K.eveningLine(ev.light);
+$("[data-t-when]").textContent = ev.when === "tonight" ? "Tonight" : "Tomorrow";
+$("[data-t-day]").textContent = K.shortDay(ev.light.ymd) + ", E14";
+$("[data-t-gold]").textContent = yard.gold;
+$("[data-t-sun]").textContent = yard.sunset + " · " + yard.blue;
+
+/* 005 the roads, live */
+const toMin = (hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
+const trs = $$("[data-roads] tr"), evs = trs.map((tr) => K.evening(Date.now(), +tr.dataset.lat, +tr.dataset.lon));
+/* once any road's light is over, every road shows tomorrow's, so the comparison is always one evening and never a past one */
+const tomorrow = evs.some((x) => x.when === "tomorrow"), day = tomorrow ? K.ukYmd(Date.now() + 864e5) : today;
+if (tomorrow) $("#h-roads").textContent = "Seven roads, tomorrow.";
+const rows = trs.map((tr) => {
+  const l = K.dayLight(day, +tr.dataset.lat, +tr.dataset.lon), line = K.eveningLine(l), [g1, g2] = line.gold.split(" – ");
+  const [gold, sun, bar] = $$("td", tr).slice(1);
+  gold.textContent = line.gold; sun.textContent = line.sunset;
+  const s = $("span", bar), a = 15 * 60, z = 18 * 60, from = Math.max(toMin(g1) - a, 0), to = Math.min(toMin(g2) - a, z - a);
+  s.style.left = from / (z - a) * 100 + "%"; s.style.width = Math.max(to - from, 0) / (z - a) * 100 + "%";
+  return { name: $("td", tr).firstChild.textContent, end: toMin(g2), len: toMin(g2) - toMin(g1) };
+});
+const late = rows.reduce((a, b) => (b.end > a.end ? b : a)), early = rows.reduce((a, b) => (b.end < a.end ? b : a));
+$("[data-longest]").textContent = late.name + " keeps its light " + (late.end - early.end) + " minutes longer than " + early.name + (tomorrow ? " tomorrow." : " tonight.");
+
+/* 008 the day it arrives, live */
+const shoot = $("[data-shoot]");
+const fmt = (ymd) => K.shortDay(ymd);
+const WD = ["mon", "tue", "wed", "thu", "fri"];
+function arrive() {
+  const d = shoot.value || today;
+  $$("[data-arrive] tr").forEach((tr) => { const [p, f] = $$(".d", tr); p.textContent = fmt(K.deliveryDate(d, +tr.dataset.ph, WD, "E14 3QT")); f.textContent = fmt(K.deliveryDate(d, +tr.dataset.fi, WD, "E14 3QT")); });
+}
+const next = new Date(Date.parse(today + "T12:00:00Z") + 7 * 864e5).toISOString().slice(0, 10);
+shoot.value = next; shoot.min = today; shoot.addEventListener("input", arrive); arrive();
+
+/* 012 the planner film, only when asked */
+$$("[data-film-play]").forEach((b) => { const v = b.previousElementSibling; b.addEventListener("click", () => { if (v.paused) { v.play().catch(() => {}); b.textContent = "Pause"; } else { v.pause(); b.textContent = "Play"; } }); v.addEventListener("ended", () => (b.textContent = "Play again")); });
+}
+</script>
+</body>
+</html>

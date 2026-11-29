@@ -19,3 +19,10 @@ Trirong 120.1% (ascent 99.9%, descent 44.5%), Wix Madefor Text 103.5% (97.4%, 24
 
 Lighthouse 12, Kerrow home, from `npm run serve`: mobile performance 98, accessibility 100, LCP 1.9 s, TBT 110 ms,
 layout shift 0; desktop performance 100, accessibility 100, LCP 0.4 s, layout shift 0.001.
+
+## 29 Nov 2026 — layout shift after the audit fixes (PR #53 re-check)
+
+Worst layout shift on any Kerrow page: 0.016 (auditor's measurement, 176 runs: every page at four widths, with fonts on
+time and held back; limit 0.02). The fallback fonts were re-measured in the browser across all the demo's text:
+Trirong 119.6% (ascent 100.3%, descent 44.7%), Wix Madefor Text 103.0% (97.9%, 24.4%) and 98.3% bold, Martian Mono
+unchanged; they replace the figures in the 27 Nov entry.
