@@ -7,6 +7,7 @@ import { evening, eveningLine, dayLight, deliveryDate, shortDay } from "../../sr
 
 const demo = site("demos/kerrow");
 const client = site("_fixtures/test-carfilm-client");
+const signature = site("_fixtures/test-carfilm-signature-client");
 const waText = async (loc) => new URL(await loc.getAttribute("href")).searchParams.get("text") ?? "";
 const BOX_HILL = { lat: 51.2557, lon: -0.3075 }, HARDKNOTT = { lat: 54.403, lon: -3.205 };
 
@@ -139,5 +140,22 @@ test("a Plus client has the viewfinder and tonight's light, without the Signatur
   await expect(page.locator("a[href$='golden-hour']")).toHaveCount(0);
   const res = await page.goto(srv.base + "/golden-hour");
   expect(res?.status()).toBe(404);
+  await srv.close();
+});
+
+test("a Signature client asks its own /weather for the road, credited with MET's update time", async ({ page }) => {
+  /** @type {string[]} */ const asked = [];
+  page.on("request", (r) => asked.push(r.url()));
+  const l = dayLight("2026-10-21", 53.433, -1.867), mid = ((l.goldPmStart ?? 0) + (l.goldPmEnd ?? 0)) / 2;
+  const hour = new Date(Math.round(mid / 3_600_000) * 3_600_000).toISOString().replace(".000", "");
+  await page.route("**/weather?place=*", (route) => route.fulfill({ json: { updated: "2026-10-19T07:00:00Z", fetched: "2026-10-19T07:05:00Z", hours: [{ time: hour, cloud: 70, rain: null }] } }));
+  const srv = await start(signature);
+  const places = await (await fetch(srv.base + "/weather/places.json")).json();
+  expect(Object.keys(places)).toEqual(["snake-pass", "hardknott"]);
+  await page.goto(srv.base + "/golden-hour");
+  await page.locator("[data-pl-date]").fill("2026-10-21");
+  await expect(page.locator("[data-forecast]")).toHaveText("Forecast at golden hour: mostly cloudy, 70% cloud. MET Norway (CC BY 4.0), updated 08:00.");
+  expect(asked.filter((u) => /\/weather\?place=/.test(u)).map((u) => new URL(u).search)).toEqual(["?place=snake-pass"]);
+  expect(asked.filter((u) => /met\.no/.test(u))).toEqual([]);
   await srv.close();
 });
