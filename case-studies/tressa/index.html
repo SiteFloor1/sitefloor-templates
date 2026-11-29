@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tressa Case Study</title>
+<meta name="description" content="Tressa, a website for a holiday-home company on the south Cornish coast, written for owners first: what a home could earn, every fee in pounds, the rules where the home is, and free dates that never show a booked home as free.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/fonts/zalando-sans-expanded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/view-phone.webp" as="image" media="(max-width: 760px)">
+<link rel="preload" href="media/view.webp" as="image" media="(min-width: 761px)">
+<style>
+/* Layout: the shutters. A holiday-home company's website read through the shutters of one Cornish home. The page
+   opens on a window of louvred shutters over the sea: 52 slats, one for each week of the home's year, each open as far
+   as guests fill that week (the company's sample figures for its homes in 2025, spread evenly for the picture). Tap a
+   week, or add weeks, to keep it for yourself: that slat opens wide and the sum on the sill below is worked again with
+   the kit's own estimate (bedrooms, own weeks, London's 90 nights). The shutters are drawn by the page over a real
+   photograph, their slats cut from a photograph of painted wood. Then the rest of the site, one thing an owner asks to
+   a part: the home page; six hours between guests (live, with the demo's photographs); free dates from a sheet you can
+   edit, refused whole when one row is unclear or the sheet goes quiet (the kit's reader, unchanged); the monthly
+   statement and the fee in pounds; the rules where the home is, each linked and dated, checked again on your day; a
+   guidebook that opens with a code (the kit's hash); the fourteen pages and the question each answers; the plans as
+   three shutters, opened further; the numbers; dusk.
+   Live pieces use the kit's rules and words unchanged (src/kits/hol/lib: estimate, calendar, owners, rules) and the
+   demo's own sample figures, homes and wording.
+   White ground, ink, hydrangea blue (the accent and the sea's grade), the painted white of the shutters. Zalando Sans
+   Expanded and Zalando Sans (the demo's own), self-hosted with the look's size-matched stand-ins; Manrope for
+   Sitefloor. Motion: the slats turn slowly when something changes, the changeover photographs cross-fade; nothing is
+   tied to the scroll; under reduced motion, nothing moves. */
+@font-face { font-family: "Zalando Sans Expanded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("media/fonts/zalando-sans-expanded-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Zalando Sans"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("media/fonts/zalando-sans-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Zalando Sans Expanded Fallback"; font-style: normal; font-weight: 100 900; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 131.2%; ascent-override: 73.5%; descent-override: 19.1%; line-gap-override: 0%; }
+@font-face { font-family: "Zalando Sans Fallback"; font-style: normal; font-weight: 100 449; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 105.2%; ascent-override: 91.6%; descent-override: 23.8%; line-gap-override: 0%; }
+@font-face { font-family: "Zalando Sans Fallback"; font-style: normal; font-weight: 450 900; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 106.6%; ascent-override: 90.4%; descent-override: 23.5%; line-gap-override: 0%; }
+@font-face { font-family: "Manrope"; font-weight: 600; font-display: swap; src: url("media/fonts/manrope-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-weight: 700; font-display: swap; src: url("media/fonts/manrope-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --bg: #FFFFFF; --surface: #F4F5F7; --surface-2: #E6E9EE; --paint: #F3F1EC;
+  --text: #15171C; --muted: #5B606B; --line: #E3E5EA; --line-2: #CDD1D9;
+  --blue: #4A64AD; --blue-2: #3B5296; --blue-soft: #E3E8F5; --deep: #141A2B; --deep-text: #EEF0F5; --deep-muted: #B4BACA;
+  --sf-paper: #FBFAF7; --sf-ink: #0E0F11; --sf-tomato: #E8613C; --sf-line: rgba(14,15,17,.12);
+  --display: "Zalando Sans Expanded", "Zalando Sans Expanded Fallback", Arial, sans-serif;
+  --font: "Zalando Sans", "Zalando Sans Fallback", Arial, sans-serif;
+  --brand: "Manrope", Arial, sans-serif;
+  --edge: clamp(18px, 4vw, 56px);
+  --bar: 66px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.58 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: currentColor; }
+h1, h2, h3, p, figure, ul, ol, dl, dd, dt { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.06; letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: clamp(28px, 3.3vw, 48px); max-width: 18ch; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.gut { padding-left: max(var(--edge), env(safe-area-inset-left, 0px)); padding-right: max(var(--edge), env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1360px; margin: 0 auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fine { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.lede { font-size: clamp(17px, 1.35vw, 19px); color: var(--muted); max-width: 46ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border: 0; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; transition: background .5s; }
+.btn:hover { background: var(--blue-2); }
+.go { font-weight: 600; text-decoration-color: var(--blue); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-2); background: var(--bg); font-size: 15px; transition: background .4s, color .4s, border-color .4s; }
+.chips button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.part { padding-top: clamp(88px, 11vw, 168px); }
+.floret { width: 26px; height: 26px; color: var(--blue); flex: none; }
+
+/* ------------------------------------------------------------------ Sitefloor bar (shared) */
+.sfbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--sf-paper); color: var(--sf-ink); border-bottom: 1px solid var(--sf-line); }
+.sfbar .wrap { display: flex; justify-content: space-between; align-items: center; height: var(--bar); gap: 16px; max-width: 1440px; }
+.wm { display: inline-flex; align-items: center; font: 700 22px var(--brand); letter-spacing: -.04em; text-decoration: none; color: var(--sf-ink); }
+.wm svg { margin: 0 1px; transform: translateY(1px); }
+.sfbar nav { display: flex; gap: 28px; font-family: var(--brand); font-size: 14px; font-weight: 600; }
+.sfbar nav a { text-decoration: none; color: var(--sf-ink); }
+.sfbar nav a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--sf-ink); }
+.sfbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: var(--sf-ink); color: var(--sf-paper); font: 700 14px var(--brand); text-decoration: none; }
+.sfbar :focus-visible { outline-color: var(--sf-ink); }
+@media (max-width: 760px) { .sfbar nav { display: none; } }
+@media (max-width: 420px) { .sfbar .sfbtn { display: none; } }
+
+/* ------------------------------------------------------------------ the window: 52 slats over the sea */
+.window { position: relative; height: calc(100svh - var(--bar) - 168px); min-height: 460px; max-height: 900px; background: var(--paint); overflow: hidden; }
+.window canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.window .still, .window .still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.window .credit { position: absolute; right: 70px; bottom: 10px; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); pointer-events: none; }
+.tally { font-size: 14px !important; color: var(--muted); border-bottom: 0 !important; }
+.sill { border-bottom: 1px solid var(--line); }
+.sill .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: clamp(24px, 3.4vw, 56px); padding: 30px 0 34px; align-items: start; }
+.name { display: flex; align-items: center; gap: 12px; }
+.name h1 { font-size: clamp(30px, 2.6vw, 40px); }
+.name + p { margin-top: 12px; color: var(--muted); max-width: 34ch; }
+.how { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 40ch; }
+.ctl { display: grid; gap: 16px; }
+.ctl label, .ctl .lb { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.step { display: inline-flex; align-items: center; border: 1px solid var(--line-2); }
+.step button { width: 44px; height: 44px; border: 0; background: var(--bg); font-size: 20px; line-height: 1; }
+.step button:disabled { color: var(--line-2); cursor: default; }
+.step output { min-width: 112px; text-align: center; font-size: 15px; }
+.sw { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.sw input { width: 20px; height: 20px; accent-color: var(--blue); margin: 0; }
+.sum { border-top: 1px solid var(--text); }
+.sum p { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.sum p b { font-weight: 500; font-variant-numeric: lining-nums; white-space: nowrap; }
+.sum p.to { border-bottom: 0; padding-top: 14px; }
+.sum p.to span { font-family: var(--display); font-size: clamp(20px, 1.7vw, 24px); }
+.sum p.to b { font-family: var(--display); font-size: clamp(30px, 3vw, 46px); color: var(--blue); line-height: 1; }
+.sum .fine { margin-top: 6px; }
+.sum .acts { margin-top: 14px; }
+
+/* ------------------------------------------------------------------ the site */
+.site .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(30px, 5vw, 90px); align-items: end; }
+.site .lede { margin-top: 22px; }
+.site .acts { margin-top: 28px; }
+.screens { position: relative; padding-bottom: 7%; }
+.laptop { border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(20,26,43,.10); }
+.screens .phone { position: absolute; right: -2%; bottom: 0; width: 25%; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(20,26,43,.16); background: var(--bg); }
+
+/* ------------------------------------------------------------------ between guests */
+.six .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(30px, 5vw, 80px); }
+.six-pic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
+.six-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+.six-pic img.on { opacity: 1; }
+.six-pic .credit { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.times { margin-top: 34px; border-top: 1px solid var(--text); }
+.times button { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; width: 100%; padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; align-items: baseline; }
+.times b { font: 500 clamp(24px, 2.2vw, 32px)/1 var(--display); color: var(--line-2); transition: color .5s; }
+.times span { font-size: 17px; color: var(--muted); transition: color .5s; }
+.times button[aria-pressed="true"] b { color: var(--blue); }
+.times button[aria-pressed="true"] span { color: var(--text); }
+.six-detail { margin-top: 22px; min-height: 5.2em; max-width: 44ch; }
+.six .fine { margin-top: 14px; }
+
+/* ------------------------------------------------------------------ free dates */
+.free { background: var(--surface); padding-bottom: clamp(80px, 9vw, 130px); margin-top: clamp(88px, 11vw, 168px); }
+.free-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(30px, 5vw, 80px); align-items: end; }
+.free-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); margin-top: 44px; align-items: start; }
+.sheet { background: var(--bg); border: 1px solid var(--line-2); font-size: 14px; }
+.sheet-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line-2); }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sheet th, .sheet td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; text-align: left; }
+.sheet th:last-child, .sheet td:last-child { border-right: 0; }
+.sheet th { font-weight: 500; color: var(--muted); padding: 8px 10px; background: var(--surface); }
+.sheet th.n, .sheet td.n { width: 40px; text-align: center; color: var(--muted); background: var(--surface); }
+.sheet input { width: 100%; min-height: 40px; padding: 0 10px; border: 0; background: transparent; font-size: 15px; font-variant-numeric: lining-nums; }
+.sheet input:focus { outline: 2px solid var(--blue); outline-offset: -2px; }
+.sheet tr.bad td { background: #FBEDEA; }
+.sheet-foot { padding: 10px 14px; color: var(--muted); }
+.card { background: var(--bg); border: 1px solid var(--line); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card-in { padding: 18px 20px 22px; }
+.card h3 { font-size: 22px; }
+.card .meta { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.card .price { margin-top: 12px; }
+.card .when { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 500; min-height: 3em; }
+.card .when.off { color: var(--muted); font-weight: 400; }
+.card .note { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.why { margin-top: 14px; font-size: 14px; color: var(--muted); min-height: 3em; }
+.why b { font-weight: 500; color: var(--text); }
+
+/* ------------------------------------------------------------------ the statement */
+.month .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 5vw, 90px); }
+.month .lede { margin-top: 22px; }
+.fee { margin-top: 40px; }
+.fee-big { font: 500 clamp(40px, 4.4vw, 64px)/1 var(--display); color: var(--blue); }
+.fee-big + p { margin-top: 10px; max-width: 30ch; }
+.charges { margin-top: 26px; border-top: 1px solid var(--text); }
+.charges li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.charges li span { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); }
+.charges b { font-weight: 500; }
+.paper { position: relative; background: var(--bg); box-shadow: 0 1px 0 var(--line), 0 40px 90px rgba(20,26,43,.12); padding: clamp(28px, 4vw, 60px); border: 1px solid var(--line); align-self: start; }
+.paper-head { display: flex; gap: 14px; align-items: center; padding-bottom: 22px; border-bottom: 1px solid var(--text); }
+.paper-head h3 { font-size: clamp(22px, 2vw, 28px); }
+.paper-head p { font-size: 14px; color: var(--muted); }
+.paper dl { font-size: clamp(16px, 1.3vw, 18px); }
+.paper dl div { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.paper dd { font-variant-numeric: lining-nums; white-space: nowrap; }
+.paper dl div.paid { border-bottom: 0; padding-top: 22px; }
+.paper dl div.paid dt { font-family: var(--display); font-size: clamp(19px, 1.6vw, 23px); }
+.paper dl div.paid dd { font: 500 clamp(30px, 3.2vw, 46px)/1 var(--display); color: var(--blue); }
+.paper .fine { margin-top: 18px; max-width: 54ch; }
+
+/* ------------------------------------------------------------------ the rules */
+.rules h2 { max-width: 22ch; }
+.regions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 36px); margin-top: 46px; }
+.regions h3 { font-size: clamp(22px, 2vw, 28px); padding-bottom: 14px; border-bottom: 1px solid var(--text); }
+.regions li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.regions li p { font-size: 15.5px; }
+.regions li .src { margin-top: 6px; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+.regions li .src a { color: var(--blue-2); }
+.rules .fine { margin-top: 26px; max-width: 70ch; }
+
+/* ------------------------------------------------------------------ the guidebook */
+.guide .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 5vw, 90px); align-items: start; }
+.guide .lede { margin-top: 22px; }
+.door { background: var(--deep); color: var(--deep-text); padding: clamp(26px, 3.6vw, 52px); }
+.door-head { display: flex; gap: 14px; align-items: center; }
+.door-head .floret { color: var(--blue-soft); }
+.door-head h3 { font-size: clamp(22px, 2vw, 28px); }
+.door-head p { font-size: 14px; color: var(--deep-muted); }
+.code { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+.code label { flex-basis: 100%; font-size: 14px; color: var(--deep-muted); }
+.code input { flex: 1 1 180px; min-height: 50px; padding: 0 14px; border: 1px solid rgba(238,240,245,.35); background: transparent; color: var(--deep-text); font-size: 20px; letter-spacing: .02em; border-radius: 0; }
+.code input:focus { outline: 2px solid var(--blue-soft); outline-offset: 2px; }
+.code button { min-height: 50px; padding: 0 24px; border: 0; background: var(--deep-text); color: var(--deep); font-weight: 600; }
+.code-msg { margin-top: 12px; font-size: 14px; color: var(--deep-muted); min-height: 1.5em; }
+.gbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; margin-top: 8px; }
+.gbody[hidden] { display: none; }
+.gbody div { padding: 16px 0; border-top: 1px solid rgba(238,240,245,.16); }
+.gbody h4 { margin: 0; font: 500 17px var(--display); }
+.gbody p { margin-top: 6px; font-size: 15px; color: var(--deep-muted); }
+
+/* ------------------------------------------------------------------ the pages */
+.pages .wrap > p { margin-top: 18px; }
+.plist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 70px); margin-top: 40px; border-top: 1px solid var(--text); }
+.plist li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 16px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.plist .k { color: var(--muted); font-variant-numeric: lining-nums; }
+.plist a, .plist .nm { font-family: var(--display); font-size: 18px; text-decoration: none; }
+.plist a:hover { color: var(--blue-2); }
+.plist .q { grid-column: 2 / 3; font-size: 15px; color: var(--muted); }
+.plist .pl { grid-row: 1; grid-column: 3; font-size: 13.5px; color: var(--muted); }
+
+/* ------------------------------------------------------------------ the plans: three shutters */
+.plans .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 40px); margin-top: 46px; }
+.plan canvas { width: 100%; aspect-ratio: 4 / 5; background: var(--paint); }
+.plan h3 { margin-top: 22px; font-size: clamp(24px, 2.2vw, 32px); }
+.plan .pr { margin-top: 6px; font-size: 16px; }
+.plan .pr b { font-weight: 500; }
+.plan p.d { margin-top: 12px; font-size: 15.5px; color: var(--muted); max-width: 40ch; }
+.plans .fine { margin-top: 26px; }
+
+/* ------------------------------------------------------------------ the numbers */
+.nums dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: 42px; border-top: 1px solid var(--text); padding-top: 22px; }
+.nums dt { font: 500 clamp(30px, 3.2vw, 46px)/1 var(--display); font-variant-numeric: lining-nums; }
+.nums dd { margin-top: 10px; font-size: 15px; color: var(--muted); max-width: 22ch; }
+
+/* ------------------------------------------------------------------ dusk */
+.close { position: relative; margin-top: clamp(88px, 11vw, 168px); background: var(--deep); color: var(--deep-text); overflow: hidden; }
+.close canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.close .wrap { position: relative; z-index: 1; padding: clamp(150px, 18vw, 260px) 0 clamp(54px, 7vw, 96px); }
+.close .panel { max-width: 560px; background: var(--deep); padding: clamp(24px, 3vw, 40px); }
+.close h2 { color: var(--deep-text); }
+.close p { margin-top: 18px; color: var(--deep-muted); }
+.close .acts { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 28px; }
+.close .btn { background: var(--deep-text); color: var(--deep); }
+.close .btn:hover { background: #fff; }
+.close .mail { display: block; margin-top: 20px; font-size: 15px; color: var(--deep-muted); }
+footer { padding-top: 32px; padding-bottom: 40px; background: var(--deep); color: var(--deep-muted); border-top: 1px solid rgba(238,240,245,.12); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; font-size: 13px; max-width: 1440px; }
+footer p { max-width: 112ch; }
+
+@media (max-width: 1080px) {
+  .sill .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sill .sum { grid-column: 1 / -1; }
+  .regions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nums dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  body { font-size: 16.5px; }
+  .window { height: 64svh; min-height: 420px; }
+  .window .credit { right: 40px; }
+  .sill .wrap, .site .wrap, .six .wrap, .free-head, .free-body, .month .wrap, .guide .wrap, .plans .grid, .plist, .regions { grid-template-columns: minmax(0, 1fr); }
+  .sill .sum { grid-column: auto; }
+  .screens { padding-bottom: 18%; }
+  .screens .phone { width: 36%; right: 0; }
+  .six-pic { aspect-ratio: 4 / 4.4; }
+  .times button { grid-template-columns: 86px minmax(0, 1fr); }
+  .sheet th.n, .sheet td.n { width: 30px; }
+  .gbody { grid-template-columns: minmax(0, 1fr); }
+  .nums dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan canvas { aspect-ratio: 16 / 10; }
+  .close .wrap { padding-top: 46vh; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="sfbar gut"><div class="wrap">
+  <a class="wm" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su" aria-label="Sitefloor home">sitefl<svg width="28" height="14" viewBox="0 0 42 21" aria-hidden="true"><rect x="1.9" y="1.9" width="38.2" height="17.2" rx="8.6" fill="none" stroke="#0E0F11" stroke-width="3.8"/><circle cx="31.5" cy="10.5" r="5.2" fill="#E8613C"/></svg>r</a>
+  <nav aria-label="Main"><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#live">Features</a><a href="#top" aria-current="page">Work</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#pricing">Pricing</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#guides">Guides</a></nav>
+  <a class="sfbtn" href="#mockup"><span>Free mockup</span><span aria-hidden="true">→</span></a>
+</div></div>
+
+<main id="top">
+
+<!-- ================================================================ the window -->
+<section aria-labelledby="h1">
+  <div class="window" data-window>
+    <picture class="still" data-still>
+      <source media="(max-width: 760px)" srcset="media/view-phone.webp" width="1080" height="1920">
+      <img src="media/view.webp" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <canvas data-shutters aria-hidden="true"></canvas>
+    <p class="credit">Jonathan Bean, Unsplash</p>
+  </div>
+  <div class="sill gut"><div class="wrap">
+    <div>
+      <div class="name"><svg class="floret" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="10.5" rx="6" ry="8.5"/><ellipse cx="20" cy="29.5" rx="6" ry="8.5"/><ellipse cx="10.5" cy="20" rx="8.5" ry="6"/><ellipse cx="29.5" cy="20" rx="8.5" ry="6"/></g><circle cx="20" cy="20" r="4.2" fill="#fff"/></svg><h1 id="h1">Tressa</h1></div>
+      <p>A website for holiday homes on the south Cornish coast, written for the owner first.</p>
+      <p class="how">Fifty-two slats, one for each week of a home's year: open for the weeks guests fill, blue for the weeks you keep, shut for the rest. Change the home and the sum is worked again.</p>
+    </div>
+    <div class="ctl">
+      <div><span class="lb" id="lb-beds">Bedrooms</span><div class="chips" role="group" aria-labelledby="lb-beds" data-beds><button type="button" aria-pressed="false" data-b="1">1</button><button type="button" aria-pressed="true" data-b="2">2</button><button type="button" aria-pressed="false" data-b="3">3</button><button type="button" aria-pressed="false" data-b="4">4</button></div></div>
+      <div><span class="lb" id="lb-weeks">Weeks you keep</span><div class="step" role="group" aria-labelledby="lb-weeks"><button type="button" data-less aria-label="One week fewer">−</button><output data-weeks aria-live="polite">2 weeks</output><button type="button" data-more aria-label="One more week">+</button></div></div>
+      <label class="sw"><input type="checkbox" data-london> If the home were in London</label>
+    </div>
+    <div class="sum" aria-live="polite" data-sum>
+      <p class="tally" data-tally>20.6 weeks with guests · 2 weeks yours · 29.4 weeks unlet</p>
+      <p><span data-s-guests>150 nights with guests, at £310 a night</span><b data-s-g>£46,500</b></p>
+      <p><span>Tressa's 20%, VAT included</span><b data-s-fee>−£9,300</b></p>
+      <p class="to"><span>To you</span><b data-s-to>£37,200</b></p>
+      <p class="fine" data-s-basis>Our estimate, not a promise, from what our 11 two-bedroom homes earned in 2025. The lowest paid its owner £26,800, the highest £45,400.</p>
+      <p class="fine">Tressa is a demo: these are its sample figures, worked the way its home page works them, before running costs and tax. The slats are a tally of the year, not a calendar.</p>
+      <p class="acts"><a class="go" href="https://sitefloor1.github.io/sitefloor-templates/holiday-lets/">Open the demo</a></p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================================================================ the site -->
+<section class="site part gut" aria-labelledby="h-site">
+  <div class="wrap">
+    <div>
+      <h2 id="h-site">The owner reads it first.</h2>
+      <p class="lede">Tressa looks after holiday homes for owners who live somewhere else. Its site answers what they ask before they call: what the home could earn, what it costs, who does what, and the rules where the home is. Guests find the homes too, with every fee in the price.</p>
+      <p class="acts"><a class="btn" href="https://sitefloor1.github.io/sitefloor-templates/holiday-lets/">Open the demo</a></p>
+    </div>
+    <div class="screens">
+      <img class="laptop" src="media/l-home.webp" width="1440" height="900" alt="Tressa's home page on a laptop: a bathroom with an arched window over the sea, and under it the question of what the home could earn" loading="lazy" decoding="async">
+      <img class="phone" src="media/p-home.webp" width="780" height="1688" alt="The same home page on a phone, with bedrooms and own stays to choose and the sum" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ six hours -->
+<section class="six part gut" aria-labelledby="h-six">
+  <div class="wrap">
+    <div class="six-pic" data-six-pic>
+      <img class="on" src="media/step-check.webp" width="1400" height="932" alt="A writing desk and lamp by an open balcony door, the sea at dusk" loading="lazy" decoding="async" data-credit="Ruben Aster, Unsplash">
+      <img src="media/step-linen.webp" width="1400" height="933" alt="A freshly made white bed with folded towels, by a tall window" loading="lazy" decoding="async" data-credit="Andrew Neel, Unsplash">
+      <img src="media/step-clean.webp" width="1400" height="2100" alt="A stone basin and mirror in a quiet bathroom" loading="lazy" decoding="async" data-credit="Peter Muniz, Unsplash">
+      <img src="media/step-beds.webp" width="1400" height="933" alt="A made bed with white pillows, seen through a doorway" loading="lazy" decoding="async" data-credit="Dave Photoz, Unsplash">
+      <img src="media/step-arrive.webp" width="1400" height="2112" alt="An open door onto a balcony, a cove and boats beyond" loading="lazy" decoding="async" data-credit="Jean Carlo Emer, Unsplash">
+      <p class="credit" data-six-credit>Ruben Aster, Unsplash</p>
+    </div>
+    <div>
+      <h2 id="h-six">Six hours between guests.</h2>
+      <div class="times" role="group" aria-label="Between guests, by the hour" data-times>
+        <button type="button" aria-pressed="true" data-i="0"><b>10:00</b><span>Guests leave; we check the house</span></button>
+        <button type="button" aria-pressed="false" data-i="1"><b>10:30</b><span>Linen off, fresh linen in</span></button>
+        <button type="button" aria-pressed="false" data-i="2"><b>11:15</b><span>Clean, room by room</span></button>
+        <button type="button" aria-pressed="false" data-i="3"><b>13:30</b><span>Inspected and photographed</span></button>
+        <button type="button" aria-pressed="false" data-i="4"><b>16:00</b><span>Next guests arrive</span></button>
+      </div>
+      <p class="six-detail" aria-live="polite" data-six-detail>Anything broken, missing or left behind is photographed before we start.</p>
+      <p class="fine">On the site, the owner sees the day the way it's done, and gets the inspection photographs the same afternoon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ free dates -->
+<section class="free gut" aria-labelledby="h-free">
+  <div class="wrap part">
+    <div class="free-head">
+      <h2 id="h-free">Free dates, or none at all.</h2>
+      <p class="lede">Each home's next free dates come from the company's own sheet of bookings. If the sheet goes quiet, or one row can't be read for certain, the site shows no home as free rather than a wrong date. This is that sheet: change it.</p>
+    </div>
+    <div class="free-body">
+      <div>
+        <div class="sheet">
+          <div class="sheet-top">
+            <span>Booked stays</span>
+            <div class="chips" role="group" aria-label="When the sheet was last updated" data-upd><button type="button" aria-pressed="true" data-u="fresh">Updated this morning</button><button type="button" aria-pressed="false" data-u="stale">Three days ago</button></div>
+          </div>
+          <table>
+            <caption class="sr">The bookings sheet. Each row is one stay: the home, the first night and the leaving day.</caption>
+            <thead><tr><th class="n" scope="col"><span class="sr">Row</span></th><th scope="col">home</th><th scope="col">from</th><th scope="col">to</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+          <p class="sheet-foot fine" data-upd-line></p>
+        </div>
+        <p class="why" aria-live="polite" data-why></p>
+      </div>
+      <article class="card">
+        <img src="media/home-glasshouse.webp" width="1400" height="933" alt="A room of tall steel windows over the sea at dusk, a lantern lit" loading="lazy" decoding="async">
+        <div class="card-in">
+          <h3>The Glasshouse</h3>
+          <p class="meta">St Mawes · sleeps 6 · 3 bedrooms</p>
+          <p class="price">£4,860 for 7 nights in May, every fee included</p>
+          <p class="when" aria-live="polite" data-when>Next free: checking the sheet</p>
+          <p class="note" data-note></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ the month -->
+<section class="month part gut" aria-labelledby="h-month">
+  <div class="wrap">
+    <div>
+      <h2 id="h-month">Paid on the fifth, in pounds.</h2>
+      <p class="lede">One fee, shown the way owners will be charged it. Every other charge is in the list, even when it's nothing, and a sample month shows what reaches them.</p>
+      <div class="fee">
+        <p class="fee-big">20%</p>
+        <p>of what guests pay, VAT included. On £10,000 of bookings, the fee is £2,000.</p>
+        <ul class="charges">
+          <li><b>Setting up</b><b>None</b><span>Photographs, listing and linen before the first guest</span></li>
+          <li><b>Professional photographs</b><b>None</b><span>Included in setting up</span></li>
+          <li><b>Repairs</b><b>At cost</b><span>Only the contractor's own bill, passed on with the receipt</span></li>
+          <li><b>Leaving</b><b>None</b><span>Sixty days' notice; bookings already taken are kept</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="paper">
+      <div class="paper-head"><svg class="floret" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="10.5" rx="6" ry="8.5"/><ellipse cx="20" cy="29.5" rx="6" ry="8.5"/><ellipse cx="10.5" cy="20" rx="8.5" ry="6"/><ellipse cx="29.5" cy="20" rx="8.5" ry="6"/></g><circle cx="20" cy="20" r="4.2" fill="#fff"/></svg><div><h3>The Glasshouse</h3><p>October · sample statement</p></div></div>
+      <dl>
+        <div><dt>Nights let</dt><dd>19</dd></div>
+        <div><dt>Guests paid</dt><dd>£9,120</dd></div>
+        <div><dt>Our fee, 20% with VAT</dt><dd>−£1,824</dd></div>
+        <div><dt>Repair: kitchen tap washer, with receipt</dt><dd>−£18</dd></div>
+        <div class="paid"><dt>Paid to you, 5 Nov</dt><dd>£7,278</dd></div>
+      </dl>
+      <p class="fine">The sums are checked when the site is built, so a statement that doesn't add up never goes out. A sample for a fictional home: cleaning and linen are paid by guests, not taken from the owner's share.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ the rules -->
+<section class="rules part gut" aria-labelledby="h-rules">
+  <div class="wrap">
+    <h2 id="h-rules">The rules where the home is, with the page they come from.</h2>
+    <div class="regions" data-regions></div>
+    <p class="fine" data-rules-note>Every line links to the official page and says when it was checked. Six months after that, the site stops showing a line as current and sends the owner to the page instead: when the site is built, and again on the day it's read.</p>
+  </div>
+</section>
+
+<!-- ================================================================ the guidebook -->
+<section class="guide part gut" aria-labelledby="h-guide">
+  <div class="wrap">
+    <div>
+      <h2 id="h-guide">A guidebook that opens with a code.</h2>
+      <p class="lede">Each home's guide for its guests: arriving, Wi-Fi, heating, bins, leaving. It stays off search engines and opens with the code on the booking. It isn't a lock, so door codes and passwords never go in it; the site refuses them.</p>
+      <p class="fine" style="margin-top:16px">On the demo, The Glasshouse's code is GLASS7.</p>
+    </div>
+    <div class="door">
+      <div class="door-head"><svg class="floret" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="10.5" rx="6" ry="8.5"/><ellipse cx="20" cy="29.5" rx="6" ry="8.5"/><ellipse cx="10.5" cy="20" rx="8.5" ry="6"/><ellipse cx="29.5" cy="20" rx="8.5" ry="6"/></g><circle cx="20" cy="20" r="4.2" fill="#141A2B"/></svg><div><h3>The Glasshouse, St Mawes</h3><p>Your guide</p></div></div>
+      <form class="code" data-code>
+        <label for="gcode">The code on your booking</label>
+        <input id="gcode" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button type="submit">Open</button>
+      </form>
+      <p class="code-msg" aria-live="polite" data-code-msg></p>
+      <div class="gbody" data-gbody hidden>
+        <div><h4>Arriving</h4><p>Park on the gravel by the gate. We'll meet you at the door at four, or send the key safe's code the day before.</p></div>
+        <div><h4>Wi-Fi</h4><p>The network is Glasshouse; the password is on the card by the router.</p></div>
+        <div><h4>Heating</h4><p>Underfloor heating is set for the season; the panel by the kitchen door raises it a degree at a time.</p></div>
+        <div><h4>Bins</h4><p>Black and green bins by the gate; collection is Thursday morning.</p></div>
+        <div><h4>Walks</h4><p>The coast path to St Anthony Head. Down to Tavern Beach at low tide.</p></div>
+        <div><h4>Leaving</h4><p>Leave by ten. Leave the keys on the kitchen table and the door on the latch; we'll do the rest.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ the pages -->
+<section class="pages part gut" aria-labelledby="h-pages">
+  <div class="wrap">
+    <h2 id="h-pages">Fourteen pages, one question each.</h2>
+    <ol class="plist" data-plist></ol>
+  </div>
+</section>
+
+<!-- ================================================================ the plans -->
+<section class="plans part gut" aria-labelledby="h-plans">
+  <div class="wrap">
+    <h2 id="h-plans">Choose how far it opens.</h2>
+    <div class="grid">
+      <article class="plan"><canvas data-plan="0.16" aria-hidden="true"></canvas><h3>Starter</h3><p class="pr"><b>£99</b> + £25 a month</p><p class="d">The home page, with the fee in pounds and who does what, and the rules where the home is. What it costs and the rules are free pages on every plan.</p></article>
+      <article class="plan"><canvas data-plan="0.5" aria-hidden="true"></canvas><h3>Plus</h3><p class="pr"><b>£199</b> + £30 a month</p><p class="d">Up to five pages: For owners with how you start and the sample statement, the homes with each guest's total, six hours between guests, and the revenue review request.</p></article>
+      <article class="plan"><canvas data-plan="0.92" aria-hidden="true"></canvas><h3>Signature</h3><p class="pr"><b>£349</b> + £35 a month</p><p class="d">Up to twenty pages: what a home could earn from your own last year, free dates from your sheet, guidebooks by code, every owner page and the journal.</p></article>
+    </div>
+    <p class="fine">Twelve months, then month to month. Owner stories go on a client's site only, with real reviews copied with their names and dates.</p>
+  </div>
+</section>
+
+<!-- ================================================================ the numbers -->
+<section class="nums part gut" aria-labelledby="h-nums">
+  <div class="wrap">
+    <h2 id="h-nums">Quick on a phone, even on the train down.</h2>
+    <dl>
+      <div><dt>99</dt><dd>Lighthouse performance for the home page on a phone</dd></div>
+      <div><dt>0.0007</dt><dd>layout shift on a phone while the home page loads</dd></div>
+      <div><dt>6.4 KB</dt><dd>of script for the whole site, compressed</dd></div>
+      <div><dt>36 h</dt><dd>before a sheet nobody has touched hides every free date</dd></div>
+      <div><dt>8</dt><dd>rules, each linked to the official page with the day it was checked</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================================================================ dusk -->
+<section class="close gut" id="mockup" aria-labelledby="h-close">
+  <canvas data-dusk aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="panel">
+      <h2 id="h-close">Your homes, kept well and shown honestly.</h2>
+      <p>Send us three photographs of homes you look after and your fee. We'll make a free mockup of your home page, with your own figures on it.</p>
+      <div class="acts"><a class="btn" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#free">Get a free mockup</a><a href="https://sitefloor1.github.io/sitefloor-templates/holiday-lets/">Try the demo first</a></div>
+      <span class="mail">hello@sitefloor.com</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="gut"><div class="wrap">
+  <p>Tressa is a fictional company made to show the Sitefloor holiday-let kit. Its homes, figures, fee, statement, bookings sheet and guidebook codes are demo data, and the estimate's figures are samples. The shutters are drawn by the page over a photograph. Photographs: Jonathan Bean (the sea through the shutters), Clark Gu (dusk), engin akyurt (the painted wood of the slats), Unsplash; in the demo screens and between guests: Yunshuo Qu, Ruben Aster, Andrew Neel, Peter Muniz, Dave Photoz, Jean Carlo Emer and Polina Kuzovkova, Unsplash. Rules: GOV.UK, legislation.gov.uk, gov.scot and GOV.WALES, checked 26 November 2026.</p>
+  <span>© 2026 Sitefloor</span>
+</div></footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const TZ = "Europe/London";
+  const DEMO = "https://sitefloor1.github.io/sitefloor-templates/holiday-lets/";
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- the kit's own rules and words (src/kits/hol/lib), unchanged
+  const pounds = (v) => `${v < 0 ? "−" : ""}£${Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })}`;
+  const WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+  const bedWord = (n) => `${WORDS[n] ?? n}-bedroom`;
+  const LONDON_NIGHTS = 90;
+  const FIG = { year: 2025, percent: 20, sizes: [
+    { beds: 1, night: 220, nights: 150, homes: 6, lowest: 19800, highest: 31700 },
+    { beds: 2, night: 310, nights: 150, homes: 11, lowest: 26800, highest: 45400 },
+    { beds: 3, night: 450, nights: 145, homes: 8, lowest: 37100, highest: 64700 },
+    { beds: 4, night: 620, nights: 135, homes: 4, lowest: 50900, highest: 79000 },
+  ] };
+  function estimate(fig, beds, ownWeeks = 0, opts = {}) {
+    const s = fig.sizes.find((x) => x.beds === beds);
+    if (!s) return null;
+    const ownNights = Math.max(0, Math.round(ownWeeks * 7));
+    let nights = Math.max(0, Math.round(s.nights - ownNights * (s.nights / 365)));
+    const capped = !!fig.london && !opts.permission && nights > LONDON_NIGHTS;
+    if (capped) nights = LONDON_NIGHTS;
+    const guests = nights * s.night;
+    const fee = Math.round(guests * fig.percent) / 100;
+    const toYou = guests - fee;
+    const basis = `Our estimate, not a promise, from what our ${s.homes} ${bedWord(beds)} homes earned in ${fig.year}${ownWeeks ? `, less ${ownWeeks} ${ownWeeks === 1 ? "week" : "weeks"} of your own stays` : ""}${capped ? `, held to London's ${LONDON_NIGHTS} nights` : ""}. The lowest paid its owner ${pounds(s.lowest)}, the highest ${pounds(s.highest)}.`;
+    return { beds, nights, night: s.night, guests, fee, toYou, capped, basis };
+  }
+  const tidyCode = (v) => String(v).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  function codeHash(code) {
+    let h = 0x811c9dc5;
+    for (const ch of tidyCode(code)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, "0");
+  }
+  const addDays = (ymd, days) => { const d = new Date(`${ymd}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
+  function parseCsv(text) {
+    const rows = []; let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) { if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; } else if (ch === '"') quoted = false; else field += ch; }
+      else if (ch === '"') quoted = true;
+      else if (ch === ",") { row.push(field); field = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; }
+      else field += ch;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows.filter((r) => r.some((c) => c.trim() !== ""));
+  }
+  function wallTimeToUtc(t, timeZone) {
+    const guess = Date.UTC(t.year, t.month - 1, t.day, t.hour, t.minute, t.second ?? 0);
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" });
+    const offsetAt = (ms) => { const p = {}; for (const part of fmt.formatToParts(new Date(ms))) p[part.type] = Number(part.value); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - ms; };
+    const first = guess - offsetAt(guess);
+    return guess - offsetAt(first);
+  }
+  function parseSheetTime(text, timeZone) {
+    const s = text.trim();
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(s)) return Date.parse(s);
+    let m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(s), t;
+    if (m) t = [m[1], m[2], m[3], m[4], m[5], m[6] ?? "0"].map(Number);
+    else { m = /^(\d{1,2})\/(\d{1,2})\/(\d{4}),? (\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(s); if (!m) return NaN; t = [m[3], m[2], m[1], m[4], m[5], m[6] ?? "0"].map(Number); }
+    const [year, month, day, hour, minute, second] = t;
+    const valid = month >= 1 && month <= 12 && day >= 1 && day <= new Date(Date.UTC(year, month, 0)).getUTCDate() && hour <= 23 && minute <= 59 && second <= 59;
+    return valid ? wallTimeToUtc({ year, month, day, hour, minute, second }, timeZone) : NaN;
+  }
+  function sheetDate(text) {
+    const s = text.trim();
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s), uk = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+    const [y, mo, d] = iso ? [iso[1], iso[2], iso[3]] : uk ? [uk[3], uk[2], uk[1]] : [];
+    if (!y) return null;
+    const ymd = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const t = new Date(`${ymd}T12:00:00Z`);
+    return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === ymd ? ymd : null;
+  }
+  function staysFromCsv(csv, o) {
+    const refuse = (problem) => ({ stays: [], updated: null, problem });
+    const rows = parseCsv(csv.replace(/^﻿/, ""));
+    if (!rows.length) return refuse("empty sheet");
+    const head = rows[0].map((h) => h.trim().toLowerCase());
+    const [h, f, t, u] = ["home", "from", "to", "updated_at"].map((k) => head.indexOf(k));
+    if ([h, f, t, u].some((i) => i < 0)) return refuse("missing column");
+    const ids = new Map(o.homes.map((id) => [id.toLowerCase(), id]));
+    const stays = []; let updated = 0;
+    for (const [i, c] of rows.slice(1).entries()) {
+      const row = `row ${i + 2}`;
+      const home = ids.get((c[h] ?? "").trim().toLowerCase());
+      if (!home) return refuse(`${row}: unknown home`);
+      const from = sheetDate(c[f] ?? ""), to = sheetDate(c[t] ?? "");
+      if (!from || !to) return refuse(`${row}: unreadable date`);
+      if (to <= from) return refuse(`${row}: leaves before it starts`);
+      const when = parseSheetTime(c[u] ?? "", o.timeZone);
+      if (Number.isNaN(when)) return refuse(`${row}: unreadable updated_at`);
+      if (when > o.now + 10 * 60_000) return refuse(`${row}: updated_at in the future`);
+      updated = Math.max(updated, when);
+      stays.push({ home, from, to });
+    }
+    return updated ? { stays, updated, problem: null } : refuse("no stays");
+  }
+  const isStale = (updated, now, hours = 36) => updated === null || now - updated > hours * 3600_000;
+  const isBooked = (stays, home, night) => stays.some((s) => s.home === home && s.from <= night && night < s.to);
+  function freeRuns(stays, home, today, o = {}) {
+    const min = o.min ?? 3, weeks = o.weeks ?? 12, max = o.max ?? 3;
+    const out = []; let start = -1;
+    for (let i = 0; i <= weeks * 7; i++) {
+      const free = i < weeks * 7 && !isBooked(stays, home, addDays(today, i));
+      if (free && start < 0) start = i;
+      if (!free && start >= 0) {
+        if (i - start >= min) out.push({ from: addDays(today, start), to: addDays(today, i), nights: i - start, ...(i === weeks * 7 ? { open: true } : {}) });
+        start = -1;
+      }
+      if (out.length >= max) break;
+    }
+    return out;
+  }
+  function runText(run) {
+    const f = new Date(`${run.from}T12:00:00Z`), t = new Date(`${run.to}T12:00:00Z`);
+    const day = (d) => d.toLocaleDateString("en-GB", { day: "numeric", timeZone: "UTC" });
+    const mon = (d) => d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+    if (run.open) return `from ${day(f)} ${mon(f)}`;
+    return f.getUTCMonth() === t.getUTCMonth() ? `${day(f)} to ${day(t)} ${mon(t)}` : `${day(f)} ${mon(f)} to ${day(t)} ${mon(t)}`;
+  }
+  function updatedWord(updated, today, timeZone) {
+    const ymd = new Intl.DateTimeFormat("en-CA", { timeZone }).format(updated);
+    if (ymd === today) return "today";
+    if (ymd === addDays(today, -1)) return "yesterday";
+    return `on ${new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}`;
+  }
+  const longDate = (ymd) => new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  function rulesState(rule, today) {
+    const c = new Date(`${rule.checked}T12:00:00Z`);
+    const limit = new Date(Date.UTC(c.getUTCFullYear(), c.getUTCMonth() + 6, c.getUTCDate(), 12));
+    return new Date(`${today}T12:00:00Z`) > limit ? "check" : "current";
+  }
+  const ENGLAND = "https://www.gov.uk/guidance/letting-out-a-self-catering-holiday-home-in-england-rules-and-regulations";
+  const EN_SRC = "GOV.UK, letting out a self-catering holiday home in England";
+  const REGIONS = [
+    { id: "england", name: "England", rules: [
+      { text: "Fire safety: a fire risk assessment for the home, with smoke and carbon monoxide alarms where they're needed.", url: ENGLAND, source: EN_SRC, checked: "2026-11-26" },
+      { text: "Gas appliances checked every year by a Gas Safe registered engineer, and electrical equipment kept safe.", url: ENGLAND, source: EN_SRC, checked: "2026-11-26" },
+      { text: "A national register of short-term lets is coming. GOV.UK says it is expected to begin in March 2027; it is not in force yet.", url: ENGLAND, source: EN_SRC, checked: "2026-11-26" },
+    ] },
+    { id: "london", name: "London", rules: [
+      { text: "Short lets in Greater London are limited to 90 nights a year without planning permission, and whoever lets the home must pay its council tax.", url: "https://www.legislation.gov.uk/ukpga/2015/20/section/44", source: "Deregulation Act 2015, s.44", checked: "2026-11-26" },
+      { text: "Everything that applies in England applies in London too.", url: ENGLAND, source: EN_SRC, checked: "2026-11-26" },
+    ] },
+    { id: "scotland", name: "Scotland", rules: [
+      { text: "Every short-term let in Scotland needs a licence from the local council before it takes bookings or guests.", url: "https://www.gov.scot/publications/short-term-lets/pages/licensing-scheme/", source: "gov.scot, short-term lets: regulation information", checked: "2026-11-26" },
+    ] },
+    { id: "wales", name: "Wales", rules: [
+      { text: "Anyone taking bookings for overnight stays in Wales must register with the Welsh Revenue Authority by 31 March 2027. Registration is free.", url: "https://www.gov.wales/registering-visitor-accommodation-overview", source: "GOV.WALES, registering visitor accommodation", checked: "2026-11-26" },
+      { text: "Councils in Wales may add a Visitor Levy on overnight stays; each council announces its own start date.", url: "https://www.gov.wales/visitor-levy-accommodation-providers-steps", source: "GOV.WALES, Visitor Levy", checked: "2026-11-26" },
+    ] },
+  ];
+
+  // ---- today in Falmouth
+  const wall = (ms) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(ms).map((x) => [x.type, x.value]));
+    return { ymd: `${p.year}-${p.month}-${p.day}`, mins: Number(p.hour) * 60 + Number(p.minute) };
+  };
+  const NOW = Date.now();
+  const TODAY = wall(NOW).ymd;
+
+  // =============================================================== the shutters
+  const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.decoding = "async"; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const phoneQ = matchMedia("(max-width: 760px)");
+  const WEEKS = 52;
+
+  function shutterPainter(canvas, opts) {
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1;
+    const size = () => {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+      canvas.width = W; canvas.height = H;
+    };
+    function cover(img, x, y, w, h) {
+      const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const sw = w / s, sh = h / s;
+      ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) * (opts.focusY ?? 0.5), sw, sh, x, y, w, h);
+    }
+    function paint(view, wood, open, blue = null) {
+      if (!W) size();
+      const n = open.length;
+      const stile = Math.round((opts.stile ? opts.stile() : 0) * dpr);
+      const x0 = stile, ww = W - stile * 2;
+      ctx.clearRect(0, 0, W, H);
+      cover(view, x0, 0, ww, H);
+      const pitch = H / n;
+      for (let i = 0; i < n; i++) {
+        const f = Math.min(1, Math.max(0, open[i]));
+        const y = i * pitch;
+        const sh = Math.max(1.1 * dpr, pitch * (1 - f) + (f < 1 ? 0.6 * dpr : 0));
+        // the shadow a slat casts on the view below it
+        const sd = pitch * 0.42 * (1 - f * f);
+        if (sd > 0.5) {
+          const g = ctx.createLinearGradient(0, y + sh, 0, y + sh + sd);
+          g.addColorStop(0, `rgba(10,16,32,${0.26 * (1 - f)})`); g.addColorStop(1, "rgba(10,16,32,0)");
+          ctx.fillStyle = g; ctx.fillRect(x0, y + sh, ww, sd);
+        }
+        // the slat, cut from the painted wood, shaded as it turns
+        const ty = ((i * 61) % (wood.naturalHeight - 24)), tx = (i * 197) % Math.round(wood.naturalWidth * 0.4);
+        ctx.drawImage(wood, tx, ty, Math.round(wood.naturalWidth * 0.6), 18, x0, y, ww, sh);
+        const g2 = ctx.createLinearGradient(0, y, 0, y + sh);
+        g2.addColorStop(0, `rgba(255,255,255,${0.5 - 0.2 * f})`);
+        g2.addColorStop(0.45, "rgba(255,255,255,0)");
+        g2.addColorStop(1, `rgba(40,44,56,${0.12 + 0.22 * f})`);
+        ctx.fillStyle = g2; ctx.fillRect(x0, y, ww, sh);
+        const c = blue ? blue[i] : 0;
+        if (c > 0.01) { ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = `rgba(74,100,173,${0.92 * c})`; ctx.fillRect(x0, y, ww, sh); ctx.globalCompositeOperation = "source-over"; }
+        ctx.fillStyle = `rgba(30,34,44,${0.16 + 0.1 * f})`; ctx.fillRect(x0, y + sh - Math.max(1, dpr * 0.8), ww, Math.max(1, dpr * 0.8));
+      }
+      if (stile) {
+        for (const sx of [0, W - stile]) {
+          ctx.drawImage(wood, 0, 0, Math.min(wood.naturalWidth, 220), wood.naturalHeight, sx, 0, stile, H);
+          ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.fillRect(sx, 0, stile, H);
+          const g = ctx.createLinearGradient(sx === 0 ? stile - 8 * dpr : sx, 0, sx === 0 ? stile : sx + 8 * dpr, 0);
+          g.addColorStop(sx === 0 ? 0 : 1, "rgba(20,26,43,0)"); g.addColorStop(sx === 0 ? 1 : 0, "rgba(20,26,43,.22)");
+          ctx.fillStyle = g; ctx.fillRect(sx === 0 ? stile - 8 * dpr : sx, 0, 8 * dpr, H);
+        }
+      }
+    }
+    return { size, paint, get pitch() { return H / dpr / WEEKS; } };
+  }
+
+  const canvas = $("[data-shutters]");
+  const stileW = () => (phoneQ.matches ? 22 : 46);
+  const painter = shutterPainter(canvas, { stile: stileW, focusY: 0.2 });
+  const st = { beds: 2, london: false, own: 2 };
+  let view = null, wood = null;
+  const SHUT = 0.035; // a closed louvre still lets a hairline of the view through
+  const keys = ["f", "c"];
+  const cur = { f: new Array(WEEKS).fill(SHUT), c: new Array(WEEKS).fill(0) };
+  const from = { f: [...cur.f], c: [...cur.c] }, to = { f: [...cur.f], c: [...cur.c] };
+  const t0 = new Array(WEEKS).fill(0);
+  const DUR = 1300;
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  let raf = 0;
+  function frame(now) {
+    raf = 0; let moving = false;
+    for (let i = 0; i < WEEKS; i++) {
+      const k = Math.min(1, Math.max(0, (now - t0[i]) / DUR));
+      for (const key of keys) cur[key][i] = from[key][i] + (to[key][i] - from[key][i]) * ease(k);
+      if (k < 1) moving = true;
+    }
+    painter.paint(view, wood, cur.f, cur.c);
+    if (moving) raf = requestAnimationFrame(frame);
+  }
+  // a tally of the year, not a calendar: the weeks guests fill open across the horizon, the weeks you keep below them,
+  // and the unlet weeks shut above and below
+  function layout(guestWeeks, ownWeeks) {
+    const f = [], c = [];
+    const top = Math.floor((WEEKS - Math.ceil(guestWeeks - 1e-9) - ownWeeks) / 2);
+    const end = top + Math.ceil(guestWeeks - 1e-9);
+    for (let i = 0; i < WEEKS; i++) {
+      const open = i < top ? 0 : Math.min(1, Math.max(0, guestWeeks - (i - top)));
+      const mine = i >= end && i < end + ownWeeks;
+      f.push(mine ? SHUT : SHUT + (1 - SHUT) * open); c.push(mine ? 1 : 0);
+    }
+    return { f, c };
+  }
+  function target(stagger) {
+    const e = estimate({ ...FIG, london: st.london }, st.beds, st.own);
+    const goal = layout(e.nights / 7, st.own);
+    const now = performance.now();
+    let order = 0;
+    for (let i = 0; i < WEEKS; i++) {
+      const changes = Math.abs(goal.f[i] - cur.f[i]) > 0.002 || Math.abs(goal.c[i] - cur.c[i]) > 0.002;
+      for (const key of keys) { from[key][i] = cur[key][i]; to[key][i] = goal[key][i]; }
+      t0[i] = now + (stagger ? 260 + i * 46 : changes ? order++ * 26 : 0);
+    }
+    if (!view) { for (const key of keys) for (let i = 0; i < WEEKS; i++) cur[key][i] = still ? to[key][i] : cur[key][i]; return e; }
+    if (still) { for (const key of keys) for (let i = 0; i < WEEKS; i++) cur[key][i] = to[key][i]; painter.paint(view, wood, cur.f, cur.c); }
+    else if (!raf) raf = requestAnimationFrame(frame);
+    return e;
+  }
+  const wk = (n) => `${Number.isInteger(n) ? n : n.toFixed(1)} ${n === 1 ? "week" : "weeks"}`;
+  function render(stagger = false) {
+    const e = target(stagger);
+    const g = e.nights / 7;
+    $("[data-tally]").textContent = `${wk(Math.round(g * 10) / 10)} with guests · ${wk(st.own)} yours · ${wk(Math.round((52 - g - st.own) * 10) / 10)} unlet`;
+    $("[data-s-guests]").textContent = `${e.nights} nights with guests, at ${pounds(e.night)} a night`;
+    $("[data-s-g]").textContent = pounds(e.guests);
+    $("[data-s-fee]").textContent = pounds(-e.fee);
+    $("[data-s-to]").textContent = pounds(e.toYou);
+    $("[data-s-basis]").textContent = e.basis;
+    $("[data-weeks]").textContent = st.own === 1 ? "1 week" : `${st.own} weeks`;
+    $("[data-less]").disabled = st.own === 0;
+    $("[data-more]").disabled = st.own >= 12;
+  }
+  $("[data-more]").addEventListener("click", () => { if (st.own < 12) { st.own++; render(); } });
+  $("[data-less]").addEventListener("click", () => { if (st.own > 0) { st.own--; render(); } });
+  for (const b of $$("[data-beds] button")) b.addEventListener("click", () => { st.beds = Number(b.dataset.b); for (const x of $$("[data-beds] button")) x.setAttribute("aria-pressed", String(x === b)); render(); });
+  $("[data-london]").addEventListener("change", (e) => { st.london = e.target.checked; render(); });
+
+  Promise.all([loadImg(phoneQ.matches ? "media/view-phone.webp" : "media/view.webp"), loadImg("media/louvre.webp"), document.fonts.ready]).then(([v, w]) => {
+    view = v; wood = w; painter.size();
+    painter.paint(view, wood, cur.f, cur.c);
+    $("[data-still]").style.visibility = "hidden";
+    render(!still);
+    new ResizeObserver(() => { painter.size(); painter.paint(view, wood, cur.f, cur.c); }).observe(canvas);
+  }).catch(() => { /* the photograph stays, without shutters */ });
+  render();
+
+  // the plans and dusk: the same shutters, set still
+  const lazyPaint = (el, src, f, n, focusY) => {
+    const p = shutterPainter(el, { focusY, stile: () => 14 });
+    let img = null, wd = null;
+    const open = Array.from({ length: n }, (_, i) => 0.035 + 0.965 * Math.min(1, Math.max(0, f * n - i)));
+    const go = () => Promise.all([loadImg(src), loadImg("media/louvre.webp")]).then(([a, b]) => { img = a; wd = b; p.size(); p.paint(img, wd, open); new ResizeObserver(() => { p.size(); p.paint(img, wd, open); }).observe(el); });
+    new IntersectionObserver((es, io) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "400px" }).observe(el);
+  };
+  for (const c of $$("[data-plan]")) lazyPaint(c, "media/view-phone.webp", Number(c.dataset.plan), 22, 0.5);
+  lazyPaint($("[data-dusk]"), "media/dusk.webp", 0.62, 30, 0.6);
+
+  // =============================================================== six hours
+  const STEPS = [
+    "Anything broken, missing or left behind is photographed before we start.",
+    "Hotel-weight cotton, laundered off site. Two sets for every bed.",
+    "Kitchen and bathrooms first, then every room to the same list, signed off by the cleaner.",
+    "A second person checks the list and takes the photographs you'll see.",
+    "Met at the door, or a code the day before. We answer guests until 10pm.",
+  ];
+  const pics = $$("[data-six-pic] img");
+  for (const b of $$("[data-times] button")) b.addEventListener("click", () => {
+    const i = Number(b.dataset.i);
+    for (const x of $$("[data-times] button")) x.setAttribute("aria-pressed", String(x === b));
+    pics.forEach((p, n) => { p.classList.toggle("on", n === i); if (n === i) p.loading = "eager"; });
+    $("[data-six-credit]").textContent = pics[i].dataset.credit;
+    $("[data-six-detail]").textContent = STEPS[i];
+  });
+
+  // =============================================================== free dates: the sheet
+  const HOMES = ["glasshouse", "window-seat", "terrace", "deck"];
+  const ukDate = (ymd) => { const [y, m, d] = ymd.split("-"); return `${d}/${m}/${y}`; };
+  const BOOKED = [[0, 4], [7, 7], [14, 7], [27, 10], [44, 7], [58, 14]];
+  const tb = $("[data-rows]");
+  tb.innerHTML = BOOKED.map(([d, n], r) => `<tr><td class="n">${r + 2}</td><td><input aria-label="Row ${r + 2}, home" value="glasshouse"></td><td><input aria-label="Row ${r + 2}, from" value="${ukDate(addDays(TODAY, d))}" inputmode="numeric"></td><td><input aria-label="Row ${r + 2}, to" value="${ukDate(addDays(TODAY, d + n))}" inputmode="numeric"></td></tr>`).join("");
+  let upd = "fresh";
+  const updatedAt = () => {
+    const w = wall(NOW);
+    const back = (w.mins >= 8 * 60 + 40 ? w.mins - (8 * 60 + 40) : w.mins + 6 * 60 + 20) * 60_000 + (upd === "stale" ? 3 * 86_400_000 : 0);
+    return NOW - back;
+  };
+  const sheetTime = (ms) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(ms).map((x) => [x.type, x.value])); return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`; };
+  const q = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  const WHY = {
+    "unknown home": "isn't one of Tressa's homes",
+    "unreadable date": "has a date it can't read for certain (it reads 27/11/2026 or 2026-11-27, never a month first)",
+    "leaves before it starts": "leaves on or before the day it starts",
+    "unreadable updated_at": "has an update time it can't read",
+    "updated_at in the future": "says it was updated in the future",
+  };
+  function sheet() {
+    const at = sheetTime(updatedAt());
+    $("[data-upd-line]").textContent = `Every row's updated_at: ${at}`;
+    const rows = $$("tr", tb);
+    const csv = ["home,from,to,updated_at", ...rows.map((tr) => [...$$("input", tr).map((i) => q(i.value)), at].join(","))].join("\n");
+    const r = staysFromCsv(csv, { homes: HOMES, timeZone: TZ, now: NOW });
+    rows.forEach((tr) => tr.classList.remove("bad"));
+    const when = $("[data-when]"), note = $("[data-note]"), why = $("[data-why]");
+    if (r.problem) {
+      const m = /^row (\d+): (.*)$/.exec(r.problem);
+      if (m) rows[Number(m[1]) - 2]?.classList.add("bad");
+      when.textContent = "Free dates aren't shown right now: ask us, or book through each home's link."; when.classList.add("off");
+      note.textContent = "";
+      why.innerHTML = m ? `<b>Row ${m[1]} ${esc(WHY[m[2]] ?? m[2])}</b>, so the whole sheet is set aside and no home shows as free.` : "<b>The sheet can't be read</b>, so no home shows as free.";
+      return;
+    }
+    if (isStale(r.updated, NOW)) {
+      when.textContent = "Free dates aren't shown right now: ask us, or book through each home's link."; when.classList.add("off");
+      note.textContent = "";
+      why.innerHTML = "<b>Nobody has touched the sheet for three days</b>, more than 36 hours, so no home shows as free.";
+      return;
+    }
+    const runs = freeRuns(r.stays, "glasshouse", TODAY);
+    when.classList.remove("off");
+    when.textContent = runs.length ? `Next free: ${runs.map(runText).join(", ")}` : "Booked for the next twelve weeks";
+    note.textContent = `Free dates from our bookings sheet, updated ${updatedWord(r.updated, TODAY, TZ)}.`;
+    why.innerHTML = "Try a date written month first, like 12/31/2026, a home that isn't Tressa's, or a stay that ends before it starts.";
+  }
+  tb.addEventListener("input", sheet);
+  for (const b of $$("[data-upd] button")) b.addEventListener("click", () => { upd = b.dataset.u; for (const x of $$("[data-upd] button")) x.setAttribute("aria-pressed", String(x === b)); sheet(); });
+  sheet();
+
+  // =============================================================== the rules, on your day
+  $("[data-regions]").innerHTML = REGIONS.map((rg) => `<div><h3>${esc(rg.name)}</h3><ul>${rg.rules.map((x) => rulesState(x, TODAY) === "current"
+    ? `<li><p>${esc(x.text)}</p><p class="src"><a href="${x.url}" rel="noopener">${esc(x.source)}</a> · checked ${longDate(x.checked)}</p></li>`
+    : `<li><p class="src">This line is due a fresh check. <a href="${x.url}" rel="noopener">Read it on ${esc(x.source)}</a>.</p></li>`).join("")}</ul></div>`).join("");
+
+  // =============================================================== the guidebook
+  const GUIDE = codeHash("GLASS7");
+  $("[data-code]").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = $("#gcode").value;
+    const ok = codeHash(v) === GUIDE;
+    $("[data-gbody]").hidden = !ok;
+    $("[data-code-msg]").textContent = ok ? "Welcome to The Glasshouse." : (tidyCode(v) ? "That isn't the code for this home. It's on your booking confirmation." : "");
+  });
+
+  // =============================================================== the pages
+  const PAGES = [
+    ["Home", "index.html", "What could my home earn, and who are you?", "Starter"],
+    ["For owners", "owners.html", "What happens in the first month, and what will I receive?", "Plus"],
+    ["What we manage", "manage.html", "What do you do, and what stays with me?", "Signature"],
+    ["What it costs", "fees.html", "What's the fee, and is anything else charged?", "Every plan"],
+    ["Revenue review", "review.html", "Will you come and look at my home?", "Plus"],
+    ["The homes", "homes.html", "Where could I stay, and what's the whole price?", "Plus"],
+    ["Areas", "areas.html", "Do you look after homes where mine is?", "Signature"],
+    ["Guest guidebooks", "guide-glasshouse.html?code=GLASS7", "How do guests find their way round?", "Signature"],
+    ["Cleaning and linen", "care.html", "Who cleans, and to what standard?", "Signature"],
+    ["Interior styling", "styling.html", "Will my home photograph well enough?", "Signature"],
+    ["Onboarding", "onboarding.html", "How long until the first guest?", "Signature"],
+    ["Owner stories", null, "What do other owners say? Real reviews only, so not on the demo", "Signature"],
+    ["Journal", "journal.html", "What should I know before I let it?", "Signature"],
+    ["Rules where your home is", "rules.html", "What do I have to do by law, and where does it say so?", "Every plan"],
+  ];
+  $("[data-plist]").innerHTML = PAGES.map(([n, href, qn, pl], i) => `<li><span class="k">${String(i + 1).padStart(2, "0")}</span>${href ? `<a href="${DEMO}${href}">${esc(n)}</a>` : `<span class="nm">${esc(n)}</span>`}<span class="pl">${esc(pl)}</span><span class="q">${esc(qn)}</span></li>`).join("");
+})();
+</script>
+</body>
+</html>
