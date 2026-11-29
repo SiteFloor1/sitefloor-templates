@@ -13,12 +13,12 @@ nursery or a playful education brand.
 - Results only as the school publishes them, with the year; no league-table claims.
 - Admissions logic (SCH-5) is England and Wales only (1 September cut-off); Scotland and Northern Ireland are refused.
 
-## Features by plan (proposal; every site also gets Plan your visit, open now, WhatsApp, reviews, Instagram)
+## Features by plan (as built 29 Nov; every site also gets Plan your visit, open now and WhatsApp)
 | Plan | Features | Why there |
 |---|---|---|
-| Starter | SCH-1 open days and visit request · SCH-2 fees as published (VAT stated, date checked) · **SCH-8 inspection report linked** (moved down: a link and the report's date, nothing to build) | The three things a parent checks first; all easy |
-| Plus | Starter + SCH-3 term dates (.ics) · SCH-4 a day in the life · **SCH-5 admissions timeline** (date of birth to every entry point, deadlines, .ics) | Real logic, unit-tested, but light; the most useful tool on the site |
-| Signature | Plus + SCH-6 campus tour on a map · SCH-7 boarding houses · the chosen showpiece | Next-level work |
+| Starter | SCH-1 open days and visit request (`school-open`) · SCH-2 fees as published (`school-fees`; VAT stated, date checked) · **SCH-8 inspection report linked** (`school-inspection`; moved down: a link and the report's date, nothing to build) | The three things a parent checks first; all easy |
+| Plus | Starter + SCH-3 term card (`school-term`, .ics) · SCH-4 a day at the school (`school-day`, its own page) · **SCH-5 the year line** (`school-yearline`, the hero) (date of birth to every entry point, deadlines, .ics) | Real logic, unit-tested, but light; the most useful tool on the site |
+| Signature | Plus + the coach finder (`school-coach`: town in, pick-up times, arrival, fare) · SCH-7 boarding houses (`school-houses`, its own page) · SCH-6 campus tour on a map (not built yet: next, with the estate map below) | Next-level work |
 
 ## Showpieces to pitch (alongside or instead of the owner's timeline hero)
 1. **The year line** (owner's idea, raised): the child's whole school life drawn as one ruled line of Septembers, entry points as notches with their deadlines.

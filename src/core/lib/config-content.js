@@ -18,6 +18,7 @@ export const SCHEMA_TYPES = [
   "RealEstateAgent",
   "DanceSchool",
   "DrivingSchool",
+  "School",
 ];
 
 /** @param {any} v */

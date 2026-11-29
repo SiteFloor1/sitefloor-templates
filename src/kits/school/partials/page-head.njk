@@ -1,0 +1,6 @@
+{#- An inner page's opening, in the year line look: the school's name and the page's place, a large title, one line. -#}
+<header class="ph sc-ph"><div class="wrap">
+  <p class="sc-ph-k"><a href="{{ 'index' | href }}">{{ site.business.name }}</a> · {{ ph.kicker }}</p>
+  <h1 class="sc-ph-t">{{ ph.title | markup | safe }}</h1>
+  {%- if ph.intro %}<p class="sc-ph-i">{{ ph.intro }}</p>{% endif %}
+</div></header>

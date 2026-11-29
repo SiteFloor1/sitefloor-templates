@@ -1,0 +1,17 @@
+{#- The year line, footer: the school's seal (its own carved stone or badge, photographed or rendered) with one line
+    about it; the address, the pages, privacy; the Sitefloor credit last. -#}
+<footer class="foot yl-foot"><div class="wrap">
+  {%- if site.crest and site.crest.seal %}
+  <div class="yl-seal"><img src="{{ site.crest.seal.src | img }}" alt="{{ site.crest.seal.alt }}" width="168" height="168" loading="lazy" decoding="async">{% if site.crest.note %}<p>{{ site.crest.note }}</p>{% endif %}</div>
+  {%- endif %}
+  <div class="yl-foot-cols">
+    <address><b>{{ site.business.name }}</b><br>{{ site.location.streetAddress }}<br>{{ site.location.locality }} {{ site.location.postcode }}<br>
+      <a href="tel:{{ site.contact.phone | replace(' ', '') }}">{{ site.contact.phone }}</a>{% if site.contact.email %}<br><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}</address>
+    <nav aria-label="Footer">
+      <a href="{{ 'index' | href }}">Home</a>
+      {%- for item in site.nav | navItems(pageId) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}>{{ item.label }}</a>{% endfor %}
+      <a href="{{ 'privacy' | href }}">Privacy</a>
+    </nav>
+  </div>
+  <p class="yl-foot-by">{% if site.mode == "demo" %}<span>{{ site.business.name }} is a fictional school: a Sitefloor template demo. Fees, dates, routes and deadlines are samples.</span>{% endif %}<a class="by" href="https://sitefloor.com" rel="noopener">Website by <b>Sitefloor</b></a></p>
+</div></footer>

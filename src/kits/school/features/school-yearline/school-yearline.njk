@@ -1,0 +1,18 @@
+{#- The year line, in the hero: the question, the date of birth as three boxes, the answer, then the school's span as
+    one ruled line of Septembers with every entry point on it, and the chosen entry's deadlines with a calendar file.
+    Without JavaScript the entry points are listed by year group. Nothing typed leaves the page. -#}
+<div class="sc-yl" data-feature="school-yearline"{{ "school-yearline" | tierAttr | safe }}>
+  <h1 class="sc-yl-q" id="sc-h1">{{ site.hero.question }}</h1>
+  <div class="sc-dob" role="group" aria-labelledby="sc-dob-l" data-sc-dob>
+    <label>Day<select data-sc-d></select></label><label>Month<select data-sc-m></select></label><label>Year<select data-sc-y></select></label>
+  </div>
+  <p class="sc-legend" id="sc-dob-l">Your child's date of birth. It stays on this page; nothing is sent.</p>
+  <p class="sc-answer" data-sc-answer aria-live="polite"></p>
+  <div class="sc-line" data-sc-line aria-label="Entry points at {{ site.business.name }}">
+    <ul class="sc-line-plain">
+      {%- for e in site.admissions.entries %}<li>{{ e.label }}: {{ "Nursery" if e.yearGroup == -1 else ("Reception" if e.yearGroup == 0 else "Year " + e.yearGroup) }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="sc-dates" data-sc-dates aria-live="polite"></div>
+  {%- if site.admissions.note %}<p class="sc-legend">{{ site.admissions.note }}</p>{% endif %}
+</div>
