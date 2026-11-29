@@ -6,6 +6,7 @@
 export const HOME_PARTS = {
   "corp-industries": "kits/corp/features/corp-industries/corp-industries.njk",
   "corp-services": "kits/corp/features/corp-services/corp-services.njk",
+  "corp-photo": "kits/corp/features/corp-photo/corp-photo.njk",
   "corp-fai": "kits/corp/features/corp-fai/corp-fai.njk",
   "corp-certificates": "kits/corp/features/corp-certificates/corp-certificates.njk",
   "corp-offices": "kits/corp/features/corp-offices/corp-offices.njk",

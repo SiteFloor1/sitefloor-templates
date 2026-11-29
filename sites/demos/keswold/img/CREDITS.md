@@ -14,5 +14,6 @@ firm: no photograph shows its work. The logo is drawn for the demo.
 | fai.webp | splined discs | Francesco Giacomini | https://unsplash.com/photos/a-close-up-of-a-set-of-metal-discs-6wGG9k0lffU |
 | case-lathe.webp | a shaft turned on a CNC lathe | Sven Daniel | https://unsplash.com/photos/a-close-up-of-a-machine-DV_rG1mjDxs |
 | case-mill.webp | a plate milled under coolant | Zheng ji | https://unsplash.com/photos/a-machine-that-is-cutting-a-piece-of-metal-sxtClAGwRck |
+| floor.webp | the machine shop at full width (cropped) | Orbitol Intelligence | https://unsplash.com/photos/cnc-machines-in-industrial-manufacturing-workshop-O6YIDLs4AZE |
 | works.webp | a machine shop floor | Orbitol Intelligence | https://unsplash.com/photos/cnc-machines-in-industrial-manufacturing-workshop-O6YIDLs4AZE |
 | logo.svg | the demo's wordmark | drawn for the demo | (none) |

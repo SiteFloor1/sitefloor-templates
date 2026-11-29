@@ -20,6 +20,8 @@ export const features = [
     summary: "The title block (CORP-1): the firm's photograph of its work in a drawing border with up to three leader labels from that part's drawing, and beside it the facts a buyer pastes into a supplier form (materials, tolerance, quantities, site), ending in the quote cell." },
   { id: "corp-services", dir: `${K}/corp-services`, minPlan: "starter", kits: ["corp"], requires: ["scope"], js: false,
     summary: "Services with their limits (CORP-1): each service in one line and what it can and can't take (sizes, volumes, contract types), as the firm states them." },
+  { id: "corp-photo", dir: `${K}/corp-photo`, minPlan: "starter", kits: ["corp"], requires: ["floorPhoto"], js: false,
+    summary: "One full-width photograph of the firm's own work (the shop floor, the depot, a part) with one line beneath it." },
   { id: "corp-contacts", dir: `${K}/corp-contacts`, minPlan: "starter", kits: ["corp"], requires: ["contacts"], js: true,
     summary: "Routed enquiry (CORP-1): pick what it's about and see the named person who handles it, their role and direct line; the email opens addressed to them. No anonymous form." },
   { id: "corp-certificates", dir: `${K}/corp-certificates`, minPlan: "starter", kits: ["corp"], requires: ["certificates"], js: true,
@@ -43,7 +45,7 @@ export const features = [
   { id: "corp-fai", dir: `${K}/corp-fai`, minPlan: "signature", kits: ["corp"], requires: ["fai"], js: false,
     summary: "The first-article report beside the part: the firm's own redacted inspection report (features, nominal, tolerance, measured, result) set beside the part's photograph." },
   { id: "corp-offices", dir: `${K}/corp-offices`, minPlan: "signature", kits: ["corp"], requires: ["offices"], js: true,
-    summary: "Offices with local time (CORP-4): each site, what happens there and the time there now, kept current. A single-site firm shows its one site; never an invented network." },
+    summary: "Offices with local time (CORP-4), for firms with more than one site: each site, what happens there and the time there now. A single-site firm leaves it off (the title block shows its time, the visit section its address and hours); never an invented network." },
   { id: "corp-sustainability", dir: `${K}/corp-sustainability`, minPlan: "signature", kits: ["corp"], requires: ["sustainability"], page: "sustainability", js: false,
     summary: "Sustainability: specific claims only, each with its evidence linked and its date (CMA Green Claims Code). An absolute claim such as \"carbon neutral\" or \"net zero\" is refused unless it names who verified it, how and when." },
   { id: "corp-press", dir: `${K}/corp-press`, minPlan: "signature", kits: ["corp"], requires: ["press", "contacts"], needs: ["corp-contacts"], page: "press", js: false,
@@ -55,7 +57,8 @@ export const features = [
 // A B2B firm sells on its work, certificates and people's direct lines: no vouchers, feeds, team grids or reviews.
 export const refuses = ["gallery", "work", "seasonal", "photo-band", "page-links", "team", "vouchers", "custom-pages", "reviews", "plan-visit"];
 // Tap to measure needs the client's own part photograph and drawing figures.
-export const clientOnly = ["corp-measure"];
+// Offices with local time only make sense with two or more real sites, which a single-site demo hasn't got.
+export const clientOnly = ["corp-measure", "corp-offices"];
 // The company's legal details are on every corp site (footer), whatever features are on.
 export const settings = ["company"];
 

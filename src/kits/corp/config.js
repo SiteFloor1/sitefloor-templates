@@ -84,7 +84,7 @@ export function checkCorp(site, err, exists) {
     ["careers", (v) => checkCareers(v, demo, err)], ["visiting", (v) => checkVisiting(v, pids, err)],
     ["capability", (v) => checkCapability(v, err)], ["cases", (v) => checkCases(v, demo, err, exists)],
     ["fai", (v) => checkFai(v, demo, err, exists)], ["offices", (v) => checkOffices(v, err)],
-    ["sustainability", (v) => checkSustainability(v, err)], ["press", (v) => checkPress(v, pids, err, exists)],
+    ["sustainability", (v) => checkSustainability(v, err)], ["press", (v) => checkPress(v, pids, err, exists)], ["floorPhoto", (v) => checkFloorPhoto(v, err, exists)],
   ];
   for (const [key, fn] of blocks) if (site[key] !== undefined) fn(site[key]);
   if (on("corp-quote-block") && !on("corp-quote")) err("features", "corp-quote-block needs corp-quote (the questions it asks)");
@@ -336,6 +336,7 @@ function checkFai(f, demo, err, exists) {
 function checkOffices(o, err) {
   if (!block(err, "offices", o, ["items"])) return;
   if (!list(err, "offices.items", o.items, "office: { id, name, line, tz }")) return;
+  if (o.items.length < 2) err("offices.items", "offices with local time are for two or more sites; one site's time is in the title block and its address and hours in the visit section");
   ids(err, "offices.items", o.items);
   o.items.forEach((/** @type {any} */ x, /** @type {number} */ i) => {
     const at = `offices.items[${i}]`;
@@ -376,4 +377,12 @@ function checkPress(p, pids, err, exists) {
     if (!isStr(a?.src) || !/^img\/[\w./-]+\.(webp|jpe?g|png|svg)$/.test(a.src)) err(`${at}.src`, "a file in img/");
     else if (exists && !exists(a.src)) err(`${at}.src`, `file not found: ${a.src}`);
   });
+}
+
+/** @param {any} f @param {Report} err @param {Exists} exists */
+function checkFloorPhoto(f, err, exists) {
+  if (!isObj(f)) { err("floorPhoto", "{ photo, caption }"); return; }
+  onlyKeys(f, ["photo", "caption"], "floorPhoto", err);
+  photo(err, "floorPhoto.photo", f.photo, exists);
+  text(err, "floorPhoto.caption", f.caption);
 }

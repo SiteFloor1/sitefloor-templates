@@ -12,4 +12,9 @@ company's legal details. Phone: the quote cell sticks to the foot beside a Call 
 - **Photographs:** one cast-free grade across the site; labels and dimensions on a photograph only from the client's own
   part (`src/kits/corp/README.md`).
 - **Motion:** none beyond focus. No dots, lamps or pulsing: live states are in words.
-- **Overrides:** `features/questions.njk` (no WhatsApp in a B2B FAQ) and `features/visit.njk` (cells, no map, no dot).
+- **Section openings vary:** industries under a large heading, one split heading (services), the shop floor at full
+  width, certificates as large standards, the person set large in contacts, notes, the site. At most three tables on the
+  home page (services, the first-article report, the hours); no grey intro where the heading says enough.
+- **Type size:** nothing a buyer reads below 13px.
+- **Overrides:** `features/questions.njk` (the buyer's questions as the drawing's numbered notes, always open, no icons,
+  no WhatsApp) and `features/visit.njk` ("The site": address, status in words, hours, directions; no map, no dot).

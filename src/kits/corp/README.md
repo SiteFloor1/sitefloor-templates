@@ -21,9 +21,9 @@ old and asks the buyer to get in touch for today's figure. Never shown as curren
 ## Features and plans
 | Plan | Features |
 |---|---|
-| Starter | `corp-titleblock`, `corp-services` (key `scope`), `corp-contacts`, `corp-certificates`, shared `visit` and `questions`; company details in the footer (`company`, required) |
+| Starter | `corp-titleblock`, `corp-services` (key `scope`), `corp-photo` (key `floorPhoto`), `corp-contacts`, `corp-certificates`, shared `visit` and `questions`; company details in the footer (`company`, required) |
 | Plus | `corp-industries`, `corp-leadtimes`, `corp-quote`, `corp-careers`, `corp-visit-pass` (with `.ics`), `corp-capability`, `corp-cases` |
-| Signature | `corp-quote-block` (the showpiece), `corp-fai`, `corp-offices`, `corp-sustainability`, `corp-press`; client-only `corp-measure` |
+| Signature | `corp-quote-block` (the showpiece), `corp-fai`, `corp-sustainability`, `corp-press`; client-only `corp-measure` and `corp-offices` (two or more sites) |
 | Bespoke | an exploded view of the client's part rendered in Blender Cycles from their CAD; offices on a globe (still render) |
 
 Demo-only content (sample case studies, the sample first-article report, sample vacancies, simulated lead times, zero

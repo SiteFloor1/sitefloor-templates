@@ -1,20 +1,19 @@
-{#- Certificates: each standard large, then scope, number, issuing body, expiry and a link to the register. Only the
-    ones current on the build day are written; the script removes any that expire after the build. -#}
+{#- Certificates: each standard set large, then its scope, number, issuing body, expiry and a link to the register.
+    Only the ones current on the build day are written; the script removes any that expire after the build. A demo's
+    are marked "Sample" once and leave out the issuing body (a client names its own). -#}
 {%- set sec = site.certificates %}
 {%- set certs = sec.items | corpCurrent(build.today) %}
-<section id="certificates" class="ce" data-feature="corp-certificates" aria-label="{{ sec.title | plain }}"><div class="wrap">
-  {%- include "core/partials/section-head.njk" %}
+{%- set demo = site.mode == "demo" %}
+<section id="certificates" class="ce" data-feature="corp-certificates" aria-labelledby="ce-h"><div class="wrap">
+  <h2 class="ce-h" id="ce-h">{{ sec.title | markup | safe }}{% if demo %} <span class="tb-sample">Sample</span>{% endif %}</h2>
+  {%- if sec.intro %}<p class="ce-i">{{ sec.intro }}</p>{% endif %}
   {%- if certs.length %}
   <ul class="ce-list">
     {%- for c in certs %}
     <li class="ce-row" data-expires="{{ c.expires }}">
       <p class="ce-std">{{ c.standard }}</p>
-      <dl class="ce-facts">
-        <div class="tb-cell"><dt>Scope</dt><dd>{{ c.scope }}</dd></div>
-        <div class="tb-cell"><dt>Certificate</dt><dd>{{ c.number }}</dd></div>
-        <div class="tb-cell"><dt>Issued by</dt><dd>{{ c.body }}</dd></div>
-        <div class="tb-cell"><dt>Expires</dt><dd>{{ c.expires | corpDate }}</dd></div>
-      </dl>
+      <p class="ce-scope">{{ c.scope }}</p>
+      <p class="ce-meta">Certificate {{ c.number }}{% if not demo %} · issued by {{ c.body }}{% endif %}<br>Expires {{ c.expires | corpDate }}</p>
       <a class="ce-chk" href="{{ c.checkUrl }}" target="_blank" rel="noopener">Check it <span aria-hidden="true">↗</span></a>
     </li>
     {%- endfor %}

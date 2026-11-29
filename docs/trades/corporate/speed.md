@@ -14,3 +14,11 @@ Lighthouse 12 mobile, demo home, three runs from a fresh local server (the first
 accessibility 100; FCP 1.0–1.2 s; LCP 1.5–2.0 s (the hero); TBT 40–90 ms; layout shift 0. Phone layout-shift test
 (360/390/412 px, open and closed): passes on the demo and the client fixture. axe: no serious or critical issues on any
 corp page (demo and fixture, open and closed).
+
+## 29 Nov 2026 — Keswold, home page below the fold reworked
+
+The shop floor added at full width (2000×856 WebP, 111 KB, lazy); offices with local time left off the single-site demo;
+notes, certificates and contacts set without tables. Whole demo: JS 17.6 KB (6.9 KB gz), CSS 34.8 KB (8.2 KB gz), fonts
+unchanged. Home HTML 8 KB gz; home images 280.5 KB, still 53.4 KB on the first screen. `npm run budget`: passes.
+Lighthouse mobile, demo home, fresh server: 98, 100; accessibility 100; LCP 1.2–2.0 s; TBT 10–140 ms; layout shift 0.
+Phone layout-shift test and axe: pass on the demo and the client fixture.

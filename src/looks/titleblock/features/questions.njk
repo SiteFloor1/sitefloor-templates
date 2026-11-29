@@ -1,10 +1,10 @@
-{#- Title block questions: a buyer's questions as ruled rows, each opening its answer; the full answer from the firm.
-    No WhatsApp: a B2B buyer writes to the named person (contacts) or calls. -#}
+{#- Title block questions, set as a drawing's notes: a numbered list, always open, each question in bold with its
+    answer after it. No accordion, no icons, no WhatsApp: a B2B buyer writes to the named person or calls. -#}
 {%- set sec = site.sections.questions %}
 {%- set qs = site | homeQuestions %}
-<section id="questions" class="tb-qs" data-feature="questions"><div class="wrap">
-  {%- include "core/partials/section-head.njk" %}
-  <div class="tb-qs-list">
-    {%- for item in qs %}<details class="tb-qa"{% if loop.first %} open{% endif %}><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>{% endfor %}
-  </div>
+<section id="questions" class="tb-notes" data-feature="questions" aria-labelledby="tb-notes-h"><div class="wrap tb-notes-in">
+  <h2 class="tb-notes-h" id="tb-notes-h">{{ sec.title | markup | safe }}</h2>
+  <ol class="tb-notes-list">
+    {%- for item in qs %}<li><b>{{ item.q }}</b> {{ item.a }}</li>{% endfor %}
+  </ol>
 </div></section>

@@ -1,24 +1,23 @@
-{#- Routed enquiry: choose what it's about; the named person who handles it shows, with their role, email and direct
-    line. Every person is in the markup (so it reads without JavaScript); the script shows the one chosen. -#}
+{#- Routed enquiry: choose what it's about; the named person who handles it shows large, with their role, email and
+    direct line. Every person is in the markup (so it reads without JavaScript); the script shows the one chosen. -#}
 {%- set sec = site.contacts %}
-<section id="contacts" class="cc" data-feature="corp-contacts" aria-label="{{ sec.title | plain }}"><div class="wrap">
-  {%- include "core/partials/section-head.njk" %}
-  <div class="cc-grid">
-    <fieldset class="cc-subj">
-      <legend>It's about</legend>
-      {%- for s in sec.subjects %}
-      <label class="cc-opt"><input type="radio" name="cc-subject" value="{{ s.id }}"{% if loop.first %} checked{% endif %} data-cc-subject> <span>{{ s.name }}</span></label>
-      {%- endfor %}
-    </fieldset>
-    <div class="cc-people">
-      {%- for s in sec.subjects %}{% set p = s.id | corpLead(sec) %}
-      <dl class="cc-who" data-cc-who="{{ s.id }}">
-        <div class="tb-cell"><dt>{{ s.name }}</dt><dd class="cc-name">{{ p.name }}</dd></div>
-        <div class="tb-cell"><dt>Role</dt><dd>{{ p.role }}</dd></div>
-        <div class="tb-cell"><dt>Email</dt><dd><a href="mailto:{{ p.email }}?subject={{ s.name | urlencode }}" data-cc-mail>{{ p.email }}</a></dd></div>
-        {%- if p.phone %}<div class="tb-cell"><dt>Direct line</dt><dd><a href="tel:{{ p.phone | replace(' ', '') }}">{{ p.phone }}</a></dd></div>{% endif %}
-      </dl>
-      {%- endfor %}
+<section id="contacts" class="cc" data-feature="corp-contacts" aria-labelledby="cc-h"><div class="wrap cc-grid">
+  <fieldset class="cc-subj">
+    <legend class="cc-h" id="cc-h">{{ sec.title | markup | safe }}</legend>
+    {%- if sec.intro %}<p class="cc-i">{{ sec.intro }}</p>{% endif %}
+    {%- for s in sec.subjects %}
+    <label class="cc-opt"><input type="radio" name="cc-subject" value="{{ s.id }}"{% if loop.first %} checked{% endif %} data-cc-subject> <span>{{ s.name }}</span></label>
+    {%- endfor %}
+  </fieldset>
+  <div class="cc-people">
+    {%- for s in sec.subjects %}{% set p = s.id | corpLead(sec) %}
+    <div class="cc-who" data-cc-who="{{ s.id }}">
+      <p class="cc-about">{{ s.name }}</p>
+      <p class="cc-name">{{ p.name }}</p>
+      <p class="cc-role">{{ p.role }}</p>
+      <p class="cc-line"><a href="mailto:{{ p.email }}?subject={{ s.name | urlencode }}" data-cc-mail>{{ p.email }}</a></p>
+      {%- if p.phone %}<p class="cc-line"><a href="tel:{{ p.phone | replace(' ', '') }}">{{ p.phone }}</a></p>{% endif %}
     </div>
+    {%- endfor %}
   </div>
 </div></section>

@@ -26,7 +26,7 @@ set the bar for confidence and clarity; the honesty is a 40-person firm's: one s
   leadership, careers from the firm's Sheet (closing dates expire themselves; salary only if given), industries list.
 - **Signature:** the title block as the quote request (the showpiece; its live cells, prototype and production lead
   times and next free machine time, each "updated <date>" from the firm's Sheet and shown as old after 7 days), the
-  redacted first-article report beside the part (the firm's own FAI with customer details removed), a page per industry, offices with local time and hours (CORP-4), press kit
+  redacted first-article report beside the part (the firm's own FAI with customer details removed), a page per industry, offices with local time and hours (CORP-4, two or more sites only, client only), press kit
   (logos and photos to download, the press contact), partners, sustainability (Green Claims Code checks), insights,
   investors (only for firms that publish accounts; figures from the filed accounts with the date).
 - **Client-only Signature option:** tap-to-measure (a dimension and tolerance drawn where you point). It needs the
