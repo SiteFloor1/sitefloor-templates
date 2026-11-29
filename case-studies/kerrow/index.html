@@ -312,7 +312,7 @@ footer p { max-width: 112ch; }
       <figure class="viewer" aria-label="Viewer">
         <div class="screen" data-screen data-kind="film" data-media="drive">
           <img class="cover" src="media/drive-poster.webp" width="1600" height="900" alt="The Kerrow home page: the studio&#x27;s film under a camera&#x27;s frame lines, corner marks and a thirds grid" data-pic>
-          <div class="lines" data-lines aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u></div>
+          <div class="lines" data-lines aria-hidden="true" style="left:6%;top:17.222%;width:88%;height:65.444%"><b></b><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u></div>
         </div>
         <figcaption class="vbar mono"><span class="tc" data-tc>00:00:00:00</span><span class="src" data-src>Kerrow home, the studio's film, 2.39:1</span><button class="play" type="button" data-play aria-label="Play the film">Play</button></figcaption>
       </figure>
@@ -346,13 +346,13 @@ footer p { max-width: 112ch; }
       <div>
         <div class="stage" data-stage>
           <img src="media/drive-poster.webp" width="1600" height="900" alt="A red sports car on a curving road in low sun, under Kerrow's frame lines" loading="lazy" decoding="async">
-          <div class="lines" data-stage-lines aria-hidden="true" style="left:6%;top:13.7%;width:88%;height:65.4%"><b></b><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u></div>
+          <div class="lines" data-stage-lines aria-hidden="true" style="left:6%;top:17.222%;width:88%;height:65.444%"><b></b><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u></div>
         </div>
         <div class="fmts" role="group" aria-label="Delivery format">
           <button type="button" data-r="2.39" aria-pressed="true">2.39:1</button><button type="button" data-r="1.7778" aria-pressed="false">16:9</button><button type="button" data-r="0.5625" aria-pressed="false">9:16</button><button type="button" data-r="1.3333" aria-pressed="false">Listing 4:3</button>
         </div>
         <div class="readout">
-          <div><span class="mono">Tonight</span><b data-t-day>–</b></div>
+          <div><span class="mono" data-t-when>Tonight</span><b data-t-day>–</b></div>
           <div class="gold"><span class="mono">Golden hour</span><b data-t-gold>–</b></div>
           <div><span class="mono">Sunset · blue hour</span><b data-t-sun>–</b></div>
         </div>
@@ -582,15 +582,21 @@ addEventListener("load", () => { if (!RM.matches && !navigator.connection?.saveD
 const stageLines = $("[data-stage-lines]");
 $$(".fmts button").forEach((b) => b.addEventListener("click", () => { $$(".fmts button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); place(stageLines, null, +b.dataset.r); }));
 place(stageLines, null, 2.39);
-const yard = K.eveningLine(K.dayLight(today, 51.4949, -0.0224));
-$("[data-t-day]").textContent = K.shortDay(today) + ", E14";
+/* "tonight" as the kit means it: tonight's light until blue hour is over, then tomorrow's */
+const ev = K.evening(Date.now(), 51.5054, -0.0235), yard = K.eveningLine(ev.light);
+$("[data-t-when]").textContent = ev.when === "tonight" ? "Tonight" : "Tomorrow";
+$("[data-t-day]").textContent = K.shortDay(ev.light.ymd) + ", E14";
 $("[data-t-gold]").textContent = yard.gold;
 $("[data-t-sun]").textContent = yard.sunset + " · " + yard.blue;
 
 /* 005 the roads, live */
 const toMin = (hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
-const rows = $$("[data-roads] tr").map((tr) => {
-  const l = K.dayLight(today, +tr.dataset.lat, +tr.dataset.lon), line = K.eveningLine(l), [g1, g2] = line.gold.split(" – ");
+const trs = $$("[data-roads] tr"), evs = trs.map((tr) => K.evening(Date.now(), +tr.dataset.lat, +tr.dataset.lon));
+/* once any road's light is over, every road shows tomorrow's, so the comparison is always one evening and never a past one */
+const tomorrow = evs.some((x) => x.when === "tomorrow"), day = tomorrow ? K.ukYmd(Date.now() + 864e5) : today;
+if (tomorrow) $("#h-roads").textContent = "Seven roads, tomorrow.";
+const rows = trs.map((tr) => {
+  const l = K.dayLight(day, +tr.dataset.lat, +tr.dataset.lon), line = K.eveningLine(l), [g1, g2] = line.gold.split(" – ");
   const [gold, sun, bar] = $$("td", tr).slice(1);
   gold.textContent = line.gold; sun.textContent = line.sunset;
   const s = $("span", bar), a = 15 * 60, z = 18 * 60, from = Math.max(toMin(g1) - a, 0), to = Math.min(toMin(g2) - a, z - a);
@@ -598,7 +604,7 @@ const rows = $$("[data-roads] tr").map((tr) => {
   return { name: $("td", tr).firstChild.textContent, end: toMin(g2), len: toMin(g2) - toMin(g1) };
 });
 const late = rows.reduce((a, b) => (b.end > a.end ? b : a)), early = rows.reduce((a, b) => (b.end < a.end ? b : a));
-$("[data-longest]").textContent = late.name + " keeps its light " + (late.end - early.end) + " minutes longer than " + early.name + " tonight.";
+$("[data-longest]").textContent = late.name + " keeps its light " + (late.end - early.end) + " minutes longer than " + early.name + (tomorrow ? " tomorrow." : " tonight.");
 
 /* 008 the day it arrives, live */
 const shoot = $("[data-shoot]");
