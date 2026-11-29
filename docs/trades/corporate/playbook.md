@@ -2,7 +2,7 @@
 
 What to build for this trade (kit `corp`). The ground rules and the steps for a new kit: [`docs/TRADE-PLAYBOOK.md`](../../TRADE-PLAYBOOK.md).
 
-## Corporate B2B (kit `corp`, demo Keswold) — design round 2, 28 Nov 2026
+## Corporate B2B (kit `corp`, demo Keswold) — built 29 Nov 2026
 Its own kit, not the law kit's second look. Clients: regional UK B2B firms of 10 to 100 people (precision engineering
 and manufacturing, IT managed services, logistics, consultancy). The references (Accenture, PwC, Salesforce, Siemens)
 set the bar for confidence and clarity; the honesty is a 40-person firm's: one site, real certificates, its own figures.
@@ -15,7 +15,8 @@ set the bar for confidence and clarity; the honesty is a 40-person firm's: one s
   same kit with different settings (services, quote questions, capability list).
 - **Design process:** round 1 showed three directions (Gauge, First shift, Title block); the owner chose **Title block**
   with changes (A's headline, B's live data as title-block cells, a sector photo per industry). Round 2 is one screen on
-  desktop and phone in `sitefloor-internal/docs/design/corporate.md` (branch `design/corporate`). No build until approved.
+  desktop and phone in `sitefloor-internal/docs/design/corporate.md` (branch `design/corporate`). Approved 28 Nov; built
+  29 Nov as kit `corp`, look `titleblock`, demo `sites/demos/keswold` (`src/kits/corp/README.md`).
 - **Starter:** services with their limits, routed enquiry (a named person per subject, direct line), certificates
   (number, body, scope, expiry, a link to check; past expiry hides itself), offices and visiting (goods-in, visitors,
   parking), policies (dated documents), the company's legal details on every page (name, number, registered office).

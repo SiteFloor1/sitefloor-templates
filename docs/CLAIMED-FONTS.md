@@ -55,6 +55,7 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | round | Hahmlet | Hahmlet |
 | salon | Libre Caslon Display | Libre Caslon Text |
 | tissue (Laleh) | Tenor Sans | Spectral |
+| titleblock (Keswold) | B612 | B612 |
 
 ## Approved or chosen designs (not yet built)
 
@@ -63,7 +64,6 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | Skin, Clémence (round 6) | trade/beauty | Antic Didone | Baskervville |
 | Isolde, the cover (round 4) | trade/bridal-beauty | Libre Bodoni | Faustina |
 | Cleaning, Plan (A) | trade/cleaning | Anek Latin | Anek Latin |
-| Corporate, Title block (C, round 2) | trade/corporate | B612 | B612 |
 | Verge (driving) | trade/driving | Lexend | Lexend |
 | Maudry, The doors | trade/events | Eczar | Eczar |
 | Thursby, The statement (light) | trade/financial-advisers | Frank Ruhl Libre | Frank Ruhl Libre |

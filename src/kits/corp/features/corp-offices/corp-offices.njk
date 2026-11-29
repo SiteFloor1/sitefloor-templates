@@ -1,0 +1,18 @@
+{#- Offices with local time (CORP-4): each site, what happens there, its hours and the time there now. One site is
+    shown as one site. -#}
+{%- set sec = site.offices %}
+<section id="offices" class="co" data-feature="corp-offices" aria-label="{{ sec.title | plain }}"{{ "corp-offices" | tierAttr | safe }}><div class="wrap">
+  {%- include "core/partials/section-head.njk" %}
+  <ul class="co-list">
+    {%- for o in sec.items %}
+    <li class="co-o">
+      <p class="co-time" data-co-tz="{{ o.tz }}" aria-live="off">--:--</p>
+      <dl>
+        <div class="tb-cell"><dt>Site</dt><dd>{{ o.name }}</dd></div>
+        <div class="tb-cell"><dt>Here</dt><dd>{{ o.line }}</dd></div>
+        {%- if o.hours %}<div class="tb-cell"><dt>Hours</dt><dd>{{ o.hours }}</dd></div>{% endif %}
+      </dl>
+    </li>
+    {%- endfor %}
+  </ul>
+</div></section>

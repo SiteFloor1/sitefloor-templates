@@ -1,0 +1,22 @@
+{#- Case studies (Plus): each as a drawing sheet: the sector, what was made, and the result the customer supplied. A
+    client's carry the customer's permission; a demo's are samples and can't reach a client (config refuses them). -#}
+{%- set c = site.cases %}
+<section class="cx" data-feature="corp-cases"><div class="wrap">
+  {%- set ph = { title: c.title, intro: c.intro } %}{% include "kits/corp/partials/page-head.njk" %}
+  <ul class="cx-list">
+    {%- for x in c.items %}
+    <li class="cx-case" id="case-{{ x.id }}">
+      {%- if x.photo %}<img src="{{ x.photo.src | img }}" width="{{ x.photo.width }}" height="{{ x.photo.height }}" alt="{{ x.photo.alt }}"{% if x.photo.focus %} style="object-position: {{ x.photo.focus }}"{% endif %} loading="lazy" decoding="async">{% endif %}
+      <div class="cx-txt">
+        <h2 class="cx-t">{{ x.title }}</h2>
+        <p class="cx-line">{{ x.line }}</p>
+        <dl>
+          <div class="tb-cell"><dt>Sector</dt><dd>{{ x.sector }}</dd></div>
+          <div class="tb-cell"><dt>Result</dt><dd>{{ x.result }}</dd></div>
+          {%- if x.permission %}<div class="tb-cell"><dt>Shared with permission</dt><dd>{{ x.permission.by }}, {{ x.permission.date | corpDate }}</dd></div>{% endif %}
+        </dl>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</div></section>

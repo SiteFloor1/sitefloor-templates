@@ -1,0 +1,24 @@
+{#- Certificates: each standard large, then scope, number, issuing body, expiry and a link to the register. Only the
+    ones current on the build day are written; the script removes any that expire after the build. -#}
+{%- set sec = site.certificates %}
+{%- set certs = sec.items | corpCurrent(build.today) %}
+<section id="certificates" class="ce" data-feature="corp-certificates" aria-label="{{ sec.title | plain }}"><div class="wrap">
+  {%- include "core/partials/section-head.njk" %}
+  {%- if certs.length %}
+  <ul class="ce-list">
+    {%- for c in certs %}
+    <li class="ce-row" data-expires="{{ c.expires }}">
+      <p class="ce-std">{{ c.standard }}</p>
+      <dl class="ce-facts">
+        <div class="tb-cell"><dt>Scope</dt><dd>{{ c.scope }}</dd></div>
+        <div class="tb-cell"><dt>Certificate</dt><dd>{{ c.number }}</dd></div>
+        <div class="tb-cell"><dt>Issued by</dt><dd>{{ c.body }}</dd></div>
+        <div class="tb-cell"><dt>Expires</dt><dd>{{ c.expires | corpDate }}</dd></div>
+      </dl>
+      <a class="ce-chk" href="{{ c.checkUrl }}" target="_blank" rel="noopener">Check it <span aria-hidden="true">↗</span></a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <p class="ce-none" data-ce-none{% if certs.length %} hidden{% endif %}>Ask us for our current certificates.</p>
+</div></section>

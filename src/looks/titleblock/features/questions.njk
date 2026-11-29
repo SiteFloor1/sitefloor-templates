@@ -1,0 +1,10 @@
+{#- Title block questions: a buyer's questions as ruled rows, each opening its answer; the full answer from the firm.
+    No WhatsApp: a B2B buyer writes to the named person (contacts) or calls. -#}
+{%- set sec = site.sections.questions %}
+{%- set qs = site | homeQuestions %}
+<section id="questions" class="tb-qs" data-feature="questions"><div class="wrap">
+  {%- include "core/partials/section-head.njk" %}
+  <div class="tb-qs-list">
+    {%- for item in qs %}<details class="tb-qa"{% if loop.first %} open{% endif %}><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>{% endfor %}
+  </div>
+</div></section>

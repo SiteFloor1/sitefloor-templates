@@ -1,0 +1,18 @@
+{#- Press and media (Signature): the press contact, the firm in a few factual lines, and the approved logos and
+    photographs to save. -#}
+{%- set p = site.press %}
+{%- set who = p.contact | corpPerson(site.contacts) %}
+<section class="cm" data-feature="corp-press"><div class="wrap">
+  {%- set ph = { title: p.title, intro: p.intro } %}{% include "kits/corp/partials/page-head.njk" %}
+  <div class="cm-grid">
+    <dl>
+      <div class="tb-cell"><dt>Press contact</dt><dd>{{ who.name }}, {{ who.role }}</dd></div>
+      <div class="tb-cell"><dt>Email</dt><dd><a href="mailto:{{ who.email }}">{{ who.email }}</a></dd></div>
+      {%- if who.phone %}<div class="tb-cell"><dt>Phone</dt><dd><a href="tel:{{ who.phone | replace(' ', '') }}">{{ who.phone }}</a></dd></div>{% endif %}
+      <div class="tb-cell"><dt>About us</dt><dd>{{ p.boilerplate }}</dd></div>
+    </dl>
+    <ul class="cm-assets">
+      {%- for a in p.assets %}<li><a href="{{ a.src | img }}" download><b>{{ a.label }}</b><span>{{ a.note }}</span></a></li>{% endfor %}
+    </ul>
+  </div>
+</div></section>

@@ -6,4 +6,4 @@ Condensed with IBM Plex Sans (B). B612 is used alone, for display and body, so n
 
 | Look or design | Status | Branch | Display | Body |
 |---|---|---|---|---|
-| Corporate, Title block (C, round 2) | approved | trade/corporate | B612 | B612 |
+| titleblock (Keswold) | built | trade/corporate | B612 | B612 |

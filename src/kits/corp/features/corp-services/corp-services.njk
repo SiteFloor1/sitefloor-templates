@@ -1,0 +1,12 @@
+{#- Services with their limits: a ruled table, one service a row (what it is, then what it can take). -#}
+{%- set sec = site.scope %}
+<section id="services" class="cs" data-feature="corp-services" aria-label="{{ sec.title | plain }}"><div class="wrap">
+  {%- include "core/partials/section-head.njk" %}
+  <table class="cs-t">
+    <caption class="sr-only">{{ sec.title | plain }}</caption>
+    <thead><tr><th scope="col">Service</th><th scope="col">What it is</th><th scope="col">Limits</th></tr></thead>
+    <tbody>
+    {%- for s in sec.items %}<tr id="svc-{{ s.id }}"><th scope="row">{{ s.name }}</th><td>{{ s.line }}</td><td>{{ s.limits }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></section>

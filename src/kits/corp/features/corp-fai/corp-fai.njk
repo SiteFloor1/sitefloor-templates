@@ -1,0 +1,23 @@
+{#- The first-article report beside the part (Signature): the part's photograph, and the firm's own redacted
+    inspection report set as a table (feature, nominal, tolerance, measured, result). -#}
+{%- set sec = site.fai %}
+<section id="first-article" class="cf" data-feature="corp-fai" aria-label="{{ sec.title | plain }}"{{ "corp-fai" | tierAttr | safe }}><div class="wrap">
+  {%- include "core/partials/section-head.njk" %}
+  <div class="cf-grid">
+    <figure class="cf-pic"><img src="{{ sec.photo.src | img }}" width="{{ sec.photo.width }}" height="{{ sec.photo.height }}" alt="{{ sec.photo.alt }}"{% if sec.photo.focus %} style="object-position: {{ sec.photo.focus }}"{% endif %} loading="lazy" decoding="async"></figure>
+    <div class="cf-rep">
+      <dl class="cf-part">
+        <div class="tb-cell"><dt>Part</dt><dd>{{ sec.part.name }}</dd></div>
+        <div class="tb-cell"><dt>Number</dt><dd>{{ sec.part.number }}</dd></div>
+        <div class="tb-cell"><dt>Rev</dt><dd>{{ sec.part.rev }}</dd></div>
+        <div class="tb-cell"><dt>Material</dt><dd>{{ sec.part.material }}</dd></div>
+      </dl>
+      <div class="cf-scroll"><table class="cf-t">
+        <caption class="sr-only">First-article inspection results</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Nominal</th><th scope="col">Tolerance</th><th scope="col">Measured</th><th scope="col">Result</th></tr></thead>
+        <tbody>{% for r in sec.rows %}<tr><th scope="row">{{ r.feature }}</th><td>{{ r.nominal }}</td><td>{{ r.tol }}</td><td>{{ r.measured }}</td><td>{{ r.result }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <p class="cf-note">{{ sec.note }}</p>
+    </div>
+  </div>
+</div></section>
