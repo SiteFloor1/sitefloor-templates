@@ -10,7 +10,7 @@ each look's `look.json`, `look.css` and README on `main`, 28 Oct 2026.
 ## What is taken (don't reuse), up to 3 Nov 2026
 From then on each trade lists what its demos take in its own section below.
 
-- **Grounds and moods:** near-black warm (Fade District); dark bottle green candlelit (Saffron & Ash); roasted-cocoa
+- **Grounds and moods:** near-black warm (Fade District); dark bottle green candlelit (Saffra); roasted-cocoa
   dark (Velvet Spoon); cool basalt grey, photograph-led (Isotach); pink-silver pearl daylight (Aldous Marr); warm cream with gilt and a candlelit evening (Grenat); warm paper (Swift Cuts); oat daylight
   (Morrow); cool white studio cyclorama (Apex Studio); pure white and ivory daylight salon (Wexley); bone-and-sand morning sun (Ottoline); mid-light Portland stone with sepia photographs (Calder Wyke); warm egg-tan stone in daylight with one umber band (Verrall). The owner calls Grenat and Velvet Spoon the "dark, warm luxury"
   pair: no new demo may feel like them.
@@ -94,6 +94,15 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 |---|---|---|---|---|---|---|---|
 | Pastillage | celebration cake designers, new `cakes`, `atelier` (built 9 Nov on `trade/cakes`) | a cake studio in daylight: **ivory, heavy type, one statement cake** | a sugar magnolia's gilded leaf | gilt #8A5F1E on ivory #F6F3EE, cream #FFFDF9 for bands, ink #231E19 for the bar | Chonburi (huge type only) / Golos Text | the statement cake filling the left of the screen top to bottom, and beside it "How many are you feeding?", the answer built in type, a line per tier sized to its width | (to come) |
 
+## Car videographers and photographers
+_From `docs/trades/car-film/demo-map.md`._
+
+This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` (generated) before proposing a look.
+
+| Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
+|---|---|---|---|---|---|---|---|
+| Kerrow | car films and photographs, `carfilm`, `viewfinder` (built 27 Nov on `trade/car-film`) | a car studio seen through its own camera: **ivory page**, the headline above a camera monitor, monitor black only for the readout strip, sentence case; Martian Mono only in the readout and timecode markers | the low sun | apricot #D9783F (text #A24D1E) on ivory #F4F0E8, monitor #111110 | Trirong 500 / Wix Madefor Text 400 and 600, Martian Mono 400 (readout only) | the studio's film behind real monitor guides, with tonight's golden hour in the readout and a format switch that snaps the frame to 2.39, 16:9, 9:16 or a listing | (none yet) |
+
 ## Car hire
 _From `docs/trades/car-hire/demo-map.md`._
 
@@ -133,9 +142,9 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 
 | Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
 |---|---|---|---|---|---|---|---|
-| Pellow & Garth | builder (extensions, basements, renovations, new builds, listed), `construction`, `handover` (built 4 Nov 2026 on `trade/construction`) | the calm of a finished house: **neutral limewash** #F7F5F0, the photographs carry the colour | a duck's egg | duck egg #A9CBC1 as fills only (the key tag, the ground line, the chosen control), its shade #3E6B62 for links, umber #2A241D text | Castoro / Kumbh Sans | a photograph of a finished garden wing that becomes a 3D extension on your kind of house when tapped, with its size worked out; a site-code key strip under it | (to come) |
+| Tolven | builder (extensions, basements, renovations, new builds, listed), `construction`, `handover` (built 4 Nov 2026 on `trade/construction`) | the calm of a finished house: **neutral limewash** #F7F5F0, the photographs carry the colour | a duck's egg | duck egg #A9CBC1 as fills only (the key tag, the ground line, the chosen control), its shade #3E6B62 for links, umber #2A241D text | Castoro / Kumbh Sans | a photograph of a finished garden wing that becomes a 3D extension on your kind of house when tapped, with its size worked out; a site-code key strip under it | (to come) |
 
-Taken by Pellow & Garth: the photo that becomes a 3D house, the key tag and the site-code strip, the planning limits and the sun drawn on the 3D, the building section
+Taken by Tolven: the photo that becomes a 3D house, the key tag and the site-code strip, the planning limits and the sun drawn on the 3D, the building section
 (finished room above a ground line, the work below), duck egg as a fill, Castoro and Kumbh Sans.
 
 ## Corporate and B2B firms (engineering, IT services, logistics, consultancy)
@@ -188,9 +197,9 @@ This trade's demos and what they take. Compare a new look against every trade's 
 
 | Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
 |---|---|---|---|---|---|---|---|
-| Corbel Light & Power | electrician / smart home, `electrician`, `bluehour` (built 2 Nov on `trade/electrician`) | a London house at **blue hour**: navy dusk outside, warm rooms within, calm and engineered | a blueberry | bloom #B3BFE6 on blueberry #1C2B43, text the pale green-white flesh #E9ECDC, quiet text dusty violet #A4A8CE | Encode Sans Expanded (hairline headings, engraved capitals) / Encode Sans | the house at dusk, full width, changed by a real scene keypad (Evening, Cinema, Away); on Signature a full-width 3D house that lights up room by room | (to come) |
+| Larrick | electrician / smart home, `electrician`, `bluehour` (built 2 Nov on `trade/electrician`) | a London house at **blue hour**: navy dusk outside, warm rooms within, calm and engineered | a blueberry | bloom #B3BFE6 on blueberry #1C2B43, text the pale green-white flesh #E9ECDC, quiet text dusty violet #A4A8CE | Encode Sans Expanded (hairline headings, engraved capitals) / Encode Sans | the house at dusk, full width, changed by a real scene keypad (Evening, Cinema, Away); on Signature a full-width 3D house that lights up room by room | (to come) |
 
-Taken by Corbel: the blue-hour deep navy ground with warm lit rooms, the blueberry bloom accent #B3BFE6 and the
+Taken by Larrick: the blue-hour deep navy ground with warm lit rooms, the blueberry bloom accent #B3BFE6 and the
 pale green-white text, Encode Sans Expanded and Encode Sans, the engraved scene keypad and the circuit chart, the house
 at dusk switched by a keypad, and a 3D house lit room by room.
 
@@ -287,6 +296,18 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 Taken by Selwyn Orr: a photograph that works as a measuring tool (marks on the image that change a price), a hair layer
 falling away from a cut line, five tall texture photographs that widen when chosen, a twelve-month row with visits
 marked, a tape-measure rule opening the footer, the name very large and light at the foot of every page.
+
+## Holiday-let and Airbnb management
+_From `docs/trades/holiday-lets/demo-map.md`._
+
+This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` (generated) before proposing a look.
+
+| Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
+|---|---|---|---|---|---|---|---|
+| Tressa | holiday-let and Airbnb management, `hol`, `arch` | a hotel group's homes for private owners: **white page**, one hairline header with Owners first and "Speak to us" as a text link, ruled lists, very few words | Cornish hydrangeas (accent and the calm photo grade) | hydrangea blue #4A64AD for the result of the sum and links; the chosen control solid ink | Zalando Sans Expanded 500 / Zalando Sans | a view framed by the home (an arch over the sea) set inside the margins like a print, never with words on it; under it the owner's year as one sum, guests pay − our fee = to you, from the company's own last-year figures, with bedrooms and own weeks beside it and the basis below | to be chosen with the case study |
+
+Taken by Tressa: Zalando Sans and Zalando Sans Expanded, hydrangea blue, views framed by the home (arch, balcony door,
+window seat), the estimate written as one ruled sum under the photograph, between guests as a ruled day beside the room.
 
 ## Fine jewellers
 _From `docs/trades/jeweller/demo-map.md`._
@@ -386,6 +407,15 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 |---|---|---|---|---|---|---|---|
 | Verrall | nail salon, new `nails`, `quail` (built 29 Oct on `trade/nail-salon`) | hand and nail atelier in **daylight on warm egg-tan stone**, one deep umber band | a quail's egg | the polish itself (Book is a chip in the chosen shade); sea-green #2F5A57 for links only, on egg tan #D7CABA | Old Standard TT / Plus Jakarta Sans | one line over the hand; the shade card overlapping the photo like a jewellery tag; a rail of flat swatches that show on the hand | the swatch fan: a fan of the house shades paints a real hand live; chapters as full-bleed fields of one shade, numbered like the bottle; plans as three coats (base coat, colour, top coat); speed as drying time ([case study](../../../case-studies/verrall/index.html)) |
 
+## Day nurseries and pre-schools
+_From `docs/trades/nursery/demo-map.md`._
+
+This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` (generated) before proposing a look.
+
+| Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
+|---|---|---|---|---|---|---|---|
+| Alnwood ([demo](https://sitefloor1.github.io/sitefloor-templates/nursery/)) | day nursery, new `nursery`, `caption` (built 27 Nov on `trade/nursery`) | **an atelier wall hung like an exhibition**: gallery stone, the children's work full width one piece at a time, a museum caption card beside it; children never identifiable | a rosehip in autumn | rosehip #A3402A on stone #ECE9E3, ink #23211E | Gentium Book Plus alone (roman, italic, bold) | the children's work as the first screen, with a caption card naming the piece, the room and the area of learning; today's notice and places by room just below | not yet |
+
 ## Personal trainers and small gyms
 _From `docs/trades/personal-trainer/demo-map.md`._
 
@@ -403,6 +433,15 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 | Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
 |---|---|---|---|---|---|---|---|
 | Ottoline | reformer Pilates, new `pilates`, `dune` (built 30 Oct on `trade/pilates`) | morning sun in a plaster-and-arches studio: **bone and sand, light, warm** | a sun-baked dune | dune shadow #8A5D40 on bone #F4E8D8, crest #FBF4EA for cards and the bar | Noto Serif Display (light, italic) / Red Hat Text | one reformer photograph with today's next four classes along its foot, each drawn as the room's six reformers | (to come) |
+
+## Pop-up shops and brand experiences
+_From `docs/trades/pop-up/demo-map.md`._
+
+This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` (generated) before proposing a look.
+
+| Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
+|---|---|---|---|---|---|---|---|
+| Chalden | English sparkling-wine house's pop-up, `popup`, `capsule` | a brand launch in a railway arch, **chalk and ink, a printed invitation** | a ripe quince | quince #C08A1E on chalk #F3F1EC (text #7E5A0E) | Bona Nova / Inclusive Sans | the product lit in a tall dark slab beside a double-ruled invitation card: the dates, the place, the days left and whether it's open now | the invitation (one card per plan) |
 
 ## Luxury residences and hotel-grade rentals
 _From `docs/trades/residences/demo-map.md`._
@@ -422,7 +461,7 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 
 | Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
 |---|---|---|---|---|---|---|---|
-| Saffron & Ash | restaurant, `restaurant`, `maison` | always dark bottle green, candlelit, warm | a grill at night | saffron #E0A03A on #0C1311 | Cormorant Garamond / Jost | the closed Menu Book on the table over a blurred fire loop | a ten-course tasting menu |
+| Saffra | restaurant, `restaurant`, `maison` | always dark bottle green, candlelit, warm | a grill at night | saffron #E0A03A on #0C1311 | Cormorant Garamond / Jost | the closed Menu Book on the table over a blurred fire loop | a ten-course tasting menu |
 | (Carte, no demo of its own) | restaurant, `carte` | printed menu card on a celadon wall | celadon and paprika | paprika #A3341A | Bodoni Moda / Schibsted Grotesk | the menu card itself | — |
 
 ## Street-food and dessert stalls (markets, pop-ups and parties)
@@ -441,9 +480,9 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 
 | Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
 |---|---|---|---|---|---|---|---|
-| Fennick & Lowe | bespoke tailor, `tailor`, `flannel` (built 4 Nov on `trade/tailor`) | a cutting room in daylight: **ivory and ink**, photographs carry the colour (wood, tweed, camel, cloth) | a wood pigeon (accent and photo grade) | pigeon breast #8F4B58 (stitch, hairlines, chosen cloth; soft #C4848F for the spine's stitch) on ivory #F3F2EE, ink #191817 | Della Respira (never below 28px) / Commissioner | the cut on the board edge to edge with the coat on its stand laid over its corner; the cloth book opened, each weave full screen | (to come) |
+| Ostley | bespoke tailor, `tailor`, `flannel` (built 4 Nov on `trade/tailor`) | a cutting room in daylight: **ivory and ink**, photographs carry the colour (wood, tweed, camel, cloth) | a wood pigeon (accent and photo grade) | pigeon breast #8F4B58 (stitch, hairlines, chosen cloth; soft #C4848F for the spine's stitch) on ivory #F3F2EE, ink #191817 | Della Respira (never below 28px) / Commissioner | the cut on the board edge to edge with the coat on its stand laid over its corner; the cloth book opened, each weave full screen | (to come) |
 
-Taken by Fennick & Lowe: the cloth book on a spine with pinked lengths, the weave full screen, two photographs laid one
+Taken by Ostley: the cloth book on a spine with pinked lengths, the weave full screen, two photographs laid one
 over the other in the hero, the commission as stage photographs on one rule, the ink footer with the name large.
 
 ## Teeth whitening and aesthetic dentistry

@@ -105,6 +105,11 @@ Without the nightly run it is about 1,000 a month; daily it would be about 2,100
 The suite keeps growing (2,711 browser tests on 9 Nov), so a full run will cost more than 49 as kits are added. A shared-code PR
 still costs about 49 per full run, so a week with several shared changes adds roughly 100–150 each.
 
+## Weather (shared, 28 Nov)
+`src/core/js/weather.js` adds under 1 KB gz to a page with a forecast line, and replaces the stall's own provider. The
+forecast is one request per place per visit to the site's own `/weather` (a cached answer from the edge, no third-party
+connection), only when a forecast line can show. See `docs/platform/weather.md`.
+
 ## Children's dance and ballet schools
 _From `docs/trades/ballet/speed.md`._
 
@@ -368,6 +373,36 @@ against Liberation Serif Bold (131.1%, ascent 72.5%, descent 19.1%). Three commi
 same grade). Lighthouse mobile, Pastillage home, two runs: performance 99, 98; accessibility 100; FCP 1.2–1.3 s;
 LCP 2.2 s; TBT 10–50 ms; layout shift 0. Phone home length 6.43 screens at 390 × 844 (guard: under 6.6).
 
+## Car videographers and photographers
+_From `docs/trades/car-film/speed.md`._
+
+### 27 Nov 2026 — carfilm kit: Viewfinder look and Kerrow demo
+
+Whole site: JS 29.1 KB (11.1 KB gz), CSS 46 KB (10.3 KB gz), fonts 58.1 KB (Trirong 500, Wix Madefor Text 400 and
+600, Martian Mono 400; latin woff2). HTML gz: home 6.7 KB, other pages 3.7–6 KB. `npm run budget` passes.
+
+The hero film: the poster (31 KB WebP) paints first; the film (820 KB, 1600×900, H.264, 6 s loop at 25 fps; 200 KB at
+960×540 on phones) starts only after the page has loaded, never with reduced motion or Save-Data. Showreel films load
+only when played (`preload="none"`). The frame guides are placed by CSS at the first format's shape from the stage's
+own proportions, so nothing moves when the script starts; the readout is rendered with the build day's light.
+
+The sun maths runs in the browser: a minute-by-minute scan of the day (about 1,440 sun positions) per road shown,
+well under 10 ms on a phone. The cloud forecast is one request per road to the site's own `/weather` (the shared
+weather function), only on the planner page and only for dates within nine days.
+
+Fallback fonts size-matched from the font files against Liberation Serif, Sans and Mono on the home page's own words:
+Trirong 120.1% (ascent 99.9%, descent 44.5%), Wix Madefor Text 103.5% (97.4%, 24.3%), Martian Mono 116.6% (85.7%, 17.1%).
+
+Lighthouse 12, Kerrow home, from `npm run serve`: mobile performance 98, accessibility 100, LCP 1.9 s, TBT 110 ms,
+layout shift 0; desktop performance 100, accessibility 100, LCP 0.4 s, layout shift 0.001.
+
+### 29 Nov 2026 — layout shift after the audit fixes (PR #53 re-check)
+
+Worst layout shift on any Kerrow page: 0.016 (auditor's measurement, 176 runs: every page at four widths, with fonts on
+time and held back; limit 0.02). The fallback fonts were re-measured in the browser across all the demo's text:
+Trirong 119.6% (ascent 100.3%, descent 44.7%), Wix Madefor Text 103.0% (97.9%, 24.4%) and 98.3% bold, Martian Mono
+unchanged; they replace the figures in the 27 Nov entry.
+
 ## Car hire
 _From `docs/trades/car-hire/speed.md`._
 
@@ -491,7 +526,7 @@ headline and the whole room strip fit the first screen (`cleaning.spec.js`).
 ## Construction and building firms
 _From `docs/trades/construction/speed.md`._
 
-### 4 Nov 2026 — Pellow & Garth (construction kit, Handover look)
+### 4 Nov 2026 — Tolven (construction kit, Handover look)
 
 Whole demo (Signature, 26 pages): JS 9.2 KB gz, CSS 12.1 KB gz, fonts 92.2 KB (Castoro 400 and italic, Kumbh Sans
 400/500/600, latin woff2). Home HTML 6.2 KB gz; home images 728 KB, 296 KB on the first screen (the hero 1440×810 WebP,
@@ -653,7 +688,7 @@ lists and hides the controls.
 ## Electricians
 _From `docs/trades/electrician/speed.md`._
 
-### 2 Nov 2026 — electrician kit: Blue hour look, Corbel Light & Power demo
+### 2 Nov 2026 — electrician kit: Blue hour look, Larrick demo
 
 Whole site: JS 15.7 KB gz, CSS 13.8 KB gz, fonts 107 KB (Petrona 200, 300, 200 italic; Atkinson Hyperlegible Next 300,
 400, 500; latin woff2). HTML gz: home 9.6 KB, other pages 6.0–8.0 KB. Only the first hero scene loads with the page; the
@@ -662,11 +697,11 @@ Cinema and Away photographs are fetched after load. Loaded on tap only (Signatur
 Fallback fonts size-matched from the font files: Petrona 101.7% (light) / 103.7%, Atkinson Hyperlegible Next 96.8% /
 99.6%. The client fixture (Plus): JS 9.6 KB gz, CSS 9.8 KB gz.
 
-Lighthouse mobile, Corbel home, three runs from a fresh server (the first cold): 78, 94, 89; accessibility 100;
+Lighthouse mobile, Larrick home, three runs from a fresh server (the first cold): 78, 94, 89; accessibility 100;
 FCP 1.1–1.8 s; LCP 2.8–3.8 s (the garden-room photograph); TBT 320 ms cold, then 0–10 ms; layout shift 0–0.004.
 Axe: no serious or critical issues on any page (the shared pages' breadcrumb links now underlined).
 
-### 2 Nov 2026 — Corbel, second round (new type, the house in 3D full width)
+### 2 Nov 2026 — Larrick, second round (new type, the house in 3D full width)
 
 Whole site: JS 15.9 KB gz, CSS 14.4 KB gz, fonts 92.7 KB (Encode Sans Expanded 200 and 400, Encode Sans 300, 400 and
 500; latin woff2), down from 107 KB. The house in 3D's stills: 25 KB (1600×900) and 15 KB (900×1125), lazy. On tap
@@ -674,11 +709,11 @@ Whole site: JS 15.9 KB gz, CSS 14.4 KB gz, fonts 92.7 KB (Encode Sans Expanded 2
 Fallback fonts size-matched against Liberation Sans: Encode Sans Expanded 200 107.9% (ascent 95.5%, descent 20.4%),
 400 112.1%; Encode Sans 300 96.3%, 400 98.5%, 500 101.1%.
 
-Lighthouse mobile, Corbel home, three runs from a fresh server (the first cold): 96, 99, 100; accessibility 100;
+Lighthouse mobile, Larrick home, three runs from a fresh server (the first cold): 96, 99, 100; accessibility 100;
 FCP 1.2 s; LCP 1.5–2.7 s; TBT 0–60 ms; layout shift 0. The 3D house in a software renderer (CI) is slow, so its
 browser test runs with reduced motion; on a phone's GPU it draws at full rate and stops when off screen.
 
-### 3 Nov 2026 — Corbel, audit round (Blue hour's own inner pages)
+### 3 Nov 2026 — Larrick, audit round (Blue hour's own inner pages)
 
 Blue hour now lays out every shared feature its demo uses (visit, Plan your visit, team, work, gallery, reviews, page
 links, questions, seasonal, About, vouchers). Demo: JS 16.0 KB gz, CSS 16.5 KB gz (was 14.4), fonts 92.7 KB, on tap
@@ -941,6 +976,27 @@ every page, layout shift on phones at 360, 390 and 412 px, links, no console err
 12 browser tests pass. The fall is a transform and opacity animation on the hair layer only (no layout work), and it
 is off with reduced motion. Lighthouse was not run here (no Lighthouse in this environment); CI's full suite runs on
 the pull request.
+
+## Holiday-let and Airbnb management
+_From `docs/trades/holiday-lets/speed.md`._
+
+### 27 Nov 2026 — Tressa (hol kit, Arch look)
+
+Whole demo (Signature, 17 pages including two guidebooks and two journal articles): JS 6.4 KB gz, CSS 8.1 KB gz,
+fonts 74 KB (Zalando Sans Expanded and Zalando Sans, one variable latin woff2 each). Home HTML 6.9 KB gz; home images
+517.5 KB if every photograph is loaded, 85 KB on the first screen (the arch, 2400×1798 WebP on desktop, 1170×1463 on
+phones; a visitor loads one). The changeover's photographs and the homes load lazily; a changeover photograph is
+fetched early only when its time is tapped.
+
+Fallback fonts size-matched from the font files against Liberation Sans (average advance of a mixed sample with
+figures; hhea ascent and descent): Zalando Sans 400 105.2% (ascent 91.6%, descent 23.8%), 500 106.6% (90.4%, 23.5%);
+Zalando Sans Expanded 500 131.2% (73.5%, 19.1%). Tabular figures are never switched on (their zero is slashed).
+
+Lighthouse 12 mobile, local server: home performance 99, accessibility 100, best practices 100 (FCP 1.4 s, LCP 2.1 s
+on the arch, TBT 0 ms, CLS 0.001); What it costs 100/100/100; For owners 100/100/100; The homes 96/100/100 (LCP 2.7 s on
+the first home). Layout shift while loading (PerformanceObserver, real fonts): 0.0007 at 412 px, 0.0006 at 1440 px; the
+estimate's and the rules' controls hold their place until the script is ready. Home page: 6.4 phone screens at 412 ×
+915, 4.7 desktop screens at 1440 × 900, including the footer and the demo bar.
 
 ## Fine jewellers
 _From `docs/trades/jeweller/speed.md`._
@@ -1211,6 +1267,26 @@ rail is touched: 98 (cold), 98, 98; accessibility 100; FCP 0.8 s; LCP 1.5–2.2 
 document's own parsing and styles, not the feature scripts); layout shift 0–0.001.
 Phone layout-shift test (360, 390, 412 px, open and closed): passes on the demo and the fixture.
 
+## Day nurseries and pre-schools
+_From `docs/trades/nursery/speed.md`._
+
+### 27 Nov 2026 — nursery kit: The atelier wall look, Alnwood demo
+
+Whole site: JS 30 KB (10.9 KB gz), CSS 47.9 KB (10.5 KB gz; The atelier wall draws its own header strip, menu sheet,
+footer, phone bar, visit, Plan your visit, questions and general pages), fonts 66.1 KB (Gentium Book Plus 400, 400
+italic and 700, latin woff2). HTML gz: home 8.4 KB.
+Images: home 554.9 KB, 171.3 KB of it on the first screen (the work, WebP); everything below is lazy. Places and
+today's notice load nothing on a demo (worked out in the browser); a client's are one small CSV each.
+Fallback fonts size-matched in Chrome, laid out in the page against Liberation Serif first: roman 102.8% (ascent
+106.9%, descent 35.6%), italic 91.8% (119.7%, 39.9%), bold 102.8% (106.9%, 35.7%). On a phone, page headings and
+intros reserve their lines, so a heading's line count never moves the page.
+The client fixture (Plus, the nursery's places and today sheets): builds with no demo code; JS 8.6 KB gz, CSS 8.3 KB gz.
+
+Layout shift with Gentium held back, every demo page at 360, 390 and 1440 px: at most 0.008. The shared privacy page
+at most about 0.021 (shared text, limit 0.05 there); `tests/e2e/nursery.spec.js` holds every kit page under 0.02.
+Phone layout-shift test and accessibility (axe, every page): pass on the demo and the fixture (run locally for this kit).
+Lighthouse: not run locally; to record after the preview.
+
 ## Personal trainers and small gyms
 _From `docs/trades/personal-trainer/speed.md`._
 
@@ -1266,6 +1342,19 @@ Lighthouse mobile, two runs each from a fresh server: home 99, 99 (LCP 1.4–1.6
 fix (93, 94 before; LCP 3.1 → 1.4–2.5 s); a class page 100, 98. Accessibility 100 on all three; layout shift ≤ 0.003.
 Full `npm run check`: 313 unit tests, 1,177 browser tests passed, every site in budget.
 
+## Pop-up shops and brand experiences
+_From `docs/trades/pop-up/speed.md`._
+
+### 27 Nov 2026 — Capsule (Chalden) and the pop-up kit
+
+Chalden demo (Signature, every section shown): JS 12.8 KB gz, CSS 9.8 KB gz, fonts 38.4 KB (Bona Nova 400 and Inclusive
+Sans 400, latin, size-matched fallbacks). No 3D, no film. Home: first screen 45.7 KB (the bottle), whole page 260 KB;
+the experience 106.7 KB, past pop-ups 95 KB, only here 41.2 KB, private hire 38 KB; the tour's map is inline SVG
+(9.3 KB gz page, no images, no map service). The invitation card is drawn on the visitor's phone only after they pick a
+time. Layout: the run's text is painted at build time with the same shape the script fills, so nothing moves when
+the live line arrives. Lighthouse mobile, served by `npm run serve`, home three runs: 100, 100, 100; accessibility
+100; FCP 1.0–1.1 s; LCP 1.2–1.7 s; TBT 10–30 ms; CLS 0.002.
+
 ## Luxury residences and hotel-grade rentals
 _From `docs/trades/residences/speed.md`._
 
@@ -1292,7 +1381,7 @@ _From `docs/trades/restaurant/speed.md`._
 
 ### 27 Oct 2026 — Restaurant kit and the Carte look
 
-New kit `restaurant`, look `carte`, demo `demos/restaurant` (Saffron & Ash, Manchester) and client fixture
+New kit `restaurant`, look `carte`, demo `demos/restaurant` (Saffra, Manchester) and client fixture
 `test-restaurant-client` (Starter with the live board and The Table as add-ons, live sheet, own accent and type).
 Budget, restaurant demo (Signature): JS 18.9 KB gz, CSS 13.9 KB gz, fonts 78.7 KB (Bodoni Moda 400 and 400 italic,
 Schibsted Grotesk 400 and 600), home page HTML 19.8 KB gz, home images 625 KB of 800 (only the first plate of The
@@ -1349,7 +1438,7 @@ LCP 1.2–2.0 s; TBT 0–60 ms; CLS 0.002.
 ## Tailors
 _From `docs/trades/tailor/speed.md`._
 
-### 4 Nov 2026 — tailor kit: Flannel look, Fennick & Lowe demo (Signature)
+### 4 Nov 2026 — tailor kit: Flannel look, Ostley demo (Signature)
 
 Whole site: JS 12.4 KB gz, CSS 10.7 KB gz, fonts 70.1 KB (Della Respira 400, Commissioner 300/400/500; latin woff2).
 HTML gz: home 7.3 KB, cloth 5.0 KB, lexicon 4.8 KB, Plan your visit 6.1 KB. Home images: 349 KB on the first screen
@@ -1360,7 +1449,7 @@ Fallback fonts size-matched from the font files against Liberation Serif / Sans:
 descent 28%), Commissioner 300 100.6%, 400 101.1%, 500 101.8%.
 The client fixture (Signature, sheet-backed commission): JS 9.1 KB gz, CSS 8.4 KB gz.
 
-Lighthouse mobile, Fennick & Lowe home, three runs from a fresh server (the first cold): 99, 93, 93; accessibility 100;
+Lighthouse mobile, Ostley home, three runs from a fresh server (the first cold): 99, 93, 93; accessibility 100;
 FCP 0.8 s; LCP 2.0–3.2 s (the cut photograph: discoverable, fetchpriority high, no lazy load); TBT 50–80 ms; layout
 shift 0. Phone layout shift test (360, 390, 412 px, open and closed): under 0.1 on every run.
 
