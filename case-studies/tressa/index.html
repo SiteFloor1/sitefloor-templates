@@ -134,9 +134,9 @@ button { cursor: pointer; }
 .six-pic .credit { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
 .times { margin-top: 34px; border-top: 1px solid var(--text); }
 .times button { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; width: 100%; padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; align-items: baseline; }
-.times b { font: 500 clamp(24px, 2.2vw, 32px)/1 var(--display); color: var(--line-2); transition: color .5s; }
+.times b { font: 400 clamp(24px, 2.2vw, 32px)/1 var(--display); color: var(--muted); transition: color .5s; }
 .times span { font-size: 17px; color: var(--muted); transition: color .5s; }
-.times button[aria-pressed="true"] b { color: var(--blue); }
+.times button[aria-pressed="true"] b { color: var(--blue); font-weight: 600; }
 .times button[aria-pressed="true"] span { color: var(--text); }
 .six-detail { margin-top: 22px; min-height: 5.2em; max-width: 44ch; }
 .six .fine { margin-top: 14px; }
@@ -540,7 +540,11 @@ footer p { max-width: 112ch; }
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- the kit's own rules and words (src/kits/hol/lib), unchanged
-  const pounds = (v) => `${v < 0 ? "−" : ""}£${Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })}`;
+  function pounds(n) {
+    const v = Math.round(n * 100) / 100;
+    const whole = Number.isInteger(v);
+    return `${v < 0 ? "−" : ""}£${Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 })}`;
+  }
   const WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
   const bedWord = (n) => `${WORDS[n] ?? n}-bedroom`;
   const LONDON_NIGHTS = 90;
