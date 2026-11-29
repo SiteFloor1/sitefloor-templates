@@ -14,6 +14,20 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   demo, a live probate estimator and a live if-there's-no-will; Schedules 1–3 are the plans; "time is of the essence"
   is the speed; executed under a blind CW stamp; a magpie palette, Literata and Geologica). Media (ten phone stills,
   780×1688) live in `media/` and the published artifact.
+- `chalden/index.html`: the pop-up case study (the run: a pop-up's website read across the nineteen days it lasts. The
+  page opens on Chalden's own first screen, the lit bottle beside the double-ruled invitation, with seven moments of
+  the run under it (right now, ten days before, opening day, a Saturday at 2:30pm with the queue, a Monday, the last
+  day, the morning after); choosing one works the card and the phone bar's open-or-closed line out again for that
+  moment with the kit's own rules (`runLine`, `stateWords`, `currentStop`, core `statusLabel`) on the demo's stops and
+  hours, dated from today. Then the run in order, each part opened by its day of the run in large quince figures
+  (−10, 1, 7, 12, +1): weeks before (the countdown, what's on, the door), inside (the three rooms, live), a time and
+  someone to bring (the day strip and times, and the invitation card drawn live on a canvas), at the bar (the queue,
+  only here), after (an ink band: the tour, past pop-ups, your city), twelve pages and the question each answers
+  (linked to the demo), three invitations (the plans, double-ruled cards over three laptop screens) and the small print
+  (the numbers). Chalden's chalk, ink and quince; Bona Nova and Inclusive Sans, the demo's own, self-hosted with
+  size-matched stand-ins). Media (eleven phone stills at 780×1688, three laptop screens at 1440×900, ten of the
+  demo's photographs, the fonts) live in `media/` and the published artifact. Phone stills from the built demo at
+  390×844 and 2x in Chromium with `--lang=en-GB`, the demo bar hidden, the clock at a Saturday 2:32pm.
 - `clemence/index.html`: the skin clinic case study (the proof: the page is a printer's proof of Clémence's treatment
   card, on cream proof paper with crop marks, a correction column in the margin and one red pencil. The hero is that
   pencil, live: write a line for a skin clinic's menu and the words the advertising rules catch (a named condition,
@@ -29,12 +43,12 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   roman only). Media (three phone clips with posters, three phone stills, two laptop screens, three of the demo's
   photographs, the fonts) live in `media/` and the published artifact. Phone clips: CDP screencast at 390×844 and 2x
   in Chromium with `--lang=en-GB`, H.264; stills without the demo bar; nothing plays until asked.
-- `corbel/index.html`: the electrician case study (the lighting plan of a website: the page opens dark on Corbel's
+- `corbel/index.html`: the electrician case study (the lighting plan of a website: the page opens dark on Larrick's
   house at dusk with one rotary dimmer, and the dial lights the photograph and every light drawn further down; a
   reflected ceiling plan where each room is a page of the site and each light, L01 to L17, a feature, its symbol the
   plan it comes on (downlight Starter, luminaire Plus, pendant Signature); the chapters are the schedule of fittings;
   a live fault guide and a live whole-house estimate from the demo's figures; the plans are three positions on the
-  dial, Low, Evening, Full; the speed is "from the switch to the light"; drafting film with Corbel's blue as the ink
+  dial, Low, Evening, Full; the speed is "from the switch to the light"; drafting film with Larrick's blue as the ink
   and the light the one warm colour; Encode Sans Expanded and Encode Sans). Media (two phone clips, the house in 3D
   and the charger in 3D as 960×540 clips, posters, five phone stills, the demo's hero and garden-room photographs)
   live in the published artifact under `media/`. Phone clips: CDP screencast at 390×844 and 2x; 3D clips: one
@@ -72,7 +86,7 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   Ferreira, https://www.pexels.com/photo/delicious-chocolate-bubble-waffles-in-food-truck-30461190/ (Sauced, cropped
   above the cones' print); bubble waffles with berries and nuts, Willians Huerta,
   https://www.pexels.com/photo/bubble-waffles-with-mixed-berries-and-nuts-34926596/ (Loaded).
-- `fennick-lowe/index.html`: the tailor case study (cut to pattern: the page opens on Fennick & Lowe's charcoal flannel
+- `fennick-lowe/index.html`: the tailor case study (cut to pattern: the page opens on Ostley's charcoal flannel
   with a coat's manila pattern pieces laid on it, each piece a page of the site; tap one and a chalk line goes round it
   while that page shows on a phone lying on the cutting table; the pattern ticket lists every piece and the plan it
   comes on; chapters per piece (the cloth book and swatch set, the commission by code, the wedding party planner, from
