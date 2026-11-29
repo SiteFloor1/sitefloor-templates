@@ -183,16 +183,46 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  # AI-cue house rules on built pages (scripts/lib/ai-cues): the page-check tests, then every new or changed site
+  # (its site folder, look or case-study folder changed since HEAD^1, the base of a pull request's merge commit) must
+  # be clean. Existing failures are listed in docs/AI-CUES-BACKLOG.md and don't fail the run.
+  ai-cues:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30 # safety net only; a few minutes when a PR changes a handful of sites
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-build
+      - run: tar -xf site-build.tar && rm site-build.tar
+      - run: npm run test:ai-cues
+      - run: npm run rules -- --ai-only --base HEAD^1
+        env: # the checkout belongs to another user inside the container; let git read it
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: "*"
+
   # One result for the whole run, so "check" stays the name to look for.
   check:
-    needs: [static, build, e2e]
+    needs: [static, build, e2e, ai-cues]
     if: always() && (github.event_name == 'push' || !github.event.pull_request.draft)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - run: |
-          echo "static=${{ needs.static.result }} build=${{ needs.build.result }} e2e=${{ needs.e2e.result }}"
-          [ "${{ needs.static.result }}" = success ] && [ "${{ needs.build.result }}" = success ] \
+          echo "static=${{ needs.static.result }} build=${{ needs.build.result }} e2e=${{ needs.e2e.result }} ai-cues=${{ needs.ai-cues.result }}"
+          [ "${{ needs.static.result }}" = success ] && [ "${{ needs.build.result }}" = success ] && [ "${{ needs.ai-cues.result }}" = success ] \
             && { [ "${{ needs.e2e.result }}" = success ] || [ "${{ needs.e2e.result }}" = skipped ]; }
 
   promote:
