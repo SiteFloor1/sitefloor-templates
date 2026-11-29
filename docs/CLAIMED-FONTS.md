@@ -44,6 +44,8 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | foreshore | Mona Sans | Mona Sans |
 | Hair, Length | Darker Grotesque | Public Sans |
 | handover | Castoro | Kumbh Sans |
+| Kerrow, Viewfinder (`viewfinder` look) | Trirong | Wix Madefor Text |
+| Kerrow, Viewfinder: readout and timecodes | Martian Mono | Martian Mono |
 | loupe | Rozha One | Source Serif 4 |
 | mackerel | Funnel Display | Sora |
 | maison | Cormorant Garamond | Jost |
@@ -90,6 +92,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 |---|---|---|---|---|---|
 | Aldous Marr (jeweller) | case-studies/aldous-marr | jeweller | Italiana | Albert Sans | Pinyon Script |
 | Calder Wyke (law firm) | case-studies/calder-wyke | law | Literata | Geologica | |
+| Chalden (pop-up) | case-studies/chalden | pop-up | Bona Nova | Inclusive Sans | |
 | Clémence (skin clinic) | case-studies/clemence | beauty | Antic Didone | Baskervville | |
 | Larrick (electrician) | case-studies/corbel | electrician | Encode Sans Expanded | Encode Sans | |
 | Datum Hire (car hire) | case-studies/datum-hire | car-hire | Overpass | Overpass | Overpass Mono |
