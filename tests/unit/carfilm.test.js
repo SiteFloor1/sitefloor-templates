@@ -90,19 +90,18 @@ test("the frame is as large as fits, keeps its shape and never passes the pictur
   assert.ok(Math.abs(ratioOf("2.39:1") - 2.39) < 1e-9); assert.ok(Number.isNaN(ratioOf("wide")));
 });
 
-test("the cloud forecast is read only when it is fresh and reaches golden hour", () => {
+test("the cloud forecast is read only when it reaches golden hour and isn't from the future", () => {
   const l = dayLight("2026-11-27", LONDON.lat, LONDON.lon);
   const mid = (/** @type {number} */ (l.goldPmStart) + /** @type {number} */ (l.goldPmEnd)) / 2;
   const hour = new Date(Math.round(mid / 3_600_000) * 3_600_000).toISOString().replace(".000", "");
   const now = Date.parse("2026-11-27T09:00:00Z");
-  const reply = (/** @type {string} */ updated, /** @type {any[]} */ series) => ({ properties: { meta: { updated_at: updated }, timeseries: series } });
-  const ok = reply("2026-11-27T08:10:00Z", [{ time: hour, data: { instant: { details: { cloud_area_fraction: 18.4 } } } }]);
+  const reply = (/** @type {string} */ updated, /** @type {any[]} */ hours) => ({ updated, fetched: updated, hours });
+  const ok = reply("2026-11-27T08:10:00Z", [{ time: hour, cloud: 18.4, rain: null }]);
   assert.deepEqual(cloudAtGolden(ok, l, now)?.cloud, 18);
-  assert.equal(cloudAtGolden(reply("2026-11-26T08:00:00Z", ok.properties.timeseries), l, now), null, "a day-old forecast is not used");
-  assert.equal(cloudAtGolden(reply("2026-11-27T08:10:00Z", [{ time: "2026-11-27T06:00:00Z", data: { instant: { details: { cloud_area_fraction: 5 } } } }]), l, now), null, "nothing near golden hour");
-  assert.equal(cloudAtGolden(reply("2026-11-27T20:00:00Z", ok.properties.timeseries), l, now), null, "an update time in the future is not trusted");
+  assert.equal(cloudAtGolden(reply("2026-11-27T08:10:00Z", [{ time: "2026-11-27T06:00:00Z", cloud: 5, rain: null }]), l, now), null, "nothing near golden hour");
+  assert.equal(cloudAtGolden(reply("2026-11-27T20:00:00Z", ok.hours), l, now), null, "an update time in the future is not trusted");
   assert.equal(cloudAtGolden(null, l, now), null);
-  assert.equal(cloudAtGolden({ properties: {} }, l, now), null);
+  assert.equal(cloudAtGolden({ updated: "x", hours: [] }, l, now), null);
   assert.deepEqual([0, 30, 50, 80, 100].map(cloudWords), ["clear", "mostly clear", "partly cloudy", "mostly cloudy", "overcast"]);
 });
 
@@ -125,7 +124,8 @@ test("a format's size must be its shape, and the viewfinder needs two to five of
   assert.match(errorsFor((s) => { for (const f of s.formats.items) f.viewfinder = false; s.formats.items[0].viewfinder = true; }), /2–5 formats/);
 });
 
-test("roads, films and the shot list are checked", () => {
+test("roads, films, the forecast and the shot list are checked", () => {
+  assert.match(errorsFor((s) => { s.forecast.source = "open-meteo"; }), /met-norway/);
   assert.match(errorsFor((s) => { s.roads.items[0].lat = 40.4; }), /in the UK/);
   assert.match(errorsFor((s) => { s.roads.default = "nowhere"; }), /opens on/);
   assert.match(errorsFor((s) => { s.hero.film.fps = 29; }), /frame rate/);

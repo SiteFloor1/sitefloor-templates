@@ -139,26 +139,24 @@ export function ratioOf(s) {
 }
 
 /**
- * Cloud cover at golden hour from MET Norway's Locationforecast (compact): the forecast hour nearest the middle of the
- * evening's golden window, if the forecast reaches it and was made in the last 12 hours. Null otherwise, and the
- * page then says nothing about the weather.
- * @param {any} json the API's reply @param {ReturnType<typeof dayLight>} l @param {number} nowMs
- * @returns {{ cloud: number, at: number, updated: number } | null}
+ * The cloud cover forecast nearest the middle of that evening's golden hour (within 90 minutes), from the shared
+ * weather (src/core/lib/met.js: { updated, hours: [{ time, cloud }] }). null when it can't be used: no golden hour,
+ * nothing near it, or an update time in the future. (Forecasts over 36 hours old never reach here: core weather.js.)
+ * @param {any} w @param {ReturnType<typeof dayLight>} l @param {number} nowMs @returns {{ cloud: number, at: number, updated: number }|null}
  */
-export function cloudAtGolden(json, l, nowMs) {
-  const series = json?.properties?.timeseries;
-  const updated = Date.parse(json?.properties?.meta?.updated_at ?? "");
-  if (!Array.isArray(series) || !Number.isFinite(updated) || updated > nowMs + 600_000 || nowMs - updated > 12 * 3_600_000) return null;
+export function cloudAtGolden(w, l, nowMs) {
+  const updated = Date.parse(w?.updated ?? "");
+  if (!Array.isArray(w?.hours) || !Number.isFinite(updated) || updated > nowMs + 600_000) return null;
   if (l.goldPmStart === null || l.goldPmEnd === null) return null;
-  const best = nearestHour(series, (l.goldPmStart + l.goldPmEnd) / 2);
+  const best = nearestHour(w.hours, (l.goldPmStart + l.goldPmEnd) / 2);
   return best ? { ...best, updated } : null;
 }
 
-/** The forecast hour nearest a moment (within 90 minutes) and its cloud cover. @param {any[]} series @param {number} mid */
-function nearestHour(series, mid) {
+/** The forecast hour nearest a moment (within 90 minutes) and its cloud cover. @param {any[]} hours @param {number} mid */
+function nearestHour(hours, mid) {
   let best = null, gap = 90 * 60_000;
-  for (const s of series) {
-    const t = Date.parse(s?.time ?? ""), c = s?.data?.instant?.details?.cloud_area_fraction;
+  for (const h of hours) {
+    const t = Date.parse(h?.time ?? ""), c = h?.cloud;
     if (Number.isFinite(t) && typeof c === "number" && Math.abs(t - mid) <= gap) { gap = Math.abs(t - mid); best = { cloud: Math.round(c), at: t }; }
   }
   return best;
