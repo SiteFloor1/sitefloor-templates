@@ -29,8 +29,6 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | Look | Display | Body |
 |---|---|---|
 | atelier | Chonburi | Golos Text |
-| barber-noir | Playfair Display | Manrope |
-| barber-street | Bricolage Grotesque | Figtree |
 | basalt | Host Grotesk | Rethink Sans |
 | bluehour | Encode Sans Expanded | Encode Sans |
 | Booth (smile kit, Marlie demo) | Reddit Sans 200/300 (Brygada 1918 italic for the clinician's words) | Reddit Sans 300/400 |
@@ -62,6 +60,12 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 
 | Trade / design | Branch | Display | Body |
 |---|---|---|---|
+| Sett, Four chairs (A, round 1) | trade/barber-redo | Anybody | Work Sans |
+| Sett, The grade (B, round 1) | trade/barber-redo | Fira Sans Extra Condensed | Fira Sans |
+| Sett, The appointment card (C, round 1) | trade/barber-redo | Zilla Slab | Chivo |
+| Staith, On film (A, round 1) | trade/barber-redo | Antonio | Barlow |
+| Staith, The window (B, round 1) | trade/barber-redo | Bungee | Rubik |
+| Staith, Third in line (C, round 1) | trade/barber-redo | Pathway Extreme | Pathway Extreme |
 | Skin, Clémence (round 6) | trade/beauty | Antic Didone | Baskervville |
 | Isolde, the cover (round 4) | trade/bridal-beauty | Libre Bodoni | Faustina |
 | Cleaning, Plan (A) | trade/cleaning | Anek Latin | Anek Latin |
