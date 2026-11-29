@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { certCurrent, currentCerts, jobOpen, leadCell, leadRowsFromCsv, jobsFromCsv, quoteBody, visitIcs, absoluteTerms, clock, longDate } from "../../src/kits/corp/lib/corp.js";
+import { certCurrent, currentCerts, jobOpen, leadCell, leadRowsFromCsv, jobsFromCsv, quoteBody, visitIcs, absoluteTerms, clock, longDate, sheetDay } from "../../src/kits/corp/lib/corp.js";
 import { validateSite } from "../../src/core/lib/config.js";
 import { loadCatalog } from "../../scripts/lib/catalog.js";
 import { HOME_PARTS } from "../../src/kits/corp/home.js";
@@ -84,7 +84,7 @@ test("the visit pass is one all-day event with the rules in it", () => {
 
 test("absolute green words are found as words, not inside others", () => {
   assert.deepEqual(absoluteTerms("We are carbon neutral."), ["carbon neutral"]);
-  assert.deepEqual(absoluteTerms("Net-zero by 2030"), ["net-zero"]);
+  assert.deepEqual(absoluteTerms("Net-zero by 2030"), ["net zero"]);
   assert.deepEqual(absoluteTerms("Evergreen Way"), []);
   assert.deepEqual(absoluteTerms("Swarf is sorted by alloy."), []);
 });
@@ -101,7 +101,7 @@ test("demo samples never reach a client", () => {
   assert.match(errorsFor((s) => { s.careers = { title: "Careers", source: "sample", apply: "a@b.example", items: [] }; }), /sample vacancies are demo only/);
   assert.match(errorsFor((s) => { s.leadTimes.source = "simulated"; }), /only a demo simulates/);
   assert.match(errorsFor((s) => { s.leadTimes.cells[0].sample = { value: "1 day", daysAgo: 0 }; }), /demo only/);
-  assert.match(errorsFor((s) => { s.certificates.items[0].number = "000000"; }), /000000 is the demo's/);
+  assert.match(errorsFor((s) => { s.certificates.items[0].number = "000000"; }), /all zeros is the demo.s/);
   assert.match(errorsFor((s) => { s.company.number = "00000000"; }), /00000000 is the demo's/);
 });
 
@@ -139,4 +139,35 @@ test("routing: quotes go to a subject someone leads; the visit host is a person"
 
 test("industries each have their own photograph", () => {
   assert.match(errorsFor((s) => { s.industries.items[1].photo = { ...s.industries.items[0].photo }; }), /each industry has its own photograph/);
+});
+
+test("CO-01: vacancy closing dates are read as YYYY-MM-DD or a UK sheet's DD/MM/YYYY", () => {
+  assert.equal(sheetDay("2026-12-20"), "2026-12-20");
+  assert.equal(sheetDay("20/12/2026"), "2026-12-20");
+  assert.equal(sheetDay("5/1/2027"), "2027-01-05");
+  assert.equal(sheetDay("31/02/2026"), "");
+  assert.equal(sheetDay("12/20/2026"), "");
+  const jobs = jobsFromCsv("id,title,type,place,closes,line,salary\nturner,CNC turner,Full time,Sheffield,20/12/2026,Run the lathes,\n", "2026-11-28");
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].closes, "2026-12-20");
+  assert.equal(jobsFromCsv("id,title,type,place,closes,line,salary\nold,Old,x,y,27/11/2026,z,\n", "2026-11-28").length, 0);
+});
+
+test("CO-04: absolute green claims are caught with hyphens or spaces, in word forms, and the added terms", () => {
+  for (const [claim, term] of [["We are climate-neutral.", "climate neutral"], ["Climate neutral since 2024", "climate neutral"], ["Eco friendly packaging", "eco friendly"], ["eco-friendly", "eco friendly"],
+    ["Carbon negative by 2030", "carbon negative"], ["A zero carbon site", "zero carbon"], ["carbon-free power", "carbon free"], ["Zero waste to landfill", "zero waste"],
+    ["Sustainably sourced aluminium", "sustainab*"], ["Our sustainability record", "sustainab*"], ["planet-friendly coolant", "planet friendly"], ["Planet friendly", "planet friendly"],
+    ["net zero", "net zero"], ["net-zero", "net zero"], ["zero-emissions vans", "zero emission*"]]) {
+    assert.ok(absoluteTerms(claim).includes(term), `${claim} → ${term}`);
+  }
+  for (const plain of ["Swarf is sorted by alloy and collected for recycling.", "Our Greenwich office", "Evergreen Way, Redditch"]) assert.deepEqual(absoluteTerms(plain), [], plain);
+  assert.match(errorsFor((s) => { s.sustainability.claims[0].claim = "Our machining is climate-neutral."; }), /"climate neutral" is an absolute claim/);
+});
+
+test("P3: any all-zero certificate number, demo sample wording and the sample flags are refused on a client", () => {
+  assert.match(errorsFor((s) => { s.certificates.items[0].number = "FM 000000"; }), /all zeros is the demo's/);
+  assert.match(errorsFor((s) => { s.sustainability.sample = true; }), /sample claims are demo only/);
+  assert.match(errorsFor((s) => { s.sustainability.claims[0].evidence.title = "Waste transfer notes (sample)"; }), /demo sample wording/);
+  assert.match(errorsFor((s) => { s.fai.note = "Sample report. A client shows its own."; }), /demo sample wording/);
+  assert.match(errorsFor((s) => { delete s.sustainability.sample; }, demo), /a demo's claims are samples/);
 });

@@ -1,10 +1,13 @@
 {#- Careers (Plus): the vacancies, read from the firm's sheet in the browser (sample vacancies on a demo). Each closes
-    itself after its closing day; a salary shows only where the firm gives one. -#}
+    itself after its closing day; a salary shows only where the firm gives one. Until the sheet answers (or if it
+    can't be read) the page asks the visitor to get in touch; the section is at least a screen tall, so the footer sits
+    below the fold and nothing on screen moves when the jobs arrive. -#}
 {%- set c = site.careers %}
-<section class="ck" data-feature="corp-careers"><div class="wrap">
+<section class="ck" data-feature="corp-careers" data-ck-state="loading"><div class="wrap">
   {%- set ph = { title: c.title, intro: c.intro } %}{% include "kits/corp/partials/page-head.njk" %}
   <ul class="ck-list" data-ck-list></ul>
-  <p class="ck-none" data-ck-none>No vacancies are open just now. To ask about future roles, email <a href="mailto:{{ c.apply }}">{{ c.apply }}</a>.</p>
+  <p class="ck-none" data-ck-none hidden>No vacancies are open just now. To ask about future roles, email <a href="mailto:{{ c.apply }}">{{ c.apply }}</a>.</p>
+  <p class="ck-none" data-ck-ask>Ask us about current vacancies: email <a href="mailto:{{ c.apply }}">{{ c.apply }}</a>.</p>
   <template data-ck-row><li class="ck-job"><h2 class="ck-t" data-ck-title>Vacancy</h2><dl>
     <div class="tb-cell"><dt>Type</dt><dd data-ck-type></dd></div>
     <div class="tb-cell"><dt>Where</dt><dd data-ck-place></dd></div>

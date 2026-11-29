@@ -22,3 +22,10 @@ notes, certificates and contacts set without tables. Whole demo: JS 17.6 KB (6.9
 unchanged. Home HTML 8 KB gz; home images 280.5 KB, still 53.4 KB on the first screen. `npm run budget`: passes.
 Lighthouse mobile, demo home, fresh server: 98, 100; accessibility 100; LCP 1.2–2.0 s; TBT 10–140 ms; layout shift 0.
 Phone layout-shift test and axe: pass on the demo and the client fixture.
+
+## 29 Nov 2026 — Keswold, audit fixes
+
+Careers no longer moves when the vacancies arrive: the section is at least a screen tall, so the footer sits below the
+fold. Layout shift on careers with the sheet answering after 0.7 s, CPU slowed 4×, three runs each: demo 0.000–0.003 at
+1280 and 0.000 at 1440; client 0.000 at both (was 0.048–0.206). Whole demo: JS 17.9 KB (7 KB gz), CSS 34.9 KB (8.3 KB
+gz); `npm run budget` passes.

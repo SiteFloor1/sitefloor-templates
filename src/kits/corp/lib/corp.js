@@ -14,6 +14,20 @@ const DAY = 864e5;
 /** @param {any} v @returns {v is string} */
 export const isYmd = (v) => typeof v === "string" && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
 
+/**
+ * A date typed in a Google Sheet as the sheet publishes it: "2026-12-20", or "20/12/2026" (a UK-locale sheet, day
+ * first, the same order parseSheetTime reads). Returns YYYY-MM-DD, or "" when it isn't a real calendar date.
+ * @param {string} v
+ */
+export function sheetDay(v) {
+  const s = String(v ?? "").trim();
+  if (isYmd(s)) return s;
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+  if (!m) return "";
+  const ymd = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  return isYmd(ymd) && new Date(`${ymd}T00:00:00Z`).getUTCDate() === Number(m[1]) ? ymd : "";
+}
+
 /** "14 March 2028" @param {string} ymd */
 export function longDate(ymd) {
   const [y, m, d] = ymd.split("-").map(Number);
@@ -67,7 +81,7 @@ export function leadRowsFromCsv(csv, timeZone) {
 
 /**
  * The firm's vacancies sheet: columns id, title, type, place, closes, line, salary (salary may be blank, and is then
- * never shown). Rows without a title or a readable closing date are dropped; closed ones are dropped.
+ * never shown; closes as 2026-12-20 or 20/12/2026). Rows without a title or a readable closing date are dropped; closed ones are dropped.
  * @param {string} csv @param {string} today
  */
 export function jobsFromCsv(csv, today) {
@@ -75,7 +89,7 @@ export function jobsFromCsv(csv, today) {
   if (!head) return [];
   const idx = Object.fromEntries(["id", "title", "type", "place", "closes", "line", "salary"].map((n) => [n, head.findIndex((h) => h.trim().toLowerCase() === n)]));
   const get = (/** @type {string[]} */ r, /** @type {string} */ n) => (idx[n] >= 0 ? (r[idx[n]] ?? "").trim() : "");
-  return rows.map((r) => ({ id: get(r, "id"), title: get(r, "title"), type: get(r, "type"), place: get(r, "place"), closes: get(r, "closes"), line: get(r, "line"), salary: get(r, "salary") || undefined }))
+  return rows.map((r) => ({ id: get(r, "id"), title: get(r, "title"), type: get(r, "type"), place: get(r, "place"), closes: sheetDay(get(r, "closes")), line: get(r, "line"), salary: get(r, "salary") || undefined }))
     .filter((j) => j.title && jobOpen(j, today));
 }
 
@@ -130,15 +144,23 @@ export function visitIcs(o) {
 }
 
 /**
- * Words the CMA Green Claims Code treats as broad, absolute claims. A claim using one needs a named verification
- * (who checked it, how, when), not just a link.
+ * Broad, absolute environmental claims (CMA Green Claims Code). A claim using one needs a named verification (who
+ * checked it, how, when), not just a link. Matched on whole words with hyphens and spaces treated alike, so
+ * "climate-neutral", "climate neutral" and "climateneutral" are the same; `*` ends a word stem ("sustainab*" catches
+ * sustainable, sustainably, sustainability).
  */
-export const ABSOLUTE_GREEN = ["carbon neutral", "carbon-neutral", "net zero", "net-zero", "climate positive", "climate neutral", "zero emissions", "zero-emission", "eco-friendly", "environmentally friendly", "green", "sustainable", "100% recyclable"];
+export const ABSOLUTE_GREEN = ["carbon neutral", "carbon negative", "carbon positive", "carbon free", "zero carbon", "low carbon", "net zero", "climate positive", "climate neutral", "climate friendly", "zero emission*", "zero waste", "eco friendly", "environmentally friendly", "planet friendly", "earth friendly", "green", "greener", "greenest", "sustainab*", "100% recyclable", "fully recyclable", "biodegradable", "non toxic"];
 
-/** The absolute terms a claim uses. @param {string} claim */
+/** @param {string} s */
+const flat = (s) => String(s ?? "").toLowerCase().replace(/[‐-―-]+/g, " ").replace(/\s+/g, " ");
+
+/** The absolute terms a claim uses, as listed in ABSOLUTE_GREEN. @param {string} claim */
 export function absoluteTerms(claim) {
-  const s = String(claim ?? "").toLowerCase();
-  return ABSOLUTE_GREEN.filter((w) => new RegExp(`(^|[^a-z])${w.replace(/[-%]/g, (c) => `\\${c}`)}([^a-z]|$)`).test(s));
+  const s = flat(claim);
+  return ABSOLUTE_GREEN.filter((w) => {
+    const stem = w.endsWith("*"), words = (stem ? w.slice(0, -1) : w).split(" ").map((x) => x.replace(/[%.]/g, (c) => `\\${c}`));
+    return new RegExp(`(^|[^a-z0-9])${words.join(" ?")}${stem ? "[a-z]*" : ""}([^a-z0-9]|$)`).test(s);
+  });
 }
 
 /** Local time in a zone as "07:42". @param {string} timeZone @param {number} ms */

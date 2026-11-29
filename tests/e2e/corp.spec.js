@@ -100,7 +100,7 @@ test("a client's live cells come from its sheet and show as old after seven days
   await page.route("https://docs.google.com/spreadsheets/d/e/TEST/**", (r) => r.fulfill({ status: 200, contentType: "text/csv",
     body: "key,value,updated\nprototype,4 working days,2026-10-19 08:00\nproduction,from 5 weeks,2026-10-09 08:00\n" }));
   await page.route("https://docs.google.com/spreadsheets/d/e/TESTJOBS/**", (r) => r.fulfill({ status: 200, contentType: "text/csv",
-    body: "id,title,type,place,closes,line,salary\nturner,CNC turner,Full time,Sheffield,2026-10-30,Run the lathes,\nold,Closed job,Full time,Sheffield,2026-10-01,x,£1\n" }));
+    body: "id,title,type,place,closes,line,salary\nturner,CNC turner,Full time,Sheffield,2026-10-30,Run the lathes,\nuk,Inspector,Full time,Sheffield,20/12/2026,UK-format date,\nold,Closed job,Full time,Sheffield,2026-10-01,x,£1\n" }));
   const srv = await start(client);
   await page.goto(srv.base + "/");
   await featuresStarted(page);
@@ -110,8 +110,10 @@ test("a client's live cells come from its sheet and show as old after seven days
   await expect(prod.locator("[data-lt-note]")).toHaveText("Old: updated 9 Oct, ask us for today's");
   await page.goto(srv.base + "/careers");
   await featuresStarted(page);
-  await expect(page.locator(".ck-job")).toHaveCount(1);
+  await expect(page.locator(".ck-job")).toHaveCount(2);
   await expect(page.locator(".ck-job [data-ck-salary-cell]")).toHaveCount(0);
+  await expect(page.locator(".ck-job").nth(1).locator("[data-ck-closes]")).toHaveText("20 December 2026");
+  await expect(page.locator("[data-ck-ask]")).toBeHidden();
   await srv.close();
 });
 
@@ -122,6 +124,11 @@ test("a client's sheet that won't load says 'Ask us', never a figure", async ({ 
   await featuresStarted(page);
   await expect(page.locator("[data-lt='prototype']")).toHaveAttribute("data-state", "missing");
   await expect(page.locator("[data-lt='prototype'] [data-lt-val]")).toHaveText("Ask us");
+  await page.goto(srv.base + "/careers");
+  await featuresStarted(page);
+  await expect(page.locator("[data-feature='corp-careers']")).toHaveAttribute("data-ck-state", "unread");
+  await expect(page.locator("[data-ck-ask]")).toBeVisible();
+  await expect(page.locator("[data-ck-none]")).toBeHidden();
   await srv.close();
 });
 

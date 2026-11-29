@@ -84,9 +84,10 @@ export function checkCorp(site, err, exists) {
     ["careers", (v) => checkCareers(v, demo, err)], ["visiting", (v) => checkVisiting(v, pids, err)],
     ["capability", (v) => checkCapability(v, err)], ["cases", (v) => checkCases(v, demo, err, exists)],
     ["fai", (v) => checkFai(v, demo, err, exists)], ["offices", (v) => checkOffices(v, err)],
-    ["sustainability", (v) => checkSustainability(v, err)], ["press", (v) => checkPress(v, pids, err, exists)], ["floorPhoto", (v) => checkFloorPhoto(v, err, exists)],
+    ["sustainability", (v) => checkSustainability(v, demo, err)], ["press", (v) => checkPress(v, pids, err, exists)], ["floorPhoto", (v) => checkFloorPhoto(v, err, exists)],
   ];
   for (const [key, fn] of blocks) if (site[key] !== undefined) fn(site[key]);
+  if (!demo) sampleWords(site, err);
   if (on("corp-quote-block") && !on("corp-quote")) err("features", "corp-quote-block needs corp-quote (the questions it asks)");
 }
 
@@ -214,7 +215,8 @@ function checkCertificates(c, demo, err) {
     text(err, `${at}.scope`, x?.scope);
     text(err, `${at}.number`, x?.number);
     text(err, `${at}.body`, x?.body);
-    if (!demo && ZEROS.test(String(x?.number ?? "").replace(/\W/g, ""))) err(`${at}.number`, "the certificate's own number (000000 is the demo's)");
+    const digits = String(x?.number ?? "").replace(/\D/g, "");
+    if (!demo && digits && ZEROS.test(digits)) err(`${at}.number`, "the certificate's own number (all zeros is the demo's)");
     if (!isYmd(x?.expires)) err(`${at}.expires`, "the expiry date on the certificate, YYYY-MM-DD (it leaves the page after that day)");
     if (!HTTPS.test(x?.checkUrl ?? "")) err(`${at}.checkUrl`, "where it can be checked: UKAS CertCheck or the body's register (https)");
   });
@@ -348,9 +350,11 @@ function checkOffices(o, err) {
   });
 }
 
-/** CMA Green Claims Code: specific, evidenced, dated; an absolute claim is also verified. @param {any} s @param {Report} err */
-function checkSustainability(s, err) {
-  if (!block(err, "sustainability", s, ["claims"])) return;
+/** CMA Green Claims Code: specific, evidenced, dated; an absolute claim is also verified. @param {any} s @param {boolean} demo @param {Report} err */
+function checkSustainability(s, demo, err) {
+  if (!block(err, "sustainability", s, ["claims", "sample"])) return;
+  if (s.sample !== undefined && !demo) err("sustainability.sample", "the sample claims are demo only: a client shows its own, with its own evidence");
+  if (demo && s.sample !== true) err("sustainability.sample", "a demo's claims are samples (sample: true)");
   if (!list(err, "sustainability.claims", s.claims, "claim: { claim, evidence: { title, url }, date }")) return;
   s.claims.forEach((/** @type {any} */ c, /** @type {number} */ i) => {
     const at = `sustainability.claims[${i}]`;
@@ -385,4 +389,19 @@ function checkFloorPhoto(f, err, exists) {
   onlyKeys(f, ["photo", "caption"], "floorPhoto", err);
   photo(err, "floorPhoto.photo", f.photo, exists);
   text(err, "floorPhoto.caption", f.caption);
+}
+
+/** Words the demo uses to mark its samples; on a client they mean demo text was copied in. */
+const SAMPLE_WORDS = /\(sample\)|sample figure|sample report|sample claim|on this demo/i;
+const KIT_KEYS = ["titleblock", "leadTimes", "scope", "contacts", "certificates", "industries", "quote", "careers", "visiting", "capability", "cases", "fai", "offices", "sustainability", "press", "floorPhoto"];
+
+/** Refuses demo sample wording anywhere in a client's corp settings. @param {any} site @param {Report} err */
+function sampleWords(site, err) {
+  /** @param {any} v @param {string} at */
+  const walk = (v, at) => {
+    if (typeof v === "string") { if (SAMPLE_WORDS.test(v)) err(at, "demo sample wording: a client's text is its own"); }
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${at}[${i}]`));
+    else if (isObj(v)) for (const [k, x] of Object.entries(v)) walk(x, `${at}.${k}`);
+  };
+  for (const k of KIT_KEYS) if (site[k] !== undefined) walk(site[k], k);
 }

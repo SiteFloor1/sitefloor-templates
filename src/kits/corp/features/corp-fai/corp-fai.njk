@@ -12,7 +12,7 @@
         <div class="tb-cell"><dt>Rev</dt><dd>{{ sec.part.rev }}</dd></div>
         <div class="tb-cell"><dt>Material</dt><dd>{{ sec.part.material }}</dd></div>
       </dl>
-      <div class="cf-scroll"><table class="cf-t">
+      <div class="cf-scroll" tabindex="0" role="region" aria-label="First-article inspection results (scrolls sideways)"><table class="cf-t">
         <caption class="sr-only">First-article inspection results</caption>
         <thead><tr><th scope="col">Feature</th><th scope="col">Nominal</th><th scope="col">Tolerance</th><th scope="col">Measured</th><th scope="col">Result</th></tr></thead>
         <tbody>{% for r in sec.rows %}<tr><th scope="row">{{ r.feature }}</th><td>{{ r.nominal }}</td><td>{{ r.tol }}</td><td>{{ r.measured }}</td><td>{{ r.result }}</td></tr>{% endfor %}</tbody>
