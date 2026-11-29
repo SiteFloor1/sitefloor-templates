@@ -44,6 +44,8 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | foreshore | Mona Sans | Mona Sans |
 | Hair, Length | Darker Grotesque | Public Sans |
 | handover | Castoro | Kumbh Sans |
+| Kerrow, Viewfinder (`viewfinder` look) | Trirong | Wix Madefor Text |
+| Kerrow, Viewfinder: readout and timecodes | Martian Mono | Martian Mono |
 | loupe | Rozha One | Source Serif 4 |
 | mackerel | Funnel Display | Sora |
 | maison | Cormorant Garamond | Jost |
@@ -70,6 +72,7 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | Garage, Elsden (the gallery) | trade/garage | Cardo | Radio Canada |
 | Halde, chalk (round 1) | trade/gym | Sofia Sans Extra Condensed | Sofia Sans |
 | Halde, After dark (chosen, round 3) | trade/gym | Epilogue | Epilogue |
+| Tressa, The estimate (A) | trade/holiday-lets | Zalando Sans Expanded | Zalando Sans |
 | Landscaping, Almanac | trade/landscaping | Alegreya | Alegreya |
 | Halvern, The stair (A) | trade/letting | Petrona | Petrona |
 | Taroub | trade/modest | Shippori Mincho | Afacad |
@@ -103,6 +106,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Hatheli (mehndi artist) | case-studies/hatheli | mehndi | Rozha One | Source Serif 4 | |
 | Isolde (bridal hair and makeup artist) | case-studies/isolde | bridal-beauty | Libre Bodoni | Faustina | |
 | Isotach (clothing brand) | case-studies/isotach | menswear | Host Grotesk | Rethink Sans | |
+| Kerrow (car film) | case-studies/kerrow | car-film | Trirong | Wix Madefor Text | Martian Mono |
 | Laleh (florist, social) | case-studies/laleh | florist | Tenor Sans | Spectral | |
 | Larchmere (wedding films) | case-studies/larchmere | wedding-film | Sorts Mill Goudy | Urbanist | |
 | Larrow (tour operator) | case-studies/larrow | tourism | Familjen Grotesk | Familjen Grotesk | |

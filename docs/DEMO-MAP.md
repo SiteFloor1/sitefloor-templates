@@ -94,6 +94,15 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 |---|---|---|---|---|---|---|---|
 | Pastillage | celebration cake designers, new `cakes`, `atelier` (built 9 Nov on `trade/cakes`) | a cake studio in daylight: **ivory, heavy type, one statement cake** | a sugar magnolia's gilded leaf | gilt #8A5F1E on ivory #F6F3EE, cream #FFFDF9 for bands, ink #231E19 for the bar | Chonburi (huge type only) / Golos Text | the statement cake filling the left of the screen top to bottom, and beside it "How many are you feeding?", the answer built in type, a line per tier sized to its width | (to come) |
 
+## Car videographers and photographers
+_From `docs/trades/car-film/demo-map.md`._
+
+This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` (generated) before proposing a look.
+
+| Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
+|---|---|---|---|---|---|---|---|
+| Kerrow | car films and photographs, `carfilm`, `viewfinder` (built 27 Nov on `trade/car-film`) | a car studio seen through its own camera: **ivory page**, the headline above a camera monitor, monitor black only for the readout strip, sentence case; Martian Mono only in the readout and timecode markers | the low sun | apricot #D9783F (text #A24D1E) on ivory #F4F0E8, monitor #111110 | Trirong 500 / Wix Madefor Text 400 and 600, Martian Mono 400 (readout only) | the studio's film behind real monitor guides, with tonight's golden hour in the readout and a format switch that snaps the frame to 2.39, 16:9, 9:16 or a listing | (none yet) |
+
 ## Car hire
 _From `docs/trades/car-hire/demo-map.md`._
 
@@ -274,6 +283,18 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 Taken by Selwyn Orr: a photograph that works as a measuring tool (marks on the image that change a price), a hair layer
 falling away from a cut line, five tall texture photographs that widen when chosen, a twelve-month row with visits
 marked, a tape-measure rule opening the footer, the name very large and light at the foot of every page.
+
+## Holiday-let and Airbnb management
+_From `docs/trades/holiday-lets/demo-map.md`._
+
+This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` (generated) before proposing a look.
+
+| Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
+|---|---|---|---|---|---|---|---|
+| Tressa | holiday-let and Airbnb management, `hol`, `arch` | a hotel group's homes for private owners: **white page**, one hairline header with Owners first and "Speak to us" as a text link, ruled lists, very few words | Cornish hydrangeas (accent and the calm photo grade) | hydrangea blue #4A64AD for the result of the sum and links; the chosen control solid ink | Zalando Sans Expanded 500 / Zalando Sans | a view framed by the home (an arch over the sea) set inside the margins like a print, never with words on it; under it the owner's year as one sum, guests pay − our fee = to you, from the company's own last-year figures, with bedrooms and own weeks beside it and the basis below | to be chosen with the case study |
+
+Taken by Tressa: Zalando Sans and Zalando Sans Expanded, hydrangea blue, views framed by the home (arch, balcony door,
+window seat), the estimate written as one ruled sum under the photograph, between guests as a ruled day beside the room.
 
 ## Fine jewellers
 _From `docs/trades/jeweller/demo-map.md`._
