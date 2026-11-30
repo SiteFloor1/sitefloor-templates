@@ -74,8 +74,7 @@ export function checkSchool(site, err, exists) {
     if (h.question !== undefined) text(err, "hero.question", h.question);
     if (site.features?.includes("school-yearline")) text(err, "hero.question", h.question);
   }
-  // A client's site carries none of the Mercombe demo: its name, its example domain or its sample report link.
-  if (site.mode !== "demo" && /mercombe/i.test(JSON.stringify(site))) err("site", "the school's own content, with nothing left from the Mercombe demo (its name, mercombe.example or its sample links)");
+  noDemoLeft(site, err);
   if (site.crest !== undefined) checkCrest(site.crest, err, exists);
   if (site.admissions !== undefined) checkAdmissions(site.admissions, err);
   if (site.schoolTerms !== undefined) checkTerms(site.schoolTerms, err);
@@ -87,6 +86,12 @@ export function checkSchool(site, err, exists) {
   if (site.day !== undefined) checkDay(site.day, err, exists);
   if (site.houses !== undefined) checkHouses(site.houses, err, exists);
   for (const k of ["dayPage", "housesPage"]) if (site[k] !== undefined) pageHead(err, k, site[k]);
+}
+
+/** A client's site carries none of the Mercombe demo: its name, its example domain or its sample links.
+ * @param {any} site @param {Report} err */
+function noDemoLeft(site, err) {
+  if (site.mode !== "demo" && /mercombe/i.test(JSON.stringify(site))) err("site", "the school's own content, with nothing left from the Mercombe demo (its name, mercombe.example or its sample links)");
 }
 
 /** The school's badge, photographed or drawn by the school: `mark` (small, header) and `seal` (large, footer). @param {any} c @param {Report} err @param {Exists} exists */

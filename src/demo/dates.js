@@ -62,6 +62,8 @@ export const FORWARD = [
   { kind: "season", list: "schoolTerms.items", keys: ["starts", "halfTermFrom", "halfTermTo", "exeatFrom", "exeatTo", "openMorning", "carols", "ends"], name: "id", sameWeekday: "starts" },
   // A school's one-off visit dates outside a term's own open morning (a Sixth Form evening, a taster day): moved together by weeks.
   { kind: "week", paths: ["openDays.items[].date"] },
+  // A nursery's term dates and closures: each keeps its time of year (Christmas, Easter), start and end together.
+  { kind: "season", list: "terms.items", keys: ["date", "end"], name: "id" },
   // One window: order by and collect from move together, by whole years, until the later of them is ahead.
   { kind: "season", list: "advent", keys: ["orderBy", "collectFrom"], name: "name" },
   { kind: "csv-week", path: "events.sample", columns: ["Date"] },
@@ -80,6 +82,7 @@ export const PAST = [
   "handbook.updated",
   "journal.articles[].date", "fees.checked",
   "inspection.published", "inspection.checked", "coaches.checked",
+  "funding.checked", "ofsted.inspected",
 ];
 
 /** Strings that contain a date without being one. */
