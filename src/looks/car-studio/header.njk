@@ -1,0 +1,20 @@
+{#- By hand header: the name in very condensed Anybody beside the peeled-corner square, the pages as plain words in the
+    middle, WhatsApp on the right in the accent. On a phone: the name and "Menu"; the bar at the foot keeps WhatsApp. -#}
+{%- set items = site.nav | navItems(pageId) %}
+<header class="nav bh-nav">
+  <a class="bh-name" href="{{ 'index' | href }}" aria-label="{{ site.business.name }}, home">
+    {%- if site.brand and site.brand.logo %}<img src="{{ site.brand.logo | img }}" alt="{{ site.business.name }}" height="32">{% else %}<svg class="bh-mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h18v11.5L12.5 19H1z"/><path class="bh-peel" d="M12.5 19v-6.5H19z"/></svg>{{ site.business.name }}{% endif %}</a>
+  <nav class="bh-pages" aria-label="Main">
+    {%- for item in items %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}{% if item.page and item.page == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+  </nav>
+  <a class="bh-wa" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">{{ "WhatsApp" if build.booking.whatsapp else build.booking.label }}</a>
+  <button class="burger bh-burger" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+</header>
+<div class="mnav bh-sheet" id="mnav" hidden>
+  <nav aria-label="Pages">
+    <a href="{{ 'index' | href }}"{% if pageId == "index" %} aria-current="page"{% endif %}>Home</a>
+    {%- for item in items %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}{% if item.page and item.page == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+  </nav>
+  <p class="bh-now" data-live-status><span class="dot" aria-hidden="true"></span> <span data-status-text>Opening hours</span></p>
+  <p class="bh-addr">{{ site.location.streetAddress }}, {{ site.location.locality }} {{ site.location.postcode }}</p>
+</div>

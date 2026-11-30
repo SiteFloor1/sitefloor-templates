@@ -1,19 +1,24 @@
-# Look: Car Studio
+# Look: By hand (`car-studio`)
 
-A bright photo studio for tint, wrap, PPF and detailing studios. Demo: Apex Studio (`sites/demos/car-studio`). Used by the car kit.
+A fitting bay seen up close, for tint, wrap and paint protection film studios. Demo: Keddon, Birmingham
+(`sites/demos/car-studio`). Used by the car kit.
 
-| | Studio | Noir | Street |
-|---|---|---|---|
-| Colours | cool studio white `#F1F3F5`, ink `#0A0C0F`, signal red `#C8102E` | near-black, gold | warm paper, enamel blue |
-| Fonts | Hanken Grotesk only: light (300) headings set tight, wide-tracked capitals for labels and buttons, self-hosted | Playfair Display, Manrope | Bricolage Grotesque, Figtree |
-| Buttons | square, capitals with wide tracking; ghost buttons a 1px ink line | square gold blocks | pills with a hard ink shadow |
-| Edges | hairlines, square corners, no shadows | hard corners, deep shadows | 18px rounded cards outlined in ink |
-| Hero | a cyclorama with a real car photographed on the floor; on Signature the Showroom is the hero; otherwise the still car and a build sheet of "from" prices | stacked headline, barber pole | street plate and queue ticket |
-| Layout | hairline rule above every section, large light headings, kickers in tracked capitals with a red rule | split section heads, tall sections | tight bands on alternating paper |
-| Leads with | Showroom, from prices, driver's seat view, protection planner, swatch library, model finder (`homeOrder` in `look.json`) | chair board, build your cut | queue, prices |
-| Copy | very little: one-line intros | longer intros | short |
+| | By hand |
+|---|---|
+| Colours | cool paper `#F4F4F1`, ink `#111215`, one bilberry accent `#33367C` (WhatsApp, the emblem's peeled corner) |
+| Fonts | Anybody only, self-hosted, variable: 58% width and weight 800 for the name and headings, normal width for text |
+| Hero | one large real photograph of film going on by hand, edge to edge; the headline on a paper label cut into its lower edge; four "from" prices from the studio's own jobs and WhatsApp beside it. On a phone the headline comes first and the photo is cropped to the hands |
+| Header | the name beside a square with one corner peeled back; the pages as plain words in the middle; WhatsApp on the right |
+| Section openings | the name very condensed and large, its one line beside it at normal width; no small label above |
+| The work | `photoBand.work` (two or three photos): each trade's work at a different size, its name, one line and a from price |
+| Footer | the name very large, then where, the hours and the pages in a row, the photo credits |
+| Phone bar | one accent bar, "Ask for a price on WhatsApp", with "Call" as a quiet word |
+| Edges and motion | square, no shadows, nothing tied to the scroll; no tracked capitals anywhere |
 
-Type options (`site.json` → `brand.type`): `classic` (light headings, default), `plain` (bold headings, no extra download).
+Site settings it reads beyond the shared ones: `hero.photo` (`src`, `srcMobile?`, `width`, `height`, `alt`, `focus?`,
+`caption?`), `hero.prices` (`[{ job, label? }]`), `hero.credit`, `photoBand.work` (`[{ src, width, height, alt, title,
+job?, caption }]`). Without `hero.photo` the hero is the headline and prices alone.
 
-The hero title's `|` is a line break; this look fits 16 characters per line on a phone.
-Files: `look.json`, `look.css`, `fonts.css`, `type-plain.css`, `hero.njk`, `favicon.svg`.
+The hero title's `|` is a line break; this look fits 11 characters per line on a phone.
+Files: `look.json`, `look.css`, `fonts.css`, `hero.njk`, `header.njk`, `footer.njk`, `mobile-bar.njk`,
+`section-head.njk`, `features/photo-band.njk`, `favicon.svg`.

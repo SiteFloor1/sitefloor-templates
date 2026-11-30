@@ -75,6 +75,7 @@ export function checkCar(site, err) {
   checkTintWrap(site, err, jobRef);
   checkShowroom(site, err, jobRef, vehicles);
   checkProtection(site.protection, err, jobRef);
+  checkEdges(site.edges, site, err);
   checkServicePages(site, err);
   checkBay(site, err);
   checkModels(site.models, err, jobRef, vehicles);
@@ -347,5 +348,25 @@ function checkTracker(site, err) {
     if (!isStr(s.id) || !SLUG.test(s.id)) err(`${at}.id`, "lower-case letters, digits and dashes, as typed in the sheet's stage column");
     else if (ids.has(s.id)) err(`${at}.id`, "used twice"); else ids.add(s.id);
     if (!isStr(s.name) || !isStr(s.about)) err(at, "a name and one short sentence");
+  });
+}
+
+/** Where the film stops (car-edges): { vehicle, panels: [{ panel, note }] }. @param {any} e @param {any} site @param {Report} err */
+function checkEdges(e, site, err) {
+  if (e === undefined) return;
+  if (!isObj(e)) { err("edges", "{ vehicle, panels: [{ panel, note }] }"); return; }
+  onlyKeys(e, ["vehicle", "panels"], "edges", err);
+  if (!(site.vehicles ?? []).some((/** @type {any} */ v) => v.id === e.vehicle)) err("edges.vehicle", "one of the vehicle ids");
+  const panels = new Set((site.protection?.panels ?? []).map((/** @type {any} */ p) => p.id));
+  if (!Array.isArray(e.panels) || !e.panels.length) { err("edges.panels", "a list of { panel, note }"); return; }
+  const seen = new Set();
+  e.panels.forEach((/** @type {any} */ x, /** @type {number} */ i) => {
+    const at = `edges.panels[${i}]`;
+    if (!isObj(x)) { err(at, "{ panel, note }"); return; }
+    onlyKeys(x, ["panel", "note"], at, err);
+    if (!panels.has(x.panel)) err(`${at}.panel`, "a panel id from protection.panels");
+    else if (seen.has(x.panel)) err(`${at}.panel`, "listed twice");
+    seen.add(x.panel);
+    if (!isStr(x.note)) err(`${at}.note`, "the studio's own words for how the edge is finished");
   });
 }

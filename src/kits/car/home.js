@@ -1,12 +1,13 @@
 // @ts-check
 /**
- * The car studio home page's sections, in their default order. The Showroom isn't listed: it lives
- * in the look's hero, so the car is the first thing a visitor sees. A look can lead with different
+ * The car studio home page's sections, in their default order. A look can lead with different
  * features by listing every id in its own order (look.json → "homeOrder").
  */
 export const HOME_PARTS = {
   "price-list": "features/price-list/price-list.njk",
+  "showroom": "kits/car/features/showroom/showroom.njk",
   "driver-view": "kits/car/features/driver-view/driver-view.njk",
+  "car-edges": "kits/car/features/car-edges/car-edges.njk",
   "protection-planner": "kits/car/features/protection-planner/protection-planner.njk",
   "chip-test": "kits/car/features/chip-test/chip-test.njk",
   "swatches": "kits/car/features/swatches/swatches.njk",

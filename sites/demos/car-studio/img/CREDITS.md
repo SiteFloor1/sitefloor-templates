@@ -1,4 +1,4 @@
-# Photo credits: Apex Studio demo
+# Photo credits: Keddon demo (sites/demos/car-studio)
 
 Every photo is from Unsplash, free to use under the Unsplash License (https://unsplash.com/license), checked
 26 October 2026. None is an Unsplash+ photo. They are stock photos of other people's cars, not work by a real
@@ -53,3 +53,15 @@ Cropped and converted to WebP for this demo. No other Sitefloor demo uses these 
 | ppf-headlight.webp | https://unsplash.com/photos/a-close-up-of-a-black-car-with-a-rainbow-light-on-it-MN3_noM5mCo | Eyosias G | Headlight and bonnet edge of a dark car (PPF page) |
 | ppf-beading.webp | https://unsplash.com/photos/a-red-cars-wet-hood-and-headlight-are-shown-bp_hQILiM5Q | Theo Lonic | Water beading on a red bonnet by the headlight (PPF page) |
 | ppf-vents.webp | https://unsplash.com/photos/car-hood-vent-with-horizontal-louvers-is-shown-zP6RfnRxBGE | Rob Wingate | Bonnet vent louvers on a blue car (PPF page) |
+
+## Film going on (the hero and "The work"), added 30 November 2026
+
+Graded together for this demo (saturation down, lifted blacks, a cool cast) and converted to WebP; maker's badges
+and lettering in the hero and on a wheel were blurred. Stock photos of other people's work, not a real studio's.
+
+| File | Photo page | Photographer | Licence | What it shows |
+|---|---|---|---|---|
+| hero-ppf.webp, hero-ppf-m.webp | https://commons.wikimedia.org/wiki/File:%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0_%D0%B0%D0%BD%D1%82%D0%B8%D0%B3%D1%80%D0%B0%D0%B2%D0%B8%D0%B9%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%B5%D0%BD%D0%BA%D0%B8_%D0%BD%D0%B0_%D0%BA%D0%B0%D0%BF%D0%BE%D1%82.jpg | Dmitry757 (Wikimedia Commons) | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); these graded crops are shared under the same licence | Clear film squeegeed over a headlamp and wing |
+| work-wrap.webp | https://www.pexels.com/photo/man-working-on-a-car-17641807/ | Nathan Poncet | Pexels License (https://www.pexels.com/license/) | A satin black wrap pulled round a door edge |
+| work-tint.webp | https://www.pexels.com/photo/man-with-dreadlocks-working-by-car-window-20522462/ | Helena Jankovičová Kováčová | Pexels License | Tint film squeegeed onto a side window |
+| work-ppf.webp | https://www.pexels.com/photo/bearded-man-applying-foil-on-sports-car-hood-20051468/ | WAVYVISUALS | Pexels License | Clear film laid wet across a bonnet |

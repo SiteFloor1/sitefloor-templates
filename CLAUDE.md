@@ -143,6 +143,7 @@ Not a template shop: each trade gets its own kit, each design looks unrecognisab
 | Page layout for a trade | `src/kits/<kit>/pages/*.njk` |
 | A page every site gets (privacy) | `src/core/pages/*.njk` |
 | Colours, fonts, hero, visual character | `src/looks/<look>/` (`look.json`, `look.css`, `fonts.css` with size-matched fallbacks, `hero.njk`, `favicon.svg`) |
+| Shared 3D car models (badges stripped) | `src/core/assets/cars/` (CREDITS.md; strip rules in `tools/car-models/profiles.json`) |
 | Questions a trade's customers ask | `docs/trades/<trade>/questions.md` (before building the template; `npm run docs` lists it) |
 | A trade's plan, demos, speed numbers and fonts | `docs/trades/<trade>/` (`playbook.md`, `demo-map.md`, `speed.md`, `fonts.md`; a new trade adds `trade.json`) |
 | A case study's source | `case-studies/<slug>/` (`index.html`, a `README.md` entry, `fonts.md`) |

@@ -4,7 +4,7 @@ What to build for this trade (kit `car`). The ground rules and the steps for a n
 
 ## The plan (from the original trade list)
 
-1. CAR STUDIOS (tint, wrap, PPF, detailing). Demo: "Apex Studio", Birmingham
+1. CAR STUDIOS (tint, wrap, PPF, detailing). Demo: "Keddon", Birmingham (was "Apex Studio" until the 30 Nov 2026 redesign)
    Customers ask: Have you done my car? Is this tint legal? How much? How long, can I wait?
    Warranty? Can I see the colour first?
    Core: price list with "from" prices, Our work filtered by make (#bmw, #tesla),

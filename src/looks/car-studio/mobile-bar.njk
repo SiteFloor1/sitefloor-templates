@@ -1,0 +1,5 @@
+{#- By hand bar, phones only: one accent bar to ask for a price on WhatsApp, the phone number as a quiet word beside it. -#}
+<div class="mbar bh-bar">
+  <a class="bh-bar-call" href="tel:{{ site.contact.phone | replace(' ', '') }}">Call</a>
+  <a class="bh-bar-wa" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">{{ "Ask for a price on WhatsApp" if build.booking.whatsapp else build.booking.label }}</a>
+</div>

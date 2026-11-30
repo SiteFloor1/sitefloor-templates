@@ -12,10 +12,11 @@ const SHEET = /docs\.google\.com\/spreadsheets/;
 const no3d = (page) => page.route(/\.glb$/, (r) => r.abort());
 const waText = async (loc) => new URL(await loc.getAttribute("href")).searchParams.get("text") ?? "";
 
+// The Showroom is client-only (kit.js clientOnly): its tests run on the client fixture, which carries the demo's jobs.
 test.describe("the Showroom", () => {
   test("a build is priced from the studio's jobs and listed under the car", async ({ page }) => {
     await no3d(page);
-    const srv = await start(demo);
+    const srv = await start(client);
     await page.goto(srv.base + "/");
     await expect(page.locator("[data-sr-read]")).toHaveText("As it left the factory");
     await page.locator('.sr label:has(input[name=wrap][value="nardo"])').click();
@@ -32,7 +33,7 @@ test.describe("the Showroom", () => {
 
   test("an illegal front shade previews but stays out of the price and the message", async ({ page }) => {
     await no3d(page);
-    const srv = await start(demo);
+    const srv = await start(client);
     await page.goto(srv.base + "/");
     await page.getByRole("tab", { name: "Tint" }).click();
     await page.locator('[data-sr-win="rear"] label:has(input[value="t20"])').click();
@@ -45,10 +46,11 @@ test.describe("the Showroom", () => {
   });
 
   test("the 3D car loads only when asked; vehicle and views still price and move it", async ({ page }) => {
-    const srv = await start(demo);
+    const srv = await start(client);
     const asked = [];
     page.on("request", (r) => { if (/studio-3d-|\.glb/.test(r.url())) asked.push(r.url()); });
     await no3d(page); // asked for, then refused: drawing a 4 MB car in software slows every other test
+    await page.route(SHEET, (r) => r.abort()); // the client fixture reads live sheets; none are needed here
     await page.goto(srv.base + "/");
     await page.waitForLoadState("networkidle");
     expect(asked, "nothing 3D loads with the page").toEqual([]);
@@ -73,7 +75,7 @@ test.describe("the Showroom", () => {
   });
 
   test("opening the 3D shows how much of the car has downloaded", async ({ page }) => {
-    const srv = await start(demo);
+    const srv = await start(client);
     await page.goto(srv.base + "/");
     const cdp = await page.context().newCDPSession(page); // a slow phone connection: the 2.5 MB car takes a while
     await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 100, downloadThroughput: 150_000, uploadThroughput: 50_000 });
@@ -85,7 +87,7 @@ test.describe("the Showroom", () => {
 
   test("chameleon films on the windscreen: legal ones are fittable, darker ones only previewed", async ({ page }) => {
     await no3d(page);
-    const srv = await start(demo);
+    const srv = await start(client);
     await page.goto(srv.base + "/");
     await page.getByRole("tab", { name: "Tint" }).click();
     const screen = page.locator('[data-sr-win="windscreen"]');
@@ -99,7 +101,7 @@ test.describe("the Showroom", () => {
 
   test("a car first used before 1985: the windscreen rule changes to 70%", async ({ page }) => {
     await no3d(page);
-    const srv = await start(demo);
+    const srv = await start(client);
     await page.goto(srv.base + "/");
     await page.getByRole("tab", { name: "Tint" }).click();
     await expect(page.locator("[data-sr-rule]")).toContainText("Windscreen must let at least 75%");
@@ -108,18 +110,8 @@ test.describe("the Showroom", () => {
     await srv.close();
   });
 
-  test("Starter view hides the Showroom and shows the still car with from prices", async ({ page }) => {
-    const srv = await start(demo);
-    await page.goto(srv.base + "/");
-    await page.locator(".demo-ribbon [data-tier-pick=starter]").click();
-    await expect(page.locator(".sr")).toBeHidden();
-    await expect(page.locator(".sx-still")).toBeVisible();
-    await expect(page.locator(".sx-sheet dd").first()).toHaveText(/^from £\d+/);
-    await srv.close();
-  });
-
   test("without JavaScript the drawing and a way to ask still show", async ({ browser }) => {
-    const srv = await start(demo);
+    const srv = await start(client);
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto(srv.base + "/");
@@ -172,7 +164,7 @@ test.describe("other car features", () => {
 
   test("swatch library, see it on the car, and quote message", async ({ page }) => {
     await no3d(page);
-    const srv = await start(demo);
+    const srv = await start(client);
     await page.goto(srv.base + "/");
     await page.locator('#finish label:has(input[value="chrome"])').click();
     await expect(page.locator("[data-sw]")).toHaveAttribute("data-finish", "chrome");
@@ -324,6 +316,28 @@ test("your car, live on a client: reads the studio's sheet, fails closed when it
   await page.reload();
   await expect(page.locator("[data-jt-why]")).toContainText("haven't updated");
   await expect(page.locator("[data-jt-card]")).toBeHidden();
+  await srv.close();
+});
+
+test("the hero shows the work large, with from prices from the studio's own jobs", async ({ page }) => {
+  const srv = await start(demo);
+  await page.goto(srv.base + "/");
+  await expect(page.locator(".bh-first h1")).toHaveText(data.hero.title.replace("|", ""));
+  await expect(page.locator(".bh-photo img")).toBeVisible();
+  const from = Math.min(...Object.values(job("tint-rear").prices));
+  await expect(page.locator(".bh-from li").first()).toContainText(`from £${from}`);
+  await expect(page.locator("[data-feature=showroom]")).toHaveCount(0);
+  await srv.close();
+});
+
+test("where the film stops: each panel's edge in the studio's words, priced for the chosen size", async ({ page }) => {
+  const srv = await start(demo);
+  await page.goto(srv.base + "/");
+  const rows = page.locator("#edges .ed-row");
+  await expect(rows).toHaveCount(data.edges.panels.length);
+  const bonnet = data.protection.panels.find((p) => p.id === "bonnet");
+  await expect(rows.first()).toContainText(bonnet.name);
+  await expect(rows.first()).toContainText(`£${job(bonnet.job).prices[data.edges.vehicle].toLocaleString("en-GB")}`);
   await srv.close();
 });
 

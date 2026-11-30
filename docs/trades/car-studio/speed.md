@@ -69,3 +69,18 @@ do before a client: one try on a real mid-range Android phone (GPU time can't be
 Re-audit D-01: the progress needs the file's size from the server. Without it the button now counts megabytes
 ("1.1 of 2.5 MB"); `scripts/serve.js` sends Content-Length like Cloudflare; a browser test on a throttled connection
 checks the percentage shows. Auditor's measure after the fixes: 4.2 s on typical 4G, 17.4 s on slow 4G.
+
+## 30 Nov 2026 — The look redrawn: By hand (demo Keddon)
+
+Look `car-studio` replaced (Apex Studio → Keddon): one real photograph as the hero, Anybody (one variable file,
+weight and width) in place of Hanken Grotesk; the 3D Showroom and before/after are client-only now (the client fixture
+shows both); new Plus feature `car-edges` (no script).
+Budget, car demo (Signature): JS 43 KB (16 gz), CSS 74.5 KB (15.5 gz), fonts 55.6 KB (Anybody, latin, weight and
+width axes), home page HTML 20.6 KB gz, images 941.3 KB of which 119.1 KB before the first scroll. Client fixture:
+JS 35.4 KB (13.5 gz), CSS 49.5 KB (11.2 gz), fonts 55.6 KB.
+Lighthouse mobile, demo home, one run: performance 98, accessibility 100, layout shift 0.001, first paint 1.5 s,
+largest paint 1.9 s.
+Fallbacks are size-matched from the font file against Liberation Sans: text (wght 400, wdth 100) 110.4%, ascent
+72%, descent 21.7%; headings (wght 800, wdth 58) against Liberation Sans Bold 67.8%, ascent 117.3%, descent 35.4%, so a
+condensed headline breaks on the same words before and after the font loads (the phone layout-shift tests at 360, 390
+and 412 px pass on the demo and the fixture).

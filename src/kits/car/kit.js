@@ -26,8 +26,10 @@ export const features = [
     summary: "Window tint page: every shade on a real window photo, the law for each window from gov.uk, how the studio fits it, its films, prices for every size of car and its tint questions." },
   { id: "showroom", section: "showroom", dir: "src/kits/car/features/showroom", minPlan: "signature", kits: ["car"], requires: ["vehicles", "jobs", "tint", "wrap", "showroom"], js: true,
     summary: "The Showroom: a real hatch, saloon, SUV or van in the studio, recoloured live; Wrap (colour and finish), Tint (each window, zoomed to the glass) and Wheels (zoomed to the wheel), with a live price and time from the studio's prices, a UK legality check and Send this build on WhatsApp." },
-  { id: "driver-view", section: "driverView", dir: "src/kits/car/features/driver-view", minPlan: "signature", kits: ["car"], requires: ["tint"], js: true,
+  { id: "driver-view", section: "driverView", dir: "src/kits/car/features/driver-view", minPlan: "plus", kits: ["car"], requires: ["tint"], js: true,
     summary: "Driver's seat view: real photos from inside a car with each of the studio's shades on the glass, by day and at night, with the UK rule for that window." },
+  { id: "car-edges", section: "edges", dir: "src/kits/car/features/car-edges", minPlan: "plus", kits: ["car"], requires: ["edges", "protection", "jobs", "vehicles"], js: false,
+    summary: "Where the film stops: each panel the studio covers with clear film, how its edge is finished in the studio's words, and the part price for one size of car from its own jobs." },
   { id: "protection-planner", section: "protection", dir: "src/kits/car/features/protection-planner", minPlan: "signature", kits: ["car"], requires: ["protection", "vehicles", "jobs"], js: true,
     summary: "Protection planner: tap the panels to cover with PPF on a real car, from above or the side, or start from a pack up to the whole car; price and time from the studio's own prices, with its packs used when they cost less." },
   { id: "chip-test", section: "chip", dir: "src/kits/car/features/chip-test", minPlan: "signature", kits: ["car"], requires: ["protection", "jobs", "chipTest"], js: true,
@@ -35,6 +37,10 @@ export const features = [
   { id: "job-tracker", dir: "src/kits/car/features/job-tracker", minPlan: "signature", kits: ["car"], requires: ["jobTracker"], page: "your-car", unlisted: true, js: true,
     summary: "Your car, live: a private page where a customer types the code from the studio's message (or opens its link) and sees their car's stage, the last update, the studio's note and photo, and the stages to come, from the studio's Google Sheet. No names, plates or phone numbers." },
 ];
+
+/** Shown on client sites only: the 3D Showroom (the demo shows rendered stills instead) and before/after, which needs one
+ * car's own matched photos. A client fixture shows both. */
+export const clientOnly = ["showroom", "before-after"];
 
 /** Shared features only some trades offer: this one does. */
 export const uses = ["price-list", "price-page", "before-after"];

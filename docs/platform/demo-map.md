@@ -11,7 +11,7 @@ From then on each trade lists what its demos take in its own section below.
 
 - **Grounds and moods:** near-black warm (Fade District); dark bottle green candlelit (Saffra); roasted-cocoa
   dark (Velvet Spoon); cool basalt grey, photograph-led (Isotach); pink-silver pearl daylight (Aldous Marr); warm cream with gilt and a candlelit evening (Grenat); warm paper (Swift Cuts); oat daylight
-  (Morrow); cool white studio cyclorama (Apex Studio); pure white and ivory daylight salon (Wexley); bone-and-sand morning sun (Ottoline); mid-light Portland stone with sepia photographs (Calder Wyke); warm egg-tan stone in daylight with one umber band (Verrall). The owner calls Grenat and Velvet Spoon the "dark, warm luxury"
+  (Morrow); cool paper with film going on by hand (Keddon); pure white and ivory daylight salon (Wexley); bone-and-sand morning sun (Ottoline); mid-light Portland stone with sepia photographs (Calder Wyke); warm egg-tan stone in daylight with one umber band (Verrall). The owner calls Grenat and Velvet Spoon the "dark, warm luxury"
   pair: no new demo may feel like them.
 - **Signature colours:** gold, enamel blue, signal red, saffron, paprika, tile teal, garnet, pistachio, wet-rock steel, dove violet, conch pink, carved-shadow blue-grey, sea-glass (and the polish-colour chip), dune shadow brown.
 - **Fonts (each look's display, body and accent must be unique; `npm run rules` checks):** Playfair Display, Manrope,
