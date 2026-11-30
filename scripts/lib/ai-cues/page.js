@@ -179,7 +179,10 @@ export function pageCues(opt) {
         const p = n.parentElement;
         if (!t || !/[\p{L}\d]/u.test(t) || !p || !shown(p)) continue;
         const s = getComputedStyle(p);
-        seen.colour.set(s.color, t); seen.style.set(s.fontStyle === "normal" ? "normal" : "italic", t);
+        // A run a look's exception names (a label set inside the heading, not part of its wording) doesn't count.
+        if (!excepted("TYPE-06", p)) seen.colour.set(s.color, t);
+        if (excepted("TYPE-05", p)) continue;
+        seen.style.set(s.fontStyle === "normal" ? "normal" : "italic", t);
         seen.weight.set(String(Math.round(px(s.fontWeight) / 100) * 100), t); seen.face.set(s.fontFamily.split(",")[0].replace(/["']/g, "").trim(), t);
       }
       const heading = (h.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 50);

@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**89 of 89 sites have blocking failures: 2123 rows, plus 137 report-only rows.**
+**91 of 91 sites have blocking failures: 2129 rows, plus 137 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -28,6 +28,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/hatheli | 17 | 0 |
 | case-studies/isolde | 8 | 0 |
 | case-studies/isotach | 10 | 0 |
+| case-studies/kerrow | 5 | 0 |
 | case-studies/laleh | 15 | 0 |
 | case-studies/larchmere | 46 | 0 |
 | case-studies/larrow | 4 | 0 |
@@ -82,6 +83,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/ifa | 10 | 3 |
 | demos/jeweller | 253 | 0 |
 | demos/kerrow | 2 | 4 |
+| demos/keswold | 1 | 0 |
 | demos/larrow | 1 | 3 |
 | demos/law | 16 | 4 |
 | demos/letting | 5 | 1 |
@@ -477,6 +479,18 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `#st-fit` | index | desktop, phone | “A size from what you already know.” in 2 colours |
 | TYPE-06 | heading-colour | `#st-meas` | index | desktop, phone | “Light enough for a wet platform.” in 2 colours |
 | TYPE-06 | heading-colour | `#st-stock` | index | desktop, phone | “Every size, as the stockroom counts it.” in 2 colours |
+<!-- /site -->
+
+<!-- site case-studies/kerrow blocking=5 report=0 -->
+### case-studies/kerrow
+
+| Code | Rule | Selector | Pages | Seen at | Example |
+|---|---|---|---|---|---|
+| COMP-04 | score-panel | `div.render > dl > div > dd` | index | desktop, phone | “Lighthouse performance on a phone; 100 on a laptop” |
+| COMP-13 | device-frame | `#arrives > div.wrap > div.twin > div.phones` | index | desktop | phone frame 504×523 |
+| COMP-13 | device-frame | `#frame > div.wrap > div.twin > div.phones` | index | desktop | phone frame 504×523 |
+| COMP-13 | device-frame | `#listing > div.wrap > div.twin > div.phones` | index | desktop | phone frame 504×523 |
+| COMP-13 | device-frame | `#roads > div.wrap > div.twin > div.phones` | index | desktop | phone frame 504×523 |
 <!-- /site -->
 
 <!-- site case-studies/laleh blocking=15 report=0 -->
@@ -2486,6 +2500,14 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look viewfinder shows the shared FAQ markup; give it src/looks/viewfinder/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look viewfinder shows the shared find-us block markup; give it src/looks/viewfinder/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, visit | desktop, phone | 10 blocks use the shared .rv reveal at core's 0.9s timing |
+<!-- /site -->
+
+<!-- site demos/keswold blocking=1 report=0 -->
+### demos/keswold (Keswold)
+
+| Code | Rule | Selector | Pages | Seen at | Example |
+|---|---|---|---|---|---|
+| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 <!-- /site -->
 
 <!-- site demos/larrow blocking=1 report=3 -->

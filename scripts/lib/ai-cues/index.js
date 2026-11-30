@@ -29,6 +29,9 @@ export const BACKLOG = "docs/AI-CUES-BACKLOG.md";
 export const LOOK_EXCEPTIONS = {
   // Car-film: the camera viewfinder and its timecodes are camera language (catalogue TYPE-02 / TYPE-03 exception).
   viewfinder: { "TYPE-02": ['[data-feature="carfilm-viewfinder"]', ".cf-mark", ".cf-tc", "[data-tc]"] },
+  // Title block (Keswold): the "Sample" chip corp-certificates sets inside its heading on demo builds only
+  // ({% if demo %}): a label on sample data, not a second colour or weight in the heading's words.
+  titleblock: { "TYPE-05": [".tb-sample"], "TYPE-06": [".tb-sample"] },
 };
 
 /** Shared features whose visible markup each look should design for itself (golden rule 4), → catalogue code. */
@@ -66,8 +69,8 @@ export async function listSites(root) {
   for (const e of (await readdir(cs, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
     const html = path.join(cs, e.name, "index.html");
     if (!existsSync(html)) continue;
-    // Only what scripts/pages.js publishes: a case study whose files are all in the repo.
-    const refs = [...(await readFile(html, "utf8")).matchAll(/\b(?:src|poster)="([^"]+)"/g)].map((m) => m[1].split(/[?#]/)[0]).filter((r) => r && !/^(?:[a-z]+:|\/\/|#)/i.test(r) && !r.includes("${"));
+    // A case study whose files are all in the repo (data-src / data-poster are names a script completes, not files).
+    const refs = [...(await readFile(html, "utf8")).matchAll(/(?<![\w-])(?:src|poster)="([^"]+)"/g)].map((m) => m[1].split(/[?#]/)[0]).filter((r) => r && !/^(?:[a-z]+:|\/\/|#)/i.test(r) && !r.includes("${"));
     if (refs.some((r) => !existsSync(path.join(cs, e.name, r)))) continue;
     sites.push({ id: `case-studies/${e.name}`, kind: "case-studies", slug: e.name, name: e.name, look: null, features: [], built: path.join(cs, e.name), owned: [`case-studies/${e.name}/`] });
   }

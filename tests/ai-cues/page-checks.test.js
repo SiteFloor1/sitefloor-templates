@@ -95,6 +95,20 @@ test("TYPE-02: the car-film viewfinder and its timecodes may use tracked caps; t
   assert.equal(has(await rules(vf), "tracked-caps"), true);
 });
 
+test("TYPE-05/06: Keswold's demo-only “Sample” chip doesn't make its heading mixed; the same chip elsewhere, or a mixed run, does", async () => {
+  const h = `<h2 style="font-weight:700">Certificates, current today <span class="tb-sample" style="font-weight:400;color:#777">Sample</span></h2>`;
+  const ex = LOOK_EXCEPTIONS.titleblock;
+  assert.equal(has(await rules(h, { exceptions: ex }), "heading-run") || has(await rules(h, { exceptions: ex }), "heading-colour"), false);
+  assert.equal(has(await rules(h), "heading-run"), true, "without the look's exception it is a mixed heading");
+  const mixed = `<h2 style="font-weight:700">Certificates, <em style="font-weight:400">current today</em> <span class="tb-sample">Sample</span></h2>`;
+  assert.equal(has(await rules(mixed, { exceptions: ex }), "heading-run"), true, "the exception covers the chip only");
+});
+
+test("TYPE-02: Keswold's A–F drawing-border zone letters (single letters) are not tracked caps", async () => {
+  const zones = `<div class="tb-zones" aria-hidden="true" style="display:flex;justify-content:space-between;font:600 12px monospace;letter-spacing:.2em">${"ABCDEF".split("").map((l) => `<span>${l}</span>`).join("")}</div>`;
+  assert.equal(has(await rules(zones), "tracked-caps"), false);
+});
+
 test("Sitefloor's demo chrome (plan switch) is not part of the look", async () => {
   assert.deepEqual(await rules(`<div data-demo-ribbon><b style="text-transform:uppercase;letter-spacing:.2em">Demo</b></div>`), []);
 });

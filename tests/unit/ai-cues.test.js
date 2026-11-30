@@ -104,3 +104,13 @@ test("without a build, only the source checks run (CI's ai-cues job runs the pag
   assert.match(r.notes.join(), /page checks skipped/);
   await assert.rejects(() => checkAiCues(root, { report: true, crawl: async () => [] }), /build first/);
 });
+
+test("a case study counts as published when its files are in the repo; data-src / data-poster names a script completes are not files", async () => {
+  const { root, w } = repo({});
+  w("case-studies/reel/index.html", `<video data-poster="ph-share" data-src="ph-share"></video><img src="media/a.webp">`);
+  w("case-studies/reel/media/a.webp", "x");
+  w("case-studies/gap/index.html", `<img src="media/missing.webp">`);
+  const ids = (await listSites(root)).map((s) => s.id);
+  assert.ok(ids.includes("case-studies/reel"));
+  assert.ok(!ids.includes("case-studies/gap"));
+});
