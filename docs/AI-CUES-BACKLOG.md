@@ -10,11 +10,12 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**91 of 91 sites have blocking failures: 2129 rows, plus 137 report-only rows.**
+**92 of 92 sites have blocking failures: 2130 rows, plus 137 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
 | case-studies/aldous-marr | 38 | 0 |
+| case-studies/alnwood | 1 | 0 |
 | case-studies/calder-wyke | 5 | 0 |
 | case-studies/chalden | 2 | 0 |
 | case-studies/clemence | 8 | 0 |
@@ -149,6 +150,14 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `section.cut.gut > div.wrap > div > p.lab` | index | desktop, phone | “Through the loupe” 0.240em |
 | TYPE-02 | tracked-caps | `section.hero.gut > div.wrap > div.hero-t > p.lab` | index | desktop, phone | “Case study · Fine jeweller, Mayfair” 0.240em |
 | TYPE-04 | thin-on-photo | `#eng-tp` | index | desktop, phone | weight 300 at 58px: “Always, A.” |
+<!-- /site -->
+
+<!-- site case-studies/alnwood blocking=1 report=0 -->
+### case-studies/alnwood
+
+| Code | Rule | Selector | Pages | Seen at | Example |
+|---|---|---|---|---|---|
+| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 <!-- /site -->
 
 <!-- site case-studies/calder-wyke blocking=5 report=0 -->
