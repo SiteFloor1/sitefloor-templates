@@ -1,11 +1,17 @@
-{#- Offices with local time (CORP-4): each site, what happens there, its hours and the time there now. One site is
-    shown as one site. -#}
+{#- Offices with local time (CORP-4), two or more sites: each site numbered on a drawn outline of the UK, and beside
+    the map its number, the time there now, what happens there and its hours. -#}
 {%- set sec = site.offices %}
 <section id="offices" class="co" data-feature="corp-offices" aria-label="{{ sec.title | plain }}"{{ "corp-offices" | tierAttr | safe }}><div class="wrap">
   {%- include "core/partials/section-head.njk" %}
-  <ul class="co-list">
+  <div class="co-grid">
+  <svg class="co-map" viewBox="{{ corpUk.viewBox }}" role="img" aria-label="Our sites on a map of the UK: {% for o in sec.items %}{{ o.name }}{% if not loop.last %}, {% endif %}{% endfor %}">
+    <path class="co-uk" d="{{ corpUk.path }}"/>
+    {%- for o in sec.items %}{% set pin = o | corpPin %}<g class="co-pin" transform="translate({{ pin.x }} {{ pin.y }})"><rect x="-13" y="-13" width="26" height="26"/><text y="7" text-anchor="middle">{{ loop.index }}</text></g>{% endfor %}
+  </svg>
+  <ol class="co-list">
     {%- for o in sec.items %}
     <li class="co-o">
+      <p class="co-n" aria-hidden="true">{{ loop.index }}</p>
       <p class="co-time" data-co-tz="{{ o.tz }}" aria-live="off">--:--</p>
       <dl>
         <div class="tb-cell"><dt>Site</dt><dd>{{ o.name }}</dd></div>
@@ -14,5 +20,6 @@
       </dl>
     </li>
     {%- endfor %}
-  </ul>
+  </ol>
+  </div>
 </div></section>

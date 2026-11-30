@@ -171,3 +171,22 @@ test("P3: any all-zero certificate number, demo sample wording and the sample fl
   assert.match(errorsFor((s) => { s.fai.note = "Sample report. A client shows its own."; }), /demo sample wording/);
   assert.match(errorsFor((s) => { delete s.sustainability.sample; }, demo), /a demo's claims are samples/);
 });
+
+test("industry pages: each industry has its page; standards only from the firm's certificates; ids aren't page names", () => {
+  assert.match(errorsFor((s) => { delete s.industries.items[0].page; }), /each industry's page/);
+  assert.match(errorsFor((s) => { s.industries.items[0].page.standards = ["ISO 13485:2016"]; }), /isn't one of the firm's certificates/);
+  assert.match(errorsFor((s) => { s.industries.items[0].page.caseId = "nope"; }), /a case study in cases\.items/);
+  assert.match(errorsFor((s) => { s.industries.items[0].id = "quote"; }), /already a page name/);
+  assert.equal(errorsFor((s) => { s.features = s.features.filter((f) => f !== "corp-industry-pages"); s.industries.items.forEach((i) => delete i.page); }), "");
+});
+
+test("offices are placed on the UK outline from their own coordinates", async () => {
+  const { project, inUk } = await import("../../src/kits/corp/lib/uk-map.js");
+  const sheffield = project(53.38, -1.47), leeds = project(53.8, -1.55), london = project(51.51, -0.13);
+  assert.ok(leeds.y < sheffield.y && sheffield.y < london.y, "north is up");
+  assert.ok(london.x > sheffield.x, "east is right");
+  assert.equal(inUk(53.38, -1.47), true);
+  assert.equal(inUk(-1.47, 53.38), false); // swapped
+  assert.match(errorsFor((s) => { s.offices.items[0].lat = -1.47; s.offices.items[0].lon = 53.38; }), /lat and lon/);
+  assert.match(errorsFor((s) => { s.offices.items = [s.offices.items[0]]; }), /two or more sites/);
+});

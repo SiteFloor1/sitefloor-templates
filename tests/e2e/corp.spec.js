@@ -144,3 +144,26 @@ test("tap to measure on a client's own part shows one dimension at a time", asyn
   await expect(page.locator("#tm-1")).toBeHidden();
   await srv.close();
 });
+
+test("industry pages: the home tile opens the sector's page with its own title block and only current standards", async ({ page }) => {
+  const srv = await start(demo);
+  await page.goto(srv.base + "/");
+  await featuresStarted(page);
+  await page.locator(".ci-v a", { hasText: "Energy" }).click();
+  await expect(page).toHaveURL(/\/energy(\.html)?$/);
+  await expect(page.locator("#ip-h1")).toHaveText("Energy");
+  await expect(page.locator(".tb-cell", { hasText: "Certified" }).locator("a")).toHaveText(["ISO 9001:2015", "ISO 14001:2015"]);
+  await expect(page.locator(".ip-case-a")).toContainText("A hydraulic manifold");
+  await expect(page.locator(".ip-others a")).toHaveText(["Aerospace", "Motorsport", "Medical"]);
+  await srv.close();
+});
+
+test("a client with two sites gets the drawn map, numbered pins and each site's time", async ({ page }) => {
+  const srv = await start(client);
+  await page.goto(srv.base + "/");
+  await featuresStarted(page);
+  await expect(page.locator(".co-map .co-pin")).toHaveCount(2);
+  await expect(page.locator(".co-map")).toHaveAttribute("aria-label", /Sheffield, Leeds/);
+  await expect(page.locator("[data-co-tz]").first()).toHaveText("10:30");
+  await srv.close();
+});

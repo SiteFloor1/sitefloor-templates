@@ -126,6 +126,30 @@ main section.tb-visit { padding-top: 30px; }
 .ci-v b { display: block; font-size: 20px; }
 .ci-v span { color: var(--muted); font-size: 13px; }
 
+/* ---------------------------------------------------------------- an industry's page */
+.ci-a { display: block; color: inherit; text-decoration: none; }
+.ci-a:hover b, .ci-a:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
+.ip-words .wrap { padding-block: var(--s4) 0; }
+.ip-intro { max-width: 34ch; font-weight: 700; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.25; letter-spacing: -0.01em; }
+.ip-case-a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.ip-case-a img { display: block; width: 100%; height: 100%; min-height: 260px; object-fit: cover; border-right: 1px solid var(--rule); }
+.ip-case-t { display: flex; flex-direction: column; gap: 10px; padding: 26px; }
+.ip-case-t b { font-size: 26px; line-height: 1.1; }
+.ip-case-go { margin-top: auto; font-weight: 700; }
+.ip-others-h { font-size: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.ip-others { padding-block: var(--s4); }
+.ip-others ul { display: flex; flex-wrap: wrap; gap: 0; padding: 0; list-style: none; }
+.ip-others li { border-bottom: 1px solid var(--rule); flex: 1 1 200px; }
+.ip-others a { display: block; padding: 16px 0; font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); text-decoration: none; }
+
+/* ---------------------------------------------------------------- offices on the UK outline (two or more sites) */
+.co-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 48px; align-items: start; }
+.co-map { width: 100%; max-height: 640px; }
+.co-uk { fill: var(--surface); stroke: var(--rule); stroke-width: 2; stroke-linejoin: round; }
+.co-pin rect { fill: var(--accent); }
+.co-pin text { fill: var(--on-accent); font: 700 18px var(--font-body); }
+.co-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 10px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+
 /* ---------------------------------------------------------------- the shop floor at full width */
 main section.cfp { padding-top: var(--s4); }
 .cfp figure { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -202,7 +226,7 @@ main section.cc { padding-top: 44px; }
 .cq .qf, .cv-pass { border-right: 1px solid var(--rule); padding-right: 40px; }
 .cq .qf-send, .cv-cal .qf-send { margin-top: 22px; }
 .cq-who .tb-cell:first-child dd { font-weight: 700; }
-.cv-cal { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; margin-top: 30px; border-top: 1px solid var(--rule); }
+.cv-cal { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; }
 .cv-cal .qf-l { border-bottom: 1px solid var(--rule); }
 .cv-cal .qf-in { border-bottom: 1px solid var(--rule); }
 .cv-cal .qf-send, .cv-cal .qf-done { grid-column: 1 / -1; }
@@ -270,7 +294,7 @@ main section.cc { padding-top: 44px; }
 @media (max-width: 900px) {
   .tb-menu, .tb-call { display: none; }
   .tb-burger { display: block; }
-  main section.hero.tb-view, .cf-grid, .cc-grid, .tb-visit-grid, .cq-grid, .cv-grid, .cm-grid, .cg-c, .cx-case, .tb-foot-in { grid-template-columns: minmax(0, 1fr); }
+  main section.hero.tb-view, .cf-grid, .co-grid, .ip-case-a, .cc-grid, .tb-visit-grid, .cq-grid, .cv-grid, .cm-grid, .cg-c, .cx-case, .tb-foot-in { grid-template-columns: minmax(0, 1fr); }
   .tb-pic { min-height: 46vh; border-right: 0; border-bottom: 1px solid var(--rule); }
   .ci-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ci-v:nth-child(3) { border-left: 0; }
@@ -279,6 +303,8 @@ main section.cc { padding-top: 44px; }
   .cq .qf, .cv-pass { border-right: 0; padding-right: 0; }
   .tb-foot-co { border-right: 0; border-bottom: 1px solid var(--rule); }
   .tb-exc { grid-column: 1; }
+  .ip-case-a img { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .co-map { max-height: 420px; }
   .cx-case img { border-right: 0; border-bottom: 1px solid var(--rule); min-height: 220px; }
   .tb-sh, .tb-notes-in { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .ce-row, .ce-row + .ce-row { padding: 20px 0; border-left: 0; border-top: 1px solid var(--rule); }

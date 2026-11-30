@@ -23,8 +23,11 @@ old and asks the buyer to get in touch for today's figure. Never shown as curren
 |---|---|
 | Starter | `corp-titleblock`, `corp-services` (key `scope`), `corp-photo` (key `floorPhoto`), `corp-contacts`, `corp-certificates`, shared `visit` and `questions`; company details in the footer (`company`, required) |
 | Plus | `corp-industries`, `corp-leadtimes`, `corp-quote`, `corp-careers`, `corp-visit-pass` (with `.ics`), `corp-capability`, `corp-cases` |
-| Signature | `corp-quote-block` (the showpiece), `corp-fai`, `corp-sustainability`, `corp-press`; client-only `corp-measure` and `corp-offices` (two or more sites) |
+| Signature | `corp-quote-block` (the showpiece), `corp-industry-pages` (a page per industry), `corp-fai`, `corp-sustainability`, `corp-press`; client-only `corp-measure` and `corp-offices` (two or more sites) |
 | Bespoke | an exploded view of the client's part rendered in Blender Cycles from their CAD; offices on a globe (still render) |
+
+The offices map (`corp-offices`, two or more sites) draws each site on a static UK outline (`lib/uk-map.js`, Natural
+Earth 1:50m, public domain): no tiles, no requests.
 
 Demo-only content (sample case studies, the sample first-article report, sample vacancies, simulated lead times, zero
 company and certificate numbers) is refused on a client by `config.js`, so the build fails before it can reach one.
