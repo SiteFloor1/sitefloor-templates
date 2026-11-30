@@ -7,6 +7,7 @@
  * a misspelt setting is refused rather than silently ignored. Admissions logic covers England and Wales only.
  */
 import { ENTRY_POINTS } from "./lib/admissions.js";
+import { buildNow } from "../../core/lib/build-day.js";
 
 /** @typedef {(path: string, msg: string) => void} Report */
 /** @typedef {((rel: string) => boolean)|undefined} Exists */
@@ -73,13 +74,15 @@ export function checkSchool(site, err, exists) {
     if (h.question !== undefined) text(err, "hero.question", h.question);
     if (site.features?.includes("school-yearline")) text(err, "hero.question", h.question);
   }
+  // A client's site carries none of the Mercombe demo: its name, its example domain or its sample report link.
+  if (site.mode !== "demo" && /mercombe/i.test(JSON.stringify(site))) err("site", "the school's own content, with nothing left from the Mercombe demo (its name, mercombe.example or its sample links)");
   if (site.crest !== undefined) checkCrest(site.crest, err, exists);
   if (site.admissions !== undefined) checkAdmissions(site.admissions, err);
   if (site.schoolTerms !== undefined) checkTerms(site.schoolTerms, err);
   if (site.openDays !== undefined) checkOneOffs(site.openDays, err);
   if (site.visits !== undefined) { onlyKeys(site.visits, ["message", "note"], "visits", err); text(err, "visits.message", site.visits?.message); }
   if (site.fees !== undefined) checkFees(site.fees, err, exists);
-  if (site.inspection !== undefined) checkInspection(site.inspection, err);
+  if (site.inspection !== undefined) checkInspection(site.inspection, err, site.mode === "demo");
   if (site.coaches !== undefined) checkCoaches(site.coaches, err);
   if (site.day !== undefined) checkDay(site.day, err, exists);
   if (site.houses !== undefined) checkHouses(site.houses, err, exists);
@@ -166,7 +169,9 @@ function checkFees(f, err, exists) {
   onlyKeys(f, ["columns", "rows", "includesVat", "vatNote", "checked", "extras", "bursaries", "photo"], "fees", err);
   if (f.includesVat !== true) err("fees.includesVat", "true: since 1 January 2025 independent school fees are shown including VAT (copy the school's own figures; the kit never works VAT out)");
   text(err, "fees.vatNote", f.vatNote);
-  ymd(err, "fees.checked", f.checked);
+  // The note says the fees include VAT; wording that says they don't contradicts includesVat.
+  if (typeof f.vatNote === "string" && /exclu|\+\s*VAT|\b(plus|ex\.?)\s*VAT|before VAT|VAT (is )?(extra|on top|added)/i.test(f.vatNote)) err("fees.vatNote", "wording that the fees include VAT (published fees include it since January 2025), not \"excluding VAT\" or \"+ VAT\"");
+  notAhead(err, "fees.checked", f.checked);
   if (list(err, "fees.columns", f.columns, 1, 4, "columns (e.g. Day, Weekly boarding, Full boarding)")) f.columns.forEach((/** @type {any} */ c, /** @type {number} */ i) => text(err, `fees.columns[${i}]`, c));
   if (list(err, "fees.rows", f.rows, 1, 16, "rows")) f.rows.forEach((/** @type {any} */ r, /** @type {number} */ i) => {
     onlyKeys(r, ["label", "fees"], `fees.rows[${i}]`, err);
@@ -184,22 +189,49 @@ function checkFees(f, err, exists) {
   if (f.photo !== undefined) photo(err, "fees.photo", f.photo, exists);
 }
 
-/** The inspection report: a link to the real report and its date. No grade, quote or paraphrase is ever stored. @param {any} r @param {Report} err */
-function checkInspection(r, err) {
+/** The inspection report: a link to the school's own report page and its date. No grade, quote or paraphrase is ever
+ * stored. A client links the school's page on isi.net (`/school/<name>-<number>`) or its Ofsted provider page or report
+ * file, never the inspectorate's home, search or about pages; a demo, having no real report, may point at ISI's list of
+ * schools. @param {any} r @param {Report} err @param {boolean} demo */
+function checkInspection(r, err, demo) {
   if (!isObj(r)) { err("inspection", "{ body, url, published, checked }"); return; }
   onlyKeys(r, ["body", "url", "published", "checked"], "inspection", err);
   if (!["ISI", "Ofsted"].includes(r.body)) err("inspection.body", "\"ISI\" or \"Ofsted\"");
-  const host = r.body === "ISI" ? /^https:\/\/(www\.)?isi\.net\// : /^https:\/\/(reports\.ofsted\.gov\.uk|files\.ofsted\.gov\.uk)\//;
-  if (!host.test(r.url ?? "")) err("inspection.url", r.body === "ISI" ? "the report's address on isi.net" : "the report's address on reports.ofsted.gov.uk");
-  ymd(err, "inspection.published", r.published);
-  ymd(err, "inspection.checked", r.checked);
+  if (!reportPage(r.body, r.url, demo)) {
+    err("inspection.url", r.body === "ISI"
+      ? "the school's own report page on isi.net, https://www.isi.net/school/<school-name>-<number>"
+      : "the school's own page on reports.ofsted.gov.uk (/provider/…) or its report on files.ofsted.gov.uk");
+  }
+  notAhead(err, "inspection.published", r.published);
+  notAhead(err, "inspection.checked", r.checked);
+}
+
+/** @param {string} body @param {unknown} url @param {boolean} demo */
+export function reportPage(body, url, demo) {
+  if (typeof url !== "string") return false;
+  /** @type {URL} */ let u;
+  try { u = new URL(url); } catch { return false; }
+  if (u.protocol !== "https:" || u.username || u.password || u.port) return false;
+  if (body === "ISI") {
+    if (!/^(www\.)?isi\.net$/.test(u.hostname)) return false;
+    return /^\/school\/[a-z0-9]+(-[a-z0-9]+)*-\d+\/?$/.test(u.pathname) || (demo && /^\/schools?\/?$/.test(u.pathname));
+  }
+  if (u.hostname === "reports.ofsted.gov.uk") return /^\/provider\/\d+\/\d+/.test(u.pathname);
+  return u.hostname === "files.ofsted.gov.uk" && /^\/v1\/file\/\d+/.test(u.pathname);
+}
+
+/** A date the school has already reached: a fee checked or a report published "in the future" is a typo or a guess.
+ * @param {Report} err @param {string} at @param {unknown} v */
+function notAhead(err, at, v) {
+  ymd(err, at, v);
+  if (typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v) && v > new Date(buildNow()).toISOString().slice(0, 10)) err(at, "a date on or before today, not one still to come");
 }
 
 /** @param {any} c @param {Report} err */
 function checkCoaches(c, err) {
   if (!isObj(c)) { err("coaches", "{ checked, home, routes, message }"); return; }
   onlyKeys(c, ["checked", "home", "routes", "message", "intro"], "coaches", err);
-  ymd(err, "coaches.checked", c.checked);
+  notAhead(err, "coaches.checked", c.checked);
   if (!HHMM.test(c.home ?? "")) err("coaches.home", "the time the coaches reach home towns, HH:MM");
   text(err, "coaches.message", c.message);
   if (!list(err, "coaches.routes", c.routes, 1, 20, "routes")) return;

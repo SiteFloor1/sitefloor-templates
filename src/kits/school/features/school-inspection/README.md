@@ -4,7 +4,7 @@
 |---|---|
 | Feature id | `school-inspection` |
 | Plan | signature |
-| Config | `inspection`: `body` (`"ISI"` or `"Ofsted"`), `url` (the report on isi.net or reports.ofsted.gov.uk), `published`, `checked` |
+| Config | `inspection`: `body` (`"ISI"` or `"Ofsted"`), `url` (the school's own report page: `https://www.isi.net/school/<name>-<number>`, or `reports.ofsted.gov.uk/provider/…` / `files.ofsted.gov.uk/v1/file/…`; never the inspectorate's home, search or about pages), `published` and `checked` (on or before the build day) |
 | Files | `school-inspection.njk` (a line under the fees), `.css` |
 
 ## Rules
