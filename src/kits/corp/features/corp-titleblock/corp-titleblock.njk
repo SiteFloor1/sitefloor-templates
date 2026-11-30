@@ -1,0 +1,24 @@
+{#- The title block (CORP-1), the home page's first screen. The firm's photograph of its work in the drawing's view,
+    with up to three leader labels copied from that part's drawing; beside it the block: the headline, the facts a buyer
+    pastes into a supplier form, the live cells (corp-leadtimes), the site and its time now, and the quote cell. With
+    corp-quote-block on, the quote cell opens the block's own fields; without it, the quote page (Plus) or an email. -#}
+{%- set tb = site.titleblock %}
+{%- set p = tb.photo %}
+<section class="hero tb-view" aria-labelledby="tb-h1" data-feature="corp-titleblock">
+  <figure class="tb-pic">
+    <img src="{{ p.src | img }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}"{% if p.focus %} style="object-position: {{ p.focus }}"{% endif %} fetchpriority="high" decoding="async">
+    {%- for l in tb.labels or [] %}<span class="tb-ldr{% if l.x > 50 %} tb-ldr-r{% endif %}" style="--x: {{ l.x }}%; --y: {{ l.y }}%">{{ l.text }}</span>{% endfor %}
+    {%- if "corp-measure" | enabled %}{% include "kits/corp/features/corp-measure/corp-measure.njk" %}{% endif %}
+  </figure>
+  <div class="tb-block" data-tb-block>
+    <h1 class="tb-h1" id="tb-h1">{{ tb.title | markup | safe }}</h1>
+    <dl class="tb-cells" data-tb-cells>
+      {%- for c in tb.cells %}<div class="tb-cell"><dt>{{ c.label }}</dt><dd>{{ c.value }}</dd></div>{% endfor %}
+      {%- if "corp-leadtimes" | enabled %}{% include "kits/corp/features/corp-leadtimes/corp-leadtimes.njk" %}{% endif %}
+      <div class="tb-cell"><dt>Site</dt><dd data-tb-site data-tz="{{ site.hours.timezone }}">{{ site.location.locality }}</dd></div>
+    </dl>
+    {%- if "corp-quote-block" | enabled %}{% include "kits/corp/features/corp-quote-block/corp-quote-block.njk" %}{% endif %}
+    {%- if "corp-quote" | enabled %}{% set goHref = 'quote' | href %}{% else %}{% set goHref = "mailto:" + site.contact.email + "?subject=" + (("Request for a quote: " + site.business.name) | urlencode) %}{% endif %}
+    <a class="tb-go" href="{{ goHref }}"{% if "corp-quote-block" | enabled %} data-qb-open aria-controls="qb"{% endif %}><span>{{ tb.quoteLabel or "Request a quote" }}</span><b aria-hidden="true">→</b></a>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+{#- Request a quote (Plus), the quote page: who quotes, the service and its questions, and the email to them. -#}
+{%- set q = site.quote %}
+{%- set who = q.to | corpLead(site.contacts) %}
+<section class="cq" data-feature="corp-quote"><div class="wrap">
+  {%- set ph = { title: q.title, intro: q.intro } %}{% include "kits/corp/partials/page-head.njk" %}
+  <div class="cq-grid">
+    <form class="qf" data-qf novalidate>
+      {%- set qid = "qp" %}{% include "kits/corp/features/corp-quote/quote-fields.njk" %}
+      <button class="qf-send" type="submit">Open the email <b aria-hidden="true">→</b></button>
+      <p class="qf-done" data-qf-done role="status" hidden></p>
+    </form>
+    <dl class="cq-who">
+      <div class="tb-cell"><dt>Quotes</dt><dd>{{ who.name }}, {{ who.role }}</dd></div>
+      <div class="tb-cell"><dt>Email</dt><dd><a href="mailto:{{ who.email }}">{{ who.email }}</a></dd></div>
+      {%- if who.phone %}<div class="tb-cell"><dt>Direct line</dt><dd><a href="tel:{{ who.phone | replace(' ', '') }}">{{ who.phone }}</a></dd></div>{% endif %}
+      <div class="tb-cell"><dt>Files</dt><dd>Attach drawings to the email in your own mail app. Nothing is uploaded here.</dd></div>
+    </dl>
+  </div>
+</div></section>

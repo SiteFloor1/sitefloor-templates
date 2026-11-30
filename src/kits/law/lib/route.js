@@ -9,14 +9,8 @@
 /** @typedef {{ id: string, name: string, role: string, email?: string, phone?: string, practice?: string[], sraId?: string }} Person */
 /** @typedef {{ id: string, name: string, lead: string }} Area */
 
-/** The person who leads a practice area. @param {string} areaId @param {Area[]} areas @param {Person[]} people */
-export function leadFor(areaId, areas, people) {
-  const area = areas.find((a) => a.id === areaId);
-  return area ? people.find((p) => p.id === area.lead) ?? null : null;
-}
-
-/** mailto: with a subject and body, encoded so any mail app opens it pre-filled. @param {string} to @param {string} subject @param {string} body */
-export const mailHref = (to, subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+// Who leads an area and the pre-filled mailto: link are shared with other trades (src/core/lib/route.js).
+export { leadFor, mailHref } from "../../../core/lib/route.js";
 
 /** Names typed one per line or separated by commas; blanks and repeats dropped, at most 12. @param {string} raw */
 export function partiesFrom(raw) {

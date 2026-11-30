@@ -1,0 +1,14 @@
+{#- Sustainability (Signature): specific claims, each with its evidence and date (CMA Green Claims Code). -#}
+{%- set s = site.sustainability %}
+<section class="cg" data-feature="corp-sustainability"><div class="wrap">
+  {%- set ph = { title: s.title, intro: s.intro } %}{% include "kits/corp/partials/page-head.njk" %}
+  <ul class="cg-list">
+    {%- for c in s.claims %}
+    <li class="cg-c"><p class="cg-claim">{{ c.claim }}</p><dl>
+      <div class="tb-cell"><dt>Evidence</dt><dd><a href="{{ c.evidence.url }}" target="_blank" rel="noopener">{{ c.evidence.title }} <span aria-hidden="true">↗</span></a></dd></div>
+      <div class="tb-cell"><dt>As of</dt><dd>{{ c.date | corpDate }}</dd></div>
+      {%- if c.verification %}<div class="tb-cell"><dt>Verified</dt><dd>{{ c.verification.by }}, {{ c.verification.method }}, {{ c.verification.date | corpDate }}</dd></div>{% endif %}
+    </dl></li>
+    {%- endfor %}
+  </ul>
+</div></section>
