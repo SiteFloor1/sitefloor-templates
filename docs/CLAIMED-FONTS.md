@@ -35,7 +35,6 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | bluehour | Encode Sans Expanded | Encode Sans |
 | Booth (smile kit, Marlie demo) | Reddit Sans 200/300 (Brygada 1918 italic for the clinician's words) | Reddit Sans 300/400 |
 | cacao | DM Serif Display | Archivo |
-| car-studio | Hanken Grotesk | Hanken Grotesk |
 | carte | Bodoni Moda | Schibsted Grotesk |
 | counter | Gloock | Onest |
 | datum | Red Hat Display | Red Hat Display |
@@ -64,6 +63,7 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 |---|---|---|---|
 | Skin, Clémence (round 6) | trade/beauty | Antic Didone | Baskervville |
 | Isolde, the cover (round 4) | trade/bridal-beauty | Libre Bodoni | Faustina |
+| Keddon, By hand (car-studio redo, round 2) | trade/car-studio | Anybody | Anybody |
 | Cleaning, Plan (A) | trade/cleaning | Anek Latin | Anek Latin |
 | Verge (driving) | trade/driving | Lexend | Lexend |
 | Maudry, The doors | trade/events | Eczar | Eczar |
