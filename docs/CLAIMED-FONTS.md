@@ -57,6 +57,7 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | round | Hahmlet | Hahmlet |
 | salon | Libre Caslon Display | Libre Caslon Text |
 | tissue (Laleh) | Tenor Sans | Spectral |
+| titleblock (Keswold) | B612 | B612 |
 
 ## Approved or chosen designs (not yet built)
 

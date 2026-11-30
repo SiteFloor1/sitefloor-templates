@@ -1,0 +1,12 @@
+{#- Capability (Plus): the firm's machines, software or vehicles by group, as a ruled list (name, size or spec, how many). -#}
+{%- set c = site.capability %}
+<section class="cp" data-feature="corp-capability"><div class="wrap">
+  {%- set ph = { title: c.title, intro: c.intro } %}{% include "kits/corp/partials/page-head.njk" %}
+  {%- for g in c.groups %}
+  <h2 class="cp-g">{{ g.name }}</h2>
+  <table class="cs-t cp-t"><caption class="sr-only">{{ g.name }}</caption>
+    <thead><tr><th scope="col">Machine</th><th scope="col">Size or spec</th><th scope="col">How many</th></tr></thead>
+    <tbody>{% for x in g.items %}<tr><th scope="row">{{ x.name }}</th><td>{{ x.spec }}</td><td>{{ x.count or 1 }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {%- endfor %}
+</div></section>

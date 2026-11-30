@@ -1,0 +1,27 @@
+{#- The audit-visit pass (Plus): where to arrive, the site's rules for visitors, who hosts you, and the visit day as a
+    calendar file with the rules in it. -#}
+{%- set v = site.visiting %}
+{%- set host = v.contact | corpPerson(site.contacts) %}
+<section class="cv" data-feature="corp-visit-pass"><div class="wrap">
+  {%- set ph = { title: v.title, intro: v.intro } %}{% include "kits/corp/partials/page-head.njk" %}
+  <div class="cv-grid">
+    <div class="cv-pass">
+      <dl>
+        <div class="tb-cell"><dt>Address</dt><dd>{{ site.location.streetAddress }}, {{ site.location.locality }} {{ site.location.postcode }}</dd></div>
+        {%- for a in v.arrive %}<div class="tb-cell"><dt>{{ a.label }}</dt><dd>{{ a.text }}</dd></div>{% endfor %}
+        <div class="tb-cell"><dt>Your host</dt><dd>{{ host.name }}, {{ host.role }}{% if host.phone %} · <a href="tel:{{ host.phone | replace(' ', '') }}">{{ host.phone }}</a>{% endif %}</dd></div>
+      </dl>
+      <form class="cv-cal" data-cv-form>
+        <label class="qf-l" for="cv-date">Your visit day</label>
+        <input class="qf-in" id="cv-date" type="date" required data-cv-date>
+        <button class="qf-send" type="submit">Add it to my calendar <b aria-hidden="true">→</b></button>
+        <p class="qf-done" data-cv-done role="status" hidden></p>
+      </form>
+    </div>
+    <div class="cv-rules">
+      <h2 class="cv-h">On site</h2>
+      <ol>{% for r in v.rules %}<li>{{ r }}</li>{% endfor %}</ol>
+      <p><a class="cv-dir" href="{{ site.location | directions }}" target="_blank" rel="noopener">Directions in Google Maps <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </div>
+</div></section>
