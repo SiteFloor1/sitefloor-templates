@@ -57,6 +57,7 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | round | Hahmlet | Hahmlet |
 | salon | Libre Caslon Display | Libre Caslon Text |
 | tissue (Laleh) | Tenor Sans | Spectral |
+| titleblock (Keswold) | B612 | B612 |
 
 ## Approved or chosen designs (not yet built)
 
@@ -93,6 +94,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Case study | Source | Trade | Display | Body | Other |
 |---|---|---|---|---|---|
 | Aldous Marr (jeweller) | case-studies/aldous-marr | jeweller | Italiana | Albert Sans | Pinyon Script |
+| Alnwood (day nursery) | case-studies/alnwood | nursery | Gentium Book Plus | Gentium Book Plus | |
 | Calder Wyke (law firm) | case-studies/calder-wyke | law | Literata | Geologica | |
 | Chalden (pop-up) | case-studies/chalden | pop-up | Bona Nova | Inclusive Sans | |
 | Clémence (skin clinic) | case-studies/clemence | beauty | Antic Didone | Baskervville | |

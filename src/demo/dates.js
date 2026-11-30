@@ -54,6 +54,8 @@ export const FORWARD = [
   { kind: "week", paths: ["drop.at", "drop.ends"] },
   // A new fragrance house's launch day (the fragrance kit's launch mode).
   { kind: "week", paths: ["launch.date"] },
+  // A B2B firm's certificates (the corporate kit): each expiry keeps its calendar day, moved by whole years until ahead.
+  { kind: "annual", paths: ["certificates.items[].expires"] },
   // A dance school's year: terms, half terms, shows (and when their tickets open) and exams move together.
   { kind: "week", paths: ["year.items[].date", "year.items[].end", "shows.items[].date", "shows.items[].tickets.opens", "exams.items[].date"] },
   // An independent school's terms (Mercombe, the school kit): each term is one window, moved by whole years until it
@@ -79,6 +81,7 @@ export const PAST = [
   "menu.chartChecked", "desserts.chartChecked", "dressCode.checked", "planning.checked", "certificates.landlord.checked",
   "fleet.imported", "hire.driverForm.checkCode.checked", "retreats.items[].placesChecked", "passport.sample[][]",
   "drop.archive[].opens",
+  "sustainability.claims[].date", "sustainability.claims[].verification.date", "cases.items[].permission.date",
   "handbook.updated",
   "journal.articles[].date", "fees.checked",
   "inspection.published", "inspection.checked", "coaches.checked",

@@ -1,0 +1,23 @@
+{#- Title block footer: the sheet's own title block. The company's legal details (name, number, where registered,
+    registered office: the law asks a company's website to show them), how to reach the firm, the pages, the photo
+    credit, then the Sitefloor credit. -#}
+{%- set co = site.company %}
+<footer class="foot tb-foot"><div class="tb-foot-in">
+  <dl class="tb-foot-co">
+    <div class="tb-cell"><dt>Company</dt><dd>{{ co.legalName }}</dd></div>
+    <div class="tb-cell"><dt>Registered in</dt><dd>{{ co.registeredIn }}, company number {{ co.number }}</dd></div>
+    <div class="tb-cell"><dt>Registered office</dt><dd>{{ co.registeredOffice }}</dd></div>
+    <div class="tb-cell"><dt>Site</dt><dd>{{ site.location.streetAddress }}, {{ site.location.locality }} {{ site.location.postcode }}</dd></div>
+    <div class="tb-cell"><dt>Phone</dt><dd><a href="tel:{{ site.contact.phone | replace(' ', '') }}">{{ site.contact.phone }}</a></dd></div>
+    <div class="tb-cell"><dt>Email</dt><dd><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></dd></div>
+    <div class="tb-cell"><dt>WhatsApp</dt><dd><a href="{{ site.messages.general | wa }}" data-wa-text="{{ site.messages.general }}" target="_blank" rel="noopener">Message us</a></dd></div>
+    <div class="tb-cell"><dt>Hours</dt><dd data-live-status><span data-status-text>Opening hours</span></dd></div>
+  </dl>
+  <nav class="tb-foot-links" aria-label="Footer">
+    <a href="{{ 'index' | href }}">Home</a>
+    {%- for item in site.nav | navItems(pageId) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}>{{ item.label }}</a>{% endfor %}
+    <a href="{{ 'privacy' | href }}">Privacy</a>
+  </nav>
+  {%- if site.hero and site.hero.credit %}<p class="tb-foot-cr">{{ site.hero.credit }}.</p>{% endif %}
+  <p class="tb-foot-by"><a class="by" href="https://sitefloor.com" rel="noopener">Website by <b>Sitefloor</b></a></p>
+</div></footer>

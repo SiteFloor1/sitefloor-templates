@@ -1,0 +1,6 @@
+{#- Title block bar, phones only: the quote cell across the foot, haematite, with the call cell beside it in ink. -#}
+{%- if "corp-quote" | enabled %}{% set goHref = 'quote' | href %}{% else %}{% set goHref = "mailto:" + site.contact.email + "?subject=" + (("Request for a quote: " + site.business.name) | urlencode) %}{% endif %}
+<nav class="mbar tb-bar" aria-label="Quote or call">
+  <a class="tb-bar-go" href="{{ goHref }}"><span>{{ (site.titleblock.quoteLabel if site.titleblock else null) or "Request a quote" }}</span><b aria-hidden="true">→</b></a>
+  <a class="tb-bar-call" href="{{ site.messages.general | book }}">Call</a>
+</nav>
