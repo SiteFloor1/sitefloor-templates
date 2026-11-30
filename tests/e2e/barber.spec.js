@@ -400,7 +400,7 @@ test("a one-page site's Prices and Visit links fall back to the home page sectio
   test.skip(!json.nav.some((n) => n.fallback), "fixture has no fallback nav items");
   const srv = await start(s);
   await page.goto(srv.base + "/");
-  await expect(page.locator(".nav .links").getByRole("link", { name: "Prices" })).toHaveAttribute("href", "#prices");
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Prices" })).toHaveAttribute("href", "#prices");
   await srv.close();
 });
 
@@ -408,12 +408,12 @@ test.describe("the client's own look (brand settings)", () => {
   test("client site uses its accent, headline type and logo", async ({ page }) => {
     const srv = await start(client);
     await page.goto(srv.base + "/");
-    await expect(page.locator("html")).toHaveAttribute("data-type", "garamond");
+    await expect(page.locator("html")).toHaveAttribute("data-type", "classic");
     const accent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim());
-    expect(accent.toLowerCase()).toBe("#8fbf9f");
+    expect(accent.toLowerCase()).toBe("#9dc4e6");
     const font = await page.locator("h1").evaluate((el) => getComputedStyle(el).fontFamily);
-    expect(font).toContain("Cormorant Garamond");
-    await expect(page.locator("header .logo img")).toHaveAttribute("alt", client.name);
+    expect(font).toContain("Fira Sans Extra Condensed");
+    await expect(page.locator("header").getByRole("img", { name: client.name })).toBeVisible();
     await srv.close();
   });
 
@@ -421,11 +421,9 @@ test.describe("the client's own look (brand settings)", () => {
     const srv = await start(demo);
     await page.goto(srv.base + "/");
     await page.getByRole("button", { name: "Try your colours" }).click();
-    await page.getByRole("button", { name: "Sage" }).click();
-    await page.getByRole("button", { name: "Modern sans" }).click();
-    expect((await page.evaluate(() => document.documentElement.style.getPropertyValue("--accent"))).toLowerCase()).toBe("#8fbf9f");
-    await expect(page.locator("html")).toHaveAttribute("data-type", "modern");
-    await expect(page.getByRole("button", { name: "Sage" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Mint leaf" }).click();
+    expect((await page.evaluate(() => document.documentElement.style.getPropertyValue("--accent"))).toLowerCase()).toBe("#8fd3b6");
+    await expect(page.getByRole("button", { name: "Mint leaf" })).toHaveAttribute("aria-pressed", "true");
     await srv.close();
   });
 });
@@ -434,10 +432,10 @@ test.describe("general pages", () => {
   test("demo About page: blocks render, nav links to it, Starter view shows it's a Plus page", async ({ page }) => {
     const srv = await start(demo);
     await page.goto(srv.base + "/about");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/About\s*the shop\./);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/About\s*the shop/);
     await expect(page.getByRole("heading", { name: "How it started" })).toBeVisible();
     await expect(page.locator(".cpg-list li")).toHaveCount(4);
-    await expect(page.locator(".cpg-photo img")).toHaveAttribute("alt", /barber chairs/);
+    await expect(page.locator(".cpg-photo img")).toHaveAttribute("alt", /chairs and mirrors/);
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
     await page.getByRole("button", { name: "Starter" }).first().click();
     await expect(page.locator("[data-tier-gate]")).toBeVisible();

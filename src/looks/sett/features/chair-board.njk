@@ -1,0 +1,25 @@
+{#- Sett: the chair board as four chairs edge to edge. Each barber at work, his name and what he does best on a band
+    above the photograph, his chair's live status under it. A free chair opens wider. Keeps every hook the board's
+    script uses (data-board, data-chair, .bar, data-chair-status/-time/-updated/-take, data-board-fallback/-updated). -#}
+{%- set sec = site.sections.chairs %}
+<section id="chairs" class="sec-chairs se-chairs-sec" data-feature="chair-board"{{ "chair-board" | tierAttr | safe }}>
+  <div class="wrap">{% include "core/partials/section-head.njk" %}</div>
+  <div class="se-chairs" data-board aria-live="polite">
+    {%- for s in site.staff %}
+    <article class="chair se-chair" data-chair="{{ s.name }}">
+      <div class="se-chair-tab"><h3 class="se-chair-name">{{ s.name }}</h3><p class="se-chair-does">{{ s.speciality | replace(" · ", " and ") }}</p></div>
+      {%- if s.photo %}<figure class="se-chair-ph"><img src="{{ s.photo | img }}" alt="{{ s.name }} at work" width="900" height="1200" loading="lazy" decoding="async"></figure>{% else %}<div class="se-chair-ph se-chair-blank" aria-hidden="true"></div>{% endif %}
+      <span class="bar" aria-hidden="true"></span>
+      <div class="se-chair-foot">
+        <p class="se-chair-now"><span data-chair-status>Checking…</span> <b data-chair-time>–</b></p>
+        <p class="se-chair-upd" data-chair-updated></p>
+        <a class="se-chair-take" href="{{ ('Hi, can I book in with ' + s.name + '?') | wa }}" data-chair-take target="_blank" rel="noopener">Message {{ s.name }}</a>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  <div class="wrap">
+    <p class="board-fallback se-board-off" data-board-fallback hidden>The chair board is taking a break. Message us and we'll tell you the next free chair.</p>
+    <p class="se-board-foot">Updated <b data-board-updated>–</b>, refreshes on its own.{% if site.chairBoard.source == "simulated" %} Sample data: on a live site each barber updates his chair from his phone in three taps.{% endif %}</p>
+  </div>
+</section>

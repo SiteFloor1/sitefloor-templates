@@ -1,0 +1,8 @@
+{#- The shop on film: a short silent loop of the shop's own footage laid over the hero's still (the loop's first frame,
+    which the look draws). It loads after the page and fades in; a Pause button stops it. The root is positioned by
+    the look; the video fills it. -#}
+{%- set f = site.barberFilm %}
+<div class="bfilm" data-feature="barber-film"{{ "barber-film" | tierAttr | safe }}>
+  <video class="bfilm-v" muted loop playsinline preload="none" aria-label="{{ f.alt }}" data-src="{{ f.src | img }}" width="{{ f.width }}" height="{{ f.height }}"></video>
+  <button class="bfilm-pause" type="button" data-motion-pause hidden><span data-motion-label>Pause</span></button>
+</div>

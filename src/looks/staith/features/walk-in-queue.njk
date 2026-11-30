@@ -1,0 +1,38 @@
+{#- Staith: how the queue works, beside the shop floor (the photo band's photograph, when it is on). The live state is
+    one sentence, not a big number; the week's usual busyness beneath. Keeps every hook the queue's script uses. -#}
+{%- set sec = site.sections.queue %}
+{%- set grid = site.queue | busyGrid %}
+{%- set p = site.photoBand if ("photo-band" | enabled) else null %}
+<section id="queue" class="sec-queue sh-q-sec" data-feature="walk-in-queue"{{ "walk-in-queue" | tierAttr | safe }}>
+  <div class="sh-q{% if p %} has-photo{% endif %}">
+    {%- if p %}
+    <figure class="sh-q-ph"{{ "photo-band" | tierAttr | safe }}><img src="{{ p.src | img }}" alt="{{ p.alt }}" width="{{ p.width }}" height="{{ p.height }}" loading="lazy" decoding="async"></figure>
+    {%- endif %}
+    <div class="sh-q-txt">
+      {% include "core/partials/section-head.njk" %}
+      <div class="sh-q-live" data-q-live data-js-only aria-live="polite">
+        <p class="sh-q-now"><b data-q-waiting>–</b> <span data-q-unit>waiting</span>.</p>
+        <ol class="sh-q-line" data-q-line aria-hidden="true"></ol>
+        <p class="sh-q-wait" data-q-wait>Checking the queue…</p>
+        <p class="sh-q-upd" data-q-updated></p>
+      </div>
+      <div class="sh-q-off" data-q-fallback>
+        <p class="sh-q-wait">The live queue isn't showing right now. Walk in, or message us and we'll tell you how long it is.</p>
+        <a class="sh-q-ask" href="{{ 'How long is the queue right now?' | wa }}" target="_blank" rel="noopener">Ask how long it is</a>
+      </div>
+      <div class="sh-q-week">
+        <p class="sh-q-k">Usually busy <span data-q-best></span></p>
+        <div class="q-heat" role="table" aria-label="How busy the shop usually is, by day and hour">
+          <div class="q-row q-head" role="row"><span role="columnheader"><span class="sr-only">Day</span></span>{% for h in grid.hours %}<span role="columnheader">{% if loop.index0 % 2 == 0 %}{{ h.label }}{% else %}<span class="sr-only">{{ h.label }}</span>{% endif %}</span>{% endfor %}</div>
+          {%- for row in grid.rows %}
+          <div class="q-row" role="row" data-q-day="{{ row.dayIndex }}"><span role="rowheader">{{ row.label }}</span>
+            {%- for level in row.cells %}<span role="cell" class="q-c{% if level === null %} q-x{% else %} q-l{{ level }}{% endif %}" data-q-hour="{{ grid.hours[loop.index0].hour }}"><span class="sr-only">{{ grid.hours[loop.index0].label }}: {{ "closed" if level === null else (level | busyWord) }}</span></span>{% endfor %}
+          </div>
+          {%- endfor %}
+        </div>
+        <p class="sh-q-key" aria-hidden="true"><i class="q-c q-l0"></i>Quiet <i class="q-c q-l1"></i>Steady <i class="q-c q-l2"></i>Busy <i class="q-c q-l3"></i>Very busy</p>
+      </div>
+      <p class="sh-q-foot">Usual busyness: {{ site.queue.busynessSource }}.{% if site.queue.source == "simulated" %} The live queue is sample data; on a live site staff update it from their phone in one tap.{% endif %}</p>
+    </div>
+  </div>
+</section>

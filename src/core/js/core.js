@@ -77,6 +77,7 @@ export function boot({ features, providers, demo }) {
 
   liveStatus(ctx);
   mobileMenu();
+  barAfter();
   motionPause();
   if (demo) demo(ctx);
 
@@ -181,6 +182,21 @@ function mobileMenu() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !menu.hidden) { set(false); button.focus(); }
   });
+}
+
+/**
+ * A look can keep its phone bar out of the way until its hero's own action has scrolled off: it marks that action
+ * [data-bar-after] and hides its bar under html.bar-wait:not(.bar-on). Without JavaScript the bar simply shows.
+ */
+function barAfter() {
+  const el = document.querySelector("[data-bar-after]");
+  if (!el) return;
+  const root = document.documentElement;
+  root.classList.add("bar-wait");
+  let queued = false;
+  const check = () => { queued = false; root.classList.toggle("bar-on", el.getBoundingClientRect().bottom < 0); };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+  check();
 }
 
 /** Fade sections in as they scroll into view. Everything is visible without JS (see .js-reveal in core.css). */

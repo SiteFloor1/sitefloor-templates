@@ -4,12 +4,12 @@
   "mode": "demo",
   "plan": "signature",
   "kit": "barber",
-  "look": "barber-street",
+  "look": "staith",
   "url": "https://barber-street.demo.sitefloor.com",
   "indexable": false,
   "lang": "en-GB",
   "business": {
-    "name": "Swift Cuts",
+    "name": "Staith",
     "schemaType": "BarberShop",
     "description": "Walk-in barbers on Boar Lane, Leeds, by the station. Fixed prices, most cuts in 15 to 25 minutes.",
     "priceRange": "£",
@@ -18,7 +18,7 @@
   "contact": {
     "whatsapp": "447700900456",
     "phone": "+44 7700 900456",
-    "email": "hello@swift-cuts.example"
+    "email": "hello@staith.example"
   },
   "location": {
     "streetAddress": "31 Boar Lane",
@@ -121,12 +121,13 @@
   ],
   "features": [
     "seasonal",
+    "barber-film",
     "walk-in-queue",
+    "photo-band",
     "fit-a-cut",
     "price-list",
     "price-page",
     "memberships",
-    "before-after",
     "loyalty",
     "vouchers",
     "reviews",
@@ -136,44 +137,41 @@
     "plan-visit"
   ],
   "hero": {
-    "kicker": "Walk-in barbers · Leeds",
-    "title": "No booking. No fuss. Most cuts done in 20 minutes.",
-    "intro": "Walk in, check the queue, sit down. Fixed prices on the board.",
-    "secondaryCta": {
-      "label": "Will I make it?",
-      "href": "#fit",
-      "feature": "fit-a-cut"
-    }
+    "kicker": "Walk-in barbers, Boar Lane, Leeds",
+    "title": "Walk-in barbers on Boar Lane",
+    "intro": "Two minutes from Leeds station. No appointments, ever.",
+    "photo": {
+      "src": "img/film-still.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Clippers taking a fade up the back of a customer's neck"
+    },
+    "credit": "Film: Edgar Fernandez, Mixkit. Photographs: Maria Orlova (Pexels), Michael DeMoya, Yiquan Zhang, William Argueta, Ibrahim guetar, Georgi Kalaydzhiev and Alex G (Unsplash)."
   },
   "sections": {
     "queue": {
       "kicker": "Live queue",
-      "title": "How long's the wait?",
-      "intro": "Updated by the shop as people come and go."
+      "title": "How the queue works",
+      "intro": "Give your first name at the desk and take a seat. The wait comes from the shop, and if it is more than 15 minutes old we hide it rather than guess."
     },
     "prices": {
       "kicker": "Prices",
-      "title": "Fixed prices",
-      "intro": "Same price whoever cuts it. Card or cash."
+      "title": "The board",
+      "intro": "The price on the board is the price you pay. Card or cash."
     },
     "memberships": {
       "kicker": "Memberships",
-      "title": "Cut on a plan",
+      "title": "Here twice a month?",
       "intro": "For regulars: one monthly price, walk in whenever."
-    },
-    "beforeAfter": {
-      "kicker": "Our work",
-      "title": "Drag to compare",
-      "intro": "Drag the slider to compare."
     },
     "loyalty": {
       "kicker": "Loyalty",
-      "title": "Every 8th cut free",
+      "title": "Every eighth cut is free",
       "intro": "Ask for a card on your first visit."
     },
     "vouchers": {
       "kicker": "Gift vouchers",
-      "title": "Give a fresh cut",
+      "title": "Give someone a cut",
       "intro": "Make one up here and order it on WhatsApp."
     },
     "reviews": {
@@ -183,22 +181,22 @@
     },
     "gallery": {
       "kicker": "Fresh cuts",
-      "title": "Recent cuts",
+      "title": "This week on Boar Lane",
       "intro": "On a live site, these come from the shop's Instagram."
     },
     "visit": {
       "kicker": "Visit",
-      "title": "Find us"
+      "title": "Two minutes from the station"
     },
     "questions": {
       "kicker": "Before you come in",
-      "title": "Good to know",
+      "title": "Before you walk in",
       "intro": ""
     },
     "fitCut": {
       "kicker": "Got a train to catch?",
-      "title": "Will I make it?",
-      "intro": "Tell us when you need to be done. We'll check the queue and tell you straight."
+      "title": "Catching a train?",
+      "intro": "Say when you need to be done and we'll check it against the queue."
     }
   },
   "messages": {
@@ -300,7 +298,7 @@
   ],
   "gallery": {
     "source": "photos",
-    "handle": "swiftcuts.sitefloordemo",
+    "handle": "staith.sitefloordemo",
     "filters": [
       {
         "tag": "fade",
@@ -793,7 +791,6 @@
         "name": "Sharp",
         "price": 45,
         "cuts": 4,
-        "featured": true,
         "includes": [
           "A skin fade every week",
           "Beard trims included"
@@ -807,18 +804,6 @@
           "Walk in as often as you like",
           "Jump to the front once a week"
         ]
-      }
-    ]
-  },
-  "beforeAfter": {
-    "items": [
-      {
-        "before": "img/ba-during.webp",
-        "after": "img/ba-after.webp",
-        "beforeLabel": "In progress",
-        "afterLabel": "Finished",
-        "alt": "An example of a cut in progress, and a finished short fade with a tidy beard",
-        "caption": "Example: in progress and finished"
       }
     ]
   },
@@ -836,5 +821,19 @@
     "validMonths": 24,
     "howToBuy": "We'll reply with a payment link or you can pay in the shop. The voucher comes as a card in the shop or a photo by WhatsApp.",
     "terms": "Can be used across several visits. Not exchangeable for cash."
+  },
+  "barberFilm": {
+    "src": "img/film.mp4",
+    "width": 1080,
+    "height": 1440,
+    "alt": "Clippers taking a fade up the back of a customer's neck"
+  },
+  "photoBand": {
+    "src": "img/floor.webp",
+    "width": 1400,
+    "height": 1120,
+    "alt": "Two barbers at work on a busy afternoon, seen from the doorway",
+    "kicker": "The shop floor",
+    "caption": "Two chairs going, one more by the window."
   }
 }

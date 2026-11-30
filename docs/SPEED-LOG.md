@@ -212,6 +212,23 @@ Fallback fonts are size-matched from the font files against Liberation Sans (Fig
 that cannot wrap; the queue's number and figures have reserved height. The layout-shift browser test (360/390/412 px,
 open and closed, fonts delayed) passes on both Street sites.
 
+### New looks: Sett (demos/barber) and Staith (demos/barber-street), 30 Nov 2026
+Both earlier looks (barber-noir, barber-street) were replaced; the rows above are their history.
+Sett's film-free hero is one photo (a 1600 px WebP, 276 KB; 92 KB phone crop). Staith's film (8 s, 1.27 MB MP4, no sound)
+loads only after the page has loaded, never on reduced motion or Data Saver; the poster still is the first-screen image.
+
+| Site | JS (gz) | CSS (gz) | Fonts | Largest page HTML (gz) | Images, home (first screen) | Third-party requests |
+|---|---|---|---|---|---|---|
+| demos/barber (Sett, Signature, 8 pages) | 37.4 KB (14.4) | 58.5 KB (12.5) | 95.6 KB (Fira Sans Extra Condensed + Fira Sans) | style-guide 10.5 KB | 928 KB (366 KB) | none |
+| demos/barber-street (Staith, Signature, 4 pages) | 37.2 KB (14) | 50.7 KB (11.1) | 76.7 KB (Bowlby One + Rubik) | index 11 KB | 345 KB (41 KB) + 1.27 MB film after load | none |
+| client fixture (Sett, Signature, Google Sheet) | 33.2 KB (13.1) | 48.3 KB (10.5) | 95.6 KB | index ~5 KB | 0 KB | Google Sheets CSV (chair board) |
+| client fixture (Sett, Starter) | 12.2 KB (5.1) | 34.5 KB (8) | 95.6 KB | index 2.7 KB | 0 KB | none |
+| client fixture (Staith) | 34.5 KB (13.4) | 46.5 KB (10.3) | 76.7 KB | index 8.9 KB | 138 KB | Google Sheets CSV (queue) |
+
+Layout shift, Chromium, phone 390 px / desktop 1366 px, worst page: Sett 0.036 (visit, barbers) / 0.055 (work);
+Staith 0.051 (home, visit) / 0.000; Sett client fixture home 0.000 / 0.000. A client sheet that fails no longer moves
+the page: with no hero photo the Sett hero fills the first screen, so the chair board settles below it.
+
 ## Facialists and skin clinics
 _From `docs/trades/beauty/speed.md`._
 

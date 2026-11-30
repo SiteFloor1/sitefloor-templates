@@ -123,6 +123,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Saffra (restaurant) | case-studies/saffron-and-ash | restaurant | Instrument Serif | Instrument Sans | |
 | Selwyn Orr (hair salon) | case-studies/selwyn-orr | hair | Darker Grotesque | Public Sans | |
 | Sevrell (residences) | case-studies/sevrell | residences | Imbue | Inria Sans | |
+| Staith (walk-in barber) | case-studies/staith | barber | Bowlby One | Rubik | |
 | Taroub (modest fashion) | case-studies/taroub | modest | Shippori Mincho | Afacad | |
 | Thursby (financial advisers) | case-studies/thursby | financial-advisers | Frank Ruhl Libre | Frank Ruhl Libre | |
 | Tollgarth (garden design) | case-studies/tollgarth | landscaping | Cinzel | Alegreya | |

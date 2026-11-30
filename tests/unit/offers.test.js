@@ -116,6 +116,9 @@ test("queue settings: typos, wrong hour counts, simulated data on a client site 
 
 test("loyalty, memberships, before/after and voucher settings are checked", () => {
   const s = street();
+  // Before/after is client-only (no demo shows it): borrow the client fixture's pair.
+  s.features.push("before-after");
+  s.beforeAfter = JSON.parse(readFileSync(new URL("../fixtures/sites/test-barber-street/site.json", import.meta.url), "utf8")).beforeAfter;
   s.loyalty.stamps = 1;
   s.loyalty.compareService = "nope";
   s.memberships.plans[0].cuts = 0;

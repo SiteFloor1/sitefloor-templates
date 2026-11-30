@@ -197,3 +197,15 @@ test("home order: every barber look lists every home section exactly once", asyn
   assert.match(homeOrderProblem([...all, all[0]]) ?? "", /twice/);
   assert.match(homeOrderProblem("visit") ?? "", /must be a list/);
 });
+
+test("barber kit settings: the fade guide and the film are checked", async () => {
+  const { checkBarber } = await import("../../src/kits/barber/config.js");
+  const run = (s) => { const e = []; checkBarber({ kit: "barber", services: [{ id: "skin" }, { id: "taper" }], staff: [{ name: "Kofi" }], ...s }, (p, m) => e.push(`${p}: ${m}`)); return e; };
+  const guide = { skin: { service: "skin", barbers: ["Kofi"] }, taper: { service: "taper", barbers: [] } };
+  assert.deepEqual(run({ fadeGuide: guide }), []);
+  assert.match(run({ fadeGuide: { ...guide, skin: { service: "nope", barbers: ["Zed"] } } }).join(), /fadeGuide\.skin\.service.*fadeGuide\.skin\.barbers\[0\]: "Zed" is not in staff/s);
+  assert.match(run({ fadeGuide: { ...guide, crop: {} } }).join(), /fadeGuide\.crop: unknown setting/);
+  assert.deepEqual(run({ barberFilm: { src: "img/film.mp4", width: 1080, height: 1440, alt: "Clippers up the neck" } }), []);
+  assert.match(run({ barberFilm: { src: "https://x/film.mp4", width: 10, alt: "" } }).join(), /barberFilm\.src.*barberFilm\.width.*barberFilm\.height.*barberFilm\.alt/s);
+  assert.deepEqual(run({ kit: "garage", fadeGuide: "rubbish" }), [], "other kits are left alone");
+});
