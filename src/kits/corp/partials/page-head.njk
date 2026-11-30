@@ -1,0 +1,5 @@
+{#- An inner page's opening, inside the drawing: the page's name large in the title-block weight, its line beneath. Set `ph` to { title, intro }. -#}
+<div class="tb-ph">
+  <h1 class="tb-ph-t">{{ ph.title | markup | safe }}</h1>
+  {%- if ph.intro %}<p class="tb-ph-i">{{ ph.intro }}</p>{% endif %}
+</div>

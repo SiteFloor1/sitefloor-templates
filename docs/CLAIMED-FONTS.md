@@ -57,6 +57,7 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | round | Hahmlet | Hahmlet |
 | salon | Libre Caslon Display | Libre Caslon Text |
 | tissue (Laleh) | Tenor Sans | Spectral |
+| titleblock (Keswold) | B612 | B612 |
 
 ## Approved or chosen designs (not yet built)
 
@@ -127,6 +128,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Taroub (modest fashion) | case-studies/taroub | modest | Shippori Mincho | Afacad | |
 | Thursby (financial advisers) | case-studies/thursby | financial-advisers | Frank Ruhl Libre | Frank Ruhl Libre | |
 | Tollgarth (garden design) | case-studies/tollgarth | landscaping | Cinzel | Alegreya | |
+| Tressa (holiday lets) | case-studies/tressa | holiday-lets | Zalando Sans Expanded | Zalando Sans | |
 | Varnell (car detailing) | case-studies/varnell | detailing | Michroma | Geist | Geist Mono |
 | Velvet Spoon (dessert shop) | case-studies/velvet-spoon | dessert | Gilda Display | Albert Sans | |
 | Verrall (nails) | case-studies/verrall | nails | Newsreader | Be Vietnam Pro | |

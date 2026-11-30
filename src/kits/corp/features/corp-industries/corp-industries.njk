@@ -1,0 +1,10 @@
+{#- Industries: a drawing view per sector, its own photograph of that sector's product, the name and one line. -#}
+{%- set sec = site.industries %}
+<section id="industries" class="ci" data-feature="corp-industries" aria-label="{{ sec.title | plain }}"{{ "corp-industries" | tierAttr | safe }}><div class="wrap">
+  {%- include "core/partials/section-head.njk" %}
+  <ul class="ci-views">
+    {%- for i in sec.items %}
+    <li class="ci-v"><img src="{{ i.photo.src | img }}" width="{{ i.photo.width }}" height="{{ i.photo.height }}" alt="{{ i.photo.alt }}"{% if i.photo.focus %} style="object-position: {{ i.photo.focus }}"{% endif %} loading="lazy" decoding="async"><p><b>{{ i.name }}</b><span>{{ i.line }}</span></p></li>
+    {%- endfor %}
+  </ul>
+</div></section>
