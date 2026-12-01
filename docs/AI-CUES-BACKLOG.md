@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**93 of 94 sites have blocking failures: 2066 rows, plus 137 report-only rows.**
+**94 of 95 sites have blocking failures: 2071 rows, plus 139 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -99,6 +99,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/pilates | 16 | 4 |
 | demos/residences | 2 | 4 |
 | demos/restaurant | 96 | 5 |
+| demos/school | 5 | 2 |
 | demos/skin-clinic | 7 | 4 |
 | demos/smile | 7 | 4 |
 | demos/stalls | 2 | 0 |
@@ -2821,6 +2822,20 @@ Clean.
 | TYPE-06 | heading-colour | `div > div.sh.rv > div > h2` | index | desktop, phone | “Good to know.” in 2 colours |
 | TYPE-06 | heading-colour | `section.hero.mx > div.wrap.mx-in > div.mx-main > h1` | index | desktop, phone | “Cooked overthe coals.” in 2 colours |
 | TYPE-07 | gradient-text | `#menu-book > a.mb-closed > span.mb-cover > span.mb-foil` | index | desktop, phone | “Saffra” |
+<!-- /site -->
+
+<!-- site demos/school blocking=5 report=2 -->
+### demos/school (Mercombe)
+
+| Code | Rule | Selector | Pages | Seen at | Example |
+|---|---|---|---|---|---|
+| COMP-12 | pulse-dot | `div.wrap.yl-v-in > div > p.yl-now > span.dot` | index, visit | desktop, phone | ping forever |
+| COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look yearline shows the shared Plan your visit page markup; give it src/looks/yearline/features/plan-visit.njk |
+| MOTION-01 (report) | shared-reveal | `body` | index, sixth-form, visit | desktop, phone | 8 blocks use the shared .rv reveal at core's 0.9s timing |
+| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Getting here” 0.220em |
+| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Mercombe” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Admissions” 0.180em |
 <!-- /site -->
 
 <!-- site demos/skin-clinic blocking=7 report=4 -->
