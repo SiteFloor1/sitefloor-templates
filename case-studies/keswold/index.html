@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keswold Case Study</title>
+<meta name="description" content="Keswold, a website for a precision engineering firm, inspected the way its customers inspect parts: every characteristic a buyer checks, how the site meets it, and what it refuses to publish.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/laptop-home.webp" as="image" media="(min-width: 761px)">
+<link rel="preload" href="media/phone-home.webp" as="image" media="(max-width: 760px)">
+<style>
+/* Layout: the first-article inspection report. Precision engineers prove a new part with a first-article report: the
+   drawing is "ballooned", every feature that matters gets a numbered circle, and each number becomes a row that says
+   what was required, how it was checked and whether it was accepted. This page does the same to the Keswold website.
+   It opens on the report's own header (part, customer, inspected, result), then the site's first screen ballooned 1 to
+   8; each balloon is a row of the characteristic list, and each row opens its own part of the page, headed by its
+   balloon drawn large. Live parts use the kit's own rules unchanged (src/kits/corp/lib/corp.js: leadCell, certCurrent,
+   sheetDay, absoluteTerms): move how old the lead times are, move the day the certificates are read, type a closing
+   date as a sheet shows it, type a green claim. Then the non-conformances (what the site refuses to publish), the
+   plans as drawing sheet sizes A4 to A1, the measurements as inspection results, and the release.
+   White report paper, ink, the haematite accent for balloons and accepts; B612 (Keswold's own) self-hosted with the
+   look's size-matched stand-ins; Manrope for Sitefloor. Motion: a balloon and its row light together; nothing is tied
+   to the scroll; under reduced motion, nothing moves. */
+@font-face { font-family: "B612"; font-weight: 400; font-display: swap; src: url("media/fonts/b612-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "B612"; font-weight: 700; font-display: swap; src: url("media/fonts/b612-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "B612 Fallback"; font-weight: 100 549; src: local("Arial"), local("Liberation Sans"); size-adjust: 110.4%; ascent-override: 87.4%; descent-override: 22.6%; line-gap-override: 0%; }
+@font-face { font-family: "B612 Fallback"; font-weight: 550 900; src: local("Arial"), local("Liberation Sans"); size-adjust: 102.5%; ascent-override: 94.1%; descent-override: 24.4%; line-gap-override: 0%; }
+@font-face { font-family: "Manrope"; font-weight: 600; font-display: swap; src: url("media/fonts/manrope-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 700; font-display: swap; src: url("media/fonts/manrope-latin-700-normal.woff2") format("woff2"); }
+:root {
+  --sf-paper: #FBFAF7; --sf-ink: #0E0F11; --sf-tomato: #E8613C; --sf-line: rgba(14,15,17,.12);
+  --paper: #FFFFFF; --ink: #16191D; --muted: #575D64; --hair: #C9CCCF; --wash: #F1F2EF; --acc: #8A2E1C; --acc-soft: #F4E6E2;
+  --f: "B612", "B612 Fallback", Arial, sans-serif; --brand: "Manrope", system-ui, sans-serif;
+  --edge: clamp(16px, 4vw, 56px); --bar: 66px;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: calc(var(--bar) + 16px); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--f); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; }
+h1, h2, h3 { font-weight: 700; line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.wrap { max-width: 1440px; margin: 0 auto; }
+.gut { padding-left: max(var(--edge), env(safe-area-inset-left, 0px)); padding-right: max(var(--edge), env(safe-area-inset-right, 0px)); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Sitefloor */
+.sfbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--sf-paper); color: var(--sf-ink); border-bottom: 1px solid var(--sf-line); }
+.sfbar .wrap { display: flex; justify-content: space-between; align-items: center; height: var(--bar); gap: 16px; }
+.wm { display: inline-flex; align-items: center; font: 700 22px var(--brand); letter-spacing: -.04em; text-decoration: none; color: var(--sf-ink); }
+.wm svg { margin: 0 1px; transform: translateY(1px); }
+.sfbar nav { display: flex; gap: 28px; font-family: var(--brand); font-size: 14px; font-weight: 600; }
+.sfbar nav a { text-decoration: none; color: var(--sf-ink); }
+.sfbar nav a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--sf-ink); }
+.sfbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: var(--sf-ink); color: var(--sf-paper); font: 700 14px var(--brand); text-decoration: none; }
+.sfbar :focus-visible { outline-color: var(--sf-ink); }
+@media (max-width: 760px) { .sfbar nav { display: none; } }
+@media (max-width: 420px) { .sfbar .sfbtn { display: none; } }
+
+/* The balloon: the page's one mark */
+.bal { display: inline-grid; place-items: center; width: 2em; height: 2em; border: 2px solid var(--acc); border-radius: 50%; background: var(--paper); color: var(--acc); font: 700 1em/1 var(--f); font-variant-numeric: tabular-nums; }
+.bal.big { font-size: clamp(40px, 6vw, 84px); border-width: 3px; }
+
+/* The report's header */
+.rh { padding-top: clamp(28px, 4vw, 56px); }
+.rh-form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 2px solid var(--ink); }
+.rh-form div { padding: 10px 14px 12px; border-left: 1px solid var(--ink); }
+.rh-form div:first-child { border-left: 0; }
+.rh-form dt { font-size: 13px; color: var(--muted); }
+.rh-form dd { font-size: 15px; font-weight: 700; }
+.rh-form .acc dd { color: var(--acc); }
+.rh h1 { margin: clamp(36px, 6vw, 88px) 0 0; font-size: clamp(48px, 8.4vw, 148px); letter-spacing: -0.035em; line-height: .92; }
+.rh .lede { margin-top: 22px; max-width: 46ch; font-size: clamp(17px, 1.5vw, 21px); }
+
+/* The ballooned first screen */
+.shot { margin-top: clamp(28px, 4vw, 52px); }
+.shot-frame { position: relative; border: 2px solid var(--ink); background: var(--wash); }
+.shot-frame img { width: 100%; }
+.shot .p { display: none; }
+.pin { position: absolute; left: var(--x); top: var(--y); z-index: 2; transform: translate(-50%, -50%); font-size: clamp(13px, 1.25vw, 19px); text-decoration: none; transition: transform .25s ease, background-color .25s ease, color .25s ease; }
+.pin::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--lx, 0px); height: 2px; background: var(--acc); transform-origin: 0 50%; transform: rotate(var(--la, 0deg)); z-index: -1; }
+.pin:hover, .pin.on, .pin:focus-visible { background: var(--acc); color: var(--paper); transform: translate(-50%, -50%) scale(1.12); }
+.shot-cap { margin-top: 12px; color: var(--muted); font-size: 14px; }
+
+/* The characteristic list */
+.cl { padding-top: clamp(56px, 7vw, 110px); }
+.cl h2, .ncr h2, .plans h2, .meas h2 { font-size: clamp(28px, 3vw, 44px); }
+.cl-t { width: 100%; margin-top: 24px; border-collapse: collapse; border: 2px solid var(--ink); font-size: 15px; }
+.cl-t th, .cl-t td { padding: 12px 14px; border: 1px solid var(--hair); text-align: left; vertical-align: top; }
+.cl-t thead th { border-bottom: 2px solid var(--ink); font-size: 13px; font-weight: 400; color: var(--muted); }
+.cl-t td:first-child { width: 64px; }
+.cl-t td:first-child .bal { font-size: 14px; }
+.cl-t tbody tr { cursor: pointer; transition: background-color .2s ease; }
+.cl-t tbody tr:hover, .cl-t tbody tr.on { background: var(--acc-soft); }
+.cl-t a { font-weight: 700; text-decoration: none; }
+.cl-t a:hover { text-decoration: underline; }
+.acc-word { color: var(--acc); font-weight: 700; white-space: nowrap; }
+
+/* A characteristic */
+.ch { padding-top: clamp(72px, 9vw, 140px); }
+.ch-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(18px, 3vw, 40px); align-items: center; padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
+.ch-head h2 { font-size: clamp(30px, 3.8vw, 58px); }
+.ch-head .req { grid-column: 2; margin-top: 10px; color: var(--muted); font-size: clamp(15px, 1.3vw, 18px); }
+.ch-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(24px, 3vw, 40px); align-items: start; }
+.ch-body.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.ch-text p + p { margin-top: 14px; }
+.ch-text p { max-width: 56ch; font-size: 17px; }
+.method { margin-top: 22px; border-top: 1px solid var(--ink); }
+.method div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); border-bottom: 1px solid var(--hair); }
+.method dt { padding: 10px 12px 10px 0; color: var(--muted); font-size: 13px; }
+.method dd { padding: 10px 0; font-size: 15px; }
+.phone { width: min(100%, 360px); border: 2px solid var(--ink); border-radius: 26px; overflow: hidden; background: var(--ink); padding: 8px; }
+.phone img { border-radius: 18px; }
+.laptop { border: 2px solid var(--ink); }
+.pair { display: flex; gap: 20px; align-items: flex-start; }
+.pair .phone { flex: 0 0 min(46%, 300px); }
+
+/* Live rigs: the kit's own rules on this page */
+.rig { border: 2px solid var(--ink); background: var(--paper); }
+.rig-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--ink); font-size: 13px; color: var(--muted); }
+.rig-ctl { padding: 16px; border-bottom: 1px solid var(--hair); }
+.rig-ctl label { display: block; font-size: 14px; margin-bottom: 8px; }
+.rig-ctl output { font-weight: 700; color: var(--ink); }
+input[type=range] { width: 100%; accent-color: var(--acc); height: 32px; }
+.rig input[type=text] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--ink); border-radius: 0; font: 16px var(--f); background: var(--paper); color: var(--ink); }
+.cells div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); border-bottom: 1px solid var(--hair); }
+.cells div:last-child { border-bottom: 0; }
+.cells dt { padding: 12px 12px 12px 16px; border-right: 1px solid var(--hair); color: var(--muted); font-size: 13px; }
+.cells dd { padding: 12px 16px; }
+.cells .v { display: block; font-size: 16px; }
+.cells .u { display: block; font-size: 13px; color: var(--muted); }
+.cells .old .v { color: var(--muted); text-decoration: line-through; }
+.cells .old .u { color: var(--acc); }
+.cells .missing .v { color: var(--muted); }
+.certs { list-style: none; padding: 0; }
+.certs li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid var(--hair); transition: opacity .3s ease; }
+.certs li:last-child { border-bottom: 0; }
+.certs b { font-size: clamp(20px, 2vw, 28px); }
+.certs span { font-size: 14px; color: var(--muted); }
+.certs li.gone { opacity: .35; }
+.certs li.gone b { text-decoration: line-through; }
+.certs li.gone span::after { content: " · left the page"; color: var(--acc); }
+.verdict { padding: 16px; min-height: 98px; }
+.verdict b { display: block; font-size: 18px; }
+.verdict p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.verdict.need b { color: var(--acc); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
+.chips button { min-height: 40px; padding: 0 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13px var(--f); cursor: pointer; }
+.chips button:hover { background: var(--wash); }
+
+/* The first screen swapped: facts / the quote asked */
+.swap { position: relative; }
+.swap img { border: 2px solid var(--ink); }
+.swap .q { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.swap.asking .q { opacity: 1; }
+.seg { display: inline-flex; margin-top: 14px; border: 2px solid var(--ink); }
+.seg button { min-height: 44px; padding: 0 16px; border: 0; background: var(--paper); color: var(--ink); font: 700 14px var(--f); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* The map, two or more sites */
+.map { width: 100%; max-width: 360px; }
+.map path { fill: var(--wash); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.map rect { fill: var(--acc); }
+.map text { fill: var(--paper); font: 700 18px var(--f); }
+
+/* The shop floor */
+.floor { margin-top: clamp(72px, 9vw, 140px); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.floor img { width: 100%; aspect-ratio: 2000 / 856; object-fit: cover; }
+.floor figcaption { padding: 12px var(--edge); font-size: 14px; color: var(--muted); }
+
+/* Non-conformances */
+.ncr { padding-top: clamp(72px, 9vw, 140px); }
+.ncr-lede { margin-top: 12px; max-width: 60ch; color: var(--muted); font-size: 17px; }
+.ncr-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; margin-top: 28px; padding: 0; list-style: none; border-top: 2px solid var(--ink); border-left: 1px solid var(--hair); }
+.ncr-list li { padding: 18px 18px 20px; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.ncr-list .tag { display: inline-block; padding: 2px 8px; border: 2px solid var(--acc); color: var(--acc); font-size: 13px; font-weight: 700; transform: rotate(-3deg); }
+.ncr-list b { display: block; margin-top: 12px; font-size: 18px; line-height: 1.25; }
+.ncr-list p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+/* Plans as sheet sizes */
+.plans { padding-top: clamp(72px, 9vw, 140px); }
+.sheets { display: flex; gap: clamp(10px, 1.6vw, 22px); align-items: flex-end; margin-top: 28px; }
+.sheet { flex: var(--w) 1 0; display: flex; flex-direction: column; aspect-ratio: 1 / 1.414; border: 2px solid var(--ink); padding: clamp(12px, 1.4vw, 22px); background: var(--paper); position: relative; }
+.sheet .size { font-size: 13px; color: var(--muted); }
+.sheet h3 { margin-top: 8px; font-size: clamp(20px, 2.2vw, 34px); }
+.sheet .pr { margin-top: 6px; font-weight: 700; }
+.sheet .pr small { font-weight: 400; color: var(--muted); font-size: 13px; }
+.sheet ul { margin-top: 12px; padding-left: 18px; font-size: 14px; }
+.sheet li + li { margin-top: 4px; }
+.sheet .tb { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--ink); font-size: 13px; color: var(--muted); }
+.sheet.bes { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sheet.bes .size, .sheet.bes .pr small, .sheet.bes .tb { color: #B9BEC4; border-color: #6B7178; }
+.fine { margin-top: 16px; color: var(--muted); font-size: 14px; max-width: 80ch; }
+
+/* Measurements */
+.meas { padding-top: clamp(72px, 9vw, 140px); }
+.meas-t { width: 100%; margin-top: 24px; border-collapse: collapse; border: 2px solid var(--ink); }
+.meas-t th, .meas-t td { padding: 14px; border: 1px solid var(--hair); text-align: left; }
+.meas-t thead th { border-bottom: 2px solid var(--ink); font-size: 13px; font-weight: 400; color: var(--muted); }
+.meas-t td.m { font-size: clamp(20px, 2.4vw, 32px); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+
+/* Release */
+.rel { margin-top: clamp(72px, 9vw, 140px); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(56px, 8vw, 120px); border-top: 2px solid var(--ink); background: var(--wash); }
+.rel .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; }
+.rel h2 { font-size: clamp(44px, 7vw, 120px); letter-spacing: -0.035em; line-height: .92; }
+.rel p { margin-top: 18px; max-width: 46ch; font-size: 17px; }
+.stamp { justify-self: end; display: grid; place-items: center; width: clamp(160px, 18vw, 230px); aspect-ratio: 1; border: 4px solid var(--acc); border-radius: 50%; color: var(--acc); text-align: center; font-weight: 700; transform: rotate(-12deg); }
+.stamp span { display: block; font-size: clamp(22px, 2.6vw, 34px); line-height: 1; }
+.stamp small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; background: var(--acc); color: #fff; font-weight: 700; text-decoration: none; }
+.btn.q { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+
+footer { padding-top: 32px; padding-bottom: 40px; background: var(--sf-ink); color: #B9BEC4; }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; font-size: 13px; }
+footer p { max-width: 112ch; }
+
+@media (max-width: 1000px) {
+  .rh-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rh-form div:nth-child(4) { border-left: 0; }
+  .rh-form div:nth-child(n+4) { border-top: 1px solid var(--ink); }
+  .ch-body, .ch-body.flip, .rel .wrap { grid-template-columns: minmax(0, 1fr); }
+  .stamp { justify-self: start; }
+  .sheets { flex-wrap: wrap; align-items: stretch; }
+  .sheet { flex: 1 1 calc(50% - 22px); aspect-ratio: auto; min-height: 320px; }
+}
+@media (max-width: 760px) {
+  :root { --bar: 58px; }
+  .rh-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rh-form div:nth-child(odd) { border-left: 0; }
+  .rh-form div:nth-child(4) { border-left: 1px solid var(--ink); }
+  .rh-form div:nth-child(n+3) { border-top: 1px solid var(--ink); }
+  .shot .l { display: none; }
+  .shot .p { display: block; max-width: 390px; margin: 0 auto; }
+  .shot-frame.p { border-radius: 22px; overflow: hidden; }
+  .pin { font-size: 15px; }
+  .cl-t thead { display: none; }
+  .cl-t tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--hair); }
+  .cl-t td { border: 0; padding: 4px 12px; }
+  .cl-t td:first-child { grid-row: span 4; padding-top: 14px; }
+  .cl-t td:nth-child(2) { padding-top: 14px; }
+  .cl-t td:last-child { padding-bottom: 14px; }
+  .cl-t td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); font-size: 13px; }
+  .pair { flex-direction: column; }
+  .pair .phone { flex-basis: auto; width: min(100%, 320px); }
+  .sheet { flex-basis: 100%; min-height: 0; }
+  .method div, .cells div { grid-template-columns: 8em minmax(0, 1fr); }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="sfbar gut"><div class="wrap">
+  <a class="wm" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su" aria-label="Sitefloor home">sitefl<svg width="28" height="14" viewBox="0 0 42 21" aria-hidden="true"><rect x="1.9" y="1.9" width="38.2" height="17.2" rx="8.6" fill="none" stroke="#0E0F11" stroke-width="3.8"/><circle cx="31.5" cy="10.5" r="5.2" fill="#E8613C"/></svg>r</a>
+  <nav aria-label="Main"><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#live">Features</a><a href="#top" aria-current="page">Work</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#pricing">Pricing</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#guides">Guides</a></nav>
+  <a class="sfbtn" href="#release"><span>Free mockup</span><span aria-hidden="true">→</span></a>
+</div></div>
+
+<main id="top">
+<!-- ================================================================ the report's header -->
+<section class="rh gut" aria-labelledby="h-top">
+  <div class="wrap">
+    <dl class="rh-form">
+      <div><dt>Part</dt><dd>A website</dd></div>
+      <div><dt>For</dt><dd>Keswold, Redditch</dd></div>
+      <div><dt>Trade</dt><dd>Precision engineering</dd></div>
+      <div><dt>Characteristics</dt><dd>16</dd></div>
+      <div><dt>Inspected</dt><dd>30 November 2026</dd></div>
+      <div class="acc"><dt>Result</dt><dd>Accepted</dd></div>
+    </dl>
+    <h1 id="h-top">First article: Keswold.</h1>
+    <p class="lede">Engineers prove a new part by numbering every feature that matters and checking each one. We did the same to a website for a firm that makes parts to ±0.005 mm.</p>
+
+    <figure class="shot">
+      <div class="shot-frame l">
+        <img src="media/laptop-home.webp" width="1440" height="896" alt="The Keswold home page on a laptop: a photograph of two machined mounts on their drawings with two leader labels, and beside it the title block: Parts to ±0.005 mm., materials, quantity, live lead times, the site and its time, and Request a quote." fetchpriority="high">
+        <a class="pin bal" href="#c1" data-c="1" style="--x: 74%; --y: 13%; --lx: 38px; --la: 50deg" aria-label="Characteristic 1: the headline">1</a>
+        <a class="pin bal" href="#c2" data-c="2" style="--x: 6%; --y: 30%; --lx: 50px; --la: -55deg" aria-label="Characteristic 2: labels from the part's drawing">2</a>
+        <a class="pin bal" href="#c3" data-c="3" style="--x: 97%; --y: 34%" aria-label="Characteristic 3: the facts">3</a>
+        <a class="pin bal" href="#c4" data-c="4" style="--x: 97%; --y: 49%" aria-label="Characteristic 4: lead times that say how old they are">4</a>
+        <a class="pin bal" href="#c5" data-c="5" style="--x: 97%; --y: 63%" aria-label="Characteristic 5: the next free machine time">5</a>
+        <a class="pin bal" href="#c6" data-c="6" style="--x: 97%; --y: 70.5%" aria-label="Characteristic 6: the site and its time now">6</a>
+        <a class="pin bal" href="#c7" data-c="7" style="--x: 67%; --y: 89%; --lx: 46px; --la: -48deg" aria-label="Characteristic 7: the quote, inside the title block">7</a>
+        <a class="pin bal" href="#c8" data-c="8" style="--x: 50%; --y: 5%" aria-label="Characteristic 8: the drawing border">8</a>
+      </div>
+      <div class="shot-frame p">
+        <img src="media/phone-home.webp" width="780" height="1688" alt="The Keswold home page on a phone: the photograph with a leader label, Parts to ±0.005 mm., the live lead-time cells and the quote bar." loading="lazy">
+        <a class="pin bal" href="#c1" data-c="1" style="--x: 88%; --y: 43%" aria-label="Characteristic 1: the headline">1</a>
+        <a class="pin bal" href="#c2" data-c="2" style="--x: 58%; --y: 17%" aria-label="Characteristic 2: labels from the part's drawing">2</a>
+        <a class="pin bal" href="#c4" data-c="4" style="--x: 90%; --y: 54%" aria-label="Characteristic 4: lead times that say how old they are">4</a>
+        <a class="pin bal" href="#c7" data-c="7" style="--x: 60%; --y: 96%" aria-label="Characteristic 7: the quote">7</a>
+        <a class="pin bal" href="#c8" data-c="8" style="--x: 90%; --y: 2.4%" aria-label="Characteristic 8: the drawing border">8</a>
+      </div>
+      <figcaption class="shot-cap">Keswold's first screen, ballooned. Every number is a row below.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================ the characteristic list -->
+<section class="cl gut" aria-labelledby="h-cl">
+  <div class="wrap">
+    <h2 id="h-cl">Characteristics</h2>
+    <div class="scroll">
+    <table class="cl-t">
+      <thead><tr><th scope="col">No.</th><th scope="col">Characteristic</th><th scope="col">What a buyer asks</th><th scope="col">How the site meets it</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr data-c="1"><td><span class="bal">1</span></td><td><a href="#c1">One fact for a headline</a></td><td data-l="Asks">What exactly do you do?</td><td data-l="Meets">The firm's own tolerance, in its own words</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="2"><td><span class="bal">2</span></td><td><a href="#c2">Labels from the part's drawing</a></td><td data-l="Asks">Is that really your work?</td><td data-l="Meets">Refused unless the photograph is the firm's own part</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="3"><td><span class="bal">3</span></td><td><a href="#c3">The facts for a supplier form</a></td><td data-l="Asks">Can you take it on?</td><td data-l="Meets">Materials and quantities, as ruled cells</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="4"><td><span class="bal">4</span></td><td><a href="#c4">Lead times that say how old they are</a></td><td data-l="Asks">How long will it take?</td><td data-l="Meets">From the firm's sheet; old after seven days</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="5"><td><span class="bal">5</span></td><td><a href="#c4">The next free machine time</a></td><td data-l="Asks">When can you start?</td><td data-l="Meets">The same sheet, the same rule</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="6"><td><span class="bal">6</span></td><td><a href="#c6">The site and its time now</a></td><td data-l="Asks">Is anyone there?</td><td data-l="Meets">The town and its clock, kept current</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="7"><td><span class="bal">7</span></td><td><a href="#c7">The quote, inside the title block</a></td><td data-l="Asks">How do I get a price?</td><td data-l="Meets">The facts become the questions; the email goes to the estimator</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="8"><td><span class="bal">8</span></td><td><a href="#c8">The drawing border</a></td><td data-l="Asks">Who are these people?</td><td data-l="Meets">A site that reads like the trade it serves</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="9"><td><span class="bal">9</span></td><td><a href="#c9">Certificates, current today</a></td><td data-l="Asks">Are you certified? Still?</td><td data-l="Meets">Number, body, expiry, a link to the register; gone the day after</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="10"><td><span class="bal">10</span></td><td><a href="#c10">A named person for each subject</a></td><td data-l="Asks">Who do I talk to?</td><td data-l="Meets">Choose the subject, see the person and their line</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="11"><td><span class="bal">11</span></td><td><a href="#c11">A page for each industry</a></td><td data-l="Asks">Have you done it for firms like mine?</td><td data-l="Meets">The sector's parts, materials and the standards held for it</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="12"><td><span class="bal">12</span></td><td><a href="#c12">The first-article report beside the part</a></td><td data-l="Asks">Can you prove it?</td><td data-l="Meets">The firm's own redacted report, as a table</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="13"><td><span class="bal">13</span></td><td><a href="#c13">Vacancies that close themselves</a></td><td data-l="Asks">Are you hiring?</td><td data-l="Meets">From the firm's sheet; gone after the closing day</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="14"><td><span class="bal">14</span></td><td><a href="#c14">The audit-visit pass</a></td><td data-l="Asks">Can we come and audit you?</td><td data-l="Meets">Arrival, site rules, host, and the day as a calendar file</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="15"><td><span class="bal">15</span></td><td><a href="#c15">Every site on a drawn map</a></td><td data-l="Asks">Where are you?</td><td data-l="Meets">Two or more sites, each with its time now</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr data-c="16"><td><span class="bal">16</span></td><td><a href="#c16">Green claims with proof</a></td><td data-l="Asks">What's your environmental record?</td><td data-l="Meets">Evidence and a date; absolute claims need a named verifier</td><td><span class="acc-word">Accept</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 1, 2, 3 -->
+<section class="ch gut" id="c1" aria-labelledby="h-c1">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">1</span><h2 id="h-c1">One fact for a headline.</h2><p class="req">A buyer asks: what exactly do you do?</p></header>
+    <div class="ch-body">
+      <div class="ch-text">
+        <p>"Parts to ±0.005 mm." is a tolerance, the one number an engineering buyer reads first, and the firm's own. No slogan above it, nothing about the future.</p>
+        <p id="c2"><span class="bal" aria-hidden="true">2</span> The two labels on the photograph, "6082-T6, anodised" and "4 × M6 through", read like the part's drawing because on a client's site they must come from it. The site refuses a labelled photograph unless the firm says it shows its own part.</p>
+        <p id="c3"><span class="bal" aria-hidden="true">3</span> Beside it, the facts a buyer copies into a supplier form, each in its own ruled cell: materials, quantities, the site. Up to eight, so the block stays beside the photograph.</p>
+      </div>
+      <dl class="method">
+        <div><dt>Characteristic</dt><dd>Headline, labels, fact cells</dd></div>
+        <div><dt>Requirement</dt><dd>A fact, not a promise; labels only from the firm's own drawing</dd></div>
+        <div><dt>Checked by</dt><dd>The site's own settings check, before every publish</dd></div>
+        <div><dt>Result</dt><dd><span class="acc-word">Accept</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 4, 5, 6 -->
+<section class="ch gut" id="c4" aria-labelledby="h-c4">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">4</span><h2 id="h-c4">Lead times that say how old they are.</h2><p class="req">A buyer asks: how long will it take, and when can you start?</p></header>
+    <div class="ch-body">
+      <div class="rig" aria-labelledby="rig-lt">
+        <p class="rig-head"><span id="rig-lt">The title block's live cells</span><span>Same rule as the site</span></p>
+        <div class="rig-ctl">
+          <label for="lt-days">The firm last updated its sheet <output id="lt-out" for="lt-days">today</output></label>
+          <input id="lt-days" type="range" min="0" max="14" value="0" step="1">
+        </div>
+        <dl class="cells" id="lt-cells">
+          <div data-k="0"><dt>Prototypes</dt><dd><span class="v">5 working days</span><span class="u"></span></dd></div>
+          <div data-k="1"><dt>Production</dt><dd><span class="v">from 3 weeks</span><span class="u"></span></dd></div>
+          <div data-k="2"><dt>Next free machine time</dt><dd><span class="v">Five-axis, in 3 weeks</span><span class="u"></span></dd></div>
+        </dl>
+      </div>
+      <div class="ch-text">
+        <p>Most sites state a lead time once and leave it there for years. Keswold's come from a Google Sheet the firm already keeps, and each cell says when it was last changed.</p>
+        <p>Drag the slider. After seven days the figure is struck through and the cell asks the buyer to call for today's. A missing figure, an unreadable date or a sheet that won't load says "Ask us". Nothing old is ever shown as current.</p>
+        <p id="c6"><span class="bal" aria-hidden="true">6</span> The last cell is the site and the time there now, "Redditch · 10:30 here now", redrawn every minute: a buyer in another time zone knows whether the phone will be answered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 7 -->
+<section class="ch gut" id="c7" aria-labelledby="h-c7">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">7</span><h2 id="h-c7">The facts become the questions.</h2><p class="req">A buyer asks: how do I get a price?</p></header>
+    <div class="ch-body flip">
+      <div class="ch-text">
+        <p>Press "Request a quote" and the title block's cells turn into the estimator's own questions for that service: drawing format and revision, material, quantity, needed by. The buyer never leaves the first screen.</p>
+        <p>"Open the email" writes it all into a message addressed to the person who quotes, by name. The buyer attaches the drawing in their own mail app. Nothing is uploaded or stored.</p>
+        <div class="seg" role="group" aria-label="Show the first screen"><button type="button" aria-pressed="true" data-swap="facts">The facts</button><button type="button" aria-pressed="false" data-swap="ask">Request a quote</button></div>
+      </div>
+      <div class="swap" id="swap">
+        <img src="media/laptop-home.webp" width="1440" height="896" alt="The title block showing the facts" loading="lazy">
+        <img class="q" src="media/laptop-quote-block.webp" width="1440" height="896" alt="The same title block with the quote questions filled in for five-axis milling: STEP and PDF, rev C; 7075-T6; 40, then 200 a quarter; end of January; and Open the email." loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 8 -->
+<section class="ch gut" id="c8" aria-labelledby="h-c8">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">8</span><h2 id="h-c8">It reads like the trade it serves.</h2><p class="req">A buyer asks, without saying so: are these people like us?</p></header>
+    <div class="ch-body">
+      <div class="ch-text">
+        <p>The whole site sits inside a drawing's border, zone letters A to F along the top. Facts sit in ruled cells like a title block. The footer is the sheet's own title block: company, number, registered office, the site, the phone. One typeface throughout, B612, drawn for aircraft cockpit displays.</p>
+        <p>Square edges, no shadows, one rust-red for the quote. An engineer recognises the drawing before reading a word.</p>
+      </div>
+      <dl class="method">
+        <div><dt>Ground</dt><dd>Drawing-film off-white, ink lines</dd></div>
+        <div><dt>Accent</dt><dd>Haematite, the colour of iron ore, on the quote cell only</dd></div>
+        <div><dt>Type</dt><dd>B612, bold for headings, regular for cells</dd></div>
+        <div><dt>Photographs</dt><dd>One cast-free grade across the site</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<figure class="floor"><img src="media/floor.webp" width="2000" height="856" alt="Five-axis machining centres and inspection benches across a machine shop floor" loading="lazy"><figcaption>The shop floor, at full width on Keswold's home page.</figcaption></figure>
+
+<!-- ================================================================ 9 -->
+<section class="ch gut" id="c9" aria-labelledby="h-c9">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">9</span><h2 id="h-c9">Certificates, current today.</h2><p class="req">A buyer asks: are you certified, and still?</p></header>
+    <div class="ch-body">
+      <div class="rig" aria-labelledby="rig-ce">
+        <p class="rig-head"><span id="rig-ce">Read the certificates on</span><span>Same rule as the site</span></p>
+        <div class="rig-ctl">
+          <label for="ce-day">The day <output id="ce-out" for="ce-day"></output></label>
+          <input id="ce-day" type="range" min="0" max="1460" value="0" step="1">
+        </div>
+        <ul class="certs" id="ce-list">
+          <li data-exp="2027-10-02"><b>AS9100D</b><span>Expires 2 October 2027</span></li>
+          <li data-exp="2028-03-14"><b>ISO 9001:2015</b><span>Expires 14 March 2028</span></li>
+          <li data-exp="2028-06-09"><b>ISO 14001:2015</b><span>Expires 9 June 2028</span></li>
+        </ul>
+      </div>
+      <div class="pair">
+        <div class="phone"><img src="media/phone-certificates.webp" width="780" height="1688" alt="Certificates on a phone: ISO 9001:2015 and AS9100D set large, each with its scope, number, expiry and Check it." loading="lazy"></div>
+        <div class="ch-text"><p>Each certificate shows its standard, scope, number, the body that issued it and its expiry, with a link to the register it can be checked on. The day after it expires it leaves the page by itself. One without a number, a body or an expiry is never published.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 10, 11 -->
+<section class="ch gut" id="c10" aria-labelledby="h-c10">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">10</span><h2 id="h-c10">A name, not a form.</h2><p class="req">A buyer asks: who do I talk to?</p></header>
+    <div class="ch-body flip">
+      <div class="phone"><img src="media/phone-contacts.webp" width="780" height="1688" alt="Who to talk to on a phone: A quote selected, Tom Harper, Estimator, his email and direct line." loading="lazy"></div>
+      <div class="ch-text">
+        <p>Choose what it's about (a quote, an order in progress, quality or an audit, accounts) and the person who handles it appears, set large: name, role, email, direct line. No anonymous contact form, no "we'll get back to you".</p>
+        <p id="c11"><span class="bal" aria-hidden="true">11</span> Each industry has its own page: the sector's photograph with its own title block of what the firm makes for it, the materials, the quantities and the standards it holds for that sector, checked against its certificates, so an expired one drops off. Then a related case study and the other sectors.</p>
+        <img class="laptop" src="media/laptop-energy.webp" width="1440" height="896" alt="The Energy page: valve bodies, manifolds and flanges; duplex and 316 stainless; ISO 9001 and ISO 14001; Request a quote." loading="lazy" style="margin-top: 22px">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 12 -->
+<section class="ch gut" id="c12" aria-labelledby="h-c12">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">12</span><h2 id="h-c12">The proof, beside the part.</h2><p class="req">A buyer asks: can you prove it?</p></header>
+    <figure style="margin-top: 32px"><img class="laptop" src="media/laptop-fai.webp" width="1440" height="896" alt="A first-article report beside a photograph of splined discs: outside diameter, spline major diameter, thickness, flatness and surface finish, each with nominal, tolerance, measured and Pass." loading="lazy"></figure>
+    <p class="fine">The firm's own first-article report, customer names and drawing numbers removed, set beside the part it measured. On the demo the report is a sample.</p>
+  </div>
+</section>
+
+<!-- ================================================================ 13, 14 -->
+<section class="ch gut" id="c13" aria-labelledby="h-c13">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">13</span><h2 id="h-c13">Jobs that close themselves.</h2><p class="req">A candidate asks: is this still open?</p></header>
+    <div class="ch-body">
+      <div class="rig" aria-labelledby="rig-ck">
+        <p class="rig-head"><span id="rig-ck">A closing date, as the firm's sheet shows it</span><span>Same rule as the site</span></p>
+        <div class="rig-ctl"><label for="ck-in">Type a date</label><input id="ck-in" type="text" value="20/12/2026" autocomplete="off" inputmode="numeric"></div>
+        <div class="verdict" id="ck-out" aria-live="polite"></div>
+        <div class="chips"><button type="button" data-ck="2027-01-15">2027-01-15</button><button type="button" data-ck="31/02/2027">31/02/2027</button><button type="button" data-ck="12/20/2026">12/20/2026</button><button type="button" data-ck="1/6/2026">1/6/2026</button></div>
+      </div>
+      <div class="pair">
+        <div class="phone"><img src="media/phone-careers.webp" width="780" height="1688" alt="Careers on a phone: CNC setter-operator, five-axis, with type, place, closing date and salary." loading="lazy"></div>
+        <div class="ch-text">
+          <p>Vacancies come from the firm's sheet. Each shows its closing date and leaves the day after. A salary shows only when the firm gives one; none is ever estimated. If the sheet can't be read, the page says "Ask us about current vacancies", not that there are none.</p>
+          <p id="c14"><span class="bal" aria-hidden="true">14</span> Auditors and supplier visits get a pass: where visitors and deliveries arrive, where to park, the site's rules, who hosts you, and the visit day as a calendar file with the rules inside it.</p>
+          <div class="phone" style="margin-top: 22px; width: min(100%, 260px)"><img src="media/phone-visiting.webp" width="780" height="1688" alt="Visiting us on a phone: address, visitors, goods-in, parking, the host, and Add it to my calendar." loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 15 -->
+<section class="ch gut" id="c15" aria-labelledby="h-c15">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">15</span><h2 id="h-c15">Every site, drawn, with its time now.</h2><p class="req">A buyer asks: where are you, and are you open?</p></header>
+    <div class="ch-body">
+      <svg class="map" viewBox="0 0 640 1100" role="img" aria-label="A drawn outline of the UK with two numbered sites, one in the Midlands and one in the North">
+        <path d="M349 928L345 932L331 936L326 940L315 950L313 951L298 949L286 936L279 931L276 930L272 932L266 933L259 933L262 927L267 924L256 922L253 920L250 916L242 915L238 916L231 922L220 927L207 919L205 916L205 909L203 904L199 902L204 895L209 890L221 886L240 875L250 870L260 862L264 857L267 851L269 843L273 836L269 834L268 829L268 824L270 820L268 814L266 808L266 803L266 798L259 799L252 800L245 804L238 808L233 809L233 806L235 801L242 794L249 789L251 784L253 780L257 776L266 768L283 760L286 759L293 760L299 759L305 756L311 755L325 764L321 751L326 747L335 760L338 761L345 759L342 757L339 757L335 755L332 751L326 739L327 731L330 724L335 717L331 715L328 713L328 706L329 699L336 694L338 686L339 676L338 672L331 673L327 675L324 677L321 677L312 667L306 659L297 643L296 634L303 613L315 599L328 595L326 594L305 594L298 595L292 601L288 602L285 603L281 606L278 610L275 612L268 611L264 612L262 610L260 606L258 605L255 606L249 611L242 614L235 611L225 605L223 607L221 613L219 621L213 614L206 604L204 598L204 591L208 589L211 591L216 575L227 554L230 548L233 540L233 535L230 530L221 520L221 512L222 503L224 497L225 496L238 496L233 493L223 485L224 482L226 474L225 475L223 478L219 487L216 489L209 491L208 495L206 497L203 497L202 501L201 501L200 497L200 490L201 483L204 478L214 467L209 470L198 481L192 488L191 490L190 493L190 495L193 507L192 513L182 551L180 555L179 557L177 557L172 557L170 554L170 551L171 546L175 528L177 523L179 518L185 510L185 509L181 511L179 510L178 509L179 485L182 477L183 465L186 455L189 448L192 439L195 434L196 428L200 421L203 414L202 415L182 433L176 437L170 436L164 434L160 429L158 421L153 421L149 419L149 418L154 414L164 412L172 405L164 400L165 398L172 394L180 380L182 367L178 361L176 357L168 352L167 346L168 343L170 340L174 338L181 335L175 333L173 330L171 326L171 323L174 312L176 308L179 302L194 302L196 300L198 299L205 302L204 299L191 286L190 283L194 276L194 272L194 269L195 266L199 265L211 265L214 264L213 260L210 255L209 252L210 248L210 241L210 238L213 233L216 232L219 231L225 233L228 235L231 239L233 239L241 234L244 233L247 239L261 234L280 232L292 229L304 228L315 225L327 227L327 228L327 231L324 238L324 247L324 249L322 252L318 258L306 266L285 285L273 294L271 299L270 305L278 306L281 308L279 311L268 322L264 332L273 332L280 330L294 324L307 319L313 319L325 323L328 323L333 321L338 321L374 322L384 320L390 322L396 329L401 341L401 343L398 348L392 355L387 364L385 369L385 375L383 380L373 404L363 417L359 426L354 434L349 439L343 442L327 445L323 447L318 452L312 454L319 453L325 451L337 450L350 458L349 465L344 470L331 471L320 482L315 485L309 487L302 487L290 484L284 481L289 486L295 488L327 495L329 494L340 487L353 487L380 500L387 509L398 523L404 528L408 533L411 540L416 564L421 587L429 613L433 620L437 624L460 636L465 640L474 651L483 662L491 671L499 678L495 682L492 688L494 696L498 703L504 716L511 729L508 727L506 726L503 726L500 726L494 722L488 716L477 718L471 718L466 718L476 720L487 721L511 743L520 756L525 774L521 782L516 787L511 793L507 799L520 809L523 809L526 807L529 804L534 796L536 793L545 792L552 793L559 795L565 794L578 798L584 801L600 815L603 822L605 832L605 843L603 853L599 862L598 874L596 878L594 881L586 891L580 894L578 893L575 893L575 895L578 900L578 906L573 910L568 911L559 909L547 917L556 921L558 925L556 933L550 936L544 938L538 938L533 940L528 943L535 941L539 943L541 949L544 951L556 954L563 954L577 952L584 953L586 954L586 959L585 972L583 974L565 985L561 993L560 997L549 997L544 1001L535 1005L528 1008L521 1012L516 1014L492 1008L478 1009L458 1014L453 1013L446 1008L438 1006L430 1004L422 1000L427 1008L416 1015L411 1017L406 1016L396 1019L386 1018L388 1023L390 1027L388 1029L386 1030L368 1026L365 1027L363 1030L356 1028L350 1023L343 1019L336 1018L330 1018L307 1027L302 1035L300 1047L296 1058L291 1066L284 1067L278 1061L266 1055L262 1051L261 1051L260 1052L255 1054L250 1054L243 1056L230 1061L225 1064L214 1074L211 1077L208 1086L201 1088L196 1082L189 1079L183 1082L178 1085L176 1082L176 1077L181 1070L195 1065L206 1053L212 1045L214 1040L217 1038L220 1037L222 1032L238 1012L240 1008L241 1000L242 992L255 987L261 971L263 970L281 967L295 967L308 970L315 971L322 969L328 965L337 949L342 943L348 936L354 929L363 916L357 920L349 928ZM261 758L263 760L269 759L267 764L261 768L256 773L251 777L248 772L245 772L240 764L239 751L245 748L254 748L261 758ZM356 167L350 167L353 161L357 160L365 160L363 163L356 167ZM444 39L442 40L437 30L441 18L446 18L447 21L446 24L443 25L444 31L444 37L444 39ZM428 36L429 43L432 42L437 48L439 48L443 46L442 52L438 69L437 72L437 78L436 79L434 89L432 93L430 101L429 102L425 99L429 86L430 79L429 75L427 71L422 71L418 73L417 71L417 68L416 67L410 67L409 66L408 64L408 62L413 60L417 61L424 57L420 43L414 42L413 40L414 38L417 37L422 30L425 29L429 29L428 36ZM459 9L459 10L456 18L456 22L451 21L450 20L450 15L450 10L451 9L452 8L454 9L456 7L458 7L459 9ZM321 211L317 212L314 212L309 206L307 202L307 199L310 198L315 200L317 204L317 207L318 209L321 210L321 211ZM327 187L326 189L331 189L337 192L341 192L344 194L342 199L340 201L338 201L331 196L321 198L318 197L317 196L317 194L317 191L316 190L313 193L311 193L310 191L310 188L310 184L312 177L316 176L321 176L327 180L329 182L329 184L327 187ZM346 171L341 174L339 172L338 165L332 163L329 161L327 158L328 157L332 155L338 161L341 166L346 167L346 168L346 171ZM208 545L201 545L198 544L195 542L192 528L193 523L194 521L196 519L200 518L204 521L205 523L208 533L209 541L208 545ZM169 456L146 461L138 461L137 458L139 456L146 454L148 441L139 435L138 433L139 430L140 429L146 426L148 425L150 425L155 429L160 436L166 438L170 441L169 456ZM149 497L151 510L153 518L153 520L151 524L142 529L139 529L139 528L141 523L139 517L140 513L139 512L137 513L130 520L128 520L128 519L129 513L130 509L131 507L132 505L135 503L136 503L138 504L144 499L149 497ZM158 509L157 510L154 509L153 508L152 505L152 501L154 497L161 493L158 491L158 490L160 485L168 479L170 478L172 478L168 489L158 509ZM145 254L137 271L135 272L132 276L124 281L131 281L133 282L133 286L132 288L123 296L117 299L110 307L107 307L104 313L101 315L100 315L98 314L94 309L101 303L102 301L107 298L106 297L98 293L95 290L96 288L99 285L97 285L96 283L94 282L93 280L93 276L93 272L96 270L97 268L98 267L101 268L105 272L109 270L114 271L115 270L111 262L111 260L113 258L125 252L139 241L143 240L144 241L145 247L145 254ZM140 394L139 395L136 395L134 393L131 388L138 385L140 387L141 389L141 392L140 394ZM148 339L148 344L147 349L148 355L149 359L151 360L152 362L163 364L174 363L175 365L176 367L174 370L168 375L161 384L159 385L157 386L156 385L154 370L147 372L141 372L138 370L135 366L131 357L117 354L113 349L112 346L113 344L116 340L119 342L121 341L123 339L123 338L121 335L121 334L135 330L136 323L139 323L142 325L147 331L148 339ZM87 322L93 327L88 337L80 337L69 330L69 328L69 326L71 325L73 324L76 326L80 324L83 324L87 322ZM84 378L82 379L78 378L76 377L74 371L74 367L75 360L75 352L81 352L83 353L84 377L84 378ZM144 681L139 681L135 682L133 684L131 684L125 684L119 684L118 682L119 674L118 672L112 670L110 669L107 663L106 661L106 657L102 653L98 649L96 649L91 655L87 660L88 662L89 666L87 669L81 674L80 677L78 678L75 676L67 677L63 676L59 671L49 668L47 662L45 660L34 649L32 645L34 642L38 639L53 633L55 631L55 628L51 626L47 623L46 622L46 620L48 618L52 618L56 619L58 617L63 615L67 613L69 607L72 602L73 599L75 590L77 587L86 581L88 584L93 585L97 582L102 572L105 571L109 572L116 571L129 566L135 566L143 568L149 568L154 576L157 587L164 598L173 608L173 614L170 618L163 622L164 626L168 624L171 623L181 624L184 628L186 635L187 640L186 646L184 644L181 639L179 636L175 635L177 642L176 652L178 653L182 653L179 663L173 665L166 666L165 670L164 674L160 681L155 685L150 684L144 681ZM442 1021L437 1024L436 1028L435 1030L432 1031L428 1031L416 1023L413 1023L416 1020L424 1017L428 1013L438 1016L442 1021Z"/>
+        <g transform="translate(392 859)"><rect x="-17" y="-17" width="34" height="34"/><text y="7" text-anchor="middle">1</text></g>
+        <g transform="translate(419 752)"><rect x="-17" y="-17" width="34" height="34"/><text y="7" text-anchor="middle">2</text></g>
+      </svg>
+      <div class="ch-text">
+        <p>For a firm with two or more sites, each is numbered on an outline of the UK drawn once from open map data: no map tiles, no requests, nothing to pay for. Beside it, each site's time now and what happens there.</p>
+        <p>A single-site firm, like Keswold, doesn't get one: its time is already in the title block, and its address, hours and directions are in "The site". We don't invent a network to fill a map.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 16 -->
+<section class="ch gut" id="c16" aria-labelledby="h-c16">
+  <div class="wrap">
+    <header class="ch-head"><span class="bal big" aria-hidden="true">16</span><h2 id="h-c16">Green claims, with proof.</h2><p class="req">A buyer asks: what's your environmental record?</p></header>
+    <div class="ch-body">
+      <div class="rig" aria-labelledby="rig-gc">
+        <p class="rig-head"><span id="rig-gc">Type a claim, as a firm might write it</span><span>Same rule as the site</span></p>
+        <div class="rig-ctl"><label for="gc-in">The claim</label><input id="gc-in" type="text" value="We are climate-neutral." autocomplete="off"></div>
+        <div class="verdict" id="gc-out" aria-live="polite"></div>
+        <div class="chips"><button type="button">Swarf is sorted by alloy for recycling.</button><button type="button">Eco friendly packaging</button><button type="button">Net-zero by 2030</button><button type="button">Our Greenwich office runs on solar.</button></div>
+      </div>
+      <div class="ch-text">
+        <p>Each environmental claim on the site is specific, linked to its evidence and dated, as the CMA's Green Claims Code asks. A broad or absolute one, "carbon neutral", "net zero", "zero waste", "sustainable", is refused unless it also names who verified it, how and when.</p>
+        <p>Hyphens and spaces count the same, so "climate-neutral" can't slip past "climate neutral". "Greenwich" is a place, not a claim.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ non-conformances -->
+<section class="ncr gut" aria-labelledby="h-ncr">
+  <div class="wrap">
+    <h2 id="h-ncr">Non-conformances.</h2>
+    <p class="ncr-lede">On a real firm's site, these are refused before anything is published. Engineers call them non-conformances; we call them the things a website should never say.</p>
+    <ul class="ncr-list">
+      <li><span class="tag">Rejected</span><b>A certificate without its number, body or expiry</b><p>Or any number that is all zeros.</p></li>
+      <li><span class="tag">Rejected</span><b>A lead time with no date</b><p>It says "Ask us" instead.</p></li>
+      <li><span class="tag">Rejected</span><b>A salary the firm didn't give</b><p>No estimates, no ranges made up.</p></li>
+      <li><span class="tag">Rejected</span><b>A customer's name without their permission</b><p>Case studies carry who agreed and when.</p></li>
+      <li><span class="tag">Rejected</span><b>"Carbon neutral" without a named verifier</b><p>Or any other absolute claim.</p></li>
+      <li><span class="tag">Rejected</span><b>Labels on someone else's part</b><p>Only the firm's own photograph, from its own drawing.</p></li>
+      <li><span class="tag">Rejected</span><b>A map of sites that don't exist</b><p>One site is shown as one site.</p></li>
+      <li><span class="tag">Rejected</span><b>Anything copied from the demo</b><p>Sample case studies, reports, jobs and figures stay on the demo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ plans as sheet sizes -->
+<section class="plans gut" aria-labelledby="h-plans">
+  <div class="wrap">
+    <h2 id="h-plans">Four sheet sizes.</h2>
+    <div class="sheets">
+      <article class="sheet" style="--w: 210"><p class="size">A4</p><h3>Starter</h3><p class="pr">£99 <small>+ £25 a month</small></p>
+        <ul><li>The title block with your photograph and facts</li><li>Services and their limits</li><li>A named person for each subject</li><li>Certificates, current today</li><li>The shop floor at full width</li></ul><p class="tb">Home page, company details on every page</p></article>
+      <article class="sheet" style="--w: 297"><p class="size">A3</p><h3>Plus</h3><p class="pr">£199 <small>+ £30 a month</small></p>
+        <ul><li>Live lead times from your sheet</li><li>The quote request, to your estimator</li><li>Careers that close themselves</li><li>The audit-visit pass</li><li>Capability and case studies, with permission</li><li>Industries</li></ul><p class="tb">Up to five pages</p></article>
+      <article class="sheet" style="--w: 420"><p class="size">A2</p><h3>Signature</h3><p class="pr">£349 <small>+ £35 a month</small></p>
+        <ul><li>The quote asked inside the title block</li><li>A page for each industry</li><li>Your first-article report beside the part</li><li>Sustainability, every claim evidenced</li><li>Press, and every site on the map</li><li>Tap a point on your part for its dimension</li></ul><p class="tb">Up to twenty pages</p></article>
+      <article class="sheet bes" style="--w: 594"><p class="size">A1</p><h3>Bespoke</h3><p class="pr">From £1,399 <small>quoted after a call</small></p>
+        <ul><li>Made from scratch around your firm</li><li>An exploded view of your own part, rendered from your CAD</li><li>Your sites on a globe, rendered as a still</li><li>Dashboards and integrations, quoted</li></ul><p class="tb">Monthly fee quoted</p></article>
+    </div>
+    <p class="fine">Twelve months, then month to month. Any feature sells on its own as an add-on. Tap to measure needs your own part and figures, so it isn't on the demo.</p>
+  </div>
+</section>
+
+<!-- ================================================================ measurements -->
+<section class="meas gut" aria-labelledby="h-meas">
+  <div class="wrap">
+    <h2 id="h-meas">Measured.</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Measurements (scrolls sideways)">
+    <table class="meas-t">
+      <thead><tr><th scope="col">Characteristic</th><th scope="col">Nominal</th><th scope="col">Tolerance</th><th scope="col">Measured</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Speed score on a phone</th><td>100</td><td>90 or more</td><td class="m">98–100</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr><th scope="row">Accessibility score</th><td>100</td><td>100</td><td class="m">100</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr><th scope="row">Largest paint, phone</th><td>1.0 s</td><td>2.5 s max</td><td class="m">1.2–2.0 s</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr><th scope="row">Layout shift</th><td>0</td><td>0.02 max</td><td class="m">0</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr><th scope="row">First screen, images</th><td>—</td><td>as small as it can be</td><td class="m">53 KB</td><td><span class="acc-word">Accept</span></td></tr>
+        <tr><th scope="row">Running cost, beyond hosting and domain</th><td>£0</td><td>£0</td><td class="m">£0</td><td><span class="acc-word">Accept</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================================================================ release -->
+<section class="rel gut" id="release" aria-labelledby="h-rel">
+  <div class="wrap">
+    <div>
+      <h2 id="h-rel">Released.</h2>
+      <p>Send us a photograph of a part you're proud of, your tolerance and your certificates. We'll make a free mockup of your first screen, with your own facts in the title block.</p>
+      <div class="acts"><a class="btn" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#mockup">Get a free mockup</a><a class="btn q" href="https://sitefloor1.github.io/sitefloor-templates/keswold/">Open the Keswold demo</a></div>
+    </div>
+    <p class="stamp" aria-hidden="true"><span>Accepted</span><small>16 of 16</small></p>
+  </div>
+</section>
+
+<footer class="gut"><div class="wrap">
+  <p>Keswold is a fictional firm made to show the Sitefloor corporate kit. Its people, numbers, certificates, lead times, case studies, inspection report, vacancies and claims are demo data, and its certificate and company numbers are zeros. The map in characteristic 15 shows two sample sites. Photographs on the demo are free stock from Unsplash: EnCata PD, Diecasting Mould, Sam Loyd, Ozkan Guner, Mastars, Francesco Giacomini, Sven Daniel, Zheng ji and Orbitol Intelligence (the shop floor).</p>
+  <span>© 2026 Sitefloor</span>
+</div></footer>
+
+<script>
+(() => {
+  // The kit's own rules (src/kits/corp/lib/corp.js), unchanged in what they decide.
+  const DAY = 864e5, SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const isYmd = (v) => typeof v === "string" && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v) && !Number.isNaN(Date.parse(v + "T00:00:00Z"));
+  const ymd = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
+  const long = (d) => { const [y, m, dd] = d.split("-").map(Number); return dd + " " + LONG[m - 1] + " " + y; };
+  function leadCell(value, updated, now, staleDays) {
+    const day = ymd(updated), [, m, d] = day.split("-").map(Number), label = d + " " + SHORT[m - 1];
+    if ((now - updated) / DAY > staleDays) return { state: "old", note: "Old: updated " + label + ", ask us for today's" };
+    return { state: "ok", note: "Updated " + (day === ymd(now) ? "today" : label) };
+  }
+  function sheetDay(v) {
+    const s = String(v ?? "").trim();
+    if (isYmd(s)) return s;
+    const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+    if (!m) return "";
+    const out = m[3] + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0");
+    return isYmd(out) && new Date(out + "T00:00:00Z").getUTCDate() === Number(m[1]) ? out : "";
+  }
+  const ABSOLUTE = ["carbon neutral","carbon negative","carbon positive","carbon free","zero carbon","low carbon","net zero","climate positive","climate neutral","climate friendly","zero emission*","zero waste","eco friendly","environmentally friendly","planet friendly","earth friendly","green","greener","greenest","sustainab*","100% recyclable","fully recyclable","biodegradable","non toxic"];
+  const flat = (s) => String(s ?? "").toLowerCase().replace(/[‐-―-]+/g, " ").replace(/\s+/g, " ");
+  const absoluteTerms = (claim) => { const s = flat(claim); return ABSOLUTE.filter((w) => { const stem = w.endsWith("*"), words = (stem ? w.slice(0, -1) : w).split(" ").map((x) => x.replace(/[%.]/g, (c) => "\\" + c)); return new RegExp("(^|[^a-z0-9])" + words.join(" ?") + (stem ? "[a-z]*" : "") + "([^a-z0-9]|$)").test(s); }); };
+
+  const now = Date.now(), today = ymd(now);
+
+  // Balloons and rows light together
+  const rows = [...document.querySelectorAll(".cl-t tbody tr")], pins = [...document.querySelectorAll(".pin")];
+  const light = (c, on) => { for (const el of [...rows, ...pins]) if (el.dataset.c === c) el.classList.toggle("on", on); };
+  for (const el of [...rows, ...pins]) { el.addEventListener("mouseenter", () => light(el.dataset.c, true)); el.addEventListener("mouseleave", () => light(el.dataset.c, false)); el.addEventListener("focusin", () => light(el.dataset.c, true)); el.addEventListener("focusout", () => light(el.dataset.c, false)); }
+  for (const r of rows) r.addEventListener("click", (e) => { if (e.target.closest("a")) return; r.querySelector("a")?.click(); });
+
+  // 4: lead times
+  const lt = document.getElementById("lt-days"), ltOut = document.getElementById("lt-out"), ltCells = [...document.querySelectorAll("#lt-cells > div")];
+  const offsets = [0, 2, 0];
+  const drawLt = () => {
+    const n = +lt.value;
+    ltOut.textContent = n === 0 ? "today" : n === 1 ? "yesterday" : n + " days ago";
+    ltCells.forEach((c, i) => { const r = leadCell("", now - (n + offsets[i]) * DAY - (n || offsets[i] ? 0 : 6 * 60e3), now, 7); c.className = r.state; c.querySelector(".u").textContent = r.note; });
+  };
+  lt.addEventListener("input", drawLt); drawLt();
+
+  // 9: certificates on a chosen day
+  const ce = document.getElementById("ce-day"), ceOut = document.getElementById("ce-out"), certs = [...document.querySelectorAll("#ce-list li")];
+  const drawCe = () => { const d = ymd(now + ce.value * DAY); ceOut.textContent = long(d); for (const li of certs) li.classList.toggle("gone", !(li.dataset.exp >= d)); };
+  ce.addEventListener("input", drawCe); drawCe();
+
+  // 13: a closing date
+  const ck = document.getElementById("ck-in"), ckOut = document.getElementById("ck-out");
+  const drawCk = () => {
+    const d = sheetDay(ck.value);
+    ckOut.className = "verdict" + (d && d >= today ? "" : " need");
+    ckOut.replaceChildren();
+    const b = document.createElement("b"), p = document.createElement("p");
+    if (!d) { b.textContent = "Not a date the sheet could mean"; p.textContent = "Day first, as a UK sheet writes it, or 2026-12-20. This row is left off the page."; }
+    else if (d < today) { b.textContent = "Closed on " + long(d); p.textContent = "Gone from the page since the day after."; }
+    else { b.textContent = "Shows until " + long(d); p.textContent = "Then it leaves the page by itself."; }
+    ckOut.append(b, p);
+  };
+  ck.addEventListener("input", drawCk);
+  for (const btn of document.querySelectorAll("[data-ck]")) btn.addEventListener("click", () => { ck.value = btn.dataset.ck; drawCk(); });
+  drawCk();
+
+  // 16: a green claim
+  const gc = document.getElementById("gc-in"), gcOut = document.getElementById("gc-out");
+  const drawGc = () => {
+    const t = absoluteTerms(gc.value), b = document.createElement("b"), p = document.createElement("p");
+    gcOut.className = "verdict" + (t.length ? " need" : "");
+    if (!gc.value.trim()) { b.textContent = "Type a claim"; p.textContent = ""; }
+    else if (t.length) { b.textContent = "Needs a named verifier"; p.textContent = "“" + t.map((x) => x.replace("*", "…")).join("”, “") + "” is an absolute claim: who verified it, how and when, beside the evidence and its date."; }
+    else { b.textContent = "Can be published"; p.textContent = "With its evidence linked and the date it was measured."; }
+    gcOut.replaceChildren(b, p);
+  };
+  gc.addEventListener("input", drawGc);
+  for (const btn of document.querySelectorAll("#c16 .chips button")) btn.addEventListener("click", () => { gc.value = btn.textContent; drawGc(); });
+  drawGc();
+
+  // 7: the facts / the quote asked
+  const swap = document.getElementById("swap"), segs = [...document.querySelectorAll("[data-swap]")];
+  for (const s of segs) s.addEventListener("click", () => { const ask = s.dataset.swap === "ask"; swap.classList.toggle("asking", ask); for (const o of segs) o.setAttribute("aria-pressed", String(o === s)); });
+})();
+</script>
+</body>
+</html>

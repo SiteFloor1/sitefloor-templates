@@ -109,6 +109,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Isolde (bridal hair and makeup artist) | case-studies/isolde | bridal-beauty | Libre Bodoni | Faustina | |
 | Isotach (clothing brand) | case-studies/isotach | menswear | Host Grotesk | Rethink Sans | |
 | Kerrow (car film) | case-studies/kerrow | car-film | Trirong | Wix Madefor Text | Martian Mono |
+| Keswold (corporate B2B) | case-studies/keswold | corporate | B612 | B612 | |
 | Laleh (florist, social) | case-studies/laleh | florist | Tenor Sans | Spectral | |
 | Larchmere (wedding films) | case-studies/larchmere | wedding-film | Sorts Mill Goudy | Urbanist | |
 | Larrow (tour operator) | case-studies/larrow | tourism | Familjen Grotesk | Familjen Grotesk | |
