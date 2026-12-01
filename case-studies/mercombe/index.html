@@ -140,6 +140,11 @@ button, select { font: inherit; color: inherit; }
 .phones figure { display: grid; gap: 12px; align-content: start; }
 .phones figcaption { font-size: 19px; line-height: 1.3; }
 .phones img { width: 100%; border: 1px solid var(--line); background: var(--paper); }
+.phones:focus-visible { outline-offset: 6px; }
+.bespoke { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 8px 48px; align-items: baseline; }
+.bespoke b { font-weight: 600; color: var(--blue); }
+.when-shot { margin-top: 18px; }
+@media (max-width: 860px) { .bespoke { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) {
   .term { grid-template-columns: minmax(0, 1fr); }
   .phones { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
@@ -193,7 +198,7 @@ footer p { max-width: 116ch; }
   <h1 id="h-board"><span class="gilt">Mercombe</span><small>A website for a school founded in 1611</small></h1>
   <p class="flank" aria-hidden="true">Answered today</p>
   <dl class="roll" id="roll">
-    <div data-k="term"><dt>This term</dt><dd><span class="gilt">Michaelmas. Week 13 of 15. Carol service in 9 days.</span></dd></div>
+    <div data-k="term"><dt>This term</dt><dd><span class="gilt">Michaelmas: Week 13 of 15. Carol service in 9 days.</span></dd></div>
     <div data-k="open"><dt>Next open morning</dt><dd><span class="gilt">Saturday 27 February 2027</span></dd></div>
     <div data-k="join"><dt>Your child joins</dt><dd><span class="gilt">At 11+: Year 7, September 2030</span></dd></div>
     <div data-k="reg"><dt>Register by</dt><dd><span class="gilt">1 November 2029</span></dd></div>
@@ -216,7 +221,7 @@ footer p { max-width: 116ch; }
   </div>
   <figure class="laptop">
     <img src="media/lt-home.webp" width="1920" height="1200" alt="Mercombe's home page on a laptop: the question Which year would your child join?, a date of birth, the answer and the year line, beside a tall photograph of the school's stone house" loading="lazy" decoding="async">
-    <figcaption class="fine">Mercombe's first screen on a laptop.</figcaption>
+    <figcaption class="fine">Mercombe's first screen on a laptop, 1 December 2026.</figcaption>
   </figure>
 </div></section>
 
@@ -240,7 +245,7 @@ footer p { max-width: 116ch; }
         <p class="when">Autumn, when families look round.</p>
         <p class="plan"><b>Starter</b>, £99 then £25 a month. The home page and Plan your visit.</p>
       </div>
-      <div class="phones">
+      <div class="phones" role="region" tabindex="0" aria-label="Michaelmas: phone screens">
         <figure><figcaption>When can we come and look?</figcaption><img src="media/ph-open.webp" width="780" height="1688" alt="Phone: Mercombe's first screen at Starter, with the house, the school's line, the next open morning and a Book a visit button" loading="lazy" decoding="async"></figure>
         <figure><figcaption>What are the fees, with VAT?</figcaption><img src="media/ph-fees.webp" width="780" height="1688" alt="Phone: the fees per term by year group for day, weekly and full boarding, including VAT, with the date they were checked" loading="lazy" decoding="async"></figure>
         <figure><figcaption>How do we get there?</figcaption><img src="media/ph-visit.webp" width="780" height="1688" alt="Phone: the Getting here page with office hours, the drive from Shepton Mallet and the walk from Castle Cary station" loading="lazy" decoding="async"></figure>
@@ -252,7 +257,7 @@ footer p { max-width: 116ch; }
         <p class="when">Spring, when the forms go in.</p>
         <p class="plan"><b>Plus</b>, £199 then £30 a month. Up to five pages.</p>
       </div>
-      <div class="phones">
+      <div class="phones" role="region" tabindex="0" aria-label="Lent: phone screens">
         <figure><figcaption>Which year would she join?</figcaption><img src="media/ph-line.webp" width="780" height="1688" alt="Phone: the date of birth 14 March 2019 and the answer, Year 3 now, joining at 11+ in Year 7, September 2030, with the year line and its deadlines" loading="lazy" decoding="async"></figure>
         <figure><figcaption>When are the holidays?</figcaption><img src="media/ph-term.webp" width="780" height="1688" alt="Phone: the Michaelmas term card, week 13 of 15, with exeat, half term, open morning, carol service and the last day" loading="lazy" decoding="async"></figure>
         <figure><figcaption>What is a day like?</figcaption><img src="media/ph-day.webp" width="780" height="1688" alt="Phone: A day at Mercombe, from coaches arriving at 08:15 to coaches leaving at 17:45" loading="lazy" decoding="async"></figure>
@@ -264,13 +269,15 @@ footer p { max-width: 116ch; }
         <p class="when">Before they start in September.</p>
         <p class="plan"><b>Signature</b>, £349 then £35 a month. Up to twenty pages, and something made only for the school.</p>
       </div>
-      <div class="phones">
+      <div class="phones" role="region" tabindex="0" aria-label="Summer: phone screens">
         <figure><figcaption>Is there a coach from our town?</figcaption><img src="media/ph-coach.webp" width="780" height="1688" alt="Phone: the school coach with Wells chosen: 07:35 from Princes Road, the stops and the arrival at Mercombe at 08:14" loading="lazy" decoding="async"></figure>
         <figure><figcaption>Where would he sleep?</figcaption><img src="media/ph-houses.webp" width="780" height="1688" alt="Phone: the boarding houses, beginning with the Lodge, a room under a sloping roof with the window open" loading="lazy" decoding="async"></figure>
         <figure><figcaption>And the Sixth Form?</figcaption><img src="media/ph-sixth.webp" width="780" height="1688" alt="Phone: the Sixth Form page with a study bedroom in Upper House" loading="lazy" decoding="async"></figure>
       </div>
     </article>
   </div>
+  <p class="bespoke"><span><b>Bespoke</b>, from £1,399</span><span>Made from scratch for one school, quoted after a call; the monthly fee is quoted too.</span></p>
+  <p class="fine when-shot">The screens show Mercombe on Tuesday 1 December 2026; the board above is worked out on the day you read it.</p>
 </div></section>
 
 <!-- ================================================================ rules the site keeps -->
@@ -323,103 +330,127 @@ footer p { max-width: 116ch; }
 <script>
 {
   "use strict";
-  // Mercombe's sample terms, open days and entry points (sites/demos/school/site.json) and the school kit's own rules
-  // (src/kits/school/lib/admissions.js and school.js), so the board says what the demo says on the same day.
-  const TERMS = [
-    { name: "Michaelmas", starts: "2026-09-02", exeatFrom: "2026-10-02", exeatTo: "2026-10-05", halfTermFrom: "2026-10-16", halfTermTo: "2026-11-01", openMorning: "2026-11-14", carols: "2026-12-10", ends: "2026-12-11" },
-    { name: "Lent", starts: "2027-01-06", halfTermFrom: "2027-02-12", halfTermTo: "2027-02-21", openMorning: "2027-02-27", exeatFrom: "2027-03-05", exeatTo: "2027-03-08", ends: "2027-03-26" },
-    { name: "Summer", starts: "2027-04-21", openMorning: "2027-05-08", halfTermFrom: "2027-05-21", halfTermTo: "2027-05-30", exeatFrom: "2027-06-18", exeatTo: "2027-06-21", ends: "2027-07-02" },
-  ];
-  const ONE_OFFS = [{ date: "2027-01-15", label: "Sixth Form morning" }];
-  const WORDS = { starts: "Term begins", halfTerm: "Half term", exeat: "Exeat weekend", openMorning: "Open morning", carols: "Carol service", ends: "Term ends" };
-  const ENTRIES = [
-    { label: "3+", yearGroup: -1, deadlines: [{ label: "Register by", day: 1, month: 3, yearsBefore: 0 }] },
-    { label: "4+", yearGroup: 0, deadlines: [{ label: "Register by", day: 1, month: 1, yearsBefore: 0 }] },
-    { label: "7+", yearGroup: 3, deadlines: [{ label: "Register by", day: 1, month: 12, yearsBefore: 1 }] },
-    { label: "11+", yearGroup: 7, deadlines: [{ label: "Register by", day: 1, month: 11, yearsBefore: 1 }] },
-    { label: "13+", yearGroup: 9, deadlines: [{ label: "Register by", day: 1, month: 10, yearsBefore: 2 }] },
-    { label: "16+", yearGroup: 12, deadlines: [{ label: "Apply by", day: 1, month: 11, yearsBefore: 1 }] },
-  ];
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const KEYS = ["starts", "exeatFrom", "exeatTo", "halfTermFrom", "halfTermTo", "openMorning", "carols", "ends"];
+  // board rules: start
+  // Mercombe's sample terms, open days and entry points, copied whole from sites/demos/school/site.json, and the rules
+  // its site uses, line for line: src/demo/dates.js (each term and open day moved on by whole years, pulled back to its
+  // own weekday), src/kits/school/lib/school.js (the term line, the next open morning) and admissions.js (the year
+  // group, the next entry point and its deadlines). tests/unit/case-mercombe.test.js checks the two agree every day.
+  const BOARD = (() => {
+    const TERMS = [{"id": "michaelmas", "name": "Michaelmas Term", "starts": "2026-09-02", "exeatFrom": "2026-10-02", "exeatTo": "2026-10-05", "halfTermFrom": "2026-10-16", "halfTermTo": "2026-11-01", "openMorning": "2026-11-14", "carols": "2026-12-10", "ends": "2026-12-11"}, {"id": "lent", "name": "Lent Term", "starts": "2027-01-06", "halfTermFrom": "2027-02-12", "halfTermTo": "2027-02-21", "openMorning": "2027-02-27", "exeatFrom": "2027-03-05", "exeatTo": "2027-03-08", "ends": "2027-03-26"}, {"id": "summer-term", "name": "Summer Term", "starts": "2027-04-21", "openMorning": "2027-05-08", "halfTermFrom": "2027-05-21", "halfTermTo": "2027-05-30", "exeatFrom": "2027-06-18", "exeatTo": "2027-06-21", "ends": "2027-07-02"}];
+    const WORDS = {"starts": "Term begins", "halfTerm": "Half term", "exeat": "Exeat weekend", "openMorning": "Open morning", "carols": "Carol service", "ends": "Term ends"};
+    const ONE_OFFS = [{"id": "sixth-form-morning", "label": "Sixth Form morning", "date": "2027-01-15"}];
+    const ENTRIES = [{"id": "3", "label": "3+", "yearGroup": -1, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 3, "yearsBefore": 0}]}, {"id": "4", "label": "4+", "yearGroup": 0, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 1, "yearsBefore": 0}]}, {"id": "7", "label": "7+", "yearGroup": 3, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 12, "yearsBefore": 1}, {"id": "taster", "label": "Taster day", "day": 23, "month": 1, "yearsBefore": 0}]}, {"id": "11", "label": "11+", "yearGroup": 7, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 11, "yearsBefore": 1}, {"id": "test", "label": "Assessment", "day": 15, "month": 1, "yearsBefore": 0}]}, {"id": "13", "label": "13+", "yearGroup": 9, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 10, "yearsBefore": 2}, {"id": "pre", "label": "Pre-test", "day": 10, "month": 11, "yearsBefore": 2}]}, {"id": "16", "label": "16+", "yearGroup": 12, "deadlines": [{"id": "apply", "label": "Apply by", "day": 1, "month": 11, "yearsBefore": 1}, {"id": "interview", "label": "Interviews", "day": 20, "month": 11, "yearsBefore": 1}]}];
+    const TERM_KEYS = ["starts", "halfTermFrom", "halfTermTo", "exeatFrom", "exeatTo", "openMorning", "carols", "ends"];
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const DAY = 86400000;
+    const ms = (d) => Date.parse(`${d}T00:00:00Z`);
+    const addDays = (d, n) => new Date(ms(d) + n * DAY).toISOString().slice(0, 10);
+    const between = (a, b) => Math.round((ms(b) - ms(a)) / DAY);
+    const leap = (y) => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    const addYears = (d, n) => { const y = Number(d.slice(0, 4)) + n, md = d.slice(5, 10); return md === "02-29" && !leap(y) ? `${y}-02-28` : `${y}-${md}`; };
+    const latest = (ds) => ds.reduce((a, b) => (a > b ? a : b));
+    const weekday = (d) => new Date(ms(d)).getUTCDay();
+    const ukDate = (d, wd = true) => `${wd ? `${DAYS[weekday(d)]} ` : ""}${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 
-  const ms = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
-  const ymd = (t) => new Date(t).toISOString().slice(0, 10);
-  const add = (d, n) => ymd(ms(d) + n * 864e5);
-  const between = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);
-  const long = (d, wd = true) => `${wd ? DAYS[new Date(ms(d)).getUTCDay()] + " " : ""}${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
-  const today = (() => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date()); } catch { return ymd(Date.now()); } })();
-
-  // The demo moves its terms on by whole weeks each year so every date keeps its weekday (src/demo/dates.js).
-  let terms = TERMS.map((t) => ({ ...t })), oneOffs = ONE_OFFS.map((o) => ({ ...o }));
-  for (let n = 0; n < 12 && terms[terms.length - 1].ends < today; n++) {
-    const shift = add(terms[0].starts, 364).slice(5) < "09-01" ? 371 : 364; // 52 weeks, or 53 if term would start in August
-    terms = terms.map((t) => Object.fromEntries(Object.entries(t).map(([k, v]) => [k, KEYS.includes(k) ? add(v, shift) : v])));
-    oneOffs = oneOffs.map((o) => ({ ...o, date: add(o.date, shift) }));
-  }
-
-  // school.js: the current term, its rows, the week line and the next open morning
-  const term = terms.find((t) => t.ends >= today) ?? terms[terms.length - 1];
-  const rows = [
-    ["starts", term.starts], ["halfTerm", term.halfTermFrom, term.halfTermTo], ["exeat", term.exeatFrom, term.exeatTo],
-    ["openMorning", term.openMorning], ["carols", term.carols], ["ends", term.ends],
-  ].filter((r) => r[1]).map(([k, date, end]) => ({ date, end, label: WORDS[k] }))
-    .concat(oneOffs.filter((o) => o.date >= term.starts && o.date <= term.ends))
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const weekLine = () => {
-    if (today < term.starts) return `${term.name} begins ${long(term.starts)}.`;
-    const len = Math.max(1, between(term.starts, term.ends)), weeks = Math.ceil((len + 1) / 7);
-    const week = Math.min(weeks, Math.floor(between(term.starts, today) / 7) + 1);
-    const nx = rows.find((r) => (r.end ?? r.date) >= today);
-    if (!nx) return `${term.name}. Week ${week} of ${weeks}.`;
-    const d = between(today, nx.date);
-    const when = nx.date <= today ? (nx.end && nx.end > today ? "now" : "today") : d === 1 ? "tomorrow" : `in ${d} days`;
-    return `${term.name}. Week ${week} of ${weeks}. ${nx.label} ${when}.`;
-  };
-  const open = terms.map((t) => t.openMorning).filter((d) => d && d >= today).sort()[0];
-
-  // admissions.js: the year group from a date of birth and the next entry point with its deadline
-  const reception = (y, m) => (m >= 9 ? y + 1 : y) + 4;
-  const schoolYear = (d) => +d.slice(0, 4) - (+d.slice(5, 7) >= 9 ? 0 : 1);
-  const group = (g) => (g === -1 ? "Nursery" : g === 0 ? "Reception" : g === 12 ? "Year 12 (Lower Sixth)" : g === 13 ? "Year 13 (Upper Sixth)" : `Year ${g}`);
-  const child = (y, m) => {
-    const r = reception(y, m), g = schoolYear(today) - r;
-    const line = ENTRIES.map((e) => {
-      const year = r + e.yearGroup, start = `${year}-09-01`;
-      const ds = e.deadlines.map((d) => ({ label: d.label, date: `${year - d.yearsBefore}-${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}` }));
-      return { ...e, start, year, past: start < today, ds: ds.map((d) => ({ ...d, past: d.date < today })) };
+    // dates.js: nextOccasion (no preset matches these ids, so the same calendar days in a later year) and rollWindow
+    const nextOccasion = (dates, today) => {
+      if (latest(dates) >= today) return dates;
+      for (let n = 1; n <= 12; n++) { const moved = dates.map((d) => addYears(d, n)); if (latest(moved) >= today) return moved; }
+      return dates;
+    };
+    const rollWindow = (item, keyList, anchorKey, today) => {
+      const keys = keyList.filter((k) => typeof item[k] === "string");
+      let moved = nextOccasion(keys.map((k) => item[k]), today);
+      const anchor = keys.indexOf(anchorKey), from = item[anchorKey], want = weekday(from);
+      const keepGaps = (ds) => keys.map((k) => addDays(item[k], between(from, ds[anchor])));
+      const pull = (ds) => { const by = [0, -1, -2, -3, -4, -5, -6].find((n) => weekday(addDays(ds[anchor], n)) === want) ?? 0; return ds.map((d) => addDays(d, by)); };
+      moved = pull(keepGaps(moved));
+      for (let n = 0; n < 3 && latest(moved) < today; n++) moved = pull(keepGaps(nextOccasion(moved, today)));
+      const out = { ...item }; keys.forEach((k, i) => { out[k] = moved[i]; }); return out;
+    };
+    const roll = (today) => ({
+      terms: TERMS.map((t) => rollWindow(t, TERM_KEYS, "starts", today)),
+      oneOffs: ONE_OFFS.map((o) => rollWindow(o, ["date"], "date", today)),
     });
-    const next = line.find((e) => !e.past && e.ds.every((d) => !d.past)) ?? line.find((e) => !e.past) ?? null;
-    const now = g < -1 ? "Not yet at school age." : g > 13 ? "Left school by now." : `${group(g)} now.`;
-    return { now, next };
-  };
 
-  const set = (k, text) => {
-    const row = document.querySelector(`#roll [data-k="${k}"]`); if (!row) return;
-    const span = row.querySelector(".gilt"); if (span.textContent === text) return;
-    span.textContent = text; row.classList.remove("fresh"); void row.offsetWidth; row.classList.add("fresh");
-  };
-  set("term", weekLine());
-  set("open", open ? long(open) : "Dates for next year to follow");
+    // school.js
+    const byStart = (ts) => [...ts].sort((a, b) => a.starts.localeCompare(b.starts));
+    const termEvents = (t, oneOffs) => {
+      const row = (kind, date, end) => (date && WORDS[kind] ? [{ date, ...(end ? { end } : {}), label: WORDS[kind] }] : []);
+      return [
+        ...row("starts", t.starts), ...row("halfTerm", t.halfTermFrom, t.halfTermTo), ...row("exeat", t.exeatFrom, t.exeatTo),
+        ...row("openMorning", t.openMorning), ...row("carols", t.carols), ...row("ends", t.ends),
+        ...oneOffs.filter((o) => o.date >= t.starts && o.date <= t.ends).map((o) => ({ date: o.date, label: o.label })),
+      ].sort((a, b) => a.date.localeCompare(b.date));
+    };
+    const weekLine = (t, rows, today) => {
+      if (today < t.starts) return `Begins ${ukDate(t.starts)}.`;
+      const len = Math.max(1, between(t.starts, t.ends)), gone = between(t.starts, today), weeks = Math.ceil((len + 1) / 7);
+      const week = gone < 0 ? 0 : Math.min(weeks, Math.floor(gone / 7) + 1);
+      const nx = rows.find((r) => (r.end ?? r.date) >= today) ?? null;
+      if (!nx) return `Week ${week} of ${weeks}.`;
+      const d = between(today, nx.date);
+      const when = nx.date <= today ? (nx.end && nx.end > today ? "now" : "today") : d === 1 ? "tomorrow" : `in ${d} days`;
+      return `Week ${week} of ${weeks}. ${nx.label} ${when}.`;
+    };
+    const term = (today) => {
+      const { terms, oneOffs } = roll(today), t = byStart(terms).find((x) => x.ends >= today) ?? null;
+      return t ? { name: t.name, line: weekLine(t, termEvents(t, oneOffs), today), starts: t.starts, ends: t.ends } : null;
+    };
+    const openMorning = (today) => byStart(roll(today).terms).map((t) => t.openMorning).filter((d) => d && d >= today).sort()[0] ?? null;
+    const year = (today) => { const ts = byStart(roll(today).terms); return { from: ts[0].starts, to: ts[ts.length - 1].ends }; };
 
-  // today on the year ruler, measured from the first day of the year's first term to the last day of its last
-  const mark = document.getElementById("today"), y0 = terms[0].starts, y1 = terms[terms.length - 1].ends;
-  if (mark && today >= y0 && today <= y1) { mark.style.left = `${(100 * between(y0, today)) / between(y0, y1)}%`; mark.hidden = false; }
+    // admissions.js
+    const receptionYear = (y, m) => (m >= 9 ? y + 1 : y) + 4;
+    const schoolYearOf = (d) => Number(d.slice(0, 4)) - (Number(d.slice(5, 7)) >= 9 ? 0 : 1);
+    const groupName = (g) => (g === -1 ? "Nursery" : g === 0 ? "Reception" : g === 12 ? "Year 12 (Lower Sixth)" : g === 13 ? "Year 13 (Upper Sixth)" : `Year ${g}`);
+    const child = (today, y, m) => {
+      const r = receptionYear(y, m), g = schoolYearOf(today) - r;
+      const line = [...ENTRIES].sort((a, b) => a.yearGroup - b.yearGroup).map((e) => {
+        const yr = r + e.yearGroup, start = `${yr}-09-01`;
+        const deadlines = e.deadlines.map((x) => {
+          const date = `${yr - x.yearsBefore}-${String(x.month).padStart(2, "0")}-${String(x.day).padStart(2, "0")}`;
+          return { label: x.label, date, past: date < today };
+        }).sort((a, b) => a.date.localeCompare(b.date));
+        return { id: e.id, label: e.label, group: groupName(e.yearGroup), year: yr, past: start < today, deadlines };
+      });
+      const next = line.find((e) => !e.past && e.deadlines.every((x) => !x.past)) ?? line.find((e) => !e.past) ?? null;
+      return { now: g < -1 ? "too young" : g > 13 ? "left" : groupName(g), next, deadline: next ? next.deadlines.find((x) => !x.past) ?? null : null };
+    };
+    return { term, openMorning, year, child, ukDate, MONTHS, data: { TERMS, WORDS, ONE_OFFS, ENTRIES } };
+  })();
+  // board rules: end
+
+  const today = (() => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date()); } catch { return new Date().toISOString().slice(0, 10); } })();
+  const row = (k) => document.querySelector(`#roll [data-k="${k}"]`);
+  const set = (k, text, label) => {
+    const r = row(k); if (!r) return;
+    if (label) r.querySelector("dt").textContent = label;
+    const span = r.querySelector(".gilt"); if (span.textContent === text) return;
+    span.textContent = text; r.classList.remove("fresh"); void r.offsetWidth; r.classList.add("fresh");
+  };
+  const t = BOARD.term(today);
+  if (t) set("term", `${t.name.replace(/ Term$/, "")}: ${t.line}`);
+  const open = BOARD.openMorning(today);
+  set("open", open ? BOARD.ukDate(open) : "Dates for next year to follow");
+
+  // today on the year ruler, from the first day of the school year's first term to the last day of its last
+  const mark = document.getElementById("today"), yr = BOARD.year(today);
+  if (mark && today >= yr.from && today <= yr.to) { mark.style.left = `${(100 * (Date.parse(today) - Date.parse(yr.from))) / (Date.parse(yr.to) - Date.parse(yr.from))}%`; mark.hidden = false; }
 
   const bm = document.getElementById("bm"), by = document.getElementById("by"), note = document.getElementById("now");
-  const thisYear = +today.slice(0, 4);
-  bm.innerHTML = MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
+  const thisYear = Number(today.slice(0, 4));
+  bm.innerHTML = BOARD.MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
   by.innerHTML = Array.from({ length: 17 }, (_, i) => thisYear - 2 - i).map((y) => `<option value="${y}">${y}</option>`).join("");
   bm.value = "3"; by.value = String(thisYear - 7);
   const draw = () => {
-    const y = +by.value, m = +bm.value, c = child(y, m);
-    note.textContent = `Born ${MONTHS[m - 1]} ${y}: ${c.now}`;
-    if (!c.next) { set("join", "Past the last entry point"); set("reg", "Ask the Registrar"); return; }
-    set("join", `At ${c.next.label}: ${group(c.next.yearGroup)}, September ${c.next.year}`);
-    const d = c.next.ds.find((x) => !x.past);
-    set("reg", d ? long(d.date, false) : "Ask the Registrar");
-    const dt = document.querySelector('#roll [data-k="reg"] dt'); if (d) dt.textContent = d.label;
+    const y = Number(by.value), m = Number(bm.value), c = BOARD.child(today, y, m);
+    note.textContent = `Born ${BOARD.MONTHS[m - 1]} ${y}: ${c.now === "too young" ? "not yet at school age" : c.now === "left" ? "left school by now" : `${c.now} now`}.`;
+    if (!c.next) { set("join", "Past the last entry point"); set("reg", "Ask the Registrar", "Next date"); return; }
+    set("join", `At ${c.next.label}: ${c.next.group}, September ${c.next.year}`);
+    if (c.deadline) set("reg", BOARD.ukDate(c.deadline.date, false), c.deadline.label);
+    else set("reg", "Ask the Registrar", "Next date");
   };
   bm.addEventListener("change", draw); by.addEventListener("change", draw);
   draw();
