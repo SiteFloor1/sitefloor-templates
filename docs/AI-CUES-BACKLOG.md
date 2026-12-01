@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**92 of 93 sites have blocking failures: 2063 rows, plus 137 report-only rows.**
+**93 of 94 sites have blocking failures: 2066 rows, plus 137 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -31,6 +31,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/isolde | 8 | 0 |
 | case-studies/isotach | 9 | 0 |
 | case-studies/kerrow | 5 | 0 |
+| case-studies/keswold | 3 | 0 |
 | case-studies/laleh | 14 | 0 |
 | case-studies/larchmere | 45 | 0 |
 | case-studies/larrow | 4 | 0 |
@@ -498,6 +499,16 @@ Clean.
 | COMP-13 | device-frame | `#frame > div.wrap > div.twin > div.phones` | index | desktop | phone frame 504×523 |
 | COMP-13 | device-frame | `#listing > div.wrap > div.twin > div.phones` | index | desktop | phone frame 504×523 |
 | COMP-13 | device-frame | `#roads > div.wrap > div.twin > div.phones` | index | desktop | phone frame 504×523 |
+<!-- /site -->
+
+<!-- site case-studies/keswold blocking=3 report=0 -->
+### case-studies/keswold
+
+| Code | Rule | Selector | Pages | Seen at | Example |
+|---|---|---|---|---|---|
+| COMP-13 | device-frame | `#c10 > div.wrap > div.ch-body.flip > div.phone` | index | desktop | phone frame 360×756 |
+| COMP-13 | device-frame | `div.ch-body > div.pair > div.ch-text > div.phone` | index | desktop, phone | phone frame 260×539 |
+| COMP-13 | device-frame | `div.wrap > div.ch-body > div.pair > div.phone` | index | desktop, phone | phone frame 243×504 |
 <!-- /site -->
 
 <!-- site case-studies/laleh blocking=14 report=0 -->
