@@ -66,7 +66,7 @@ test("a client links the school's own report page, never the inspectorate's home
 });
 
 test("the VAT note can't say the fees exclude VAT", () => {
-  for (const note of ["Per term, excluding VAT.", "£ per term + VAT", "Per term plus VAT", "Per term, ex VAT", "Per term before VAT", "VAT is extra"]) {
+  for (const note of ["Per term, excluding VAT.", "£ per term + VAT", "Per term plus VAT", "Per term, ex VAT", "Per term, ex-VAT", "VAT-exclusive", "Per term before VAT", "VAT is extra"]) {
     assert.match(errorsFor((s) => { s.fees.vatNote = note; }, client), /fees\.vatNote/, note);
   }
   assert.doesNotMatch(errorsFor((s) => { s.fees.vatNote = "Per term, including VAT at 20%. Nursery fees are exempt from VAT."; }, client), /fees\.vatNote/);

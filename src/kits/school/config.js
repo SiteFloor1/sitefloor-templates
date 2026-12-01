@@ -175,7 +175,7 @@ function checkFees(f, err, exists) {
   if (f.includesVat !== true) err("fees.includesVat", "true: since 1 January 2025 independent school fees are shown including VAT (copy the school's own figures; the kit never works VAT out)");
   text(err, "fees.vatNote", f.vatNote);
   // The note says the fees include VAT; wording that says they don't contradicts includesVat.
-  if (typeof f.vatNote === "string" && /exclu|\+\s*VAT|\b(plus|ex\.?)\s*VAT|before VAT|VAT (is )?(extra|on top|added)/i.test(f.vatNote)) err("fees.vatNote", "wording that the fees include VAT (published fees include it since January 2025), not \"excluding VAT\" or \"+ VAT\"");
+  if (typeof f.vatNote === "string" && /exclu|\+\s*VAT|\b(plus|ex\.?)\s*VAT|before VAT|VAT (is )?(extra|on top|added)/i.test(f.vatNote.replace(/[-‐‑–]/g, " "))) err("fees.vatNote", "wording that the fees include VAT (published fees include it since January 2025), not \"excluding VAT\" or \"+ VAT\"");
   notAhead(err, "fees.checked", f.checked);
   if (list(err, "fees.columns", f.columns, 1, 4, "columns (e.g. Day, Weekly boarding, Full boarding)")) f.columns.forEach((/** @type {any} */ c, /** @type {number} */ i) => text(err, `fees.columns[${i}]`, c));
   if (list(err, "fees.rows", f.rows, 1, 16, "rows")) f.rows.forEach((/** @type {any} */ r, /** @type {number} */ i) => {
