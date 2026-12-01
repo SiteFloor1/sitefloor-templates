@@ -4,7 +4,7 @@
   {%- include "core/partials/section-head.njk" %}
   <ul class="ci-views">
     {%- for i in sec.items %}
-    <li class="ci-v"><img src="{{ i.photo.src | img }}" width="{{ i.photo.width }}" height="{{ i.photo.height }}" alt="{{ i.photo.alt }}"{% if i.photo.focus %} style="object-position: {{ i.photo.focus }}"{% endif %} loading="lazy" decoding="async"><p><b>{{ i.name }}</b><span>{{ i.line }}</span></p></li>
+    <li class="ci-v">{% if "corp-industry-pages" | enabled %}<a class="ci-a" href="{{ i.id | href }}">{% endif %}<img src="{{ i.photo.src | img }}" width="{{ i.photo.width }}" height="{{ i.photo.height }}" alt="{{ i.photo.alt }}"{% if i.photo.focus %} style="object-position: {{ i.photo.focus }}"{% endif %} loading="lazy" decoding="async"><p><b>{{ i.name }}</b><span>{{ i.line }}</span></p>{% if "corp-industry-pages" | enabled %}</a>{% endif %}</li>
     {%- endfor %}
   </ul>
 </div></section>

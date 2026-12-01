@@ -588,6 +588,12 @@ fold. Layout shift on careers with the sheet answering after 0.7 s, CPU slowed 4
 1280 and 0.000 at 1440; client 0.000 at both (was 0.048–0.206). Whole demo: JS 17.9 KB (7 KB gz), CSS 34.9 KB (8.3 KB
 gz); `npm run budget` passes.
 
+### 30 Nov 2026 — industry pages and the offices map
+
+Four industry pages on the demo (Signature, `aerospace.html` and so on): each reuses its tile's photograph as the
+first-screen image (720×900 WebP, 50–75 KB) and adds no script. The offices map (client only, two or more sites) is an
+inline SVG path of 7.6 KB drawn once from Natural Earth: no tiles, no requests. `npm run budget`: passes.
+
 ## Dessert shops and chocolatiers
 _From `docs/trades/dessert/speed.md`._
 
