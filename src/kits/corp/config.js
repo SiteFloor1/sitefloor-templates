@@ -13,6 +13,7 @@
  *   neutral", "net zero", "green"…) also names who verified it, how and when.
  */
 import { isYmd, absoluteTerms, knownZone } from "./lib/corp.js";
+import { inUk } from "./lib/uk-map.js";
 
 /** @typedef {(path: string, msg: string) => void} Report */
 /** @typedef {((rel: string) => boolean)|undefined} Exists */
@@ -80,7 +81,7 @@ export function checkCorp(site, err, exists) {
   const blocks = [
     ["titleblock", (v) => checkTitleblock(v, demo, err, exists)], ["leadTimes", (v) => checkLeadTimes(v, demo, err)],
     ["scope", (v) => checkServices(v, err)], ["certificates", (v) => checkCertificates(v, demo, err)],
-    ["industries", (v) => checkIndustries(v, err, exists)], ["quote", (v) => checkQuote(v, subjects, err)],
+    ["industries", (v) => checkIndustries(v, err, exists, on("corp-industry-pages") ? { certs: site.certificates?.items ?? [], cases: site.cases?.items ?? [] } : null)], ["quote", (v) => checkQuote(v, subjects, err)],
     ["careers", (v) => checkCareers(v, demo, err)], ["visiting", (v) => checkVisiting(v, pids, err)],
     ["capability", (v) => checkCapability(v, err)], ["cases", (v) => checkCases(v, demo, err, exists)],
     ["fai", (v) => checkFai(v, demo, err, exists)], ["offices", (v) => checkOffices(v, err)],
@@ -222,14 +223,19 @@ function checkCertificates(c, demo, err) {
   });
 }
 
-/** @param {any} s @param {Report} err @param {Exists} exists */
-function checkIndustries(s, err, exists) {
+/** Page names the corp kit already uses: an industry's page can't take one. */
+const KIT_PAGES = ["index", "quote", "careers", "visiting", "capability", "cases", "sustainability", "press", "privacy", "404"];
+
+/** @param {any} s @param {Report} err @param {Exists} exists @param {{ certs: any[], cases: any[] } | null} pages */
+function checkIndustries(s, err, exists, pages) {
   if (!block(err, "industries", s, ["items"])) return;
   if (!list(err, "industries.items", s.items, "industry: { id, name, line, photo }")) return;
   ids(err, "industries.items", s.items);
   const srcs = new Set();
   s.items.forEach((/** @type {any} */ x, /** @type {number} */ i) => {
-    onlyKeys(x, ["id", "name", "line", "photo"], `industries.items[${i}]`, err);
+    onlyKeys(x, ["id", "name", "line", "photo", "page"], `industries.items[${i}]`, err);
+    if (KIT_PAGES.includes(x?.id)) err(`industries.items[${i}].id`, `"${x.id}" is already a page name`);
+    if (pages) industryPage(x?.page, `industries.items[${i}].page`, pages, err);
     text(err, `industries.items[${i}].name`, x?.name);
     text(err, `industries.items[${i}].line`, x?.line);
     photo(err, `industries.items[${i}].photo`, x?.photo, exists);
@@ -342,7 +348,8 @@ function checkOffices(o, err) {
   ids(err, "offices.items", o.items);
   o.items.forEach((/** @type {any} */ x, /** @type {number} */ i) => {
     const at = `offices.items[${i}]`;
-    onlyKeys(x, ["id", "name", "line", "tz", "hours"], at, err);
+    onlyKeys(x, ["id", "name", "line", "tz", "hours", "lat", "lon"], at, err);
+    if (typeof x?.lat !== "number" || typeof x?.lon !== "number" || !inUk(x.lat, x.lon)) err(`${at}`, "lat and lon: where the site is, as decimal degrees in the UK (e.g. 52.31, -1.94)");
     text(err, `${at}.name`, x?.name);
     text(err, `${at}.line`, x?.line);
     if (!knownZone(x?.tz)) err(`${at}.tz`, 'the office\'s time zone, e.g. "Europe/London"');
@@ -404,4 +411,21 @@ function sampleWords(site, err) {
     else if (isObj(v)) for (const [k, x] of Object.entries(v)) walk(x, `${at}.${k}`);
   };
   for (const k of KIT_KEYS) if (site[k] !== undefined) walk(site[k], k);
+}
+
+/** An industry's own page (corp-industry-pages). @param {any} p @param {string} at @param {{ certs: any[], cases: any[] }} ctx @param {Report} err */
+function industryPage(p, at, ctx, err) {
+  if (!isObj(p)) { err(at, "{ intro, makes, materials, quantities?, standards?, caseId? }: each industry's page"); return; }
+  onlyKeys(p, ["intro", "makes", "materials", "quantities", "standards", "caseId"], at, err);
+  text(err, `${at}.intro`, p.intro);
+  text(err, `${at}.materials`, p.materials);
+  if (p.quantities !== undefined) text(err, `${at}.quantities`, p.quantities);
+  if (!Array.isArray(p.makes) || !p.makes.length || p.makes.length > 8 || !p.makes.every(isStr)) err(`${at}.makes`, "one to eight things the firm makes for this sector");
+  if (p.standards !== undefined) {
+    if (!Array.isArray(p.standards) || !p.standards.every(isStr)) err(`${at}.standards`, "standards, each as written in certificates.items[].standard");
+    else p.standards.forEach((/** @type {string} */ st, /** @type {number} */ i) => {
+      if (!ctx.certs.some((c) => c?.standard === st)) err(`${at}.standards[${i}]`, `"${st}" isn't one of the firm's certificates: a sector page names only standards it holds`);
+    });
+  }
+  if (p.caseId !== undefined && !ctx.cases.some((c) => c?.id === p.caseId)) err(`${at}.caseId`, "the id of a case study in cases.items");
 }
