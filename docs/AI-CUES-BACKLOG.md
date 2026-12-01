@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**94 of 95 sites have blocking failures: 2071 rows, plus 139 report-only rows.**
+**94 of 96 sites have blocking failures: 2071 rows, plus 139 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -41,6 +41,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/marlie | 17 | 0 |
 | case-studies/marrick | 11 | 0 |
 | case-studies/maudry | 16 | 0 |
+| case-studies/mercombe | 0 | 0 |
 | case-studies/morrow | 10 | 0 |
 | case-studies/ottoline | 39 | 0 |
 | case-studies/pastillage | 2 | 0 |
@@ -747,6 +748,12 @@ Clean.
 | TYPE-19 | giant-numeral | `#doors > div.wrap > div.clock > time` | index | desktop | “19:00” at 173px (cap 160px) |
 | TYPE-19 | giant-numeral | `#proposal > div.wrap > div.clock > time` | index | desktop | “22:30” at 173px (cap 160px) |
 | TYPE-19 | giant-numeral | `#tables > div.wrap > div.clock > time` | index | desktop | “23:15” at 173px (cap 160px) |
+<!-- /site -->
+
+<!-- site case-studies/mercombe blocking=0 report=0 -->
+### case-studies/mercombe
+
+Clean.
 <!-- /site -->
 
 <!-- site case-studies/morrow blocking=10 report=0 -->

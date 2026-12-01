@@ -15,7 +15,7 @@
    for each year. Mercombe's board is lettered with what its website answers, worked out today with the school kit's
    own rules on the demo's dates: this week of term, the next open morning, the year a child joins and the deadline
    before it (from a month and year of birth), the fees as published and the first coach. Changing the birth date
-   regilds the two lines it moves (one slow sheen; none under reduced motion). Then the first screen on a laptop;
+   regilds the two lines it moves (one glint of fresh leaf; none under reduced motion). Then the first screen on a laptop;
    then the plans as the school year's three terms (Michaelmas when families look round: Starter; Lent when forms go
    in: Plus; Summer before they start: Signature), each with the parent's questions and the phone screens that answer
    them; the four rules the site keeps, numbered in roman; what a phone downloads, set as a ruled ledger; the close
@@ -77,19 +77,19 @@ button, select { font: inherit; color: inherit; }
 .board .wrap::before, .board .wrap::after { content: ""; position: absolute; pointer-events: none; border: 2px solid var(--leaf); opacity: .78; }
 .board .wrap::before { inset: 0; border-width: 3px; }
 .board .wrap::after { inset: 9px; border-width: 1px; opacity: .55; }
-.gilt { color: var(--leaf); background: linear-gradient(100deg, var(--leaf-lo) 0%, var(--leaf) 28%, var(--leaf-hi) 46%, var(--leaf) 60%, var(--leaf-lo) 100%) 0 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.55)); }
+.gilt { color: var(--leaf); text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 -1px 0 rgba(246,226,166,.18); }
 .board h1 { text-align: center; }
-.board h1 .gilt { display: block; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; font-size: clamp(40px, 7.2vw, 104px); line-height: 1; padding-left: .16em; }
-.board h1 small { display: block; margin-top: 14px; font-size: clamp(17px, 1.7vw, 22px); font-style: italic; letter-spacing: .01em; color: #E9D9B4; }
-.flank { display: flex; align-items: center; gap: 18px; justify-content: center; margin: clamp(22px, 3vw, 36px) auto 6px; max-width: 760px; color: var(--leaf); font-size: 15px; letter-spacing: .22em; text-transform: uppercase; }
+.board h1 { font-weight: 600; font-size: clamp(52px, 8.4vw, 124px); line-height: .95; letter-spacing: -.01em; }
+.board .sub { margin-top: 14px; text-align: center; font-size: clamp(17px, 1.7vw, 22px); font-style: italic; color: #E9D9B4; }
+.flank { display: flex; align-items: center; gap: 18px; justify-content: center; margin: clamp(22px, 3vw, 36px) auto 6px; max-width: 760px; color: var(--leaf); font-size: 17px; font-style: italic; }
 .flank::before, .flank::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
 .roll { max-width: 980px; margin: 0 auto; }
 .roll div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 8px 32px; padding: 13px 0 12px; border-bottom: 1px solid rgba(217,183,106,.28); align-items: baseline; }
-.roll dt { text-align: right; color: #E9D9B4; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.roll dt { text-align: right; color: #E9D9B4; font-size: 17px; font-style: italic; }
 .roll dd { font-size: clamp(20px, 2.1vw, 28px); line-height: 1.25; min-height: 1.25em; }
 .roll dd .gilt { font-weight: 600; }
-.roll .fresh .gilt { animation: sheen 1.6s ease-out 1; }
-@keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.roll .fresh .gilt { animation: gild 1.4s ease-out 1; }
+@keyframes gild { from { color: var(--leaf-hi); text-shadow: 0 0 14px rgba(246,226,166,.45), 0 1px 0 rgba(0,0,0,.6); } to { color: var(--leaf); text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 -1px 0 rgba(246,226,166,.18); } }
 .pick { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; justify-content: center; margin: clamp(22px, 3vw, 34px) auto 0; color: #E9D9B4; }
 .pick label { display: grid; gap: 4px; font-size: 14px; font-style: italic; }
 .pick select { appearance: none; -webkit-appearance: none; min-height: 46px; padding: 0 34px 0 12px; font-size: 19px; color: #F6E2A6; background: rgba(20,12,7,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D9B76A' stroke-width='1.6'/%3E%3C/svg%3E") right 12px center no-repeat; border: 1px solid rgba(217,183,106,.7); border-radius: 0; cursor: pointer; }
@@ -100,7 +100,7 @@ button, select { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .oak { background-image: url("media/board-780.webp"); }
   .roll div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 0 11px; }
-  .roll dt { text-align: left; font-size: 13px; }
+  .roll dt { text-align: left; font-size: 15px; }
   .roll [data-k="term"] dd, .roll [data-k="join"] dd { min-height: 2.5em; }
   .board .wrap::after { inset: 7px; }
 }
@@ -112,9 +112,9 @@ button, select { font: inherit; color: inherit; }
 .head p { max-width: 46ch; color: var(--muted); }
 @media (max-width: 860px) { .head { grid-template-columns: minmax(0, 1fr); } }
 
-.laptop { margin-top: clamp(28px, 4vw, 48px); }
-.laptop img { width: 100%; border: 1px solid var(--line); background: var(--paper); }
-.laptop figcaption { margin-top: 10px; }
+.first { margin-top: clamp(28px, 4vw, 48px); }
+.first img { width: 100%; border: 1px solid var(--line); background: var(--paper); }
+.first figcaption { margin-top: 10px; }
 
 /* the school year: three terms */
 .year { margin-top: clamp(28px, 4vw, 44px); display: grid; grid-template-columns: 100fr 26fr 79fr 26fr 72fr; position: relative; }
@@ -169,7 +169,7 @@ button, select { font: inherit; color: inherit; }
 /* the close, back on the oak */
 .close { margin-top: clamp(72px, 10vw, 140px); padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(56px, 8vw, 110px); text-align: center; }
 .close h2 { font-size: clamp(40px, 6vw, 86px); }
-.close h2 .gilt { font-weight: 600; }
+.close h2 { font-weight: 600; }
 .close p { margin: 20px auto 0; max-width: 46ch; color: #E9D9B4; }
 .close .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: center; align-items: center; color: #F6E2A6; }
 .close .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--leaf); color: var(--oak); text-decoration: none; font-size: 18px; font-weight: 600; }
@@ -195,7 +195,8 @@ footer p { max-width: 116ch; }
 
 <!-- ================================================================ the honours board -->
 <section class="oak board gut" aria-labelledby="h-board"><div class="wrap">
-  <h1 id="h-board"><span class="gilt">Mercombe</span><small>A website for a school founded in 1611</small></h1>
+  <h1 id="h-board" class="gilt">Mercombe</h1>
+  <p class="sub">A website for a school founded in 1611</p>
   <p class="flank" aria-hidden="true">Answered today</p>
   <dl class="roll" id="roll">
     <div data-k="term"><dt>This term</dt><dd><span class="gilt">Michaelmas: Week 13 of 15. Carol service in 9 days.</span></dd></div>
@@ -219,7 +220,7 @@ footer p { max-width: 116ch; }
     <h2 id="h-first">The question comes first.</h2>
     <p>Mercombe opens on the question parents arrive with. A date of birth goes in; out come the year group, the September it starts and every deadline on the way, ready for the calendar. The house stands beside it.</p>
   </div>
-  <figure class="laptop">
+  <figure class="first">
     <img src="media/lt-home.webp" width="1920" height="1200" alt="Mercombe's home page on a laptop: the question Which year would your child join?, a date of birth, the answer and the year line, beside a tall photograph of the school's stone house" loading="lazy" decoding="async">
     <figcaption class="fine">Mercombe's first screen on a laptop, 1 December 2026.</figcaption>
   </figure>
@@ -314,7 +315,7 @@ footer p { max-width: 116ch; }
 
 <!-- ================================================================ the close -->
 <section class="oak close gut" id="mockup" aria-labelledby="h-close"><div class="wrap">
-  <h2 id="h-close"><span class="gilt">Bring us your prospectus.</span></h2>
+  <h2 id="h-close" class="gilt">Bring us your prospectus.</h2>
   <p>Your fees table, term dates and entry deadlines. We'll make a free mockup of your home page with your own dates on it.</p>
   <div class="acts"><a class="btn" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#free">Get a free mockup</a><a href="https://sitefloor1.github.io/sitefloor-templates/school/">Try the demo first</a></div>
   <span class="mail">hello@sitefloor.com</span>
