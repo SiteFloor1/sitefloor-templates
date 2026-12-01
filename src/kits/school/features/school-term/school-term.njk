@@ -1,0 +1,18 @@
+{#- The term card (SCH-3): the term's name and one line (week of the term, what's next), a plain bar filled to today,
+    every date of the term (past ones quiet, the next one marked), the next two terms named and one calendar file. -#}
+{%- set card = site | termCard(build.today) %}
+{%- if card %}
+<section id="term" class="sc-term" data-feature="school-term"{{ "school-term" | tierAttr | safe }} aria-labelledby="sc-term-h"><div class="wrap">
+  <div class="sc-term-head"><h2 id="sc-term-h" data-sc-term-name>{{ card.term.name }} {{ card.term.starts.slice(0, 4) }}</h2><p class="sc-term-line" data-sc-term-line>{{ card.line }}</p></div>
+  <div class="sc-term-bar" aria-hidden="true"><div data-sc-term-bar style="width:{{ (card.share * 100) | round(1) }}%"></div></div>
+  <ol class="sc-term-rows" data-sc-term-rows>
+    {%- for r in card.rows %}
+    <li class="{{ 'gone' if r.gone else ('next' if r.next else '') }}"><time datetime="{{ r.date }}">{{ r.date | dayShort }}{% if r.end %} to {{ r.end | dayShort }}{% endif %}</time><b>{{ r.label }}</b>{% if r.note %}<small>{{ r.note }}</small>{% endif %}</li>
+    {%- endfor %}
+  </ol>
+  <div class="sc-term-foot">
+    <button type="button" class="sc-ics" data-sc-term-ics>This term{% if card.later.length %} and the next {{ "two" if card.later.length == 2 else "one" }}{% endif %}, for your calendar</button>
+    {%- if card.later.length %}<span class="sc-term-later" data-sc-term-later>{% for t in card.later %}{{ t.name }} from {{ t.starts | dayLong(false) }}{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}
+  </div>
+</div></section>
+{%- endif %}

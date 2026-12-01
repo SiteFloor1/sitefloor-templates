@@ -1,0 +1,12 @@
+---
+layout: core/layouts/base.njk
+pageId: boarding
+permalink: boarding.html
+feature: school-houses
+eleventyComputed:
+  title: "{{ site.housesPage.title | plain }}"
+  description: "Boarding at {{ site.business.name }}, {{ site.location.locality }}: the houses, who they are for and what they are like."
+---
+{%- set ph = site.housesPage %}
+{% include "kits/school/partials/page-head.njk" %}
+{% include "kits/school/features/school-houses/school-houses.njk" %}

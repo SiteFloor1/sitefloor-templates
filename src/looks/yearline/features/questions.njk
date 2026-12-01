@@ -1,0 +1,14 @@
+{#- The year line, questions: each question in the reading face with its answer beside it, one ruled row each, like a
+    prospectus's notes for parents. Two quiet links close it. -#}
+{%- set sec = site.sections.questions %}
+{%- set qs = site | homeQuestions %}
+<section id="questions" class="yl-qa" data-feature="questions"{{ "questions" | tierAttr | safe }}><div class="wrap">
+  {% include "core/partials/section-head.njk" %}
+  <dl class="yl-qa-list">
+    {%- for item in qs %}<div class="rv"><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div>{% endfor %}
+  </dl>
+  <p class="yl-acts">
+    {%- if "plan-visit" | enabled and pageId != "visit" %}<a class="yl-link" href="{{ 'visit' | href }}"{{ "plan-visit" | tierAttr | safe }}>Every question, and getting here</a>{% endif %}
+    <a class="yl-link" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">Ask us anything else</a>
+  </p>
+</div></section>

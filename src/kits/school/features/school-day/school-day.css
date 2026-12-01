@@ -1,0 +1,10 @@
+/* A day at the school: groups side by side, times hanging on the left. */
+.sc-day { padding: clamp(36px, 5vw, 64px) 0 clamp(60px, 7vw, 88px); }
+.sc-day-in { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.sc-day-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; border-top: 3px solid var(--text); }
+.sc-day-cols h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; margin: 18px 0 12px; }
+.sc-day-cols ul { list-style: none; margin: 0; padding: 0; }
+.sc-day-cols li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.sc-day-cols li span { font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
+.sc-day-ph { margin: 18px 0 0; } .sc-day-ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 760px) { .sc-day-in { grid-template-columns: 1fr; gap: 28px; } .sc-day-ph img { aspect-ratio: 3 / 2; } }

@@ -1,0 +1,22 @@
+{#- The year line, header: the school's mark (its own crest, simplified) and name with one italic line; four plain
+    links and the next open morning in the accent, which opens the visit request. "Menu" on a phone. -#}
+{%- set om = (site | nextOpenMorning(build.today)) if site.schoolTerms else null %}
+{%- set visitMsg = site.visits.message if site.visits else site.messages.general %}
+<header class="nav yl-nav"><div class="wrap yl-nav-in">
+  <a class="yl-mark" href="{{ 'index' | href }}" aria-label="{{ site.business.name }}, home">
+    {%- if site.crest and site.crest.mark %}<img src="{{ site.crest.mark.src | img }}" alt="" width="{{ site.crest.mark.width }}" height="{{ site.crest.mark.height }}">{% endif %}
+    <span class="yl-name">{{ site.business.name }}<small>{{ site.hero.kicker }}</small></span></a>
+  <nav class="yl-links" aria-label="Main">
+    {%- for item in (site.nav | navItems(pageId)).slice(0, 5) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}{% if item.page and item.page == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+    <a class="yl-visit" href="{{ visitMsg | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ visitMsg }}"{% endif %} target="_blank" rel="noopener">{% if om %}Open morning, {{ om | dayShort }}{% else %}Book a visit{% endif %}</a>
+  </nav>
+  <button class="burger yl-menu" type="button" aria-expanded="false" aria-controls="mnav"><span class="yl-open">Menu</span><span class="yl-close">Close</span></button>
+</div></header>
+<div class="mnav yl-sheet" id="mnav" hidden><div class="wrap">
+  <nav aria-label="Pages">
+    <a href="{{ 'index' | href }}"{% if pageId == "index" %} aria-current="page"{% endif %}>Home</a>
+    {%- for item in site.nav | navItems(pageId) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}{% if item.page and item.page == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+  </nav>
+  <p class="yl-now" data-live-status><span class="dot" aria-hidden="true"></span> <span data-status-text>Office hours</span></p>
+  <a class="yl-link" href="{{ visitMsg | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ visitMsg }}"{% endif %} target="_blank" rel="noopener">Book a visit</a>
+</div></div>
