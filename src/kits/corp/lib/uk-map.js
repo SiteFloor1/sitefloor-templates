@@ -10,5 +10,9 @@ export const UK_PATH = "M349 928L345 932L331 936L326 940L315 950L313 951L298 949
 const LAT0 = 54.6, K = 100, COS = Math.cos((LAT0 * Math.PI) / 180), LON_MIN = -8.7, LAT_MAX = 60.9;
 /** A latitude and longitude as x, y on the outline's drawing. @param {number} lat @param {number} lon */
 export const project = (lat, lon) => ({ x: Math.round((lon - LON_MIN) * COS * K), y: Math.round((LAT_MAX - lat) * K) });
-/** Roughly inside the UK's box (catches swapped or mistyped coordinates). @param {number} lat @param {number} lon */
-export const inUk = (lat, lon) => lat >= 49.8 && lat <= 60.9 && lon >= -8.7 && lon <= 1.8;
+/**
+ * Roughly inside the UK: its box (catches swapped or mistyped coordinates), less a rough box for the Republic of Ireland
+ * (west of 5.9°W between 51.2°N and 54.05°N: south of Northern Ireland, north of Cornwall and the Isles of Scilly, west of
+ * Wales). @param {number} lat @param {number} lon
+ */
+export const inUk = (lat, lon) => lat >= 49.8 && lat <= 60.9 && lon >= -8.7 && lon <= 1.8 && !(lon < -5.9 && lat > 51.2 && lat < 54.05);

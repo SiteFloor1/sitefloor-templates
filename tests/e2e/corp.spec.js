@@ -167,3 +167,15 @@ test("a client with two sites gets the drawn map, numbered pins and each site's 
   await expect(page.locator("[data-co-tz]").first()).toHaveText("10:30");
   await srv.close();
 });
+
+test("IP-01: an industry page hides a standard the day after its certificate expires, without a rebuild", async ({ page }) => {
+  const srv = await start(client);
+  await page.goto(srv.base + "/process");
+  await featuresStarted(page);
+  await expect(page.locator("[data-ip-held] li")).toHaveText(["ISO 9001:2015"]);
+  await page.clock.setFixedTime(new Date("2030-02-01T09:00:00Z")); // the fixture's certificate expires 31 January 2030
+  await page.reload();
+  await featuresStarted(page);
+  await expect(page.locator("[data-ip-held]")).toBeHidden();
+  await srv.close();
+});

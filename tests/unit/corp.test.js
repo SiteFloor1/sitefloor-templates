@@ -190,3 +190,9 @@ test("offices are placed on the UK outline from their own coordinates", async ()
   assert.match(errorsFor((s) => { s.offices.items[0].lat = -1.47; s.offices.items[0].lon = 53.38; }), /lat and lon/);
   assert.match(errorsFor((s) => { s.offices.items = [s.offices.items[0]]; }), /two or more sites/);
 });
+
+test("P3: the UK check leaves out the Republic of Ireland but keeps Cornwall, Scilly and Northern Ireland", async () => {
+  const { inUk } = await import("../../src/kits/corp/lib/uk-map.js");
+  for (const [lat, lon] of [[53.35, -6.26], [51.9, -8.47], [53.27, -9.05], [52.34, -6.46]]) assert.equal(inUk(lat, lon), false, `${lat},${lon}`);
+  for (const [lat, lon] of [[50.12, -5.54], [50.07, -5.71], [49.91, -6.31], [54.6, -5.93], [54.18, -6.34], [54.34, -7.64], [58.21, -6.39]]) assert.equal(inUk(lat, lon), true, `${lat},${lon}`);
+});

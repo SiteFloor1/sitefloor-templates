@@ -42,7 +42,7 @@ export const features = [
     summary: "Case studies (CORP-2): what was made, for which sector, and the result the customer supplied; on a client only with the customer's written permission (who and when). The demo's are samples and can't reach a client." },
   { id: "corp-quote-block", dir: `${K}/corp-quote-block`, minPlan: "signature", kits: ["corp"], requires: ["quote", "contacts"], needs: ["corp-quote", "corp-titleblock"], js: true,
     summary: "The title block as the quote request (the showpiece): \"Request a quote\" turns the block's cells into fields (service, its questions, name and how to reply) and the email opens addressed to the estimator." },
-  { id: "corp-industry-pages", dir: `${K}/corp-industry-pages`, minPlan: "signature", kits: ["corp"], requires: ["industries"], needs: ["corp-industries"], page: "industry", collection: true, js: false,
+  { id: "corp-industry-pages", dir: `${K}/corp-industry-pages`, minPlan: "signature", kits: ["corp"], requires: ["industries"], needs: ["corp-industries"], page: "industry", collection: true, js: true,
     summary: "A page per industry: the sector's photograph with its own title block (what the firm makes for it, materials, quantities, the standards it holds for it, each checked against its current certificates), a related case study, the quote cell and the other sectors. The pages count as one." },
   { id: "corp-fai", dir: `${K}/corp-fai`, minPlan: "signature", kits: ["corp"], requires: ["fai"], js: false,
     summary: "The first-article report beside the part: the firm's own redacted inspection report (features, nominal, tolerance, measured, result) set beside the part's photograph." },

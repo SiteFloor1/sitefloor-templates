@@ -16,7 +16,11 @@ export default function corpKit(eleventyConfig) {
   // The offices map: a site's place on the UK outline, and the outline itself.
   eleventyConfig.addFilter("corpPin", (/** @type {any} */ o) => project(o.lat, o.lon));
   eleventyConfig.addGlobalData("corpUk", { path: UK_PATH, viewBox: UK_VIEWBOX });
-  // An industry page's standards, kept only while a certificate for them is current on the build day.
-  eleventyConfig.addFilter("corpHeld", (/** @type {string[]} */ standards, /** @type {any[]} */ certs, /** @type {string} */ today) => (standards ?? []).filter((s) => currentCerts(certs, today).some((c) => c.standard === s)));
+  // An industry page's standards, kept only while a certificate for them is current on the build day, each with the
+  // latest expiry among those certificates (the browser hides it after that day: client sites don't rebuild daily).
+  eleventyConfig.addFilter("corpHeld", (/** @type {string[]} */ standards, /** @type {any[]} */ certs, /** @type {string} */ today) => {
+    const cur = currentCerts(certs, today);
+    return (standards ?? []).map((s) => ({ standard: s, expires: cur.filter((c) => c.standard === s).map((c) => c.expires).sort().pop() })).filter((h) => h.expires);
+  });
   eleventyConfig.addFilter("corpDate", (/** @type {string} */ ymd) => longDate(ymd));
 }
