@@ -1,0 +1,18 @@
+{#- Fees as published (SCH-2): the school's own table, per term, VAT included and said so, the date the school's figures
+    were checked; extras in its words; bursaries only as the school words them, with its policy linked. The Signature
+    plan adds the inspection report line (school-inspection). -#}
+{%- set f = site.fees %}
+<section id="fees" class="sc-fees" data-feature="school-fees" aria-labelledby="sc-fees-h"><div class="wrap sc-fees-in">
+  <div>
+    <h2 id="sc-fees-h">{{ site.sections.fees.title | markup | safe }}</h2>
+    <div class="sc-fees-scroll"><table class="sc-fees-t">
+      <thead><tr><th scope="col">Year group</th>{% for c in f.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in f.rows %}<tr><th scope="row">{{ r.label }}</th>{% for v in r.fees %}<td class="{{ '' if v else 'n' }}">{{ v or "–" }}{% if not v %}<span class="sr-only">not offered</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="sc-note">{{ f.vatNote }} {% if site.mode == "demo" %}Sample figures for a fictional school, checked {{ f.checked | dayLong(false) }}.{% else %}Figures checked with {{ site.business.name }} on {{ f.checked | dayLong(false) }}.{% endif %}</p>
+    {%- if f.extras and f.extras.length %}<ul class="sc-extras">{% for x in f.extras %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+    {%- if f.bursaries %}<p class="sc-note">{{ f.bursaries.text }} <a href="{{ f.bursaries.url }}" rel="noopener">The school's bursary and scholarship policy</a></p>{% endif %}
+    {%- if "school-inspection" | enabled %}{% include "kits/school/features/school-inspection/school-inspection.njk" %}{% endif %}
+  </div>
+  {%- if f.photo %}<figure class="sc-fees-ph"><img src="{{ f.photo.src | img }}" alt="{{ f.photo.alt }}" width="{{ f.photo.width }}" height="{{ f.photo.height }}" loading="lazy" decoding="async"></figure>{% endif %}
+</div></section>

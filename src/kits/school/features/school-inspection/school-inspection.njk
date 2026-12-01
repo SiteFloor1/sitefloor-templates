@@ -1,0 +1,6 @@
+{#- The inspection report (SCH-8): one line linking the real report, with the inspectorate and the date. No grade, no
+    quote, no summary: parents read the report itself. -#}
+{%- set r = site.inspection %}
+<p class="sc-insp" data-feature="school-inspection"{{ "school-inspection" | tierAttr | safe }}>
+  <a href="{{ r.url }}" rel="noopener">Read our most recent {{ r.body }} inspection report</a>, published {{ r.published | dayLong(false) }}{% if site.mode == "demo" %} (on a client site, this links the school's real report){% endif %}.
+</p>

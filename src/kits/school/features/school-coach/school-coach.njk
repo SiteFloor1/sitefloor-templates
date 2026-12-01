@@ -1,0 +1,25 @@
+{#- The school coach: the towns as a ruled list, each with its first pick-up; the chosen route's times as a plain list,
+    the arrival at school last; the termly fare and the time home. Without JavaScript the first route is shown. -#}
+{%- set c = site.coaches %}{% set r0 = c.routes[0] %}
+<section id="coach" class="sc-coach" data-feature="school-coach"{{ "school-coach" | tierAttr | safe }} aria-labelledby="sc-coach-h"><div class="wrap sc-coach-in">
+  <div>
+    <h2 id="sc-coach-h">{{ site.sections.coach.title | markup | safe }}</h2>
+    {%- if c.intro %}<p class="sc-coach-i">{{ c.intro }}</p>{% endif %}
+    <div class="sc-towns" role="group" aria-label="Towns with a coach" data-sc-towns>
+      {%- for r in c.routes %}<button type="button" data-i="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ r.town }}<span>from {{ r.stops[0].time }}</span></button>{% endfor %}
+    </div>
+  </div>
+  <div aria-live="polite">
+    <p class="sc-coach-big" data-sc-coach-big>{{ r0.stops[0].time }} <i>{{ r0.stops[0].name }}, {{ r0.town }}</i></p>
+    <ol class="sc-stops" data-sc-stops>
+      {%- for s in r0.stops %}<li><time>{{ s.time }}</time><span>{{ s.name }}</span></li>{% endfor %}
+      <li class="end"><time>{{ r0.arrive }}</time><span>{{ site.business.name }}</span></li>
+    </ol>
+    <div class="sc-facts">
+      {%- if r0.fare %}<span>Per term<b data-sc-fare>{{ r0.fare }}</b></span>{% endif %}
+      <span>Home again<b>{{ c.home }}</b></span>
+      <span>A seat<b><a href="{{ c.message | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ c.message }}"{% endif %} target="_blank" rel="noopener">Ask us</a></b></span>
+    </div>
+    <p class="sc-fine">{% if site.mode == "demo" %}Sample routes, times and fares for a fictional school.{% else %}Routes, times and fares checked {{ c.checked | dayLong(false) }}.{% endif %}</p>
+  </div>
+</div></section>
