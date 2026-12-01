@@ -30,6 +30,8 @@ export const features = [
     summary: "Driver's seat view: real photos from inside a car with each of the studio's shades on the glass, by day and at night, with the UK rule for that window." },
   { id: "car-edges", section: "edges", dir: "src/kits/car/features/car-edges", minPlan: "plus", kits: ["car"], requires: ["edges", "protection", "jobs", "vehicles"], js: false,
     summary: "Where the film stops: each panel the studio covers with clear film, how its edge is finished in the studio's words, and the part price for one size of car from its own jobs." },
+  { id: "car-light", section: "light", dir: "src/kits/car/features/car-light", minPlan: "signature", kits: ["car"], requires: ["light", "wrap"], js: true,
+    summary: "In your light: one car in one of the studio's wrap colours, in two to four lights from the same spot (noon, a grey day, street lamps); a strip of small frames picks the light and the large picture fades to it." },
   { id: "protection-planner", section: "protection", dir: "src/kits/car/features/protection-planner", minPlan: "signature", kits: ["car"], requires: ["protection", "vehicles", "jobs"], js: true,
     summary: "Protection planner: tap the panels to cover with PPF on a real car, from above or the side, or start from a pack up to the whole car; price and time from the studio's own prices, with its packs used when they cost less." },
   { id: "chip-test", section: "chip", dir: "src/kits/car/features/chip-test", minPlan: "signature", kits: ["car"], requires: ["protection", "jobs", "chipTest"], js: true,

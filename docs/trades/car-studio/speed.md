@@ -84,3 +84,12 @@ Fallbacks are size-matched from the font file against Liberation Sans: text (wgh
 72%, descent 21.7%; headings (wght 800, wdth 58) against Liberation Sans Bold 67.8%, ascent 117.3%, descent 35.4%, so a
 condensed headline breaks on the same words before and after the font loads (the phone layout-shift tests at 360, 390
 and 412 px pass on the demo and the fixture).
+
+## 1 Dec 2026 — In your light (car-light, Signature)
+Three rendered stills of one car in one bay (noon, grey day, night). The first light loads at 1600 or 900 wide
+(106 / 40 KB WebP), with three 360-wide frames for the strip (6–9 KB each); the other two large pictures load only when
+picked or pointed at (`data-src`, not counted by the budget). Script: one small module, no dependencies.
+Budget, car demo (Signature): JS 16.3 KB gz, CSS 15.8 KB gz, fonts 55.6 KB, home page HTML 21.4 KB gz, home images
+1,104 KB of 2,000 (first screen 119 KB of 400).
+Lighthouse mobile, demo home, one run: performance 98, accessibility 100, layout shift 0.001, TBT 130 ms, LCP 1.9 s.
+Layout-shift test (fonts delayed) and the car e2e, accessibility and smoke tests pass.

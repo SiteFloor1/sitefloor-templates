@@ -76,6 +76,7 @@ export function checkCar(site, err) {
   checkShowroom(site, err, jobRef, vehicles);
   checkProtection(site.protection, err, jobRef);
   checkEdges(site.edges, site, err);
+  checkLight(site.light, site, err);
   checkServicePages(site, err);
   checkBay(site, err);
   checkModels(site.models, err, jobRef, vehicles);
@@ -369,4 +370,28 @@ function checkEdges(e, site, err) {
     seen.add(x.panel);
     if (!isStr(x.note)) err(`${at}.note`, "the studio's own words for how the edge is finished");
   });
+}
+
+/** In your light (car-light): { colour, note?, frames: [{ id, label, note, src, srcSmall, thumb, width, height, alt }], credits? }.
+ * @param {any} l @param {any} site @param {Report} err */
+function checkLight(l, site, err) {
+  if (l === undefined) return;
+  if (!isObj(l)) { err("light", "{ colour, frames, credits? }"); return; }
+  onlyKeys(l, ["colour", "note", "frames", "credits"], "light", err);
+  if (!(site.wrap?.colours ?? []).some((/** @type {any} */ c) => c.id === l.colour)) err("light.colour", "one of the wrap colour ids");
+  if (l.note !== undefined && !isStr(l.note)) err("light.note", "one short sentence");
+  if (!Array.isArray(l.frames) || l.frames.length < 2 || l.frames.length > 4) { err("light.frames", "two to four lights of the same car"); return; }
+  const ids = new Set();
+  l.frames.forEach((/** @type {any} */ f, /** @type {number} */ i) => {
+    const at = `light.frames[${i}]`;
+    if (!isObj(f)) { err(at, "{ id, label, note, src, srcSmall, thumb, width, height, alt }"); return; }
+    onlyKeys(f, ["id", "label", "note", "src", "srcSmall", "thumb", "width", "height", "alt"], at, err);
+    for (const k of ["id", "label", "note", "src", "srcSmall", "thumb", "alt"]) if (!isStr(f[k])) err(`${at}.${k}`, "text");
+    if (ids.has(f.id)) err(`${at}.id`, "used twice");
+    ids.add(f.id);
+    const f0 = l.frames[0];
+    if (!(f.width > 0 && f.height > 0) || f.width !== f0.width || f.height !== f0.height) err(`${at}.width`, "every frame the same size, in pixels");
+  });
+  if (l.credits !== undefined && (!Array.isArray(l.credits) || l.credits.some((/** @type {any} */ k) => !isObj(k) || !isStr(k.text) || (k.href !== undefined && !/^https:\/\//.test(k.href)))))
+    err("light.credits", "a list of { text, href? } (https links)");
 }

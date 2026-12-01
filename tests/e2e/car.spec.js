@@ -341,6 +341,26 @@ test("where the film stops: each panel's edge in the studio's words, priced for 
   await srv.close();
 });
 
+test("in your light: a frame in the strip fades the large picture to that light", async ({ page }) => {
+  const srv = await start(demo);
+  await page.goto(srv.base + "/");
+  const sec = page.locator("#light");
+  const frames = sec.locator("[data-lt]");
+  await expect(frames).toHaveCount(data.light.frames.length);
+  await expect(sec.locator("[data-lt-label]")).toHaveText(data.light.frames[0].label);
+  const last = data.light.frames.at(-1);
+  const big = sec.locator(`[data-lt-big="${last.id}"]`);
+  await expect(big).not.toHaveAttribute("src", /./);
+  await frames.last().click();
+  await expect(frames.last()).toHaveAttribute("aria-pressed", "true");
+  await expect(frames.first()).toHaveAttribute("aria-pressed", "false");
+  await expect(sec.locator("[data-lt-label]")).toHaveText(last.label);
+  await expect(big).toHaveClass(/is-on/);
+  await expect(big).toHaveAttribute("src", new RegExp(last.src.split("/").pop()));
+  await expect(sec.locator(".lt-for")).toContainText(data.wrap.colours.find((c) => c.id === data.light.colour).name);
+  await srv.close();
+});
+
 test("team page shows the team without booking a person", async ({ page }) => {
   const srv = await start(demo);
   await page.goto(srv.base + "/team");

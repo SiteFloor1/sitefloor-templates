@@ -19,5 +19,8 @@ What to build for this trade (kit `car`). The ground rules and the steps for a n
    - a UK legality check: windscreen at least 75% light through, front side windows at
      least 70%; mark illegal choices clearly (check the current rule before shipping);
    - "Send this build" opens WhatsApp with the full spec.
+   Also Signature, "In your light" (`car-light`, Keddon's showpiece): one car in one wrap colour in two to four lights
+   from the same spot (noon, grey day, street lamps), picked from a strip of small frames. A client supplies a matched
+   set of their own; the demo's set is rendered from the shared models and credited.
    Extras: a "Have you done my model?" search over tagged work; a ceramic-coating care
    reminder card.

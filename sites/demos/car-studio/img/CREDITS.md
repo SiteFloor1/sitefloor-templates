@@ -65,3 +65,16 @@ and lettering in the hero and on a wheel were blurred. Stock photos of other peo
 | work-wrap.webp | https://www.pexels.com/photo/man-working-on-a-car-17641807/ | Nathan Poncet | Pexels License (https://www.pexels.com/license/) | A satin black wrap pulled round a door edge |
 | work-tint.webp | https://www.pexels.com/photo/man-with-dreadlocks-working-by-car-window-20522462/ | Helena Jankovičová Kováčová | Pexels License | Tint film squeegeed onto a side window |
 | work-ppf.webp | https://www.pexels.com/photo/bearded-man-applying-foil-on-sports-car-hood-20051468/ | WAVYVISUALS | Pexels License | Clear film laid wet across a bonnet |
+
+## In your light (light-noon, light-grey, light-night: .webp, -900, -t)
+Rendered pictures (Blender Cycles), not photographs. Cars: the shared models in `src/core/assets/cars/` (SUV by Black
+Snow; saloon by lazercar; hatchback by Daniel Zhabotinsky; all CC BY 4.0, adapted; see that folder's CREDITS.md).
+Backdrop and noon light: "Mall Parking Lot" by Sergej Majboroda; grey-day light: "Mud Road (Pure Sky)" by Sergey
+Rudavin and Jarod Guest; tarmac: "Asphalt 01" by Dario Barresi and Charlotte Baglioni. All Poly Haven, CC0.
+Ground, bays, hedge and lamp posts modelled for the render. The page credits the car modellers and the licence.
+
+| File | Source | Made by | Licence | What it shows |
+|---|---|---|---|---|
+| light-noon.webp, light-noon-900.webp, light-noon-t.webp | rendered; backdrop https://polyhaven.com/a/mall_parking_lot | car models as above; backdrop Sergej Majboroda | CC BY 4.0 (models, adapted), CC0 (Poly Haven) | The racing green SUV in its bay at noon |
+| light-grey.webp, light-grey-900.webp, light-grey-t.webp | rendered; sky https://polyhaven.com/a/mud_road_puresky | as above; sky Sergey Rudavin, Jarod Guest | as above | The same car and bay under flat cloud |
+| light-night.webp, light-night-900.webp, light-night-t.webp | rendered; backdrop as noon, graded to night | as above | as above | The same car and bay at night under street lamps, wet tarmac |

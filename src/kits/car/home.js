@@ -8,6 +8,7 @@ export const HOME_PARTS = {
   "showroom": "kits/car/features/showroom/showroom.njk",
   "driver-view": "kits/car/features/driver-view/driver-view.njk",
   "car-edges": "kits/car/features/car-edges/car-edges.njk",
+  "car-light": "kits/car/features/car-light/car-light.njk",
   "protection-planner": "kits/car/features/protection-planner/protection-planner.njk",
   "chip-test": "kits/car/features/chip-test/chip-test.njk",
   "swatches": "kits/car/features/swatches/swatches.njk",
