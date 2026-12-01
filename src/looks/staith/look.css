@@ -254,3 +254,13 @@ b, strong { font-weight: 600; }
   .sh-queue { font-size: clamp(22px, 1.8vw, 28px); }
 }
 .fc-dead::after { text-transform: none; letter-spacing: 0; font-weight: 600; }
+/* Audit fixes. */
+.mbar.sh-bar { background: var(--deep); }
+/* The film keeps its own 3:4 frame and never grows past its 1080 x 1440 source; the brick fills any height left over. */
+@media (min-width: 1001px) { .sh-film { align-self: center; aspect-ratio: 3 / 4; max-height: 1440px; } }
+/* The busy-hours chart scrolls in its own box, which the keyboard can reach. */
+.sh-heat-scroll { overflow-x: auto; }
+.sh-heat-scroll .q-heat { overflow: visible; }
+/* Page headings shrink to fit a small phone. */
+:is(.phero, .page-head, main) h1 { overflow-wrap: break-word; }
+@media (max-width: 480px) { main h1:not(.sh-h1) { font-size: clamp(30px, 9vw, 40px); } }

@@ -22,6 +22,7 @@
       </div>
       <div class="sh-q-week">
         <p class="sh-q-k">Usually busy <span data-q-best></span></p>
+        <div class="sh-heat-scroll" tabindex="0" role="region" aria-label="Usual busy times by day">
         <div class="q-heat" role="table" aria-label="How busy the shop usually is, by day and hour">
           <div class="q-row q-head" role="row"><span role="columnheader"><span class="sr-only">Day</span></span>{% for h in grid.hours %}<span role="columnheader">{% if loop.index0 % 2 == 0 %}{{ h.label }}{% else %}<span class="sr-only">{{ h.label }}</span>{% endif %}</span>{% endfor %}</div>
           {%- for row in grid.rows %}
@@ -29,6 +30,7 @@
             {%- for level in row.cells %}<span role="cell" class="q-c{% if level === null %} q-x{% else %} q-l{{ level }}{% endif %}" data-q-hour="{{ grid.hours[loop.index0].hour }}"><span class="sr-only">{{ grid.hours[loop.index0].label }}: {{ "closed" if level === null else (level | busyWord) }}</span></span>{% endfor %}
           </div>
           {%- endfor %}
+        </div>
         </div>
         <p class="sh-q-key" aria-hidden="true"><i class="q-c q-l0"></i>Quiet <i class="q-c q-l1"></i>Steady <i class="q-c q-l2"></i>Busy <i class="q-c q-l3"></i>Very busy</p>
       </div>

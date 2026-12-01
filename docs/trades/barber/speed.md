@@ -74,6 +74,9 @@ loads only after the page has loaded, never on reduced motion or Data Saver; the
 | client fixture (Sett, Starter) | 12.2 KB (5.1) | 34.5 KB (8) | 95.6 KB | index 2.7 KB | 0 KB | none |
 | client fixture (Staith) | 34.5 KB (13.4) | 46.5 KB (10.3) | 76.7 KB | index 8.9 KB | 138 KB | Google Sheets CSV (queue) |
 
-Layout shift, Chromium, phone 390 px / desktop 1366 px, worst page: Sett 0.036 (visit, barbers) / 0.055 (work);
-Staith 0.051 (home, visit) / 0.000; Sett client fixture home 0.000 / 0.000. A client sheet that fails no longer moves
-the page: with no hero photo the Sett hero fills the first screen, so the chair board settles below it.
+Layout shift, Chromium with the CPU slowed 4x, phone 390 px / desktop 1366 and 1440 px, every page, worst of three runs:
+Sett 0.007 (work, desktop), every other page 0.001 or less; Staith 0.010 (privacy, desktop), 0.008 (visit). Sett's
+fallback fonts are size-matched on running text and mapped to the weight the browser actually picks (a 600 headline
+uses Fira's 800 cut, so its stand-in is the bold narrow face); its Getting here values sit under their labels, so a
+value filled in on the day never moves the row. A client sheet that fails no longer moves the page: with no hero
+photo the Sett hero fills the first screen, so the chair board settles below it.

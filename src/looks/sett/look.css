@@ -286,3 +286,8 @@ b, strong { font-weight: 600; }
 .se-revs { grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); }
 .se-rev:first-child blockquote p { font-size: 40px; }
 @media (max-width: 900px) { .se-revs { grid-template-columns: 1fr; } .se-rev:first-child blockquote p { font-size: 28px; } }
+/* Audit fix: the phone bar keeps its ink ground. */
+.mbar.se-bar { background: var(--text); }
+/* Getting here: each value sits under its label, so a value filled in on the day never pushes the row about. */
+.pv-row { grid-template-columns: minmax(0, 1fr); }
+.pv-val { text-align: left; }
