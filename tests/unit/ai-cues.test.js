@@ -110,7 +110,19 @@ test("a case study counts as published when its files are in the repo; data-src 
   w("case-studies/reel/index.html", `<video data-poster="ph-share" data-src="ph-share"></video><img src="media/a.webp">`);
   w("case-studies/reel/media/a.webp", "x");
   w("case-studies/gap/index.html", `<img src="media/missing.webp">`);
-  const ids = (await listSites(root)).map((s) => s.id);
-  assert.ok(ids.includes("case-studies/reel"));
-  assert.ok(!ids.includes("case-studies/gap"));
+  const sites = await listSites(root);
+  assert.equal(sites.find((s) => s.id === "case-studies/reel")?.missing, 0);
+  assert.equal(sites.find((s) => s.id === "case-studies/gap")?.missing, 1, "still listed, with its missing file counted");
+});
+
+test("a case study with files outside the repo is still checked and still blocks, and the backlog says so", async () => {
+  const { root, w } = repo({});
+  w("case-studies/gap/index.html", `<img src="media/missing.webp">`);
+  const crawl = async (/** @type {any[]} */ sites) => sites.filter((s) => s.id === "case-studies/gap").map((s) => ({ site: s.id, page: "index", vp: "desktop", code: "TYPE-02", rule: "tracked-caps", sel: "p", eg: "caps" }));
+  mkdirSync(path.join(root, "dist/demos/a"), { recursive: true }); // built, as on CI
+  const r = await checkAiCues(root, { changed: [], crawl });
+  assert.match(r.problems.join(), /case-studies\/gap: 1 AI cue\(s\), and it is new/);
+  assert.match(r.notes.join(), /case-studies\/gap: 1 file\(s\) not in the repo/);
+  await checkAiCues(root, { report: true, changed: [], crawl });
+  assert.match(readFileSync(path.join(root, BACKLOG), "utf8"), /### case-studies\/gap\n\n1 file\(s\) it uses aren't in the repo/);
 });

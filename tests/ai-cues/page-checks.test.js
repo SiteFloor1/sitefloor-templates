@@ -109,6 +109,44 @@ test("TYPE-02: Keswold's A–F drawing-border zone letters (single letters) are 
   assert.equal(has(await rules(zones), "tracked-caps"), false);
 });
 
+test("TYPE-02: the car-film exception covers the viewfinder and timecodes only, not the look's section marks", async () => {
+  const ex = LOOK_EXCEPTIONS.viewfinder;
+  const tc = `<span class="cf-tc" style="letter-spacing:.1em">TC 01:00:12</span><span data-tc style="letter-spacing:.1em">REC 00:14</span>`;
+  assert.equal(has(await rules(tc, { exceptions: ex }), "tracked-caps"), false);
+  assert.equal(has(await rules(`<span class="cf-mark" style="text-transform:uppercase;letter-spacing:.1em">Ceramic coat</span>`, { exceptions: ex }), "tracked-caps"), true);
+});
+
+test("TYPE-02: codes and numerals typed in capitals aren't labels; words typed in capitals still are", async () => {
+  const codes = ["FRN 000000", "TH 000000", "HXA00000", "PG4K7M2Q", "NW3", "II", "VII", "AM", "SUV", "LB-TUE"]
+    .map((c) => `<p style="letter-spacing:.1em">${c}</p>`).join("");
+  assert.deepEqual((await rules(codes)).filter((x) => x.rule === "tracked-caps").map((x) => x.eg), []);
+  const uppercased = `<p style="text-transform:uppercase;letter-spacing:.1em">Chapter <b>II</b></p><span style="text-transform:uppercase;letter-spacing:.06em">SUV</span>`;
+  assert.deepEqual((await rules(uppercased)).filter((x) => x.rule === "tracked-caps").map((x) => x.eg), ["“Chapter” 0.100em"], "the label fails, the numeral and abbreviation inside it don't");
+  for (const words of ["NEW IN", "FIND US", "OPEN TODAY"]) assert.equal(has(await rules(`<p style="letter-spacing:.1em">${words}</p>`), "tracked-caps"), true, words);
+});
+
+test("TYPE-02: the brand wordmark in the header or footer home link may be tracked up to 0.06em, nothing else", async () => {
+  const mark = (/** @type {string} */ where, /** @type {number} */ em) => `<${where}><a href="/" style="letter-spacing:${em}em">VARNELL</a></${where}>`;
+  assert.equal(has(await rules(mark("header", 0.05)), "tracked-caps"), false);
+  assert.equal(has(await rules(mark("footer", 0.06)), "tracked-caps"), false);
+  assert.equal(has(await rules(mark("header", 0.12)), "tracked-caps"), true, "a wider-spaced wordmark (Wexley's) still fails");
+  assert.equal(has(await rules(`<main><a href="/" style="letter-spacing:.05em">VARNELL</a></main>`), "tracked-caps"), true, "not in the header or footer");
+  assert.equal(has(await rules(`<header><a href="/visit" style="letter-spacing:.05em">VISIT</a></header>`), "tracked-caps"), true, "not the home link");
+});
+
+test("COMP-11: a brand mark made of bars in the home link is a logo; the same bars elsewhere are a tick bar", async () => {
+  const bars = `<span class="du-mark" style="display:flex;gap:3px">${"<i style='width:4px;height:18px;background:#000'></i>".repeat(6)}</span>`;
+  assert.equal(has(await rules(`<header><a href="/">${bars}Datum</a></header><footer><a href="/">${bars}</a></footer>`), "tick-bar"), false);
+  assert.equal(has(await rules(`<header><a href="/">${bars}Datum</a></header><footer><div class="name">${bars}</div></footer>`), "tick-bar"), false, "the same mark repeated in the footer");
+  assert.equal(has(await rules(`<main>${bars}</main>`), "tick-bar"), true);
+});
+
+test("Sitefloor's own \"Free mockup\" bar on case studies is not part of the case study", async () => {
+  const bar = `<div class="sfbar gut"><div class="wrap"><a class="sfbtn" href="#"><span style="text-transform:uppercase;letter-spacing:.08em">Free mockup</span></a></div></div>`;
+  assert.deepEqual(await rules(bar), []);
+  assert.equal(has(await rules(bar.replace("sfbar", "promo")), "tracked-caps"), true);
+});
+
 test("Sitefloor's demo chrome (plan switch) is not part of the look", async () => {
   assert.deepEqual(await rules(`<div data-demo-ribbon><b style="text-transform:uppercase;letter-spacing:.2em">Demo</b></div>`), []);
 });

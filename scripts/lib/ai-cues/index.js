@@ -28,7 +28,7 @@ export const BACKLOG = "docs/AI-CUES-BACKLOG.md";
 /** Elements a look may set in tracked caps etc. because the look's idea needs it, by look → code → selectors. */
 export const LOOK_EXCEPTIONS = {
   // Car-film: the camera viewfinder and its timecodes are camera language (catalogue TYPE-02 / TYPE-03 exception).
-  viewfinder: { "TYPE-02": ['[data-feature="carfilm-viewfinder"]', ".cf-mark", ".cf-tc", "[data-tc]"] },
+  viewfinder: { "TYPE-02": ['[data-feature="carfilm-viewfinder"]', ".cf-tc", "[data-tc]"] },
   // Title block (Keswold): the "Sample" chip corp-certificates sets inside its heading on demo builds only
   // ({% if demo %}): a label on sample data, not a second colour or weight in the heading's words.
   titleblock: { "TYPE-05": [".tb-sample"], "TYPE-06": [".tb-sample"] },
@@ -39,7 +39,7 @@ export const LOOK_OWNED_FEATURES = { visit: "find-us block", "plan-visit": "Plan
 
 /**
  * @typedef {{ id: string, kind: "demos" | "clients" | "case-studies", slug: string, name: string, look: string | null,
- *   features: string[], built: string, owned: string[] }} Site
+ *   features: string[], built: string, owned: string[], missing?: number }} Site
  * @typedef {{ site: string, page: string, code: string, rule: string, sel: string, eg: string, vp: string }} Finding
  */
 
@@ -71,8 +71,9 @@ export async function listSites(root) {
     if (!existsSync(html)) continue;
     // A case study whose files are all in the repo (data-src / data-poster are names a script completes, not files).
     const refs = [...(await readFile(html, "utf8")).matchAll(/(?<![\w-])(?:src|poster)="([^"]+)"/g)].map((m) => m[1].split(/[?#]/)[0]).filter((r) => r && !/^(?:[a-z]+:|\/\/|#)/i.test(r) && !r.includes("${"));
-    if (refs.some((r) => !existsSync(path.join(cs, e.name, r)))) continue;
-    sites.push({ id: `case-studies/${e.name}`, kind: "case-studies", slug: e.name, name: e.name, look: null, features: [], built: path.join(cs, e.name), owned: [`case-studies/${e.name}/`] });
+    // Still checked when some files live only on the published page (Elsden): type and layout don't need the pictures.
+    const missing = new Set(refs.filter((r) => !existsSync(path.join(cs, e.name, r)))).size;
+    sites.push({ id: `case-studies/${e.name}`, kind: "case-studies", slug: e.name, name: e.name, look: null, features: [], built: path.join(cs, e.name), owned: [`case-studies/${e.name}/`], missing });
   }
   return sites;
 }
@@ -173,6 +174,9 @@ export function groupFindings(findings) {
   for (const f of findings) {
     const k = `${f.site}\u0000${f.code}\u0000${f.rule}\u0000${f.sel}`;
     const r = rows.get(k) ?? { site: f.site, code: f.code, rule: f.rule, sel: f.sel, eg: f.eg, pages: new Set(), vps: new Set(), n: 0, reportOnly: REPORT_ONLY_RULES.has(f.rule) };
+    // The example comes from the first page in order (home first), desktop first, so the file only changes when a finding does.
+    const rank = `${f.page === "index" ? "" : f.page}\u0000${f.vp}\u0000${f.eg}`;
+    if (!r.rank || rank < r.rank) { r.rank = rank; r.eg = f.eg; }
     r.pages.add(f.page); r.vps.add(f.vp); r.n++;
     rows.set(k, r);
   }
@@ -187,7 +191,8 @@ const cell = (/** @type {string} */ s) => s.replace(/\|/g, "\\|").replace(/`/g, 
 /** One site's backlog section. @param {Site} s @param {any[]} rows @returns {{ text: string, blocking: number, report: number }} */
 export function siteSection(s, rows) {
   const blocking = rows.filter((r) => !r.reportOnly).length, report = rows.length - blocking;
-  const head = `<!-- site ${s.id} blocking=${blocking} report=${report} -->\n### ${s.id}${s.name !== s.slug ? ` (${cell(s.name)})` : ""}\n`;
+  const head = `<!-- site ${s.id} blocking=${blocking} report=${report} -->\n### ${s.id}${s.name !== s.slug ? ` (${cell(s.name)})` : ""}\n${
+    s.missing ? `\n${s.missing} file(s) it uses aren't in the repo, so its pictures weren't checked (type and layout were).\n` : ""}`;
   if (!rows.length) return { text: `${head}\nClean.\n<!-- /site -->`, blocking, report };
   const order = (/** @type {Set<string>} */ pages) => [...pages].sort((a, b) => (a === "index" ? -1 : b === "index" ? 1 : a.localeCompare(b)));
   const table = rows.map((r) => `| ${r.code}${r.reportOnly ? " (report)" : ""} | ${r.rule} | \`${cell(r.sel)}\` | ${order(r.pages).join(", ")} | ${[...r.vps].sort().join(", ")} | ${cell(r.eg)} |`);
@@ -292,6 +297,7 @@ export async function checkAiCues(root, o = {}) {
   if (!crawlable) notes.push(`AI cues: page checks skipped for ${block.map((s) => s.id).join(", ")} (nothing built in dist/; CI's ai-cues job runs them)`);
   else if (unbuilt.length) problems.push(`AI cues: build ${unbuilt.map((s) => s.id).join(", ")} first (npm run build -- --site <id>), so its pages can be checked`);
   log(`AI cues: checking ${block.map((s) => s.id).join(", ")}`);
+  for (const s of built.filter((x) => x.missing)) notes.push(`AI cues: ${s.id}: ${s.missing} file(s) not in the repo; checked without its pictures`);
   const rows = groupFindings([...(await sourceCues(root, block)), ...(await pages(built, { log, jobs: o.jobs }))]);
   for (const s of block) {
     const blocking = (rows.get(s.id) ?? []).filter((r) => !r.reportOnly);

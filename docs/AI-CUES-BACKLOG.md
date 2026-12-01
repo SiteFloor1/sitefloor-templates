@@ -10,65 +10,66 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**92 of 92 sites have blocking failures: 2130 rows, plus 137 report-only rows.**
+**92 of 93 sites have blocking failures: 2063 rows, plus 137 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
-| case-studies/aldous-marr | 38 | 0 |
-| case-studies/alnwood | 1 | 0 |
-| case-studies/calder-wyke | 5 | 0 |
+| case-studies/aldous-marr | 36 | 0 |
+| case-studies/alnwood | 0 | 0 |
+| case-studies/calder-wyke | 4 | 0 |
 | case-studies/chalden | 2 | 0 |
-| case-studies/clemence | 8 | 0 |
-| case-studies/corbel | 32 | 0 |
-| case-studies/datum-hire | 29 | 0 |
-| case-studies/fendle | 17 | 0 |
-| case-studies/fennick-lowe | 32 | 0 |
-| case-studies/grenat | 31 | 0 |
-| case-studies/halde | 12 | 0 |
-| case-studies/halvern | 36 | 0 |
-| case-studies/hatheli | 17 | 0 |
+| case-studies/clemence | 7 | 0 |
+| case-studies/corbel | 31 | 0 |
+| case-studies/datum-hire | 28 | 0 |
+| case-studies/elsden | 3 | 0 |
+| case-studies/fendle | 16 | 0 |
+| case-studies/fennick-lowe | 31 | 0 |
+| case-studies/grenat | 30 | 0 |
+| case-studies/halde | 11 | 0 |
+| case-studies/halvern | 35 | 0 |
+| case-studies/hatheli | 16 | 0 |
 | case-studies/isolde | 8 | 0 |
-| case-studies/isotach | 10 | 0 |
+| case-studies/isotach | 9 | 0 |
 | case-studies/kerrow | 5 | 0 |
-| case-studies/laleh | 15 | 0 |
-| case-studies/larchmere | 46 | 0 |
+| case-studies/laleh | 14 | 0 |
+| case-studies/larchmere | 45 | 0 |
 | case-studies/larrow | 4 | 0 |
-| case-studies/linnet | 12 | 0 |
-| case-studies/lyall-harrow | 21 | 0 |
-| case-studies/marese | 37 | 0 |
-| case-studies/marlie | 18 | 0 |
-| case-studies/marrick | 12 | 0 |
-| case-studies/maudry | 17 | 0 |
-| case-studies/morrow | 11 | 0 |
-| case-studies/ottoline | 40 | 0 |
-| case-studies/pastillage | 3 | 0 |
-| case-studies/pellow-garth | 27 | 0 |
-| case-studies/saffron-and-ash | 42 | 0 |
-| case-studies/selwyn-orr | 4 | 0 |
+| case-studies/linnet | 11 | 0 |
+| case-studies/lyall-harrow | 20 | 0 |
+| case-studies/marese | 36 | 0 |
+| case-studies/marlie | 17 | 0 |
+| case-studies/marrick | 11 | 0 |
+| case-studies/maudry | 16 | 0 |
+| case-studies/morrow | 10 | 0 |
+| case-studies/ottoline | 39 | 0 |
+| case-studies/pastillage | 2 | 0 |
+| case-studies/pellow-garth | 26 | 0 |
+| case-studies/saffron-and-ash | 39 | 0 |
+| case-studies/selwyn-orr | 3 | 0 |
 | case-studies/sevrell | 1 | 0 |
-| case-studies/taroub | 14 | 0 |
-| case-studies/thursby | 33 | 0 |
-| case-studies/tollgarth | 55 | 0 |
+| case-studies/taroub | 13 | 0 |
+| case-studies/thursby | 29 | 0 |
+| case-studies/tollgarth | 51 | 0 |
 | case-studies/tressa | 1 | 0 |
-| case-studies/varnell | 33 | 0 |
-| case-studies/velvet-spoon | 28 | 0 |
-| case-studies/verrall | 22 | 0 |
-| case-studies/verriere | 7 | 0 |
-| case-studies/wenlow | 5 | 0 |
-| case-studies/wexley | 29 | 0 |
-| case-studies/wrenna | 27 | 0 |
+| case-studies/varnell | 32 | 0 |
+| case-studies/velvet-spoon | 27 | 0 |
+| case-studies/verrall | 21 | 0 |
+| case-studies/verriere | 6 | 0 |
+| case-studies/wenlow | 4 | 0 |
+| case-studies/wexley | 28 | 0 |
+| case-studies/wrenna | 25 | 0 |
 | demos/ballet | 9 | 0 |
 | demos/barber | 30 | 5 |
 | demos/barber-street | 23 | 5 |
 | demos/bridal | 36 | 4 |
 | demos/bridalbeauty | 4 | 4 |
-| demos/cafe | 64 | 5 |
+| demos/cafe | 61 | 5 |
 | demos/cakes | 9 | 4 |
 | demos/car-hire | 67 | 2 |
-| demos/car-studio | 132 | 5 |
+| demos/car-studio | 130 | 5 |
 | demos/chalden | 2 | 2 |
 | demos/cleaning | 6 | 3 |
-| demos/construction | 42 | 4 |
+| demos/construction | 40 | 4 |
 | demos/dessert | 91 | 1 |
 | demos/detailing | 5 | 4 |
 | demos/driving | 15 | 4 |
@@ -77,16 +78,16 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/florist | 6 | 1 |
 | demos/florist-social | 3 | 2 |
 | demos/garden | 19 | 4 |
-| demos/grand-cafe | 91 | 1 |
+| demos/grand-cafe | 89 | 1 |
 | demos/gym | 10 | 4 |
 | demos/hair | 9 | 4 |
 | demos/holiday-lets | 2 | 0 |
 | demos/ifa | 10 | 3 |
-| demos/jeweller | 253 | 0 |
+| demos/jeweller | 248 | 0 |
 | demos/kerrow | 2 | 4 |
 | demos/keswold | 1 | 0 |
 | demos/larrow | 1 | 3 |
-| demos/law | 16 | 4 |
+| demos/law | 13 | 4 |
 | demos/letting | 5 | 1 |
 | demos/lingerie | 42 | 4 |
 | demos/maudry | 1 | 3 |
@@ -94,9 +95,9 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/menswear | 31 | 1 |
 | demos/nail-salon | 12 | 1 |
 | demos/nursery | 2 | 1 |
-| demos/pilates | 18 | 4 |
+| demos/pilates | 16 | 4 |
 | demos/residences | 2 | 4 |
-| demos/restaurant | 99 | 5 |
+| demos/restaurant | 96 | 5 |
 | demos/skin-clinic | 7 | 4 |
 | demos/smile | 7 | 4 |
 | demos/stalls | 2 | 0 |
@@ -105,9 +106,9 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/trainer | 5 | 0 |
 | demos/verriere | 3 | 4 |
 | demos/wealth | 3 | 1 |
-| demos/weddingfilm | 15 | 4 |
+| demos/weddingfilm | 14 | 4 |
 
-<!-- site case-studies/aldous-marr blocking=38 report=0 -->
+<!-- site case-studies/aldous-marr blocking=36 report=0 -->
 ### case-studies/aldous-marr
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -129,22 +130,20 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.crown-g > figure > button.pause > span` | index | desktop, phone | “Pause” 0.180em |
 | TYPE-02 | tracked-caps | `div.depth > figure.d-card > button.pause > span` | index | desktop, phone | “Pause” 0.180em |
 | TYPE-02 | tracked-caps | `div.depth > figure.d-vit > button.pause > span` | index | desktop, phone | “Pause” 0.180em |
-| TYPE-02 | tracked-caps | `div.opener > div > p.lab > b` | index | desktop, phone | “II” 0.240em |
-| TYPE-02 | tracked-caps | `div.point > div.row.r1 > div > span.k` | index | desktop, phone | “Lighthouse on a phone, first load” 0.140em |
+| TYPE-02 | tracked-caps | `div.point > div.row.r1 > div > span.k` | index | desktop, phone | “Accessibility” 0.140em |
 | TYPE-02 | tracked-caps | `div.point > div.row.r2 > div > span.k` | index | desktop, phone | “Largest paint” 0.140em |
 | TYPE-02 | tracked-caps | `div.point > div.row.r3 > div > span.k` | index | desktop, phone | “Photographs on the first screen” 0.140em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.table-g > figure.phone-fig > button.pause > span` | index | desktop, phone | “Pause” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.crown-g > div.crown-t > p.lab.feats-l` | index | desktop, phone | “Everything on Starter” 0.240em |
-| TYPE-02 | tracked-caps | `div.wrap > div.girdle-row > figure > figcaption` | index | desktop, phone | “The pieces” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > div.girdle-row > figure > figcaption` | index | desktop, phone | “A collection” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.hero-t > div.acts > a.btn` | index | desktop, phone | “See Aldous Marr” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.hero-t > div.acts > a.btn.line` | index | desktop, phone | “Get a free mockup” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.opener > div > p.lab` | index | desktop, phone | “· Table” 0.240em |
+| TYPE-02 | tracked-caps | `div.wrap > div.opener > div > p.lab` | index | desktop, phone | “· Crown · what catches the eye” 0.240em |
 | TYPE-02 | tracked-caps | `div.wrap > div.plans-h > div > p.lab` | index | desktop, phone | “Set in three sizes” 0.240em |
 | TYPE-02 | tracked-caps | `div.wrap > div.three > div.plan > span.lab` | index | desktop, phone | “The crown” 0.240em |
 | TYPE-02 | tracked-caps | `div.wrap > div.three > div.plan.sig > span.lab` | index | desktop, phone | “The pavilion” 0.240em |
-| TYPE-02 | tracked-caps | `div.wrap > svg.diagram > a > text` | index | desktop, phone | “TABLE” 0.180em |
-| TYPE-02 | tracked-caps | `ol.parts > li > a > b` | index | desktop, phone | “Table” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > svg.diagram > a > text` | index | desktop, phone | “CROWN” 0.180em |
+| TYPE-02 | tracked-caps | `ol.parts > li > a > b` | index | desktop, phone | “Crown” 0.140em |
 | TYPE-02 | tracked-caps | `section.close.gut > div.wrap > div.acts > a.btn` | index | desktop, phone | “Get a free mockup” 0.200em |
 | TYPE-02 | tracked-caps | `section.close.gut > div.wrap > div.acts > a.btn.line` | index | desktop, phone | “Try the demo first” 0.200em |
 | TYPE-02 | tracked-caps | `section.cut.gut > div.wrap > div > p.lab` | index | desktop, phone | “Through the loupe” 0.240em |
@@ -152,21 +151,18 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-04 | thin-on-photo | `#eng-tp` | index | desktop, phone | weight 300 at 58px: “Always, A.” |
 <!-- /site -->
 
-<!-- site case-studies/alnwood blocking=1 report=0 -->
+<!-- site case-studies/alnwood blocking=0 report=0 -->
 ### case-studies/alnwood
 
-| Code | Rule | Selector | Pages | Seen at | Example |
-|---|---|---|---|---|---|
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
+Clean.
 <!-- /site -->
 
-<!-- site case-studies/calder-wyke blocking=5 report=0 -->
+<!-- site case-studies/calder-wyke blocking=4 report=0 -->
 ### case-studies/calder-wyke
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-04 | score-panel | `section.essence > dl > div > dt` | index | desktop, phone | “Lighthouse, phone” |
-| TYPE-02 | tracked-caps | `div.sfbar > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `span.stamp > svg > text > textpath` | index | desktop, phone | “CALDER WYKE · SOLICITORS · LONDON ·” 0.260em |
 | TYPE-05 | heading-run | `div.wrap > section.open > div > h1.this` | index | desktop, phone | “This Deed” mixes style (normal / italic), weight (200 / 300) |
 | TYPE-06 | heading-colour | `div.wrap > section.open > div > h1.this` | index | desktop, phone | “This Deed” in 2 colours |
@@ -178,25 +174,24 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-04 | score-panel | `div.wrap > div.out > div > span` | index | desktop, phone | “Lighthouse performance on a phone, three runs out of three” |
-| COMP-13 | device-frame | `#plans > div.wrap > div.laptops` | index | desktop, phone | screen frame 358×719 |
+| COMP-13 | device-frame | `#plans > div.wrap > div.laptops` | index | desktop, phone | screen frame 1360×273 |
 <!-- /site -->
 
-<!-- site case-studies/clemence blocking=8 report=0 -->
+<!-- site case-studies/clemence blocking=7 report=0 -->
 ### case-studies/clemence
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-04 | score-panel | `div.wrap > div.colo > div > span` | index | desktop, phone | “Lighthouse performance, on a phone” |
+| COMP-04 | score-panel | `div.wrap > div.colo > div > span` | index | desktop, phone | “Lighthouse accessibility” |
 | COMP-13 | device-frame | `div.wrap > div.rows > div.row > figure.vis.ph` | index | desktop, phone | phone frame 250×539 |
 | COMP-13 | device-frame | `section.palm.gut > div.wrap > div.pair > figure.phone` | index | desktop, phone | phone frame 407×917 |
 | COMP-13 | device-frame | `section.s.gut > div.wrap > div.site-row > figure.phone` | index | desktop, phone | phone frame 245×527 |
 | COMP-13 | device-frame | `section.s.gut > div.wrap > div.words-in > figure.phone` | index | desktop, phone | phone frame 270×619 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.sheet > div.close-in > div > span.stamp` | index | desktop, phone | “PASSED FOR PRESS” 0.060em |
 | TYPE-07 | gradient-text | `#write` | index | desktop, phone | “Our peel clears acne and makes you look ” |
 <!-- /site -->
 
-<!-- site case-studies/corbel blocking=32 report=0 -->
+<!-- site case-studies/corbel blocking=31 report=0 -->
 ### case-studies/corbel
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -205,20 +200,19 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `#c-keypad > div.wrap > div.lit > figure.phone` | index | desktop, phone | phone frame 340×749 |
 | COMP-13 | device-frame | `#c-light > div.wrap > div.lit > figure.phone` | index | desktop, phone | phone frame 340×749 |
 | COMP-13 | device-frame | `#c-reasons > div.wrap > div.lit > figure.phone` | index | desktop, phone | phone frame 340×749 |
-| TYPE-02 | tracked-caps | `#est > div.est-row > span.eng` | index | desktop, phone | “The home” 0.220em |
+| TYPE-02 | tracked-caps | `#est > div.est-row > span.eng` | index | desktop, phone | “Bedrooms” 0.220em |
 | TYPE-02 | tracked-caps | `#est > p.eng` | index | desktop, phone | “Try it: the demo's own figures” 0.220em |
 | TYPE-02 | tracked-caps | `#fault > p.eng` | index | desktop, phone | “Try it: Larrick's own guide” 0.220em |
 | TYPE-02 | tracked-caps | `#lv-name` | index | desktop, phone | “Away” 0.220em |
-| TYPE-02 | tracked-caps | `#rooms > text.room` | index | desktop, phone | “Hall” 0.200em |
-| TYPE-02 | tracked-caps | `#sched > li > a > span.eng` | index | desktop, phone | “Signature” 0.220em |
-| TYPE-02 | tracked-caps | `div.card > div.mini > div > p.eng` | index | desktop, phone | “Low” 0.220em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
+| TYPE-02 | tracked-caps | `#rooms > text.room` | index | desktop, phone | “Board” 0.200em |
+| TYPE-02 | tracked-caps | `#sched > li > a > span.eng` | index | desktop, phone | “Plus” 0.220em |
+| TYPE-02 | tracked-caps | `div.card > div.mini > div > p.eng` | index | desktop, phone | “Evening” 0.220em |
 | TYPE-02 | tracked-caps | `div.sheet > div.key > div.key-sym > p.eng` | index | desktop, phone | “Symbols” 0.220em |
 | TYPE-02 | tracked-caps | `div.sheet > div.title-block > div > span.eng` | index | desktop, phone | “Client” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.say > div.tag > span.eng` | index | desktop, phone | “Hall · Home page · Signature” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.say > div.tag > span.eng` | index | desktop, phone | “Board, porch” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.sheet > div.key > p.eng` | index | desktop, phone | “Schedule of fittings” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.tests > div > span.eng` | index | desktop, phone | “Performance” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > figure.view > figcaption > span.eng` | index | desktop, phone | “View 01 · The house at dusk” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.tests > div > span.eng` | index | desktop, phone | “First paint” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > figure.view > figcaption > span.eng` | index | desktop, phone | “Larrick's home page” 0.220em |
 | TYPE-02 | tracked-caps | `section.dusk.gut > div.wrap > div.dusk-t > p.eng` | index | desktop, phone | “Case study · Electricians and lighting d” 0.220em |
 | TYPE-06 | heading-colour | `#h-c1` | index | desktop, phone | “One keypad, three evenings.” in 2 colours |
 | TYPE-06 | heading-colour | `#h-c10` | index | desktop, phone | “Will a charger go on my drive?” in 2 colours |
@@ -235,7 +229,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “LarrickElectrical” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/datum-hire blocking=29 report=0 -->
+<!-- site case-studies/datum-hire blocking=28 report=0 -->
 ### case-studies/datum-hire
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -248,15 +242,14 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#mockup > div.wrap > p.acts > a.btn` | index | desktop, phone | “Get a free mockup” 0.040em |
 | TYPE-02 | tracked-caps | `#mockup > div.wrap > p.acts > a.btn.line` | index | desktop, phone | “Try the demo first” 0.040em |
 | TYPE-02 | tracked-caps | `div > dl.board > div > dt` | index | desktop, phone | “Accessibility” 0.140em |
-| TYPE-02 | tracked-caps | `div > dl.board > div.lit > dt` | index | desktop, phone | “First visit” 0.140em |
+| TYPE-02 | tracked-caps | `div > dl.board > div.lit > dt` | index | desktop, phone | “After” 0.140em |
 | TYPE-02 | tracked-caps | `div > dl.eta > div > dt` | index | desktop, phone | “Arrive” 0.140em |
 | TYPE-02 | tracked-caps | `div > form.live > fieldset > legend` | index | desktop, phone | “The car, Friday 6 to Monday 9 November” 0.140em |
-| TYPE-02 | tracked-caps | `div > ul.feat > li > span.plate` | index | desktop, phone | “Junction 1” 0.060em |
-| TYPE-02 | tracked-caps | `div.body > div > h2 > span.turn` | index | desktop, phone | “Leave the arches” 0.140em |
+| TYPE-02 | tracked-caps | `div > ul.feat > li > span.plate` | index | desktop, phone | “Free” 0.060em |
+| TYPE-02 | tracked-caps | `div.body > div > h2 > span.turn` | index | desktop, phone | “Detour for the day itself” 0.140em |
 | TYPE-02 | tracked-caps | `div.body > figure.mount > figcaption.cap > button.pause` | index | desktop, phone | “Pause” 0.080em |
-| TYPE-02 | tracked-caps | `div.body.solo > div > h2 > span.turn` | index | desktop, phone | “Signal” 0.140em |
+| TYPE-02 | tracked-caps | `div.body.solo > div > h2 > span.turn` | index | desktop, phone | “Arrive” 0.140em |
 | TYPE-02 | tracked-caps | `div.pair > figure.mount > figcaption.cap > button.pause` | index | desktop, phone | “Pause” 0.080em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap > article.stop > p.mile > small` | index | desktop, phone | “mi” 0.100em |
 | TYPE-02 | tracked-caps | `div.wrap > div > div > p.then` | index | desktop, phone | “Then arrive at your door, on the right” 0.120em |
 | TYPE-02 | tracked-caps | `div.wrap > div > p.acts > a.btn` | index | desktop, phone | “Try the demo first” 0.040em |
@@ -264,14 +257,26 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > figure.mount > figcaption.cap > button.pause` | index | desktop, phone | “Pause” 0.080em |
 | TYPE-02 | tracked-caps | `form.live > fieldset > div.field > label` | index | desktop, phone | “Your postcode” 0.140em |
 | TYPE-05 | heading-run | `#door > div.body.solo > div > h2` | index | desktop, phone | “ArriveDelivered tonight.” mixes weight (600 / 800), face (Overpass Mono / Overpass) |
-| TYPE-05 | heading-run | `article.stop > div.body > div > h2` | index | desktop, phone | “Leave the archesOne car, at night.” mixes weight (600 / 800), face (Overpass Mono / Overpass) |
+| TYPE-05 | heading-run | `article.stop > div.body > div > h2` | index | desktop, phone | “Detour for the day itselfDriven, quietly.” mixes weight (600 / 800), face (Overpass Mono / Overpass) |
 | TYPE-05 | heading-run | `article.stop > div.body.solo > div > h2` | index | desktop, phone | “SignalA request, in writing.” mixes weight (600 / 800), face (Overpass Mono / Overpass) |
 | TYPE-06 | heading-colour | `#door > div.body.solo > div > h2` | index | desktop, phone | “ArriveDelivered tonight.” in 2 colours |
-| TYPE-06 | heading-colour | `article.stop > div.body > div > h2` | index | desktop, phone | “Leave the archesOne car, at night.” in 2 colours |
+| TYPE-06 | heading-colour | `article.stop > div.body > div > h2` | index | desktop, phone | “Detour for the day itselfDriven, quietly.” in 2 colours |
 | TYPE-06 | heading-colour | `article.stop > div.body.solo > div > h2` | index | desktop, phone | “SignalA request, in writing.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/fendle blocking=17 report=0 -->
+<!-- site case-studies/elsden blocking=3 report=0 -->
+### case-studies/elsden
+
+6 file(s) it uses aren't in the repo, so its pictures weren't checked (type and layout were).
+
+| Code | Rule | Selector | Pages | Seen at | Example |
+|---|---|---|---|---|---|
+| COMP-04 | score-panel | `body > footer.gut > div.wrap > p` | index | desktop, phone | “Elsden is a fictional car storage hall made to show the Site” |
+| COMP-04 | score-panel | `div.wrap > div.nums > div > span` | index | desktop, phone | “Lighthouse performance, on a phone” |
+| TYPE-05 | heading-run | `#h1` | index | desktop, phone | “Your bay, lit before you arrive.” mixes style (normal / italic), weight (700 / 400) |
+<!-- /site -->
+
+<!-- site case-studies/fendle blocking=16 report=0 -->
 ### case-studies/fendle
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -284,7 +289,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `#party > div.wrap > div.side > div.ph` | index | desktop, phone | phone frame 333×646 |
 | COMP-13 | device-frame | `#top > section.whole > div.wrap > figure.laptop` | index | desktop, phone | screen frame 1328×830 |
 | COMP-13 | device-frame | `#where > div.wrap > div.side > div.ph` | index | desktop, phone | phone frame 333×646 |
-| TYPE-02 | tracked-caps | `div.sfbar > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-05 | heading-run | `div.cups > div.cup > div.cup-in > h3` | index | desktop, phone | “Plain Starter” mixes weight (800 / 600) |
 | TYPE-05 | heading-run | `div.cups > div.cup.sig > div.cup-in > h3` | index | desktop, phone | “Loaded Signature” mixes weight (800 / 600) |
 | TYPE-06 | heading-colour | `#h-cl` | index | desktop, phone | “Your stall, one bubble at a time.” in 2 colours |
@@ -295,7 +299,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `div.cups > div.cup.sig > div.cup-in > h3` | index | desktop, phone | “Loaded Signature” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/fennick-lowe blocking=32 report=0 -->
+<!-- site case-studies/fennick-lowe blocking=31 report=0 -->
 ### case-studies/fennick-lowe
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -303,43 +307,42 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-04 | score-panel | `div.wrap > div.ms-in > div > p` | index | desktop, phone | “On Ostley's home page, with Lighthouse on a mobile setting: ” |
 | COMP-04 | score-panel | `section.ms.gut > div.wrap > div.ms-in > dl` | index | desktop, phone | score labels beside numbers |
 | COMP-11 | tick-bar | `#top > section.ms.gut > div.wrap > div.tape` | index | desktop, phone | tick ruler drawn with a repeating gradient |
-| COMP-13 | device-frame | `div.wrap > div.rest-row > figure > div.phone` | index | desktop, phone | phone frame 446×912 |
-| COMP-13 | device-frame | `section.ch.flip > div.wrap.ch-in > div.ch-art > figure.phone` | index | desktop, phone | phone frame 334×664 |
-| COMP-13 | device-frame | `section.ch.gut > div.wrap.ch-in > div.ch-art > figure.phone` | index | desktop, phone | phone frame 334×664 |
+| COMP-13 | device-frame | `div.wrap > div.rest-row > figure > div.phone` | index | desktop, phone | phone frame 431×905 |
+| COMP-13 | device-frame | `section.ch.flip > div.wrap.ch-in > div.ch-art > figure.phone` | index | desktop, phone | phone frame 328×662 |
+| COMP-13 | device-frame | `section.ch.gut > div.wrap.ch-in > div.ch-art > figure.phone` | index | desktop, phone | phone frame 328×662 |
 | COMP-13 | device-frame | `section.lay > div.lay-in.wrap > figure.lay-page > div.phone` | index | desktop, phone | phone frame 379×735 |
 | TYPE-02 | tracked-caps | `#live > div.wrap > p.plan-tag.pencil > b` | index | desktop, phone | “Signature” 0.180em |
 | TYPE-02 | tracked-caps | `#live > div.wrap > p.plan-tag.pencil > span` | index | desktop, phone | “The specification card” 0.180em |
-| TYPE-02 | tracked-caps | `article.garment > div > div.g-top > span.pencil` | index | desktop, phone | “Starter” 0.180em |
+| TYPE-02 | tracked-caps | `article.garment > div > div.g-top > span.pencil` | index | desktop, phone | “2 pieces” 0.180em |
 | TYPE-02 | tracked-caps | `article.garment > div > svg.marker > text.lbl` | index | desktop, phone | “Lay 1/2” 0.180em |
 | TYPE-02 | tracked-caps | `div.lay-in.wrap > figure.lay-page > figcaption.lay-cap.pencil > span` | index | desktop, phone | “Front” 0.180em |
-| TYPE-02 | tracked-caps | `div.lay-words > svg.pieces.pieces-m > g.pc > text.lbl` | index | phone | “Front” 0.200em |
-| TYPE-02 | tracked-caps | `div.rest-row > figure > figcaption > span.pencil` | index | desktop, phone | “Under sleeve · Plus” 0.180em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
-| TYPE-02 | tracked-caps | `div.ticket > ol > li > i` | index | desktop, phone | “Starter” 0.160em |
-| TYPE-02 | tracked-caps | `div.ticket > ol > li > span.pencil` | index | desktop, phone | “Front” 0.180em |
+| TYPE-02 | tracked-caps | `div.lay-words > svg.pieces.pieces-m > g.pc > text.lbl` | index | phone | “Back” 0.200em |
+| TYPE-02 | tracked-caps | `div.rest-row > figure > figcaption > span.pencil` | index | desktop, phone | “Facing · Plus” 0.180em |
+| TYPE-02 | tracked-caps | `div.ticket > ol > li > i` | index | desktop, phone | “Plus” 0.160em |
+| TYPE-02 | tracked-caps | `div.ticket > ol > li > span.pencil` | index | desktop, phone | “Back” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.lv-head > div > p.pencil` | index | desktop, phone | “Collar · Your specification · try it” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > form.lv-in > aside.lv-card > p.pencil` | index | desktop, phone | “Ostley · Specification” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap.ch-in > div.ch-words > p.plan-tag.pencil > b` | index | desktop, phone | “Plus” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.ch-in > div.ch-words > p.plan-tag.pencil > span` | index | desktop, phone | “The cloth book and the swatch set” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap.ch-in > div.ch-words > p.plan-tag.pencil > span` | index | desktop, phone | “Ordering again from your pattern” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap.close-in > div > div.acts > a.btn` | index | desktop, phone | “Get a free mockup” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.close-in > div > div.acts > a.btn.line` | index | desktop, phone | “Try the demo first” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.tk-in > div.ticket > div.ticket-h > span.pencil` | index | desktop, phone | “Website · Signature” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap.tk-in > div.ticket > p.ticket-f.pencil > span` | index | desktop, phone | “Also cut: the process, gift vouchers, th” 0.180em |
-| TYPE-02 | tracked-caps | `form.lv-in > div > fieldset.lv-g > legend.pencil` | index | desktop, phone | “For” 0.180em |
-| TYPE-02 | tracked-caps | `section.ch.flip > div.wrap.ch-in > div.ch-words > p.pencil` | index | desktop, phone | “Side body · Your commission” 0.180em |
-| TYPE-02 | tracked-caps | `section.ch.gut > div.wrap.ch-in > div.ch-words > p.pencil` | index | desktop, phone | “Front · cut 2 · The home page” 0.180em |
+| TYPE-02 | tracked-caps | `form.lv-in > div > fieldset.lv-g > legend.pencil` | index | desktop, phone | “Cloth” 0.180em |
+| TYPE-02 | tracked-caps | `section.ch.flip > div.wrap.ch-in > div.ch-words > p.pencil` | index | desktop, phone | “Pocket flap · From your pattern” 0.180em |
+| TYPE-02 | tracked-caps | `section.ch.gut > div.wrap.ch-in > div.ch-words > p.pencil` | index | desktop, phone | “Back · cut 2 · Weddings” 0.180em |
 | TYPE-02 | tracked-caps | `section.lay > div.lay-in.wrap > div.lay-words > p.lay-hint.pencil` | index | desktop, phone | “Tap a piece · the chalk goes round it” 0.180em |
 | TYPE-02 | tracked-caps | `section.lay > div.lay-in.wrap > div.lay-words > p.pencil` | index | desktop, phone | “Case study · Tailors · Ostley” 0.180em |
-| TYPE-02 | tracked-caps | `section.lay > svg.pieces.pieces-d > g.pc > text.lbl` | index | desktop | “Front · cut 2” 0.200em |
-| TYPE-02 | tracked-caps | `svg.pieces.pieces-d > g.pc > g > text.lbl` | index | desktop | “Top sleeve · cut 2” 0.200em |
+| TYPE-02 | tracked-caps | `section.lay > svg.pieces.pieces-d > g.pc > text.lbl` | index | desktop | “Back · cut 2” 0.200em |
+| TYPE-02 | tracked-caps | `svg.pieces.pieces-d > g.pc > g > text.lbl` | index | desktop | “Side body” 0.200em |
 <!-- /site -->
 
-<!-- site case-studies/grenat blocking=31 report=0 -->
+<!-- site case-studies/grenat blocking=30 report=0 -->
 ### case-studies/grenat
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-04 | score-panel | `div.wrap > ul.figs > li > span` | index | desktop, phone | “Lighthouse speed on a phone (74 on the very first, cold load” |
+| COMP-04 | score-panel | `div.wrap > ul.figs > li > span` | index | desktop, phone | “Lighthouse accessibility on a phone; layout shift 0” |
 | COMP-13 | device-frame | `div.wrap > div.show > div.figure > div.phone` | index | desktop, phone | phone frame 300×649 |
 | COMP-13 | device-frame | `section.gut > div.wrap.hero > div.figure > div.phone` | index | desktop, phone | phone frame 300×649 |
 | TYPE-02 | tracked-caps | `#boxReset` | index | desktop, phone | “Empty the box” 0.180em |
@@ -356,13 +359,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#signature > div.wrap > header.tier-head > p.tprice` | index | desktop, phone | “£349 to set up, then £35 a month” 0.120em |
 | TYPE-02 | tracked-caps | `#starter > div.wrap > header.tier-head > p.cap` | index | desktop, phone | “The bottom tier · Starter” 0.260em |
 | TYPE-02 | tracked-caps | `#starter > div.wrap > header.tier-head > p.tprice` | index | desktop, phone | “£99 to set up, then £25 a month” 0.120em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
-| TYPE-02 | tracked-caps | `div.show > div > div.plan-ph > button.spot` | index | desktop, phone | “The velvet sofas” 0.160em |
+| TYPE-02 | tracked-caps | `div.show > div > div.plan-ph > button.spot` | index | desktop, phone | “Armchairs” 0.160em |
 | TYPE-02 | tracked-caps | `div.show.flip > div.gift > div.gcard > p.cap` | index | desktop, phone | “Grenat” 0.260em |
-| TYPE-02 | tracked-caps | `div.wrap > div.courses > article.course.rise > p.plan-tag` | index | desktop, phone | “Starter” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.courses > article.course.rise > p.plan-tag` | index | desktop, phone | “Plus” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.show > div.figure > button.pause` | index | desktop, phone | “Pause the Your table clip” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.show > div.tx.rise > p.plan-tag` | index | desktop, phone | “Signature · the showpiece” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.show.flip > div.tx.rise > p.plan-tag` | index | desktop, phone | “Signature” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.show.flip > div.tx.rise > p.plan-tag` | index | desktop, phone | “Also Signature: the tea sommelier” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap.hero > div > div.hero-cta > a.btn.fill` | index | desktop, phone | “Walk into Grenat” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.hero > div > div.hero-cta > a.btn.line` | index | desktop, phone | “Take tea, tier by tier” 0.140em |
 | TYPE-02 | tracked-caps | `section.gut > div.wrap.hero > div > p.cap` | index | desktop, phone | “Case study · Grand café and pâtisserie ·” 0.260em |
@@ -372,7 +374,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `#mockup > div.wrap > h2` | index | desktop, phone | “Pour the first cup.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/halde blocking=12 report=0 -->
+<!-- site case-studies/halde blocking=11 report=0 -->
 ### case-studies/halde
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -382,7 +384,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `section.ch.gut > div.wrap > div.duo > figure.ph` | index | desktop, phone | phone frame 330×689 |
 | COMP-13 | device-frame | `section.ch.gut > div.wrap > div.race > figure.ph` | index | desktop, phone | phone frame 330×689 |
 | COMP-13 | device-frame | `section.ch.gut > div.wrap > div.rooms > figure.ph` | index | desktop, phone | phone frame 330×689 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-05 | heading-run | `#h-top` | index | desktop, phone | “A gym is a different place at 6am and at 6pm. So i” mixes weight (500 / 400) |
 | TYPE-06 | heading-colour | `#h-top` | index | desktop, phone | “A gym is a different place at 6am and at 6pm. So i” in 2 colours |
 | TYPE-19 | giant-numeral | `#plans > div.wrap > div.ch-open > p.n` | index | desktop | “3” at 216px (cap 160px) |
@@ -391,7 +392,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `section.hero > div.hero-top > div.hero-w > p.count.n` | index | desktop, phone | “30” at 389px (cap 160px) |
 <!-- /site -->
 
-<!-- site case-studies/halvern blocking=36 report=0 -->
+<!-- site case-studies/halvern blocking=35 report=0 -->
 ### case-studies/halvern
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -400,9 +401,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `div.two > div > figure > div.phone` | index | desktop, phone | phone frame 330×714 |
 | COMP-13 | device-frame | `div.wrap > div.phones > figure > div.phone` | index | desktop, phone | phone frame 290×628 |
 | COMP-13 | device-frame | `div.wrap > div.two > figure > div.phone` | index | desktop, phone | phone frame 330×714 |
-| TYPE-02 | tracked-caps | `div.keys > div.fob > svg.tag > text.fobt` | index | desktop, phone | “STARTER” 0.220em |
-| TYPE-02 | tracked-caps | `div.points > div > span.k > span.tier` | index | desktop, phone | “Starter” 0.140em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
+| TYPE-02 | tracked-caps | `div.keys > div.fob > svg.tag > text.fobt` | index | desktop, phone | “PLUS” 0.220em |
+| TYPE-02 | tracked-caps | `div.points > div > span.k > span.tier` | index | desktop, phone | “Plus” 0.140em |
 | TYPE-05 | heading-run | `#h-1` | index | desktop, phone | “Every fee, with VAT.” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `#h-2` | index | desktop, phone | “Every building, floor by floor.” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `#h-3` | index | desktop, phone | “The streets around it.” mixes style (normal / italic) |
@@ -434,7 +434,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `#f5 > div.wrap > div.landing > span.fl` | index | desktop | “5” at 288px (cap 160px) |
 <!-- /site -->
 
-<!-- site case-studies/hatheli blocking=17 report=0 -->
+<!-- site case-studies/hatheli blocking=16 report=0 -->
 ### case-studies/hatheli
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -445,12 +445,11 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `div.wrap > div.cols.c-off > figure.phone > div.ph` | index | phone | phone frame 300×649 |
 | COMP-13 | device-frame | `div.wrap > div.cols.c-outfit > figure.phone > div.ph` | index | phone | phone frame 300×649 |
 | COMP-13 | device-frame | `section.day.bone > div.wrap > div.cols.c-outfit > figure.phone` | index | desktop | phone frame 300×787 |
-| COMP-13 | device-frame | `section.day.bone > div.wrap > div.cols.c-today > figure.phone` | index | desktop, phone | phone frame 165×542 |
-| COMP-13 | device-frame | `section.day.bone > div.wrap > div.cols.c-trial > figure.phone` | index | desktop, phone | phone frame 165×480 |
+| COMP-13 | device-frame | `section.day.bone > div.wrap > div.cols.c-today > figure.phone` | index | desktop, phone | phone frame 300×787 |
+| COMP-13 | device-frame | `section.day.bone > div.wrap > div.cols.c-trial > figure.phone` | index | desktop, phone | phone frame 388×731 |
 | COMP-13 | device-frame | `section.day.deep > div.wrap > div.cols.c-day > figure.phone` | index | desktop | phone frame 300×766 |
 | COMP-13 | device-frame | `section.day.night > div.wrap > div.cols.c-night > figure.phone` | index | desktop | phone frame 300×787 |
 | COMP-13 | device-frame | `section.day.orange > div.wrap > div.cols.c-off > figure.phone` | index | desktop | phone frame 300×731 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-19 | giant-numeral | `#g-n` | index | desktop | “24” at 202px (cap 160px) |
 | TYPE-19 | giant-numeral | `section.day.bone > div.wrap > div.stamp > span.dn` | index | desktop | “13” at 317px (cap 160px) |
 | TYPE-19 | giant-numeral | `section.day.deep > div.wrap > div.stamp > span.dn` | index | desktop | “12” at 317px (cap 160px) |
@@ -463,9 +462,9 @@ new site fails on its first failure; rows marked "(report)" never fail.
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-04 | score-panel | `div.wrap > div.speed-row > div > span` | index | desktop, phone | “Lighthouse performance, mobile, Isolde's home page” |
+| COMP-04 | score-panel | `div.wrap > div.speed-row > div > span` | index | desktop, phone | “Accessibility, Lighthouse, on the home page; no serious issu” |
 | COMP-13 | device-frame | `#back > div.wrap > div.back > figure.phone` | index | desktop, phone | phone frame 428×692 |
-| COMP-13 | device-frame | `#morning > div.wrap > div.phones > figure.phone` | index | desktop | phone frame 300×781 |
+| COMP-13 | device-frame | `#morning > div.wrap > div.phones > figure.phone` | index | desktop | phone frame 300×682 |
 | COMP-13 | device-frame | `div.wrap > div.split > div.phones > figure.phone` | index | desktop | phone frame 300×682 |
 | TYPE-05 | heading-run | `#h-top` | index | desktop, phone | “Her name on the cover. Her answers in the cover li” mixes style (normal / italic) |
 | TYPE-06 | heading-colour | `#h-top` | index | desktop, phone | “Her name on the cover. Her answers in the cover li” in 2 colours |
@@ -473,14 +472,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `div.wrap > div.mo > div > p.start` | index | desktop | “7:25am” at 202px (cap 160px) |
 <!-- /site -->
 
-<!-- site case-studies/isotach blocking=10 report=0 -->
+<!-- site case-studies/isotach blocking=9 report=0 -->
 ### case-studies/isotach
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-04 | score-panel | `div.wrap.meas > dl > div > dt` | index | desktop, phone | “Lighthouse, phone” |
 | COMP-13 | device-frame | `section.st.gut > div.wrap > div.fit-in > figure.ph` | index | desktop | phone frame 477×796 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “A running brand, drawn in wind.” in 2 colours |
 | TYPE-06 | heading-colour | `#st-book` | index | desktop, phone | “The season, set as a book.” in 2 colours |
 | TYPE-06 | heading-colour | `#st-close` | index | desktop, phone | “Your drop, to the second.” in 2 colours |
@@ -502,7 +500,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `#roads > div.wrap > div.twin > div.phones` | index | desktop | phone frame 504×523 |
 <!-- /site -->
 
-<!-- site case-studies/laleh blocking=15 report=0 -->
+<!-- site case-studies/laleh blocking=14 report=0 -->
 ### case-studies/laleh
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -514,17 +512,16 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `div.wrap.thread > div.reply > div.phones > figure.phone.pair` | index | desktop, phone | phone frame 270×584 |
 | COMP-13 | device-frame | `section.ch.gut > div.wrap.thread > div.reply > figure.phone` | index | desktop, phone | phone frame 340×736 |
 | COMP-13 | device-frame | `section.ch.gut > div.wrap.thread > div.reply.has-post > figure.phone` | index | desktop, phone | phone frame 340×736 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-05 | heading-run | `#h-p` | index | desktop, phone | “Pin one, two or three.” mixes style (normal / italic), weight (400 / 300), face (Tenor Sans / Spectral) |
 | TYPE-05 | heading-run | `#h1` | index | desktop, phone | “An Instagram florist's website, read as her DMs.” mixes style (normal / italic), weight (400 / 300), face (Tenor Sans / |
-| TYPE-05 | heading-run | `div.grid3 > article.post > div.tx > h3` | index | desktop, phone | “Starter £99 + £25 a month” mixes style (normal / italic), weight (400 / 300), face (Tenor Sans / Spectral) |
+| TYPE-05 | heading-run | `div.grid3 > article.post > div.tx > h3` | index | desktop, phone | “Plus £199 + £30 a month” mixes style (normal / italic), weight (400 / 300), face (Tenor Sans / Spectral) |
 | TYPE-06 | heading-colour | `#c1` | index | desktop, phone | “can you make this one? tiktok.com/@blooms/video/74” in 2 colours |
 | TYPE-06 | heading-colour | `#h-p` | index | desktop, phone | “Pin one, two or three.” in 2 colours |
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “An Instagram florist's website, read as her DMs.” in 2 colours |
-| TYPE-06 | heading-colour | `div.grid3 > article.post > div.tx > h3` | index | desktop, phone | “Starter £99 + £25 a month” in 2 colours |
+| TYPE-06 | heading-colour | `div.grid3 > article.post > div.tx > h3` | index | desktop, phone | “Plus £199 + £30 a month” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/larchmere blocking=46 report=0 -->
+<!-- site case-studies/larchmere blocking=45 report=0 -->
 ### case-studies/larchmere
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -540,7 +537,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.lights > article.light.l1 > h3 > small` | index | desktop, phone | “Starter” 0.160em |
 | TYPE-02 | tracked-caps | `div.lights > article.light.l2 > h3 > small` | index | desktop, phone | “Plus” 0.160em |
 | TYPE-02 | tracked-caps | `div.lights > article.light.l3 > h3 > small` | index | desktop, phone | “Signature” 0.160em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap.ch-in > div.ch-words > div.live > label.k` | index | desktop, phone | “Try a date, for Bibury” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap.plans-in > div.plans-head > div > p.k` | index | desktop, phone | “The plans” 0.160em |
 | TYPE-02 | tracked-caps | `section.sky.gut > div.wrap.sky-in > div.sky-words > p.k` | index | desktop, phone | “Larchmere · a wedding film studio” 0.160em |
@@ -584,11 +580,11 @@ new site fails on its first failure; rows marked "(report)" never fail.
 |---|---|---|---|---|---|
 | COMP-04 | score-panel | `div.wrap > div.scale > div > span` | index | desktop, phone | “Lighthouse performance on a laptop” |
 | COMP-04 | score-panel | `section.ch.gut > div.wrap > div.txt > p` | index | desktop, phone | “Measured by Lighthouse on Larrow's home page, with every jou” |
-| COMP-13 | device-frame | `section.ch.gut > div.wrap.ch-in > div.phones > div.phone` | index | desktop, phone | phone frame 330×714 |
-| COMP-13 | device-frame | `section.ch.gut > div.wrap.ch-in > div.phones > div.phone.low` | index | desktop, phone | phone frame 330×714 |
+| COMP-13 | device-frame | `section.ch.gut > div.wrap.ch-in > div.phones > div.phone` | index | desktop, phone | phone frame 258×557 |
+| COMP-13 | device-frame | `section.ch.gut > div.wrap.ch-in > div.phones > div.phone.low` | index | desktop, phone | phone frame 258×557 |
 <!-- /site -->
 
-<!-- site case-studies/linnet blocking=12 report=0 -->
+<!-- site case-studies/linnet blocking=11 report=0 -->
 ### case-studies/linnet
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -597,7 +593,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `div.wrap > div.body > div > div.phones` | index | desktop | phone frame 380×852 |
 | COMP-13 | device-frame | `div.wrap > div.body > div.phones > figure.phone` | index | desktop, phone | phone frame 254×601 |
 | COMP-13 | device-frame | `div.wrap > div.body.flip > div.phones > figure.phone` | index | desktop, phone | phone frame 254×580 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-06 | heading-colour | `#h-cl` | index | desktop, phone | “Your rooms, timed.” in 2 colours |
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “Two hours, twenty-five minutes.” in 2 colours |
 | TYPE-19 | giant-numeral | `#bathrooms > div.wrap > div.sheet > p.mins` | index | desktop | “55” at 216px (cap 160px) |
@@ -607,7 +602,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `#mockup > div.wrap > p.done > b` | index | desktop | “11:25” at 230px (cap 160px) |
 <!-- /site -->
 
-<!-- site case-studies/lyall-harrow blocking=21 report=0 -->
+<!-- site case-studies/lyall-harrow blocking=20 report=0 -->
 ### case-studies/lyall-harrow
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -616,32 +611,31 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `div.wrap > div.gen > figure.p1 > div.phone` | index | desktop, phone | phone frame 302×654 |
 | COMP-13 | device-frame | `div.wrap > div.gen > figure.p2 > div.phone` | index | desktop, phone | phone frame 302×654 |
 | COMP-13 | device-frame | `div.wrap > div.ten > figure > div.phone` | index | desktop, phone | phone frame 300×649 |
-| COMP-13 | device-frame | `div.wrap > div.today > div.pair > figure.phone` | index | desktop, phone | phone frame 230×562 |
+| COMP-13 | device-frame | `div.wrap > div.today > div.pair > figure.phone` | index | desktop, phone | phone frame 230×498 |
 | COMP-14 | madlib | `#who` | index | desktop, phone | “I am My situationselling a businessreceiving an inheritancemoving to t” |
 | TYPE-02 | tracked-caps | `#far > div.wrap > p.ch-mark > b` | index | desktop, phone | “Fifty years” 0.160em |
 | TYPE-02 | tracked-caps | `#paper-list > h3` | index | desktop, phone | “The company” 0.140em |
-| TYPE-02 | tracked-caps | `#rows > tr > td` | index | phone | ::before“Summary” 0.080em |
+| TYPE-02 | tracked-caps | `#rows > tr > td` | index | phone | ::before“Approved by” 0.080em |
 | TYPE-02 | tracked-caps | `#rows > tr > td.ap` | index | phone | ::before“Approved” 0.080em |
 | TYPE-02 | tracked-caps | `#rows > tr > td.t` | index | phone | ::before“Title” 0.080em |
 | TYPE-02 | tracked-caps | `div.feat > div > h3 > span.plan` | index | desktop, phone | “Every plan” 0.140em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
-| TYPE-02 | tracked-caps | `div.wrap > div.ch-head > p.ch-mark > b` | index | desktop, phone | “Today” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.tiers > div.tier > span.name` | index | desktop, phone | “Starter” 0.140em |
-| TYPE-02 | tracked-caps | `section.shore.gut > div.wrap > p.shore-top > span` | index | desktop, phone | “Lyall Harrow · private wealth management” 0.160em |
-| TYPE-02 | tracked-caps | `table > thead > tr > th` | index | desktop | “Title” 0.060em |
+| TYPE-02 | tracked-caps | `div.wrap > div.ch-head > p.ch-mark > b` | index | desktop, phone | “A generation” 0.160em |
+| TYPE-02 | tracked-caps | `div.wrap > div.tiers > div.tier > span.name` | index | desktop, phone | “Plus” 0.140em |
+| TYPE-02 | tracked-caps | `section.shore.gut > div.wrap > p.shore-top > span` | index | desktop, phone | “A Sitefloor case study” 0.160em |
+| TYPE-02 | tracked-caps | `table > thead > tr > th` | index | desktop | “Approved by” 0.060em |
 | TYPE-04 | thin-on-photo | `#h-far` | index | desktop, phone | weight 200 at 72px: “What looks after itself.” |
 | TYPE-04 | thin-on-photo | `#top > section.shore.gut > div.wrap > form.ask.x` | index | desktop, phone | weight 200 at 66px: “I am and I live in .” |
-| TYPE-06 | heading-colour | `div > div.feat > div > h3` | index | desktop, phone | “Is this really us?Every plan” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap > div.feat > div > h3` | index | desktop, phone | “InsightsPlus” in 2 colours |
+| TYPE-06 | heading-colour | `div > div.feat > div > h3` | index | desktop, phone | “Arrange a meetingPlus” in 2 colours |
+| TYPE-06 | heading-colour | `div.wrap > div.feat > div > h3` | index | desktop, phone | “A letter of wishesPlus” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/marese blocking=37 report=0 -->
+<!-- site case-studies/marese blocking=36 report=0 -->
 ### case-studies/marese
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-04 | score-panel | `#top > section.speed.gut > div.wrap > p.note` | index | desktop, phone | “One Lighthouse run on a phone profile, Marese's home page: p” |
-| COMP-04 | score-panel | `div.wrap > div.nums > div > span` | index | desktop, phone | “Lighthouse performance, phone, home page” |
+| COMP-04 | score-panel | `div.wrap > div.nums > div > span` | index | desktop, phone | “Lighthouse accessibility” |
 | COMP-13 | device-frame | `#c2 > div.wrap > div.st-m > figure.ph` | index | desktop, phone | phone frame 340×766 |
 | COMP-13 | device-frame | `#c3 > div.wrap > div.st-m > figure.ph` | index | desktop, phone | phone frame 340×766 |
 | COMP-13 | device-frame | `#c4 > div.wrap > div.st-m > figure.ph` | index | desktop, phone | phone frame 340×766 |
@@ -650,13 +644,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `#c8 > div.wrap > div.st-m > figure.ph` | index | desktop, phone | phone frame 340×766 |
 | COMP-13 | device-frame | `div.wrap > div.st-m > div.pair > figure.ph` | index | desktop, phone | phone frame 255×581 |
 | TYPE-02 | tracked-caps | `#h-go` | index | desktop, phone | “Send it on WhatsApp” 0.080em |
-| TYPE-02 | tracked-caps | `#hint > div.row > label.f` | index | desktop, phone | “Your size” 0.180em |
+| TYPE-02 | tracked-caps | `#hint > div.row > label.f` | index | desktop, phone | “A line from you” 0.180em |
 | TYPE-02 | tracked-caps | `#hint > fieldset > legend.lab` | index | desktop, phone | “Write her hint” 0.220em |
 | TYPE-02 | tracked-caps | `#top > section.speed.gut > div.wrap > p.lab` | index | desktop, phone | “On her phone” 0.220em |
 | TYPE-02 | tracked-caps | `div.plan > div.knit.k10 > span > small` | index | desktop, phone | “denier” 0.200em |
 | TYPE-02 | tracked-caps | `div.plan > div.knit.k15 > span > small` | index | desktop, phone | “denier” 0.200em |
 | TYPE-02 | tracked-caps | `div.plan > div.knit.k7 > span > small` | index | desktop, phone | “denier” 0.200em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap > div > div.acts > a.btn` | index | desktop, phone | “Get a free mockup” 0.100em |
 | TYPE-02 | tracked-caps | `div.wrap > div > div.acts > a.btn.line` | index | desktop, phone | “Try the demo first” 0.100em |
 | TYPE-02 | tracked-caps | `div.wrap > div.plans-h > div > p.lab` | index | desktop, phone | “The plans” 0.220em |
@@ -679,7 +672,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-05 | heading-run | `#h1` | index | desktop, phone | “Seen at midnight. Fitted by Friday.” mixes style (normal / italic) |
 <!-- /site -->
 
-<!-- site case-studies/marlie blocking=18 report=0 -->
+<!-- site case-studies/marlie blocking=17 report=0 -->
 ### case-studies/marlie
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -695,7 +688,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `#t22 > div.wrap.ch-in > div.ch-media > figure.phone` | index | desktop, phone | phone frame 300×705 |
 | COMP-13 | device-frame | `#t23 > div.wrap.ch-in > div.ch-media > figure.phone` | index | desktop, phone | phone frame 300×684 |
 | COMP-13 | device-frame | `#t23 > div.wrap.ch-in > div.ch-media > figure.phone.small` | index | desktop, phone | phone frame 240×554 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
 | TYPE-19 | giant-numeral | `#t11 > div.wrap.ch-in > div.ch-head > p.ch-num` | index | desktop | “11” at 216px (cap 160px) |
 | TYPE-19 | giant-numeral | `#t12 > div.wrap.ch-in > div.ch-head > p.ch-num` | index | desktop | “12” at 216px (cap 160px) |
 | TYPE-19 | giant-numeral | `#t13 > div.wrap.ch-in > div.ch-head > p.ch-num` | index | desktop | “13” at 216px (cap 160px) |
@@ -704,7 +696,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `#t23 > div.wrap.ch-in > div.ch-head > p.ch-num` | index | desktop | “23” at 216px (cap 160px) |
 <!-- /site -->
 
-<!-- site case-studies/marrick blocking=12 report=0 -->
+<!-- site case-studies/marrick blocking=11 report=0 -->
 ### case-studies/marrick
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -716,14 +708,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `div.wrap.ch-in > div.run > figure > div.dev` | index | desktop, phone | phone frame 314×679 |
 | COMP-13 | device-frame | `div.wrap.ch-in > div.show > div > div.dev` | index | desktop | phone frame 270×584 |
 | COMP-13 | device-frame | `section.hero.gut > div.wrap > div.book > figure.phone` | index | desktop | phone frame 361×623 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
 | TYPE-05 | heading-run | `#h-t4` | index | desktop, phone | “Twelve weeks from Mon 16 Nov” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `#h1` | index | desktop, phone | “While you train.” mixes style (normal / italic), weight (600 / 400) |
 | TYPE-06 | heading-colour | `#h-t4` | index | desktop, phone | “Twelve weeks from Mon 16 Nov” in 2 colours |
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “While you train.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/maudry blocking=17 report=0 -->
+<!-- site case-studies/maudry blocking=16 report=0 -->
 ### case-studies/maudry
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -737,7 +728,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `#proposal > div.wrap > div.phones > figure.phone` | index | desktop, phone | phone frame 320×729 |
 | COMP-13 | device-frame | `#proposal > div.wrap > div.phones > figure.phone.lower` | index | desktop, phone | phone frame 320×729 |
 | COMP-13 | browser-dots | `div.plan-draw > div.plan-scroll > div > svg` | index | desktop, phone | window dots at the top of a frame |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-19 | giant-numeral | `#before > div.wrap > div.clock > time` | index | desktop | “19:40” at 173px (cap 160px) |
 | TYPE-19 | giant-numeral | `#brief > div.wrap > div.clock > time` | index | desktop | “21:30” at 173px (cap 160px) |
 | TYPE-19 | giant-numeral | `#carriages > div.wrap > div.clock > time` | index | desktop | “00:00” at 173px (cap 160px) |
@@ -747,12 +737,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `#tables > div.wrap > div.clock > time` | index | desktop | “23:15” at 173px (cap 160px) |
 <!-- /site -->
 
-<!-- site case-studies/morrow blocking=11 report=0 -->
+<!-- site case-studies/morrow blocking=10 report=0 -->
 ### case-studies/morrow
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-04 | score-panel | `div.body > ul.figs > li > span` | index | desktop, phone | “Lighthouse speed on a phone (90 on the very first, cold load” |
+| COMP-04 | score-panel | `div.body > ul.figs > li > span` | index | desktop, phone | “Lighthouse accessibility on a phone; layout shift 0” |
 | COMP-13 | device-frame | `div.body > div.feat > div.figure > div.phone` | index | desktop, phone | phone frame 280×606 |
 | TYPE-02 | tracked-caps | `#bars > div.bar.now > b` | index | desktop, phone | “Now” 0.100em |
 | TYPE-02 | tracked-caps | `div.body > div.feat > div.tx > p.tag` | index | desktop, phone | “Starter” 0.140em |
@@ -760,26 +750,24 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.body > div.feat > div.tx > p.tag.sig` | index | desktop, phone | “Signature” 0.140em |
 | TYPE-02 | tracked-caps | `div.body > div.pair > div > p.tag` | index | desktop, phone | “Starter” 0.140em |
 | TYPE-02 | tracked-caps | `div.body > div.pair > div > p.tag.plus` | index | desktop, phone | “Plus” 0.140em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
-| TYPE-02 | tracked-caps | `div.tx > ul.yesno > li > b` | index | desktop, phone | “Yes” 0.100em |
+| TYPE-02 | tracked-caps | `div.tx > ul.yesno > li > b` | index | desktop, phone | “Some” 0.100em |
 | TYPE-02 | tracked-caps | `div.wrap.hero > div.hero-top > div.hero-tx > p.tag` | index | desktop, phone | “Case study · Coffee house · Gloucester R” 0.140em |
 <!-- /site -->
 
-<!-- site case-studies/ottoline blocking=40 report=0 -->
+<!-- site case-studies/ottoline blocking=39 report=0 -->
 ### case-studies/ottoline
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-04 | score-panel | `#top > section.figs.gut > div.wrap > p.note` | index | desktop, phone | “Lighthouse on a phone profile, Ottoline's home page, two run” |
-| COMP-04 | score-panel | `div.wrap > div.nums > div > span` | index | desktop, phone | “Lighthouse performance, phone, the home page” |
+| COMP-04 | score-panel | `div.wrap > div.nums > div > span` | index | desktop, phone | “Lighthouse accessibility” |
 | COMP-11 | tick-bar | `div.wrap > div.bay-h > div.where > span.mark` | index | desktop, phone | 6 equal ticks 7×26 |
-| COMP-13 | device-frame | `#r1 > div.wrap > div.bay-b > figure.ph` | index | desktop, phone | phone frame 300×678 |
-| COMP-13 | device-frame | `#r2 > div.wrap > div.bay-b.flip > figure.ph` | index | desktop, phone | phone frame 300×678 |
-| COMP-13 | device-frame | `#r3 > div.wrap > div.bay-b.two > figure.ph` | index | desktop, phone | phone frame 172×418 |
-| COMP-13 | device-frame | `#r5 > div.wrap > div.bay-b.two > figure.ph` | index | desktop, phone | phone frame 172×401 |
-| TYPE-02 | tracked-caps | `div.copy > ul > li > span` | index | desktop, phone | “Starter” 0.140em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
-| TYPE-02 | tracked-caps | `div.wrap > div.bay-h > div.where > span.tier` | index | desktop, phone | “The first-timer · Starter” 0.160em |
+| COMP-13 | device-frame | `#r1 > div.wrap > div.bay-b > figure.ph` | index | desktop, phone | phone frame 330×743 |
+| COMP-13 | device-frame | `#r2 > div.wrap > div.bay-b.flip > figure.ph` | index | desktop, phone | phone frame 330×743 |
+| COMP-13 | device-frame | `#r3 > div.wrap > div.bay-b.two > figure.ph` | index | desktop, phone | phone frame 300×678 |
+| COMP-13 | device-frame | `#r5 > div.wrap > div.bay-b.two > figure.ph` | index | desktop, phone | phone frame 300×678 |
+| TYPE-02 | tracked-caps | `div.copy > ul > li > span` | index | desktop, phone | “Plus” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > div.bay-h > div.where > span.tier` | index | desktop, phone | “At the front · Signature” 0.160em |
 | TYPE-02 | tracked-caps | `section.room.gut > div.wrap > div.now > p.now-k` | index | desktop, phone | “In the room” 0.140em |
 | TYPE-04 | thin-on-photo | `#top > figure.band > p` | index | desktop | weight 200 at 63px: “Six reformers, every one spoken for.” |
 | TYPE-05 | heading-run | `#h-cl` | index | desktop, phone | “Every reformer, spoken for.” mixes style (normal / italic) |
@@ -812,17 +800,16 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `#r6 > div.wrap > div.bay-h > span.floorno` | index | desktop | “6” at 245px (cap 160px) |
 <!-- /site -->
 
-<!-- site case-studies/pastillage blocking=3 report=0 -->
+<!-- site case-studies/pastillage blocking=2 report=0 -->
 ### case-studies/pastillage
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-04 | score-panel | `div.wrap > dl > div > dt` | index | desktop, phone | “Lighthouse, mobile” |
 | COMP-13 | device-frame | `#tier-2 > ul.feats > li > div.phone` | index | desktop, phone | phone frame 298×625 |
-| TYPE-02 | tracked-caps | `header.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 <!-- /site -->
 
-<!-- site case-studies/pellow-garth blocking=27 report=0 -->
+<!-- site case-studies/pellow-garth blocking=26 report=0 -->
 ### case-studies/pellow-garth
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -840,13 +827,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.gut > div.wrap > div.paper.tilt-r > span.tier` | index | desktop, phone | “Signature” 0.160em |
 | TYPE-02 | tracked-caps | `div.gut > div.wrap > div.siteboard > span.tag` | index | desktop, phone | “Signature” 0.160em |
 | TYPE-02 | tracked-caps | `div.gut > div.wrap > form.board > p.zone` | index | desktop, phone | “Prior approval” 0.120em |
-| TYPE-02 | tracked-caps | `div.gut > div.wrap > p.vol.spray > small` | index | desktop, phone | “Terraced house” 0.140em |
+| TYPE-02 | tracked-caps | `div.gut > div.wrap > p.vol.spray > small` | index | desktop, phone | “Any other house” 0.140em |
 | TYPE-02 | tracked-caps | `div.gut > div.wrap.spray > div > span` | index | desktop, phone | “First paint, from” 0.120em |
 | TYPE-02 | tracked-caps | `div.gut > div.wrap.under > div > span.tag` | index | desktop, phone | “Signature” 0.160em |
 | TYPE-02 | tracked-caps | `div.gut > div.wrap.under > div > span.tag.plus` | index | desktop, phone | “Plus” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.plan.g > div.hoard.run > p.lbl.spray` | index | desktop, phone | “Up to twenty windows” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > div.siteboard > dl > dt` | index | desktop, phone | “Site” 0.140em |
-| TYPE-02 | tracked-caps | `header.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
+| TYPE-02 | tracked-caps | `div.wrap > div.siteboard > dl > dt` | index | desktop, phone | “Deliveries” 0.140em |
 | TYPE-05 | heading-run | `#h-name` | index | desktop, phone | “Tolven: a north London builder's website, behind t” mixes weight (800 / 500) |
 | TYPE-05 | heading-run | `section.gut.plans > div.wrap > div.plan.g > h3` | index | desktop, phone | “Signature£349, then £35 a month · Up to twenty pag” mixes weight (900 / 600), face (Big Shoulders Stencil Display / Kum |
 | TYPE-05 | heading-run | `section.gut.plans > div.wrap > div.plan.p > h3` | index | desktop, phone | “Plus£199, then £30 a month · Up to five pages” mixes weight (900 / 600), face (Big Shoulders Stencil Display / Kumbh Sa |
@@ -856,19 +842,19 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `section.gut.plans > div.wrap > div.plan.s > h3` | index | desktop, phone | “Starter£99, then £25 a month · Home and Plan your ” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/saffron-and-ash blocking=42 report=0 -->
+<!-- site case-studies/saffron-and-ash blocking=39 report=0 -->
 ### case-studies/saffron-and-ash
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-04 | score-panel | `#fours > div.fours > div > span` | index | desktop, phone | “Lighthouse performance on a phone, three runs (the first, co” |
+| COMP-04 | score-panel | `#fours > div.fours > div > span` | index | desktop, phone | “Lighthouse accessibility” |
 | COMP-13 | device-frame | `#c1 > div.c-body > figure > div.phone` | index | desktop, phone | phone frame 300×628 |
 | COMP-13 | device-frame | `#c2 > div.c-body > figure > div.phone` | index | desktop, phone | phone frame 300×628 |
 | COMP-13 | device-frame | `#c3 > div.c-body > figure > div.phone` | index | desktop, phone | phone frame 300×628 |
 | COMP-13 | device-frame | `#c5 > div.c-body > div.phone` | index | desktop, phone | phone frame 300×628 |
 | COMP-13 | device-frame | `#c6 > div.c-body > div.phone` | index | desktop, phone | phone frame 300×628 |
 | COMP-13 | device-frame | `section.gut > div.wrap.hero > div.glow > div.phone` | index | desktop, phone | phone frame 300×628 |
-| TYPE-02 | tracked-caps | `#bill > div.bill > div.plan > span.cap` | index | desktop, phone | “Starter” 0.240em |
+| TYPE-02 | tracked-caps | `#bill > div.bill > div.plan > span.cap` | index | desktop, phone | “Plus” 0.240em |
 | TYPE-02 | tracked-caps | `#bill > div.bill > div.plan.sig > span.cap` | index | desktop, phone | “Signature” 0.240em |
 | TYPE-02 | tracked-caps | `#bill > div.c-head > p.pairing` | index | desktop, phone | “What each plan includes for a restaurant” 0.140em |
 | TYPE-02 | tracked-caps | `#c1 > div.c-head > p.pairing` | index | desktop, phone | “Paired with” 0.140em |
@@ -880,7 +866,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#c3 > div.c-head > p.pairing` | index | desktop, phone | “Paired with” 0.140em |
 | TYPE-02 | tracked-caps | `#c3 > div.c-head > p.pairing > b` | index | desktop, phone | “every plan” 0.140em |
 | TYPE-02 | tracked-caps | `#c4 > div.c-head > p.pairing` | index | desktop, phone | “Paired with ; "right now" with” 0.140em |
-| TYPE-02 | tracked-caps | `#c4 > div.c-head > p.pairing > b` | index | desktop, phone | “Starter” 0.140em |
+| TYPE-02 | tracked-caps | `#c4 > div.c-head > p.pairing > b` | index | desktop, phone | “Plus” 0.140em |
 | TYPE-02 | tracked-caps | `#c5 > div.c-head > p.pairing` | index | desktop, phone | “Paired with” 0.140em |
 | TYPE-02 | tracked-caps | `#c5 > div.c-head > p.pairing > b` | index | desktop, phone | “Signature” 0.140em |
 | TYPE-02 | tracked-caps | `#c6 > div.c-head > p.pairing` | index | desktop, phone | “Paired with” 0.140em |
@@ -891,13 +877,10 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#c8 > div.c-head > p.pairing > b` | index | desktop, phone | “Plus” 0.140em |
 | TYPE-02 | tracked-caps | `#c9 > div.c-head > p.pairing` | index | desktop, phone | “Paired with” 0.140em |
 | TYPE-02 | tracked-caps | `#c9 > div.c-head > p.pairing > b` | index | desktop, phone | “Starter” 0.140em |
-| TYPE-02 | tracked-caps | `#courseList > li > a > span.p` | index | desktop, phone | “Starter” 0.140em |
-| TYPE-02 | tracked-caps | `#courseList > li > a.now > span.p` | index | desktop | “Starter” 0.140em |
-| TYPE-02 | tracked-caps | `#courseList > li > a.served > span.p` | index | desktop | “Plus” 0.140em |
+| TYPE-02 | tracked-caps | `#courseList > li > a > span.p` | index | desktop, phone | “Every plan” 0.140em |
 | TYPE-02 | tracked-caps | `#courses > div.wrap.dinner > aside.menu-card > span.cap` | index | desktop, phone | “Tonight” 0.240em |
 | TYPE-02 | tracked-caps | `#fours > div.c-head > p.pairing` | index | desktop, phone | “The numbers, measured on the demo's home” 0.140em |
 | TYPE-02 | tracked-caps | `#try > span.cap` | index | desktop, phone | “Try it here” 0.240em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `section.gut > div.wrap.hero > div > span.cap` | index | desktop, phone | “Case study · Restaurant kit · Maison loo” 0.240em |
 | TYPE-05 | heading-run | `#mockup > div.wrap > h2` | index | desktop, phone | “Run a restaurant or a café?” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `section.gut > div.wrap.hero > div > h1` | index | desktop, phone | “A website you read like a menu.” mixes style (normal / italic) |
@@ -905,7 +888,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `section.gut > div.wrap.hero > div > h1` | index | desktop, phone | “A website you read like a menu.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/selwyn-orr blocking=4 report=0 -->
+<!-- site case-studies/selwyn-orr blocking=3 report=0 -->
 ### case-studies/selwyn-orr
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -913,7 +896,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-04 | score-panel | `div.wrap > div.meas > div > span` | index | desktop, phone | “Lighthouse performance, mobile, Selwyn Orr's home page” |
 | COMP-13 | device-frame | `#top > section.feat.gut > div.wrap > div.ph` | index | desktop | phone frame 390×844 |
 | COMP-13 | device-frame | `#top > section.feat.r > div.wrap > div.ph` | index | desktop | phone frame 390×844 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 <!-- /site -->
 
 <!-- site case-studies/sevrell blocking=1 report=0 -->
@@ -924,18 +906,17 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `#plans > div.wrap > div.laptops` | index | desktop, phone | screen frame 1328×268 |
 <!-- /site -->
 
-<!-- site case-studies/taroub blocking=14 report=0 -->
+<!-- site case-studies/taroub blocking=13 report=0 -->
 ### case-studies/taroub
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-04 | score-panel | `div.wrap > div.notes > div > span` | index | desktop, phone | “Lighthouse performance, on a phone” |
+| COMP-04 | score-panel | `div.wrap > div.notes > div > span` | index | desktop, phone | “Lighthouse accessibility” |
 | COMP-13 | device-frame | `div.wrap > div.hung > div.plinths > figure.phone` | index | desktop, phone | phone frame 300×646 |
-| COMP-13 | device-frame | `div.wrap > div.hung.flip > div.plinths > figure.phone` | index | desktop, phone | phone frame 300×646 |
+| COMP-13 | device-frame | `div.wrap > div.hung.flip > div.plinths > figure.phone` | index | desktop, phone | phone frame 240×516 |
 | TYPE-02 | tracked-caps | `#k-sf` | index | desktop, phone | “Shoulder to floor” 0.140em |
 | TYPE-02 | tracked-caps | `#k-shoe` | index | desktop, phone | “Shoes” 0.140em |
 | TYPE-02 | tracked-caps | `div.detail > div > span.fl > span` | index | desktop, phone | “Your floor” 0.060em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.tickets > article.ticket > div.stub > p.k` | index | desktop, phone | “Admits one boutique” 0.160em |
 | TYPE-02 | tracked-caps | `div.tickets > article.ticket.sig > div.stub > p.k` | index | desktop, phone | “Admits one boutique” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.title > div > p.show` | index | desktop, phone | “An exhibition in seven rooms” 0.160em |
@@ -945,12 +926,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “Where the hem falls.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/thursby blocking=33 report=0 -->
+<!-- site case-studies/thursby blocking=29 report=0 -->
 ### case-studies/thursby
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-04 | score-panel | `div.wrap > div.clear > div > span` | index | desktop, phone | “Lighthouse performance, on a phone” |
+| COMP-04 | score-panel | `div.wrap > div.clear > div > span` | index | desktop, phone | “Lighthouse accessibility” |
 | COMP-04 | score-panel | `div.wrap > div.fh > div > p` | index | desktop, phone | “Measured by Lighthouse on Thursby's home page, as a phone on” |
 | COMP-13 | device-frame | `#forgery > div.wrap > div.two > div.phone` | index | desktop, phone | phone frame 320×667 |
 | COMP-13 | device-frame | `#serials > div.wrap > div.two.r > div.phone` | index | desktop, phone | phone frame 320×667 |
@@ -959,13 +940,11 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `div.wrap > div.two.r > div.copy > div.clip.phone` | index | desktop, phone | phone frame 320×667 |
 | COMP-13 | device-frame | `div.wrap > div.two.r > div.copy > div.phone` | index | desktop, phone | phone frame 320×667 |
 | TYPE-02 | tracked-caps | `#mockup > div.wrap > div > p.caps` | index | desktop, phone | “Issue your own” 0.240em |
-| TYPE-02 | tracked-caps | `div.copy > ol.serials > li > span.s` | index | desktop, phone | “HXA00000” 0.160em |
 | TYPE-02 | tracked-caps | `div.dens > article.den.g > p.f > b` | index | desktop, phone | “I to VIII” 0.140em |
 | TYPE-02 | tracked-caps | `div.dens > article.den.s > p.f > b` | index | desktop, phone | “II · III · IV · VIII” 0.140em |
 | TYPE-02 | tracked-caps | `div.n-ros > div.n-ros-c > p.n-den > small` | index | desktop, phone | “First year” 0.300em |
 | TYPE-02 | tracked-caps | `div.note > div.note-in > div.n-mid > p.n-kind` | index | desktop, phone | “Statement of advice fees” 0.320em |
 | TYPE-02 | tracked-caps | `div.note > div.note-in > div.n-port > span.oval-c` | index | desktop, phone | “Wardrobe Place · EC4” 0.300em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.two > ul.raised > li > p.b` | index | desktop, phone | ::before“Bring” 0.200em |
 | TYPE-02 | tracked-caps | `div.two.r > div.copy > div.clip.phone > button` | index | desktop, phone | “Play” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.dens > article.den.g > h3` | index | desktop, phone | “Signature” 0.300em |
@@ -974,18 +953,16 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > div.dens > article.den.p > p.f` | index | desktop, phone | “Adds the fees page to” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.dens > article.den.s > h3` | index | desktop, phone | “Starter” 0.300em |
 | TYPE-02 | tracked-caps | `div.wrap > div.dens > article.den.s > p.f` | index | desktop, phone | “Features” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > div.fh > div > p.caps.k` | index | desktop, phone | “Face value” 0.240em |
-| TYPE-02 | tracked-caps | `div.wrap > div.fh > div > span.plan` | index | desktop, phone | “Signature · the fees page from Plus” 0.200em |
+| TYPE-02 | tracked-caps | `div.wrap > div.fh > div > p.caps.k` | index | desktop, phone | “Cleared” 0.240em |
+| TYPE-02 | tracked-caps | `div.wrap > div.fh > div > span.plan` | index | desktop, phone | “Every plan · a page of their own from Pl” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.hero-t > div > p.caps` | index | desktop, phone | “Specimen · not legal tender” 0.240em |
 | TYPE-02 | tracked-caps | `div.wrap > div.two > div.clip.phone > button` | index | desktop, phone | “Play” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.two.r > div.copy > span.stamp` | index | desktop, phone | “CheckedGOV.UK” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.two.r > div.foil > label` | index | desktop, phone | “Year you were born” 0.200em |
-| TYPE-02 | tracked-caps | `section.hero.gut > div.wrap > div.note > span.n-ser.a` | index | desktop, phone | “TH 000000” 0.140em |
-| TYPE-02 | tracked-caps | `section.hero.gut > div.wrap > div.note > span.n-ser.b` | index | desktop, phone | “FRN 000000” 0.140em |
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “The only promise an adviser may print.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/tollgarth blocking=55 report=0 -->
+<!-- site case-studies/tollgarth blocking=51 report=0 -->
 ### case-studies/tollgarth
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1006,7 +983,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#iv > div.wrap > div.num > span.cap` | index | desktop, phone | “4 pm · Planning ahead” 0.220em |
 | TYPE-02 | tracked-caps | `#mockup > div.wrap > div > a.btn` | index | desktop, phone | “Get a free mockup” 0.200em |
 | TYPE-02 | tracked-caps | `#mockup > div.wrap > div > a.btn.line` | index | desktop, phone | “Try Tollgarth's site” 0.200em |
-| TYPE-02 | tracked-caps | `#top > figure.band > figcaption.cap` | index | desktop, phone | “Noon” 0.220em |
+| TYPE-02 | tracked-caps | `#top > figure.band > figcaption.cap` | index | desktop, phone | “Dusk” 0.220em |
 | TYPE-02 | tracked-caps | `#vi > div.wrap > div.copy > p.plan.cap` | index | desktop, phone | “· the home page” 0.220em |
 | TYPE-02 | tracked-caps | `#vi > div.wrap > div.num > span.cap` | index | desktop, phone | “6 am · First light” 0.220em |
 | TYPE-02 | tracked-caps | `#vi-pm > div.wrap > div.copy > p.plan.cap` | index | desktop, phone | “· its own page” 0.220em |
@@ -1018,16 +995,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#xii > div.wrap > div.copy > p.plan.cap` | index | desktop, phone | “· home and its own page” 0.220em |
 | TYPE-02 | tracked-caps | `#xii > div.wrap > div.num > span.cap` | index | desktop, phone | “Noon · The showpiece” 0.220em |
 | TYPE-02 | tracked-caps | `div > div.clock > div.days > button.play` | index | desktop, phone | “Watch the day” 0.200em |
-| TYPE-02 | tracked-caps | `div > div.clock > div.ticks > span` | index | desktop, phone | “IV” 0.080em |
-| TYPE-02 | tracked-caps | `div.strip > figure > figcaption > b` | index | desktop, phone | “Gardens” 0.160em |
+| TYPE-02 | tracked-caps | `div.strip > figure > figcaption > b` | index | desktop, phone | “A page per garden” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div > div.clock > label.cap` | index | desktop, phone | “Set the hour” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.copy > p.plan.cap > b` | index | desktop, phone | “Starter” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.copy > p.plan.cap > b` | index | desktop, phone | “Plus” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.phones > div.clip > button.tap` | index | desktop, phone | “Pause” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.trio > div.day > p.cap.when` | index | desktop, phone | “21 December” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.trio > div.day > p.cap.when` | index | desktop, phone | “20 March” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > figure.garden > figcaption > small` | index | desktop, phone | “The studio's example garden · colour: ho” 0.160em |
-| TYPE-02 | tracked-caps | `header.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
-| TYPE-02 | tracked-caps | `nav > svg.fan > a > text` | index | desktop, phone | “VI” 0.060em |
-| TYPE-02 | tracked-caps | `nav > svg.fan > g > text` | index | desktop, phone | “VII” 0.060em |
 | TYPE-02 | tracked-caps | `section.dawn.gut > div.wrap > div > p.cap.kick` | index | desktop, phone | “Tollgarth · Garden design · Richmond” 0.220em |
 | TYPE-05 | heading-run | `#h-ii` | index | desktop, phone | “Care, laid on the year.” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `#h-iv` | index | desktop, phone | “Ready by.” mixes style (normal / italic) |
@@ -1055,7 +1028,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-04 | score-panel | `div.wrap > dl > div > dd` | index | desktop, phone | “Lighthouse performance for the home page on a phone” |
 <!-- /site -->
 
-<!-- site case-studies/varnell blocking=33 report=0 -->
+<!-- site case-studies/varnell blocking=32 report=0 -->
 ### case-studies/varnell
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1074,28 +1047,27 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.ext > div.ext-plate > figure.clip > button.hold` | index | desktop, phone | “Pause” 0.080em |
 | TYPE-02 | tracked-caps | `div.find > div > dl.kv > dt` | index | desktop, phone | “Rounds” 0.120em |
 | TYPE-02 | tracked-caps | `div.plate > div > dl.kv > dt` | index | desktop, phone | “Cars” 0.120em |
-| TYPE-02 | tracked-caps | `div.tech > div.sheet > div > h3` | index | desktop, phone | “Performance” 0.140em |
-| TYPE-02 | tracked-caps | `div.words > ul.eqlist > li > em` | index | desktop, phone | “Starter” 0.100em |
+| TYPE-02 | tracked-caps | `div.tech > div.sheet > div > h3` | index | desktop, phone | “Body” 0.140em |
+| TYPE-02 | tracked-caps | `div.words > ul.eqlist > li > em` | index | desktop, phone | “Plus” 0.100em |
 | TYPE-02 | tracked-caps | `div.wrap > div.find > form > button` | index | desktop, phone | “Check” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.find > form > label` | index | desktop, phone | “Postcode” 0.120em |
+| TYPE-02 | tracked-caps | `div.wrap > div.find > form > label` | index | desktop, phone | “Day” 0.120em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pair > figure.clip > button.hold` | index | desktop, phone | “Pause” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap > div.plate > figure.clip.wide > button.hold` | index | desktop, phone | “Pause” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap > div.plate > figure.clip.wide > figcaption.cap` | index | desktop, phone | “Paint correction page. The site labels t” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap > div.plate.flip > figure.clip.wide > button.hold` | index | desktop, phone | “Pause” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap > div.plate.flip > figure.clip.wide > figcaption.cap` | index | desktop, phone | “Film page. Paint from the chart, then fo” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap > div.tech > p.big > small` | index | desktop, phone | “To first paint on a phone, home page” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.trims > article.trim > p.eq` | index | desktop, phone | “Standard equipment” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > div.trims > article.trim > p.eq` | index | desktop, phone | “Plus, and” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.trims > article.trim > p.pages` | index | desktop, phone | “Home and Plan your visit” 0.060em |
 | TYPE-02 | tracked-caps | `div.wrap.base > div.paint > fieldset > legend` | index | desktop, phone | “Paint, from Varnell's chart” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.base > div.paint > p > small` | index | desktop, phone | “Approximate on screen” 0.080em |
-| TYPE-02 | tracked-caps | `div.wrap.base > dl.spec > div > dt` | index | desktop, phone | “Pages” 0.120em |
-| TYPE-02 | tracked-caps | `header.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
-| TYPE-02 | tracked-caps | `section.ch.gut > div.wrap > div.run > span` | index | desktop, phone | “Exterior” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap.base > dl.spec > div > dt` | index | desktop, phone | “3D cars” 0.120em |
+| TYPE-02 | tracked-caps | `section.ch.gut > div.wrap > div.run > span` | index | desktop, phone | “Collection” 0.140em |
 | TYPE-02 | tracked-caps | `section.cover.gut > div.wrap.base > p.lede > a` | index | desktop, phone | “Open Varnell's site” 0.100em |
 | TYPE-02 | tracked-caps | `table > thead > tr > th` | index | desktop, phone | “Hatch” 0.120em |
 <!-- /site -->
 
-<!-- site case-studies/velvet-spoon blocking=28 report=0 -->
+<!-- site case-studies/velvet-spoon blocking=27 report=0 -->
 ### case-studies/velvet-spoon
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1116,7 +1088,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#post > div.post-a > div > p.lab` | index | desktop, phone | “It goes out” 0.220em |
 | TYPE-02 | tracked-caps | `#post > p.lab` | index | desktop, phone | “If the order goes in on” 0.220em |
 | TYPE-02 | tracked-caps | `#untie` | index | desktop, phone | “Untie the ribbon” 0.140em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.sp-m > p > button.pause > span` | index | desktop, phone | “Pause” 0.160em |
 | TYPE-02 | tracked-caps | `div.spread > div.sp-m > button.pause > span` | index | desktop, phone | “Pause” 0.160em |
 | TYPE-02 | tracked-caps | `div.spread > div.sp-t > div.sealf > label.fld` | index | desktop, phone | “Around it” 0.200em |
@@ -1130,7 +1101,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “Lift the lid. Every layer is a plan.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/verrall blocking=22 report=0 -->
+<!-- site case-studies/verrall blocking=21 report=0 -->
 ### case-studies/verrall
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1138,7 +1109,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-04 | score-panel | `#top > section.dry.gut > div.wrap > p.dry-note` | index | desktop, phone | “Lighthouse on a phone profile, five runs on Verrall's home p” |
 | TYPE-02 | tracked-caps | `#top > section.dry.gut > div.wrap > p.lab` | index | desktop, phone | “On her phone” 0.200em |
 | TYPE-02 | tracked-caps | `div.ch-t > ul.feat > li > span.coat` | index | desktop, phone | “Base coat · Starter” 0.140em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-02 | tracked-caps | `div.wrap > div.ch-t > p.tag > b` | index | desktop, phone | “No. 14” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.coats-h > div > p.lab` | index | desktop, phone | “The plans” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.three > div.coat-c > p.lab` | index | desktop, phone | “Base coat” 0.200em |
@@ -1159,7 +1129,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `div.wrap > div.dry-big > div > b` | index | desktop | “1.5” at 187px (cap 160px) |
 <!-- /site -->
 
-<!-- site case-studies/verriere blocking=7 report=0 -->
+<!-- site case-studies/verriere blocking=6 report=0 -->
 ### case-studies/verriere
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1170,10 +1140,9 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `section.ch.gut > div.wrap > div.phones > figure.phone` | index | desktop, phone | phone frame 305×720 |
 | COMP-13 | device-frame | `section.ch.gut > div.wrap > div.phones > figure.phone.lift` | index | desktop, phone | phone frame 305×720 |
 | TYPE-02 | tracked-caps | `#engr` | index | desktop, phone | “OTTILIE · 1 MAY” 0.240em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 <!-- /site -->
 
-<!-- site case-studies/wenlow blocking=5 report=0 -->
+<!-- site case-studies/wenlow blocking=4 report=0 -->
 ### case-studies/wenlow
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1181,11 +1150,10 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-13 | device-frame | `#plans > div.wrap > div.plan-body > div.laptop.plan-shot` | index | desktop, phone | screen frame 865×547 |
 | COMP-13 | device-frame | `#top > section.screen.gut > div.wrap > div.laptop` | index | desktop, phone | screen frame 1320×831 |
 | COMP-13 | device-frame | `div.wrap > div.qs > article.q > figure.phone.film` | index | desktop, phone | phone frame 320×676 |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
 | TYPE-06 | heading-colour | `#h-top` | index | desktop, phone | “From L to P.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/wexley blocking=29 report=0 -->
+<!-- site case-studies/wexley blocking=28 report=0 -->
 ### case-studies/wexley
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1200,14 +1168,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#mirror > figure.pane.l > span` | index | desktop, phone | “Side” 0.200em |
 | TYPE-02 | tracked-caps | `#mirror > figure.pane.r > span` | index | desktop, phone | “The collar” 0.200em |
 | TYPE-02 | tracked-caps | `#top > section.close.gut > div.wrap > p.lab` | index | desktop, phone | “Your appointment” 0.260em |
-| TYPE-02 | tracked-caps | `div.fcard > dl.facts > div > dt` | index | desktop, phone | “Salon” 0.200em |
+| TYPE-02 | tracked-caps | `div.fcard > dl.facts > div > dt` | index | desktop, phone | “Design” 0.200em |
 | TYPE-02 | tracked-caps | `div.req > div > div.msg > p.lab` | index | desktop, phone | “What the salon receives” 0.260em |
 | TYPE-02 | tracked-caps | `div.rows > div.mirror-row > div.mirror-t > span.lab` | index | desktop, phone | “The mirror” 0.260em |
-| TYPE-02 | tracked-caps | `div.rows > div.row > div > span.lab` | index | desktop, phone | “The Gowns page” 0.260em |
-| TYPE-02 | tracked-caps | `div.rows > div.row.flip > div > span.lab` | index | desktop, phone | “Trunk shows and sample sales” 0.260em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop, phone | “Free mockup” 0.080em |
+| TYPE-02 | tracked-caps | `div.rows > div.row > div > span.lab` | index | desktop, phone | “Fittings and veils” 0.260em |
+| TYPE-02 | tracked-caps | `div.rows > div.row.flip > div > span.lab` | index | desktop, phone | “Brides, and gift vouchers” 0.260em |
 | TYPE-02 | tracked-caps | `div.wrap > div.fcard > div > span.lab` | index | desktop, phone | “The fitting card” 0.260em |
-| TYPE-02 | tracked-caps | `div.wrap > div.fit-h > div > p.ticket` | index | desktop, phone | “Starter + £25 a month” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > div.fit-h > div > p.ticket` | index | desktop, phone | “Plus + £30 a month” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.hero-t > div.acts > a.btn` | index | desktop, phone | “See Wexley” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.hero-t > div.acts > a.txt` | index | desktop, phone | “Get a free mockup” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.plans-h > div > p.lab` | index | desktop, phone | “Collected” 0.260em |
@@ -1215,13 +1182,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > div.three > div.plan.sig > span.lab` | index | desktop, phone | “The final fitting” 0.260em |
 | TYPE-02 | tracked-caps | `section.close.gut > div.wrap > div.acts > a.btn` | index | desktop, phone | “Get a free mockup” 0.200em |
 | TYPE-02 | tracked-caps | `section.close.gut > div.wrap > div.acts > a.btn.line` | index | desktop, phone | “Try the demo first” 0.200em |
-| TYPE-02 | tracked-caps | `section.fit.gut > div.wrap > div.fit-h > p.lab.when` | index | desktop, phone | “The first appointment” 0.260em |
+| TYPE-02 | tracked-caps | `section.fit.gut > div.wrap > div.fit-h > p.lab.when` | index | desktop, phone | “The final fitting” 0.260em |
 | TYPE-02 | tracked-caps | `section.hero.gut > div.wrap > div.hero-t > p.lab` | index | desktop, phone | “Case study · Bridal salon, Chelsea” 0.260em |
 | TYPE-02 | tracked-caps | `section.meas.gut > div.wrap > div.meas-t > p.lab` | index | desktop, phone | “Measured” 0.260em |
 | TYPE-06 | heading-colour | `#h1` | index | desktop, phone | “The first appointment happens here.” in 2 colours |
 <!-- /site -->
 
-<!-- site case-studies/wrenna blocking=27 report=0 -->
+<!-- site case-studies/wrenna blocking=25 report=0 -->
 ### case-studies/wrenna
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1230,9 +1197,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-04 | score-panel | `section.callout.gut > div.wrap > div.head > p` | index | desktop, phone | “On a phone, on the home page. Measured on Lighthouse's slowe” |
 | COMP-13 | device-frame | `#top > section.overture.gut > div.wrap > figure.laptop` | index | desktop, phone | screen frame 1328×880 |
 | COMP-13 | device-frame | `div.wrap > div.line > figure > div.phone` | index | desktop, phone | phone frame 245×509 |
-| TYPE-02 | tracked-caps | `div > form.form > div.codes > button` | index | desktop, phone | “LB-TUE” 0.060em |
-| TYPE-02 | tracked-caps | `div.sfbar.gut > div.wrap > a.sfbtn > span` | index | desktop | “Free mockup” 0.080em |
-| TYPE-02 | tracked-caps | `div.tickets > article.ticket > div.main > p.sec` | index | desktop, phone | “Stalls” 0.140em |
+| TYPE-02 | tracked-caps | `div.tickets > article.ticket > div.main > p.sec` | index | desktop, phone | “Box” 0.140em |
 | TYPE-02 | tracked-caps | `div.tickets > article.ticket > div.stub > span` | index | desktop, phone | “Admit one school” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div > div.says > p.k` | index | desktop, phone | “What the finder shows” 0.080em |
 | TYPE-02 | tracked-caps | `header.act.gut > div.wrap > div > p.n` | index | desktop, phone | “Act one” 0.140em |
@@ -1241,7 +1206,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-04 | thin-on-photo | `#h-close` | index | desktop, phone | weight 200 at 130px: “Your school,” |
 | TYPE-04 | thin-on-photo | `#h-int` | index | desktop, phone | weight 200 at 144px: “Three” |
 | TYPE-04 | thin-on-photo | `#h-top` | index | desktop, phone | weight 200 at 135px: “How old is” |
-| TYPE-04 | thin-on-photo | `div.tickets > article.ticket > div.main > h3` | index | desktop, phone | weight 200 at 63px: “Starter” |
+| TYPE-04 | thin-on-photo | `div.tickets > article.ticket > div.main > h3` | index | desktop, phone | weight 200 at 63px: “Plus” |
 | TYPE-05 | heading-run | `#h-a1` | index | desktop, phone | “The first class.” mixes weight (200 / 700) |
 | TYPE-05 | heading-run | `#h-a2` | index | desktop, phone | “The term.” mixes weight (200 / 700) |
 | TYPE-05 | heading-run | `#h-a3` | index | desktop, phone | “Show day.” mixes weight (200 / 700) |
@@ -1283,7 +1248,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look barber-noir shows the shared FAQ markup; give it src/looks/barber-noir/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look barber-noir shows the shared find-us block markup; give it src/looks/barber-noir/features/visit.njk |
 | LAYOUT-11 (report) | default-markup | `mobile-bar` | site.json | source | look barber-noir shows the shared phone bar; give it src/looks/barber-noir/mobile-bar.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, about, prices, style-guide, team, visit | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, about, prices, style-guide, team, visit | desktop, phone | 22 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#ash > div > span.b-role` | team | desktop, phone | “Barber · Wed–Sun” 0.200em |
 | TYPE-02 | tracked-caps | `#danny > div > span.b-role` | team | desktop, phone | “Senior barber · Mon–Fri” 0.200em |
 | TYPE-02 | tracked-caps | `#kofi > div > span.b-role` | team | desktop, phone | “Owner · Tue–Sat” 0.200em |
@@ -1296,13 +1261,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.board > article.chair > p.c-next > span` | index | desktop, phone | “Next free” 0.140em |
 | TYPE-02 | tracked-caps | `div.cut-vis > div.head > svg.diagram > text.dg-label` | index | desktop, phone | “FADE LINE” 0.150em |
 | TYPE-02 | tracked-caps | `div.cut.rv > form.cut-ctl > div.grp > label.grp-label` | index | desktop, phone | “Length on top” 0.180em |
-| TYPE-02 | tracked-caps | `div.cut.rv > form.cut-ctl > fieldset.grp > legend` | index | desktop, phone | “Cut” 0.180em |
-| TYPE-02 | tracked-caps | `div.f-txt > dl > div.f-row > dt` | style-guide | desktop, phone | “Go for” 0.160em |
+| TYPE-02 | tracked-caps | `div.cut.rv > form.cut-ctl > fieldset.grp > legend` | index | desktop, phone | “Barber” 0.180em |
+| TYPE-02 | tracked-caps | `div.f-txt > dl > div.f-row > dt` | style-guide | desktop, phone | “Ask for” 0.160em |
 | TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Meet the team” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.hire.rv > div > span.kick` | team | desktop, phone | “We're hiring” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Fade District” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Hair and cuts” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index | desktop, phone | “Live chair board” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “14 Kirkgate, LS1 6BY” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Getting here” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index | desktop, phone | “4.9 on Google · 380 reviews” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap.hero-in > div > div.h-kick > span.kick` | index | desktop, phone | “Barbers · Leeds · Since 2014” 0.220em |
 | TYPE-02 | tracked-caps | `div[data-feature=style-guide].wrap.art > nav.toc > span` | style-guide | desktop | “On this page” 0.180em |
@@ -1325,7 +1290,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look barber-street shows the shared FAQ markup; give it src/looks/barber-street/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look barber-street shows the shared find-us block markup; give it src/looks/barber-street/features/visit.njk |
 | LAYOUT-11 (report) | default-markup | `mobile-bar` | site.json | source | look barber-street shows the shared phone bar; give it src/looks/barber-street/mobile-bar.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, prices, visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, prices, visit | desktop, phone | 34 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | prices | desktop, phone | “Prices” 0.120em |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.120em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.120em |
@@ -1333,11 +1298,11 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.fc > div.fc-out.rv > div.fc-bar > i.fc-dead` | index | desktop, phone | ::after“your time” 0.080em |
 | TYPE-02 | tracked-caps | `div.ly > div.ly-card.rv > div.ly-top > span` | index | desktop, phone | “Loyalty card” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.mb-plans > article.mb-plan.rv > p.mb-tag` | index | desktop, phone | “Most popular” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Swift Cuts” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Your visit” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “31 Boar Lane, LS1 6EZ” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Getting here” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.q-grid > div.q-live.rv > p.q-k` | index | desktop, phone | “Right now” 0.120em |
 | TYPE-02 | tracked-caps | `div.wrap > div.q-grid > div.q-week.rv > p.q-k` | index | desktop, phone | “Usually” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index | desktop, phone | “Live queue” 0.120em |
+| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index | desktop, phone | “4.8 on Google · 210 reviews” 0.120em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap.st-in > aside.st-ticket > a.st-queue > span.st-qk` | index | desktop, phone | “Queue now” 0.120em |
 | TYPE-02 | tracked-caps | `div.wrap.st-in > div.st-main > p.st-plate > small` | index | desktop, phone | “Leeds” 0.120em |
@@ -1358,8 +1323,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look dove shows the shared Plan your visit page markup; give it src/looks/dove/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look dove shows the shared FAQ markup; give it src/looks/dove/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look dove shows the shared find-us block markup; give it src/looks/dove/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, brides, fittings, gowns, our-story, team, visit, vouchers | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#gowns > article.bd-ed > div.bd-ed-credit > p.bd-ed-h` | index | desktop, phone | “Vale & Oriel” 0.160em |
+| MOTION-01 (report) | shared-reveal | `body` | index, brides, fittings, gowns, our-story, team, visit, vouchers | desktop, phone | 8 blocks use the shared .rv reveal at core's 0.9s timing |
+| TYPE-02 | tracked-caps | `#gowns > article.bd-ed > div.bd-ed-credit > p.bd-ed-h` | index | desktop, phone | “Maison Vérane” 0.160em |
 | TYPE-02 | tracked-caps | `#harriet > div > span.b-role` | team | desktop, phone | “Head stylist · Tue–Sat” 0.200em |
 | TYPE-02 | tracked-caps | `#joss > div > span.b-role` | team | desktop, phone | “Stylist · Wed–Sat” 0.200em |
 | TYPE-02 | tracked-caps | `#main > header.ph > div.wrap.ph-in > p.ph-k` | 404, brides, fittings, gowns, vouchers | desktop, phone | “Not found” 0.180em |
@@ -1369,12 +1334,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.180em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.180em |
 | TYPE-02 | tracked-caps | `#mireille > div > span.b-role` | team | desktop, phone | “The workroom · Tue–Fri” 0.200em |
-| TYPE-02 | tracked-caps | `div.bd-ticket > dl.bd-facts > div > dt` | index | desktop, phone | “Length” 0.160em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | vouchers | desktop, phone | “The gowns” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Wexley” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Your appointment” 0.180em |
+| TYPE-02 | tracked-caps | `div.bd-ticket > dl.bd-facts > div > dt` | index | desktop, phone | “Fee” 0.160em |
+| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | vouchers | desktop, phone | “After you order” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “6 Vane Mews, SW3 3RX” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Fittings” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > form.bd-finder > label.bd-field > span.bd-k` | gowns | desktop, phone | “Silhouette” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > form.bd-finder > label.bd-field > span.bd-k` | gowns | desktop, phone | “Designer” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > ol.bd-show-list > li.bd-show.rv > p.bd-show-kind` | index | desktop, phone | “Sample sale” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > ul.bd-veil-list > li.bd-veil > p.bd-veil-l` | fittings | desktop, phone | “110 cm” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap.bd-salon-in > div.bd-salon-t > div.bd-ticket > p.bd-k` | index | desktop, phone | “Your first appointment” 0.180em |
@@ -1388,7 +1353,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `header.ph > div.wrap.ph-in > p.ph-k > a` | 404, brides, fittings, gowns, vouchers | desktop, phone | “Wexley” 0.180em |
 | TYPE-02 | tracked-caps | `header.phero > div.wrap > nav.crumb > a` | our-story, team, work | desktop, phone | “Home” 0.180em |
 | TYPE-02 | tracked-caps | `header.phero.pv-hero > div.wrap > nav.crumb > a` | visit | desktop, phone | “Home” 0.180em |
-| TYPE-02 | tracked-caps | `ol.dv-quotes > li > figure.dv-quote.rv > figcaption` | brides | desktop, phone | “Priya S. · September 2026” 0.160em |
+| TYPE-02 | tracked-caps | `ol.dv-quotes > li > figure.dv-quote.rv > figcaption` | brides | desktop, phone | “Hannah W. · August 2026” 0.160em |
 | TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | fittings | desktop, phone | “The workroom” 0.180em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
 | TYPE-04 | thin-on-photo | `#gowns > article.bd-ed > div.bd-ed-credit > p.bd-ed-n` | index | desktop | weight 300 at 63px: “Odile” |
@@ -1410,7 +1375,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-19 | giant-numeral | `div.wrap.bb-mo-in > div.bb-mo-out > p.bb-mo-start > b` | morning | desktop | “7:25am” at 168px (cap 160px) |
 <!-- /site -->
 
-<!-- site demos/cafe blocking=64 report=5 -->
+<!-- site demos/cafe blocking=61 report=5 -->
 ### demos/cafe (Morrow)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1422,13 +1387,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look counter shows the shared FAQ markup; give it src/looks/counter/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look counter shows the shared find-us block markup; give it src/looks/counter/features/visit.njk |
 | LAYOUT-11 (report) | default-markup | `mobile-bar` | site.json | source | look counter shows the shared phone bar; give it src/looks/counter/mobile-bar.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, takeaway, visit | desktop, phone | 1 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, takeaway, visit | desktop, phone | 32 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.200em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | events, privacy, takeaway | desktop, phone | “What's on” 0.200em |
 | TYPE-02 | tracked-caps | `#main > section.phero.mp-hero > div.wrap > span.kick` | menu | desktop, phone | “The menu” 0.200em |
 | TYPE-02 | tracked-caps | `#menu > div.mn-card > header.mn-top > p.rs-k` | index | desktop, phone | “Morrow” 0.180em |
-| TYPE-02 | tracked-caps | `#mn-breakfast > div.mn-sec > h3` | index | desktop, phone | “On the counter” 0.280em |
-| TYPE-02 | tracked-caps | `#mp-breakfast > div.mp-cols > div.mp-sec > h3` | menu | desktop, phone | “On the counter” 0.260em |
+| TYPE-02 | tracked-caps | `#mn-breakfast > div.mn-sec > h3` | index | desktop, phone | “Beans to take home” 0.280em |
+| TYPE-02 | tracked-caps | `#mp-breakfast > div.mp-cols > div.mp-sec > h3` | menu | desktop, phone | “Beans to take home” 0.260em |
 | TYPE-02 | tracked-caps | `#sp-board-h` | index | desktop, phone | “The coffee board” 0.240em |
 | TYPE-02 | tracked-caps | `#specials > p.rs-k` | index | desktop, phone | “On the counter” 0.200em |
 | TYPE-02 | tracked-caps | `#yu-shots-l` | index | desktop, phone | “Extra shots” 0.180em |
@@ -1440,7 +1405,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.sf-plan > svg.sf-svg > g.sf-mark.sf-counter > text` | index | desktop, phone | “Counter” 0.119em |
 | TYPE-02 | tracked-caps | `div.sf-plan > svg.sf-svg > g.sf-mark.sf-terrace > text` | index | desktop, phone | “Pavement” 0.119em |
 | TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “To go” 0.200em |
-| TYPE-02 | tracked-caps | `div.tr-grid > div.tr-side > div > p.rs-k` | index | desktop, phone | “Walk-ins” 0.180em |
+| TYPE-02 | tracked-caps | `div.tr-grid > div.tr-side > div > p.rs-k` | index | desktop, phone | “Bigger groups” 0.180em |
 | TYPE-02 | tracked-caps | `div.tr-grid > form.tr-form > fieldset.tr-times > legend.rs-k` | index | desktop, phone | “Time” 0.180em |
 | TYPE-02 | tracked-caps | `div.wh-card > ul.wh-list > li.wh-some > b.wh-a` | index | desktop, phone | “Some” 0.100em |
 | TYPE-02 | tracked-caps | `div.wh-card > ul.wh-list > li.wh-yes > b.wh-a` | index | desktop, phone | “Yes” 0.100em |
@@ -1448,28 +1413,25 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wh-grid > div.wh-card > div.wh-today > p.rs-k` | index | desktop, phone | “Laptop-friendly today” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.bb-grid > fieldset.bb-plates > legend.rs-k` | index | desktop, phone | “The plate” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.bz-grid > div.bz-now > p.rs-k` | index | desktop, phone | “Right now, from the counter” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Morrow” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “212 Gloucester Road, BS7 8NU” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Coffee” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.sf-grid > div.sf-side > p.rs-k` | index | desktop, phone | “Your seat” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index, takeaway | desktop, phone | “At home” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.yu-grid > div.yu-stage > p.yu-cap` | index | desktop | “Regular · 240ml · to take away” 0.080em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.rb-cards > li.rb-card > p.rb-k` | index | desktop, phone | “On the stereo” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap.od-grid > div.od-menu > div.od-sec > h2` | takeaway | desktop, phone | “The coffee board” 0.260em |
-| TYPE-02 | tracked-caps | `div.yu-side > form.yu-form > fieldset.yu-f > legend.rs-k` | index | desktop, phone | “Drink” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > ul.rb-cards > li.rb-card > p.rb-k` | index | desktop, phone | “Bake of the week” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap.od-grid > div.od-menu > div.od-sec > h2` | takeaway | desktop, phone | “Beans to take home” 0.260em |
+| TYPE-02 | tracked-caps | `div.yu-side > form.yu-form > fieldset.yu-f > legend.rs-k` | index | desktop, phone | “Cup” 0.180em |
 | TYPE-02 | tracked-caps | `div.yu-stage > svg.yu-svg > g.yu-tag > text` | index | desktop, phone | “DECAF” 0.140em |
-| TYPE-02 | tracked-caps | `footer.mn-foot > p.mn-key > span > abbr.rs-mark` | index | desktop, phone | “VG” 0.040em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `form.yu-form > div.yu-row > label.yu-f.rs-field > span.rs-k` | index | desktop, phone | “Syrup” 0.180em |
 | TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > nav.links > a` | index, 404, events, menu, privacy, takeaway, visit | desktop | “Menu” 0.140em |
-| TYPE-02 | tracked-caps | `li.od-item > div.od-text > p.rs-meta > abbr.rs-mark` | takeaway | desktop, phone | “VG” 0.040em |
-| TYPE-02 | tracked-caps | `ol.ev-list > li.ev > p.ev-date > span` | events | desktop, phone | “Nov” 0.200em |
+| TYPE-02 | tracked-caps | `ol.ev-list > li.ev > p.ev-date > span` | events | desktop, phone | “Dec” 0.200em |
 | TYPE-02 | tracked-caps | `section.hero.cn > div.wrap.cn-in > div.cn-main > p.cn-kick` | index | desktop, phone | “Coffee house · Gloucester Road” 0.220em |
 | TYPE-02 | tracked-caps | `section.hero.cn > div.wrap.cn-in > figure.cn-arch > figcaption.cn-cap` | index | desktop, phone | “The counter” 0.200em |
 | TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | index | desktop, phone | “The bar” 0.200em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-02 | tracked-caps | `ul.dv-apps > li > a > span.rs-k` | index, takeaway | desktop, phone | “Delivery” 0.180em |
-| TYPE-02 | tracked-caps | `ul.mn-list > li.rs-dish > p.rs-meta > abbr.rs-mark` | index, menu | desktop, phone | “VG” 0.040em |
+| TYPE-02 | tracked-caps | `ul.dv-apps > li > a > span.rs-k` | index, takeaway | desktop, phone | “Collection” 0.180em |
 | TYPE-06 | heading-colour | `#bb-h` | index | desktop, phone | “Build your brunch.” in 2 colours |
 | TYPE-06 | heading-colour | `#bz-h` | index | desktop, phone | “How busy is it?” in 2 colours |
 | TYPE-06 | heading-colour | `#main > section.phero > div.wrap > h1` | events, takeaway | desktop, phone | “Mornings and evenings.” in 2 colours |
@@ -1482,7 +1444,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `#wh-h` | index | desktop, phone | “Can I work here?” in 2 colours |
 | TYPE-06 | heading-colour | `#yu-h` | index | desktop, phone | “Your usual.” in 2 colours |
 | TYPE-06 | heading-colour | `div > div.sh.rv > div > h2` | index | desktop, phone | “Before you come.” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap > div.sh.rv > div > h2` | index | desktop, phone | “The stamp card.” in 2 colours |
+| TYPE-06 | heading-colour | `div.wrap > div.sh.rv > div > h2` | index | desktop, phone | “Give a morning.” in 2 colours |
 | TYPE-06 | heading-colour | `section.hero.cn > div.wrap.cn-in > div.cn-main > h1` | index | desktop, phone | “Good coffee,early.” in 2 colours |
 <!-- /site -->
 
@@ -1495,12 +1457,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look atelier shows the shared Plan your visit page markup; give it src/looks/atelier/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look atelier shows the shared FAQ markup; give it src/looks/atelier/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look atelier shows the shared find-us block markup; give it src/looks/atelier/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, allergens, care, celebrations, commissions, corporate, dessert-tables, flavours, how-it-works, tasting, visit, weddings | desktop, phone | 1 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, allergens, care, celebrations, commissions, corporate, dessert-tables, flavours, how-it-works, tasting, visit, weddings | desktop, phone | 11 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Visit” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Weddings” 0.220em |
+| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “How it works” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Pastillage” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Ordering” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Allergens” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
 | TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding the studio” mixes style (normal / italic) |
@@ -1514,7 +1476,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look datum shows the shared Plan your visit page markup; give it src/looks/datum/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look datum shows the shared find-us block markup; give it src/looks/datum/features/visit.njk |
-| TYPE-02 | tracked-caps | `#chauffeur-quote > form.hr-ch-form > label.hr-field > span` | chauffeur | desktop, phone | “Pick-up” 0.140em |
+| TYPE-02 | tracked-caps | `#chauffeur-quote > form.hr-ch-form > label.hr-field > span` | chauffeur | desktop, phone | “Car” 0.140em |
 | TYPE-02 | tracked-caps | `#hal > div > span.b-role` | team | desktop, phone | “Chauffeur · By arrangement” 0.200em |
 | TYPE-02 | tracked-caps | `#hr-cmp-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “Compare” 0.140em |
 | TYPE-02 | tracked-caps | `#hr-dc-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “You can request this car if” 0.140em |
@@ -1527,17 +1489,17 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#ines > div > span.b-role` | team | desktop, phone | “Owner, the fleet · Mon–Sat” 0.200em |
 | TYPE-02 | tracked-caps | `#kofi > div > span.b-role` | team | desktop, phone | “Deliveries · Evenings” 0.200em |
 | TYPE-02 | tracked-caps | `#main > section.dt-top > div.wrap > p.dt-top-k` | before-your-hire, deposit, handover-check | desktop, phone | “Before your hire” 0.140em |
-| TYPE-02 | tracked-caps | `article[data-feature=fleet-page].hr-cp > div.wrap.hr-cp-head > p.dt-top-k > a` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “Everyday luxury” 0.140em |
+| TYPE-02 | tracked-caps | `article[data-feature=fleet-page].hr-cp > div.wrap.hr-cp-head > p.dt-top-k > a` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/ferrari-f8, cars/ferrari-sf90, cars/mclaren-600lt, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “Everyday luxury” 0.140em |
 | TYPE-02 | tracked-caps | `div.dt-hero-copy > div.wrap > p.dt-hero-k > span.dt-film-note` | index | desktop, phone | “· animated from one photograph for the d” 0.080em |
 | TYPE-02 | tracked-caps | `div.hr-dt-grid > div.hr-dt-controls > label.hr-field > span` | index | desktop, phone | “The car” 0.140em |
-| TYPE-02 | tracked-caps | `div.hr-jp-plan > div.hr-jp-top > label.hr-field > span` | chauffeur | desktop, phone | “The car” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Datum Hire” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Hire” 0.180em |
+| TYPE-02 | tracked-caps | `div.hr-jp-plan > div.hr-jp-top > label.hr-field > span` | chauffeur | desktop, phone | “For the card” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Arch 9, Linford Yard, SW8 4ZZ” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Deposit” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > form.hr-filters > fieldset.hr-seg > legend` | fleet | desktop, phone | “Class” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.dt-qs-grid > div.dt-qs-list > div.hr-df > h3.hr-df-h` | index | desktop, phone | “Send your driver details before the day” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.hr-bf-grid > div.hr-bf-b > div.hr-df > h3.hr-df-h` | before-your-hire | desktop, phone | “Send your driver details before the day” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-cp-body > section.hr-cp-spec > div.hr-tuned > h3` | cars/bmw-m4 | desktop, phone | “Modifications” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap.hr-cp-body > section.hr-cp-spec > div.hr-tuned > h3` | cars/bmw-m4 | desktop, phone | “Driver” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.hr-cp-extra > div.hr-cp-before > div.hr-df > h3.hr-df-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Send your driver details before the day” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.hr-dep-grid > form.hr-dep-form > label.hr-field > span` | deposit | desktop, phone | “Your reference” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap.hr-hc-grid > div.hr-hc-who > fieldset.hr-seg.hr-hc-when > legend` | handover-check | desktop, phone | “Now” 0.140em |
@@ -1553,19 +1515,19 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div[data-feature=bring-list].hr-bring > h3.hr-bring-h` | index, before-your-hire, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “What to bring” 0.140em |
 | TYPE-02 | tracked-caps | `div[data-feature=date-range].dr > fieldset.dr-fields > legend.dr-legend` | index, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Your dates” 0.140em |
 | TYPE-02 | tracked-caps | `div[data-feature=hire-film].dt-hero-pic > button.motion-pause > span` | index | desktop, phone | “Pause” 0.140em |
-| TYPE-02 | tracked-caps | `fieldset.dr-fields > div.dr-pair > label.dr-field > span` | index, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Pick-up” 0.140em |
+| TYPE-02 | tracked-caps | `fieldset.dr-fields > div.dr-pair > label.dr-field > span` | index, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Collected” 0.140em |
 | TYPE-02 | tracked-caps | `form.hr-filters > div.hr-fl-js > label.hr-field > span` | fleet | desktop, phone | “Make or model” 0.140em |
 | TYPE-02 | tracked-caps | `form.hr-hc-form > div.hr-hc-gauges > label.hr-field > span` | handover-check | desktop, phone | “Mileage on the dash” 0.140em |
 | TYPE-02 | tracked-caps | `form.hr-hc-form > div.hr-hc-gauges > label.hr-field.hr-hc-fuel > span` | handover-check | desktop, phone | “Fuel or charge” 0.140em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `header.nav.dt-nav > div.wrap.dt-nav-in > a.dt-brand > span.dt-word` | index, 404, before-your-hire, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s, chauffeur, deposit, fleet, fleet/chauffeur, fleet/everyday, fleet/performance, fleet/supercar, fleet/suv, fleet/tuned, handover-check, long-term, our-arches, privacy, team, visit, weddings, work | desktop, phone | “DATUM” 0.500em |
-| TYPE-02 | tracked-caps | `ol.hr-hc-panels > li > label.hr-field > span` | handover-check | desktop, phone | “Front bumper” 0.140em |
-| TYPE-02 | tracked-caps | `ol.hr-jp-stops > li.hr-jp-stop > label.hr-field > span` | chauffeur | desktop, phone | “Pick-up” 0.140em |
+| TYPE-02 | tracked-caps | `ol.hr-hc-panels > li > label.hr-field > span` | handover-check | desktop, phone | “Bonnet” 0.140em |
+| TYPE-02 | tracked-caps | `ol.hr-jp-stops > li.hr-jp-stop > label.hr-field > span` | chauffeur | desktop, phone | “Ceremony” 0.140em |
 | TYPE-02 | tracked-caps | `ol.hr-jp-stops > li.hr-jp-stop > label.hr-field.hr-jp-time > span` | chauffeur | desktop, phone | “Time” 0.140em |
 | TYPE-02 | tracked-caps | `section.dt-hero > div.dt-hero-copy > div.wrap > p.dt-hero-k` | index | desktop, phone | “Performance and luxury hire · London” 0.140em |
 | TYPE-02 | tracked-caps | `section.dt-top.has-photo > div.dt-top-copy > div.wrap > p.dt-top-k` | chauffeur, fleet/chauffeur, fleet/everyday, fleet/performance, fleet/supercar, fleet/suv, fleet/tuned, long-term, weddings | desktop, phone | “Chauffeur” 0.140em |
 | TYPE-02 | tracked-caps | `section[data-feature=compare].wrap.hr-cmp > label.hr-field > span` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “With” 0.140em |
-| TYPE-02 | tracked-caps | `section[data-feature=driver-check].hr-dc > form.hr-dc-form > label.hr-field > span` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Your age” 0.140em |
+| TYPE-02 | tracked-caps | `section[data-feature=driver-check].hr-dc > form.hr-dc-form > label.hr-field > span` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Points on it” 0.140em |
 | TYPE-02 | tracked-caps | `section[data-feature=handover-check].hr-hc > div.wrap.hr-hc-grid > div.hr-hc-out > h2.hr-cp-sh` | handover-check | desktop, phone | “Your record” 0.140em |
 | TYPE-02 | tracked-caps | `section[data-feature=longterm-page].hr-lt > div.wrap.hr-lt-grid > table.hr-lt-rates > caption` | long-term | desktop, phone | “A month, by car” 0.140em |
 | TYPE-02 | tracked-caps | `section[data-feature=longterm-page].hr-lt > form.wrap.hr-lt-form > label.hr-field > span` | long-term | desktop, phone | “Company, if any” 0.140em |
@@ -1582,7 +1544,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `section.dt-top.has-photo > div.dt-top-copy > div.wrap > h1.dt-top-h` | chauffeur, long-term, weddings | desktop, phone | “Driven, quietly.” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/car-studio blocking=132 report=5 -->
+<!-- site demos/car-studio blocking=130 report=5 -->
 ### demos/car-studio (Apex Studio)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1594,9 +1556,9 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look car-studio shows the shared FAQ markup; give it src/looks/car-studio/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look car-studio shows the shared find-us block markup; give it src/looks/car-studio/features/visit.njk |
 | LAYOUT-11 (report) | default-markup | `mobile-bar` | site.json | source | look car-studio shows the shared phone bar; give it src/looks/car-studio/mobile-bar.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, aftercare, detailing, ppf, prices, team, visit, warranty, window-tint, wraps | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, aftercare, detailing, ppf, prices, team, visit, warranty, window-tint, wraps | desktop, phone | 38 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#ceramic > div.ac-go.acp-go > button.btn` | aftercare | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `#ceramic > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “On the day” 0.120em |
+| TYPE-02 | tracked-caps | `#ceramic > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “Every year” 0.120em |
 | TYPE-02 | tracked-caps | `#dev > div > span.b-role` | team | desktop, phone | “Owner, tint and PPF · Mon–Sat” 0.200em |
 | TYPE-02 | tracked-caps | `#kasia > div > span.b-role` | team | desktop, phone | “Wrap lead · Tue–Sat” 0.200em |
 | TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > nav.crumb` | aftercare, detailing, prices, team, warranty, work, wraps, your-car | desktop, phone | “/ Look after it.” 0.180em |
@@ -1610,7 +1572,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.240em |
 | TYPE-02 | tracked-caps | `#ola > div > span.b-role` | team | desktop, phone | “Detailing · Mon–Fri” 0.200em |
 | TYPE-02 | tracked-caps | `#ppf > div.ac-go.acp-go > button.btn` | aftercare | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `#ppf > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “On the day” 0.120em |
+| TYPE-02 | tracked-caps | `#ppf > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “First month” 0.120em |
 | TYPE-02 | tracked-caps | `#prices > div.wrap > p.h-cta > a.btn.ghost` | index | desktop, phone | “Every price, with times” 0.160em |
 | TYPE-02 | tracked-caps | `#pv-panel-0 > a.btn.ghost` | visit | desktop, phone | “Directions in Google Maps” 0.160em |
 | TYPE-02 | tracked-caps | `#showroom > div.sr-stage.studio > div.sr-3d > button.sr-go` | index | desktop, phone | “Turn it in 3D” 0.140em |
@@ -1620,10 +1582,10 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#sr-tab-wheels` | index | desktop, phone | “Wheels” 0.140em |
 | TYPE-02 | tracked-caps | `#sr-tab-wrap` | index | desktop, phone | “Wrap” 0.140em |
 | TYPE-02 | tracked-caps | `#tint > div.ac-go.acp-go > button.btn` | aftercare | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `#tint > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “On the day” 0.120em |
+| TYPE-02 | tracked-caps | `#tint > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “First month” 0.120em |
 | TYPE-02 | tracked-caps | `#work > div.wrap > div.gal-foot > a.btn` | index | desktop, phone | “See all our work” 0.160em |
 | TYPE-02 | tracked-caps | `#wrap > div.ac-go.acp-go > button.btn` | aftercare | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `#wrap > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “On the day” 0.120em |
+| TYPE-02 | tracked-caps | `#wrap > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “First month” 0.120em |
 | TYPE-02 | tracked-caps | `body > div.mbar > a.btn` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | phone | “Book on WhatsApp” 0.100em |
 | TYPE-02 | tracked-caps | `body > div.mbar > a.btn.ghost` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | phone | “Call” 0.100em |
 | TYPE-02 | tracked-caps | `body > header.nav > div.wrap.nav-in > a.btn` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop, phone | “Book” 0.160em |
@@ -1643,11 +1605,10 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.nb.rv > div.nb-board > a.btn > span` | index | desktop, phone | “Ask for Monday” 0.160em |
 | TYPE-02 | tracked-caps | `div.pp.rv > div.pp-stage.studio > div.pp-views > button` | index | desktop, phone | “From above” 0.140em |
 | TYPE-02 | tracked-caps | `div.pp.rv > form.pp-panel > p.pp-sum > span` | index | desktop, phone | “Total” 0.160em |
-| TYPE-02 | tracked-caps | `div.sr-stage.studio > div.sr-3d > button.sr-go > small` | index | desktop, phone | “2.5 MB” 0.060em |
 | TYPE-02 | tracked-caps | `div.sw.rv > div.sw-pick > p.sw-try > a.btn.ghost` | index | desktop, phone | “See it on the car” 0.160em |
 | TYPE-02 | tracked-caps | `div.sx-top > div.sx-side > div.h-cta > a.btn` | index | desktop, phone | “Book on WhatsApp” 0.160em |
 | TYPE-02 | tracked-caps | `div.sx-top > div.sx-side > div.h-cta > a.btn.ghost` | index | desktop, phone | “Every price” 0.160em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Window tint” 0.240em |
+| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Aftercare” 0.240em |
 | TYPE-02 | tracked-caps | `div.tp-law-in.rv > dl.tp-rules > div > dt` | window-tint | desktop, phone | “If the front is too dark” 0.160em |
 | TYPE-02 | tracked-caps | `div.tp-law-in.rv > dl.tp-rules > div.tp-r-front > dt` | window-tint | desktop, phone | “Front side windows” 0.160em |
 | TYPE-02 | tracked-caps | `div.tp-law-in.rv > dl.tp-rules > div.tp-r-rear > dt` | window-tint | desktop, phone | “Rear side windows and rear screen” 0.160em |
@@ -1655,15 +1616,15 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.vc-fields > fieldset.vc-amounts > label.vc-other > span` | index | desktop, phone | “Other” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.ac.rv > div.ac-go > button.btn` | index | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.cp-pick > label.sr-chip > span` | prices | phone | “Hatchback” 0.100em |
-| TYPE-02 | tracked-caps | `div.wrap > div.menu.rv > div > h3` | index | desktop, phone | “Window tint” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.menu.rv > div > h3` | index | desktop, phone | “Detailing” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-board > span.nb-k` | index | desktop, phone | “Next free drop-off” 0.120em |
 | TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-card > a.btn.ghost` | index | desktop, phone | “Pay the deposit” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-card > p.nb-k.nb-fit` | index | desktop, phone | “Usually done while you wait” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-card > span.nb-k` | index | desktop, phone | “Deposit” 0.120em |
+| TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-card > span.nb-k` | index | desktop, phone | “Can I wait?” 0.120em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pp.rv > form.pp-panel > a.btn` | index | desktop, phone | “Ask about this cover” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Apex Studio” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Tint” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index, ppf, window-tint | desktop, phone | “The films” 0.240em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index, ppf, window-tint | desktop, phone | “Aftercare” 0.240em |
 | TYPE-02 | tracked-caps | `div.wrap > div.vc > form.vc-form.rv > a.btn` | index | desktop, phone | “Order on WhatsApp” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > a.btn` | index, visit | desktop, phone | “Open in Google Maps” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
@@ -1671,40 +1632,40 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap.qs-grid > div > div.qs-more > a.btn` | index | desktop, phone | “Plan your visit” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap.qs-grid > div > div.qs-more > a.btn.ghost` | index | desktop, phone | “Ask us something else” 0.160em |
 | TYPE-02 | tracked-caps | `div[data-feature=custom-pages].cpg > div.wrap.cpg-in > section.cpg-book.rv > a.btn` | detailing, warranty, wraps | desktop, phone | “Ask about detailing” 0.160em |
-| TYPE-02 | tracked-caps | `div[data-feature=team].wrap > div.team-book.rv > a.btn` | team | desktop, phone | “Book on WhatsApp” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.dv-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Hatchback” 0.100em |
+| TYPE-02 | tracked-caps | `div[data-feature=team].wrap > div.team-book.rv > a.btn` | team | desktop, phone | “Book on WhatsApp” 0.160em |
+| TYPE-02 | tracked-caps | `fieldset.dv-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “5% limo” 0.100em |
 | TYPE-02 | tracked-caps | `fieldset.dv-set > div.sr-chips > label.sr-chip.nl > span` | index | desktop, phone | “5% limo” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.dv-set > div.sr-chips > label.sr-chip.sheen > span` | index | desktop, phone | “Chameleon violet 76%” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.mf-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “BMW” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.pp-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Hatchback” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.qt-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Hatchback” 0.100em |
+| TYPE-02 | tracked-caps | `fieldset.dv-set > div.sr-chips > label.sr-chip.sheen > span` | index | desktop, phone | “Chameleon blue 72%” 0.100em |
+| TYPE-02 | tracked-caps | `fieldset.mf-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Audi” 0.100em |
+| TYPE-02 | tracked-caps | `fieldset.pp-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Bonnet” 0.100em |
+| TYPE-02 | tracked-caps | `fieldset.qt-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Ceramic coating” 0.100em |
 | TYPE-02 | tracked-caps | `fieldset.sr-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Hatchback” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.sr-set > div.sr-chips.sr-swatches > label.sr-sw > span` | index | desktop, phone | “Nardo grey” 0.100em |
+| TYPE-02 | tracked-caps | `fieldset.sr-set > div.sr-chips.sr-swatches > label.sr-sw > span` | index | desktop, phone | “Burgundy” 0.100em |
 | TYPE-02 | tracked-caps | `fieldset.sr-set > div.sr-chips.sr-swatches > label.sr-sw.sr-factory > span` | index | desktop, phone | “Factory paint” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.sr-set.off > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Gloss” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.sw-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Gloss” 0.100em |
+| TYPE-02 | tracked-caps | `fieldset.sr-set.off > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Chrome” 0.100em |
+| TYPE-02 | tracked-caps | `fieldset.sw-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Chrome” 0.100em |
 | TYPE-02 | tracked-caps | `figure.ba.rv > div.ba-frame > div.ba-side.ba-after > span.ba-lab` | index | desktop, phone | “Finished” 0.140em |
 | TYPE-02 | tracked-caps | `figure.ba.rv > div.ba-frame > div.ba-side.ba-before > span.ba-lab` | index | desktop, phone | “Mid-wash” 0.140em |
-| TYPE-02 | tracked-caps | `form.pp-panel > fieldset.pp-set > div.sr-chips > button.pp-pack` | index | desktop, phone | “Daily driver” 0.100em |
+| TYPE-02 | tracked-caps | `form.pp-panel > fieldset.pp-set > div.sr-chips > button.pp-pack` | index | desktop, phone | “Clear” 0.100em |
 | TYPE-02 | tracked-caps | `form.sr-panel > div.sr-total > p.sr-sum > span` | index | desktop, phone | “Your build” 0.140em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > a.logo > span` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop, phone | “Apex Studio” 0.320em |
-| TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > nav.links > a` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop | “Our work” 0.160em |
+| TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > nav.links > a` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop | “Aftercare” 0.160em |
 | TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > span.nstat > span` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop | “Open now · closes 6pm” 0.100em |
 | TYPE-02 | tracked-caps | `header.phero > div.wrap > nav.crumb > a` | aftercare, detailing, prices, team, warranty, work, wraps, your-car | desktop, phone | “Home” 0.180em |
 | TYPE-02 | tracked-caps | `header.phero.pf-hero > div.wrap > nav.crumb > a` | ppf | desktop, phone | “Home” 0.180em |
 | TYPE-02 | tracked-caps | `header.phero.pv-hero > div.wrap > nav.crumb > a` | visit | desktop, phone | “Home” 0.180em |
 | TYPE-02 | tracked-caps | `header.phero.tp-hero > div.wrap > nav.crumb > a` | window-tint | desktop, phone | “Home” 0.180em |
 | TYPE-02 | tracked-caps | `li.rv > figure > figcaption > span.tp-no` | window-tint | desktop, phone | “Not on the front” 0.100em |
-| TYPE-02 | tracked-caps | `li.rv > figure > figcaption > span.tp-ok` | window-tint | desktop, phone | “Rear windows” 0.100em |
+| TYPE-02 | tracked-caps | `li.rv > figure > figcaption > span.tp-ok` | window-tint | desktop, phone | “Front side windows” 0.100em |
 | TYPE-02 | tracked-caps | `ol.ac-steps > li > span.ac-when > i` | index, aftercare | desktop, phone | “Fri 13 Nov” 0.080em |
 | TYPE-02 | tracked-caps | `section.hero > div.wrap > div.sx-top > p.sx-tag` | index | desktop, phone | “Window tint · Wraps · PPF · Detailing · ” 0.240em |
 | TYPE-02 | tracked-caps | `section.pf-cta > div.wrap > div.h-cta > a.btn` | ppf | desktop, phone | “Plan your film” 0.160em |
 | TYPE-02 | tracked-caps | `section.pf-cta > div.wrap > div.h-cta > a.btn.ghost` | ppf | desktop, phone | “Ask about PPF” 0.160em |
 | TYPE-02 | tracked-caps | `section.phero.notfound > div.wrap > p.h-cta > a.btn` | 404 | desktop, phone | “Back to home” 0.160em |
-| TYPE-02 | tracked-caps | `section.tp-cta > div.wrap > div.h-cta > a.btn` | window-tint | desktop, phone | “Open the Showroom” 0.100em |
-| TYPE-02 | tracked-caps | `section.tp-cta > div.wrap > div.h-cta > a.btn.ghost` | window-tint | desktop, phone | “Ask about tint” 0.100em |
-| TYPE-02 | tracked-caps | `section[data-feature=aftercare].sec-aftercare-page > div.wrap > nav.acp-jump > a` | aftercare | desktop, phone | “Window tint” 0.080em |
+| TYPE-02 | tracked-caps | `section.tp-cta > div.wrap > div.h-cta > a.btn` | window-tint | desktop, phone | “Open the Showroom” 0.160em |
+| TYPE-02 | tracked-caps | `section.tp-cta > div.wrap > div.h-cta > a.btn.ghost` | window-tint | desktop, phone | “Ask about tint” 0.160em |
+| TYPE-02 | tracked-caps | `section[data-feature=aftercare].sec-aftercare-page > div.wrap > nav.acp-jump > a` | aftercare | desktop, phone | “Ceramic coating” 0.080em |
 | TYPE-02 | tracked-caps | `section[data-feature=gallery].sec-work > div.wrap > div.work-more > button.btn.ghost` | work | desktop, phone | “Show more” 0.160em |
 | TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | index | desktop, phone | “In the bay” 0.240em |
 | TYPE-02 | tracked-caps | `section[data-feature=price-page].sec-fullprices.cp > div.wrap > div.pp-cta > a.btn` | prices | desktop, phone | “Book on WhatsApp” 0.160em |
@@ -1712,7 +1673,6 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th` | prices, window-tint | desktop, phone | “Job” 0.060em |
 | TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c1` | prices | desktop, phone | “Hatchback” 0.060em |
 | TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c2` | prices | desktop | “Saloon, coupé or estate” 0.060em |
-| TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c3` | prices | desktop | “SUV” 0.060em |
 | TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c4` | prices | desktop | “Van” 0.060em |
 | TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c5` | prices | desktop | “Supercar” 0.060em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
@@ -1722,7 +1682,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `#main > header.phero.tp-hero > div.wrap > h1` | window-tint | desktop, phone | “Window tint.” in 2 colours |
 | TYPE-06 | heading-colour | `#showroom > form.sr-panel > div.sr-head > h2` | index | desktop, phone | “Your build, priced.” in 2 colours |
 | TYPE-06 | heading-colour | `div > div.sh.rv > div > h2` | index | desktop, phone | “Good to know.” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap > div.sh.rv > div > h2` | index, ppf, window-tint | desktop, phone | “Which filmis which.” in 2 colours |
+| TYPE-06 | heading-colour | `div.wrap > div.sh.rv > div > h2` | index, ppf, window-tint | desktop, phone | “Aftercare, in your calendar.” in 2 colours |
 | TYPE-06 | heading-colour | `section.hero > div.wrap > div.sx-top > h1` | index | desktop, phone | “Build it here.We'll fit it.” in 2 colours |
 <!-- /site -->
 
@@ -1753,7 +1713,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `div[data-feature=cleaning-strip].cl-strip > div.cl-detail > h2` | index | desktop, phone | “Kitchen and living45 min · tap any room” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/construction blocking=42 report=4 -->
+<!-- site demos/construction blocking=40 report=4 -->
 ### demos/construction (Tolven)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -1766,11 +1726,9 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | with-your-architect | desktop, phone | “Working together” 0.220em |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.bd-map-side > ol.bd-map-list > li > b` | projects | desktop, phone | “NW3” 0.040em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Tolven” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Before we start” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “3 Pellow Yard, Calabria Road, N5 1QX” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “After handover” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div[data-feature=site-progress].wrap.bd-sp > p.bd-sp-try > button` | your-build | desktop, phone | “PG4K7M2Q” 0.080em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
 | TYPE-05 | heading-run | `#after-h` | start | desktop, phone | “After you send it” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `#b3-h` | how-we-build | desktop, phone | “The build, stage by stage” mixes style (normal / italic) |
@@ -1811,13 +1769,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| MOTION-01 (report) | shared-reveal | `body` | index, cakes, parties, visit | desktop, phone | 12 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, cakes, parties, visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#advent > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Twenty-four mornings.” 0.160em |
 | TYPE-02 | tracked-caps | `#box > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Six, twelve or sixteen, placed one by on” 0.160em |
 | TYPE-02 | tracked-caps | `#box-month > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “On the first of every month.” 0.160em |
 | TYPE-02 | tracked-caps | `#collect > div.wrap.co-in > form.co-form > a.btn` | index | desktop, phone | “Ask for this collection” 0.160em |
 | TYPE-02 | tracked-caps | `#desserts > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Every allergen, from our chart.” 0.160em |
-| TYPE-02 | tracked-caps | `#desserts > div.wrap > nav.bk-jump > a` | index | desktop, phone | “Chocolates” 0.140em |
+| TYPE-02 | tracked-caps | `#desserts > div.wrap > nav.bk-jump > a` | index | desktop, phone | “Cakes” 0.140em |
 | TYPE-02 | tracked-caps | `#desserts > div.wrap > p.bk-more > a.btn.ghost` | index | desktop, phone | “The full menu, with photos and the aller” 0.160em |
 | TYPE-02 | tracked-caps | `#ellie > h2.ticket > span` | team | desktop, phone | “The counter” 0.120em |
 | TYPE-02 | tracked-caps | `#favours > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “For a wedding, a party, a company.” 0.160em |
@@ -1833,22 +1791,22 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#pv-tab-0` | visit | desktop, phone | “Walk” 0.140em |
 | TYPE-02 | tracked-caps | `#pv-tab-1` | visit | desktop, phone | “Bus” 0.140em |
 | TYPE-02 | tracked-caps | `#pv-tab-2` | visit | desktop, phone | “Car” 0.140em |
-| TYPE-02 | tracked-caps | `#questions > div.wrap > h3.cc-qa-topic` | visit | desktop, phone | “Food” 0.160em |
-| TYPE-02 | tracked-caps | `#questions > div.wrap > p.cc-more > a.quiet` | index | desktop, phone | “Every question” 0.160em |
+| TYPE-02 | tracked-caps | `#questions > div.wrap > h3.cc-qa-topic` | visit | desktop, phone | “Allergies” 0.160em |
+| TYPE-02 | tracked-caps | `#questions > div.wrap > p.cc-more > a.quiet` | index | desktop, phone | “Ask us” 0.160em |
 | TYPE-02 | tracked-caps | `#tubs > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Packed in ice.” 0.160em |
 | TYPE-02 | tracked-caps | `#vote > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Results on Sunday.” 0.160em |
 | TYPE-02 | tracked-caps | `#vouchers > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Any amount, tied to a box or sent as a p” 0.160em |
 | TYPE-02 | tracked-caps | `#work > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “On a live site these come from the shop'” 0.160em |
 | TYPE-02 | tracked-caps | `#work > div.wrap > p.cc-gal-foot > a.go` | index | desktop, phone | “Every photograph” 0.160em |
 | TYPE-02 | tracked-caps | `a.cc-seal > svg.seal-svg > text.seal-ring > textpath` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop, phone | “VELVET SPOON · CHOCOLATE · GELATO · LEIC” 0.244em |
-| TYPE-02 | tracked-caps | `a[data-feature=pay-link].btn.ghost` | index, cakes, parties | desktop, phone | “Pay the £20 deposit” 0.160em |
+| TYPE-02 | tracked-caps | `a[data-feature=pay-link].btn.ghost` | index, cakes, parties | desktop, phone | “Pay for it now” 0.160em |
 | TYPE-02 | tracked-caps | `body > div.mbar.cc-bar > a.cc-bar-go` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | phone | “Order” 0.160em |
 | TYPE-02 | tracked-caps | `body > div.mbar.cc-bar > a.cc-bar-q` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | phone | “Find us” 0.160em |
 | TYPE-02 | tracked-caps | `body > header.nav.cc-ribbon > div.wrap.cc-ribbon-in > a.cc-buy` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop | “Order” 0.160em |
 | TYPE-02 | tracked-caps | `div.bx-side > div.bx-fill > div.bx-acts > button.bx-go` | index | desktop, phone | “Tie the ribbon” 0.160em |
 | TYPE-02 | tracked-caps | `div.bx-side > div.bx-fill > div.bx-acts > button.bx-quiet` | index | desktop, phone | “Empty the box” 0.160em |
 | TYPE-02 | tracked-caps | `div.cc-foot-seal > svg.seal-svg > text.seal-ring > textpath` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop, phone | “VELVET SPOON · CHOCOLATE · GELATO · LEIC” 0.244em |
-| TYPE-02 | tracked-caps | `div.cc-gift-in > form.cc-gift-form > div.vc-fields > label.bx-field` | index | desktop, phone | “For” 0.160em |
+| TYPE-02 | tracked-caps | `div.cc-gift-in > form.cc-gift-form > div.vc-fields > label.bx-field` | index | desktop, phone | “A line for the card” 0.160em |
 | TYPE-02 | tracked-caps | `div.cc-hero-in > div.wrap > p.cc-acts > a.go` | index | desktop, phone | “Order for collection” 0.160em |
 | TYPE-02 | tracked-caps | `div.cc-hero-in > div.wrap > p.cc-acts > a.quiet` | index | desktop, phone | “Today's counter” 0.160em |
 | TYPE-02 | tracked-caps | `div.fv-w > div.fv-side > div.fv-qty > label.bx-field` | index | desktop, phone | “Boxes” 0.160em |
@@ -1863,9 +1821,9 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > div.cc-gift-in > div.cc-gcard > p.cc-gcard-shop` | index | desktop, phone | “Velvet Spoon” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.cc-gift-in > form.cc-gift-form > a.go` | index | desktop, phone | “Order the voucher” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.cc-visit-in > div.cc-addr > a.go` | index, visit | desktop, phone | “Directions” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.cc-wall-bar > div.cc-wall-chips > button` | work | desktop, phone | “Everything” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > div.cc-wall-bar > div.cc-wall-chips > button` | work | desktop, phone | “Cakes” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.fv-w > div.fv-side > a.bx-go` | index | desktop, phone | “Ask for these” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.fv-w > div.fv-side > label.bx-field` | index | desktop, phone | “What it's for” 0.160em |
+| TYPE-02 | tracked-caps | `div.wrap > div.fv-w > div.fv-side > label.bx-field` | index | desktop, phone | “Needed by” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.gt > div.gt-side > a.bx-go` | index | desktop, phone | “Order the tub” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.gt > div.gt-side > label.bx-field` | index | desktop, phone | “Collection” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pb > form.pb-form > a.bx-go` | index | desktop, phone | “Send the order” 0.160em |
@@ -1876,10 +1834,10 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > p.cc-gal-foot > span.ticket > span` | index | desktop, phone | “Instagram” 0.120em |
 | TYPE-02 | tracked-caps | `div.wrap > ul.cc-rows > li > a.go.pl-btn` | index | desktop, phone | “Pay deposit” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap > ul.cc-rows > li > span.cc-rk` | index | desktop, phone | “Deposit” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.cc-size-list > li.rv > span.cc-from` | cakes | desktop, phone | “from £48” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.fv-list > li.fv-c > a.fv-go` | index | desktop, phone | “Vote Pistachio” 0.160em |
+| TYPE-02 | tracked-caps | `div.wrap > ul.cc-size-list > li.rv > span.cc-from` | cakes | desktop, phone | “from £116” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > ul.fv-list > li.fv-c > a.fv-go` | index | desktop, phone | “Vote Caramel” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap.cc-order-in > form.cc-form > div.cc-actions > a.btn` | cakes | desktop, phone | “Request on WhatsApp” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.cc-order-in > form.cc-form > div.cc-fields > label.bk-field` | cakes | desktop, phone | “Size” 0.160em |
+| TYPE-02 | tracked-caps | `div.wrap.cc-order-in > form.cc-form > div.cc-fields > label.bk-field` | cakes | desktop, phone | “Collection day” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap.co-in > div.co-head > div.cc-head > p.cc-hr` | index | desktop, phone | “Choose, pick a time, we confirm on Whats” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap.co-in > form.co-form > div.co-when > label.bk-field` | index | desktop, phone | “Day” 0.160em |
 | TYPE-02 | tracked-caps | `div.wrap.pa-calc-in > div.pa-tool > div.pa-actions > a.btn` | parties | desktop, phone | “Ask about your party” 0.160em |
@@ -1889,16 +1847,16 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div[data-feature=team].wrap.cc-team > p.cc-more > a.go` | team | desktop, phone | “Message the kitchen” 0.160em |
 | TYPE-02 | tracked-caps | `form.cc-gift-form > div.vc-fields > fieldset.cc-amts > legend` | index | desktop, phone | “Amount” 0.160em |
 | TYPE-02 | tracked-caps | `header.nav.cc-ribbon > div.wrap.cc-ribbon-in > button.burger.cc-menu > span.cc-open` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | phone | “Menu” 0.160em |
-| TYPE-02 | tracked-caps | `header.nav.cc-ribbon > div.wrap.cc-ribbon-in > nav.cc-links > a` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop | “Menu” 0.160em |
+| TYPE-02 | tracked-caps | `header.nav.cc-ribbon > div.wrap.cc-ribbon-in > nav.cc-links > a` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop | “Cakes” 0.160em |
 | TYPE-02 | tracked-caps | `header.ph > div.wrap.ph-in > p.ph-k > a` | 404, cakes, desserts, our-story, parties, team, visit, work | desktop, phone | “Velvet Spoon” 0.160em |
 | TYPE-02 | tracked-caps | `li > a.cc-pl-a > span.ticket > span` | index | desktop, phone | “Cakes” 0.120em |
 | TYPE-02 | tracked-caps | `p[data-feature=kitchen-line].kl > span.kl-k` | index | desktop, phone | “From the kitchen” 0.160em |
-| TYPE-02 | tracked-caps | `section[data-feature=dessert-menu].sec-menu-page > div.wrap > nav.bk-jump > a` | desserts | desktop, phone | “Chocolates” 0.140em |
+| TYPE-02 | tracked-caps | `section[data-feature=dessert-menu].sec-menu-page > div.wrap > nav.bk-jump > a` | desserts | desktop, phone | “Allergen chart” 0.140em |
 | TYPE-02 | tracked-caps | `span.fv-seal > svg.seal-svg > text.seal-ring > textpath` | index | desktop, phone | “VELVET SPOON · CHOCOLATE · GELATO · LEIC” 0.244em |
 | TYPE-02 | tracked-caps | `ul.gt-fl > li > button.gt-f > small` | index | desktop, phone | “Off today” 0.120em |
-| TYPE-02 | tracked-caps | `ul.shelf-row > li.piece > div.piece-ph > span.piece-state` | index | desktop, phone | “On the counter” 0.140em |
+| TYPE-02 | tracked-caps | `ul.shelf-row > li.piece > div.piece-ph > span.piece-state` | index | desktop, phone | “6 left today” 0.140em |
 | TYPE-02 | tracked-caps | `ul.shelf-row.gw-row > li.piece > div.piece-ph > span.piece-state` | index | desktop, phone | “Back tomorrow” 0.140em |
-| TYPE-02 | tracked-caps | `ul.shelf-row.gw-row > li.piece > p.ticket > span` | index | desktop, phone | “Sicilian” 0.120em |
+| TYPE-02 | tracked-caps | `ul.shelf-row.gw-row > li.piece > p.ticket > span` | index | desktop, phone | “Coffee bean” 0.120em |
 | TYPE-05 | heading-run | `#ellie > h2.ticket` | team | desktop, phone | “EllieThe counter” mixes weight (400 / 500) |
 | TYPE-05 | heading-run | `#nadia > h2.ticket` | team | desktop, phone | “NadiaHead chocolatier” mixes weight (400 / 500) |
 | TYPE-05 | heading-run | `#omar > h2.ticket` | team | desktop, phone | “OmarGelato” mixes weight (400 / 500) |
@@ -1914,8 +1872,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look mackerel shows the shared Plan your visit page markup; give it src/looks/mackerel/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look mackerel shows the shared FAQ markup; give it src/looks/mackerel/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look mackerel shows the shared find-us block markup; give it src/looks/mackerel/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, before-and-after, book, paint-correction, supercars-and-classics, the-studio, visit | desktop, phone | 1 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Varnell” 0.180em |
+| MOTION-01 (report) | shared-reveal | `body` | index, before-and-after, book, paint-correction, supercars-and-classics, the-studio, visit | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Unit 3, Hollis Yard, KT13 0QX” 0.180em |
 | TYPE-04 | thin-on-photo | `#mk-h1` | index | desktop, phone | weight 300 at 86px: “Seen under the light.” |
 | TYPE-04 | thin-on-photo | `footer.foot.mk-foot > div.wrap.mk-foot-in > div.mk-foot-name > p.mk-foot-word` | visit | phone | weight 300 at 40px: “Varnell” |
 | TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding the yard” mixes style (normal / italic) |
@@ -1933,8 +1891,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | MOTION-01 (report) | shared-reveal | `body` | index, visit | desktop, phone | 9 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Your first lesson” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Wenlow” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Starting” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Unit 3, Saltwell Yard, E14 7QX” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Lessons” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
@@ -1953,7 +1911,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-12 | pulse-dot | `div.bh-vis-in.bh-vis-only > div.bh-timer > p.bh-timer-now > span.dot` | visit | desktop, phone | ping forever |
-| MOTION-01 (report) | shared-reveal | `body` | index, ev-charging, lighting, projects, your-project | desktop, phone | 1 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, ev-charging, lighting, projects, your-project | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#asha > div.bh-person-n > p.bh-eng` | team | desktop, phone | “Electrician, approved · Mon–Sat · 11 yea” 0.200em |
 | TYPE-02 | tracked-caps | `#main > header.ph > div.wrap.ph-in > p.ph-k` | 404, about, ev-charging, lighting, projects, team, visit, work, your-home, your-project | desktop, phone | “Not found” 0.200em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.200em |
@@ -1964,18 +1922,18 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > div.bh-revs > figure.bh-rev > figcaption.bh-eng` | projects | desktop, phone | “Anna L. · September 2026” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.bh-vc > div.bh-vc-plate > p.bh-eng` | lighting | desktop, phone | “Larrick” 0.240em |
 | TYPE-02 | tracked-caps | `div.wrap.el-board-in > div.el-chart > p.el-chart-h > span` | index | desktop, phone | “Cct” 0.140em |
-| TYPE-02 | tracked-caps | `div[data-feature=scene-keypad].el-keypad > button.el-key > span` | index | desktop, phone | “EVENING” 0.200em |
+| TYPE-02 | tracked-caps | `div[data-feature=scene-keypad].el-keypad > button.el-key > span` | index | desktop, phone | “AWAY” 0.200em |
 | TYPE-02 | tracked-caps | `footer.foot.bh-foot > div.wrap.bh-foot-in > div.bh-foot-name > p.bh-foot-word` | index, 404, about, ev-charging, lighting, privacy, projects, team, visit, work, your-home, your-project | desktop, phone | “Larrick” 0.420em |
 | TYPE-02 | tracked-caps | `form.bh-vc-form > div > fieldset.bh-vc-amts > legend.bh-eng` | lighting | desktop, phone | “Amount” 0.200em |
 | TYPE-02 | tracked-caps | `form.bh-vc-form > div > label.bh-vc-f > span.bh-eng` | lighting | desktop, phone | “For” 0.200em |
 | TYPE-02 | tracked-caps | `header.nav.bh-nav > div.wrap.bh-nav-in > a.bh-mark > b` | index, 404, about, ev-charging, lighting, privacy, projects, team, visit, work, your-home, your-project | desktop, phone | “Larrick” 0.420em |
 | TYPE-02 | tracked-caps | `header.nav.bh-nav > div.wrap.bh-nav-in > a.bh-mark > small` | index, 404, about, ev-charging, lighting, privacy, projects, team, visit, work, your-home, your-project | desktop, phone | “Electrical” 0.340em |
 | TYPE-02 | tracked-caps | `header.ph > div.wrap.ph-in > p.ph-k > a` | 404, about, ev-charging, lighting, projects, team, visit, work, your-home, your-project | desktop, phone | “Larrick” 0.200em |
-| TYPE-02 | tracked-caps | `section.bh-spec-sec > div.wrap.bh-spec > div.bh-spec-b > h2.bh-spec-h` | visit | desktop, phone | “Parking” 0.200em |
+| TYPE-02 | tracked-caps | `section.bh-spec-sec > div.wrap.bh-spec > div.bh-spec-b > h2.bh-spec-h` | visit | desktop, phone | “Access” 0.200em |
 | TYPE-02 | tracked-caps | `section[data-feature=gallery].bh-wall-sec > div.wrap > div.bh-keys > button` | work | desktop, phone | “Everything” 0.200em |
 | TYPE-02 | tracked-caps | `table.bh-timer-t > tbody > tr > th` | visit | desktop, phone | “Mon” 0.200em |
 | TYPE-02 | tracked-caps | `table.bh-timer-t > tbody > tr.today > th` | visit | desktop, phone | “Fri” 0.200em |
-| TYPE-02 | tracked-caps | `ul.bh-plinks > li > a > span.bh-eng` | projects | desktop, phone | “Lighting” 0.200em |
+| TYPE-02 | tracked-caps | `ul.bh-plinks > li > a > span.bh-eng` | projects | desktop, phone | “Car chargers” 0.200em |
 | TYPE-04 | thin-on-photo | `#house > div.el-villa-stage > div.el-villa-head > h2.el-villa-t` | index | desktop, phone | weight 200 at 60px: “Light” |
 | TYPE-04 | thin-on-photo | `div.el-villa-stage > div.el-villa-head > h2.el-villa-t > em` | index | desktop, phone | weight 200 at 60px: “the house.” |
 | TYPE-04 | thin-on-photo | `section.hero.bh-hero > div.wrap.bh-foot > div.bh-words > h1.bh-h1` | index | desktop, phone | weight 200 at 95px: “Lit to be lived in.” |
@@ -2008,7 +1966,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 | TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “After dark, rendered from our plan” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Elsden” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Size” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Access” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
 <!-- /site -->
@@ -2020,7 +1978,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 |---|---|---|---|---|---|
 | COMP-12 | pulse-dot | `div.wrap.mt-door-in > div.mt-door-a > p.mt-door-now > span.dot` | visit | desktop, phone | ping forever |
 | COMP-12 | pulse-dot | `div.wrap.mt-hours-in > div > p.mt-door-now > span.dot` | visit | desktop, phone | ping forever |
-| MOTION-01 (report) | shared-reveal | `body` | index, every-week, visit, weddings, workshops | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, every-week, visit, weddings, workshops | desktop, phone | 10 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-05 | heading-run | `#m11 > div.fl-cal-t > h2.fl-cal-h` | calendar | desktop, phone | “November · this month” mixes face (Hedvig Letters Serif / Hedvig Letters Sans) |
 | TYPE-05 | heading-run | `#main > header.fl-ph > div.wrap.fl-ph-in > h1.fl-ph-t` | visit | desktop, phone | “The studio, off Warwick Way” mixes style (normal / italic) |
 | TYPE-06 | heading-colour | `#m11 > div.fl-cal-t > h2.fl-cal-h` | calendar | desktop, phone | “November · this month” in 2 colours |
@@ -2051,8 +2009,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | MOTION-01 (report) | shared-reveal | `body` | lighting-and-water, team, visit | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#callum > div > span.b-role` | team | desktop, phone | “Build manager · Mon–Fri” 0.200em |
 | TYPE-02 | tracked-caps | `#ruth > div > span.b-role` | team | desktop, phone | “Garden designer · Mon–Thu” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Tollgarth” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Design or build” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Studio 2, Orchard Yard, TW9 2QQ” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Care” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
 | TYPE-05 | heading-run | `#main > header.ph.gd-ph > div.wrap > h1.gd-ph-t` | calendar, country-gardens, design-process, journal, maintenance, materials, permission, planting, roof-terraces, where-the-sun-falls | desktop, phone | “The garden year” mixes style (normal / italic) |
@@ -2069,7 +2027,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-06 | heading-colour | `section.wrap.gd-dp > ol.gd-dp-list > li.gd-dp-s > h2.gd-dp-n` | design-process | desktop, phone | “1 First visit” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/grand-cafe blocking=91 report=1 -->
+<!-- site demos/grand-cafe blocking=89 report=1 -->
 ### demos/grand-cafe (Grenat)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -2099,7 +2057,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#specials > p.sa-date` | index | desktop, phone | “Friday 13 November” 0.220em |
 | TYPE-02 | tracked-caps | `#tonight > p.sa-tn-walk > a.sa-send` | index | desktop, phone | “On our way” 0.220em |
 | TYPE-02 | tracked-caps | `#visit > div.wrap.sa-visit-grid > div > a.sa-send` | index, visit | desktop, phone | “Directions” 0.220em |
-| TYPE-02 | tracked-caps | `#window > div.wrap > aside.wn-box > label.wn-l` | index | desktop, phone | “To collect” 0.220em |
+| TYPE-02 | tracked-caps | `#window > div.wrap > aside.wn-box > label.wn-l` | index | desktop, phone | “Name for the box” 0.220em |
 | TYPE-02 | tracked-caps | `aside.wn-box > ol.wn-steps > li > a.wn-pay` | index | desktop, phone | “Pay £42 by card” 0.220em |
 | TYPE-02 | tracked-caps | `aside.wn-box > ol.wn-steps > li > a.wn-send` | index | desktop, phone | “Send the box” 0.220em |
 | TYPE-02 | tracked-caps | `body > div.mbar.sa-bar > a` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | phone | “Telephone” 0.220em |
@@ -2109,13 +2067,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `body > header.nav.sa-top > div.wrap.sa-top-in > button.burger.sa-menu` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “Menu” 0.220em |
 | TYPE-02 | tracked-caps | `div.gs-body > ol.gs-steps > li > a.gs-pay` | gifts | desktop, phone | “Pay £136 by card” 0.220em |
 | TYPE-02 | tracked-caps | `div.gs-body > ol.gs-steps > li > a.gs-send` | gifts | desktop, phone | “Send us the names” 0.220em |
-| TYPE-02 | tracked-caps | `div.mu-text > ul.mu-sets > li > span.mu-when` | events | desktop, phone | “Wed–Sun, 3pm–6pm” 0.220em |
+| TYPE-02 | tracked-caps | `div.mu-text > ul.mu-sets > li > span.mu-when` | events | desktop, phone | “Thu–Sat, 7:30pm–10:30pm” 0.220em |
 | TYPE-02 | tracked-caps | `div.sa-filters > div.sa-diets > label > span` | index | desktop, phone | “Everything” 0.220em |
-| TYPE-02 | tracked-caps | `div.ts-body > form.ts-q > fieldset > legend` | afternoon-tea | desktop, phone | “When” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.gs-body > form.gs-form > label.gs-l` | gifts | desktop, phone | “For” 0.220em |
+| TYPE-02 | tracked-caps | `div.ts-body > form.ts-q > fieldset > legend` | afternoon-tea | desktop, phone | “Milk” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.gs-body > form.gs-form > label.gs-l` | gifts | desktop, phone | “A line for the card” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.sa-mp-bar > details.sa-avoid > summary` | menu | desktop, phone | “Allergies” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.sa-pd-grid > form.sa-card > a.sa-send` | private-dining | desktop, phone | “Send the enquiry” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sa-pd-grid > form.sa-card > label.sa-l` | private-dining | desktop, phone | “Guests” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.sa-pd-grid > form.sa-card > label.sa-l` | private-dining | desktop, phone | “Date” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.sa-under > p.sa-st > span` | index | desktop, phone | “Open now · closes 11pm” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.ts-body > article.ts-card > p.ts-k` | afternoon-tea | desktop, phone | “For you” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.ts-body > details.ts-lib > summary` | afternoon-tea | desktop, phone | “The whole library” 0.220em |
@@ -2130,34 +2088,32 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > ol.si-list > li.si-item > span.si-now` | index | desktop, phone | “Now” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > ul.st-list > li.st-item > a.st-ask` | afternoon-tea | desktop, phone | “Ask for a table” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > ul.st-list > li.st-item > p.st-state` | afternoon-tea | desktop, phone | “Next” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.wn-pieces > li.wn-piece > p.wn-a` | index | desktop, phone | “Contains gluten, eggs, milk” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > ul.wn-pieces > li.wn-piece > p.wn-a` | index | desktop, phone | “Contains gluten, eggs, milk, tree nuts” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap.sa-grid > div.sa-tea-copy > form.sa-card > a.sa-send` | index, afternoon-tea | desktop, phone | “Send to the concierge” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap.sa-grid > div.sa-tea-copy > form.sa-card > label.sa-note` | index, afternoon-tea | desktop, phone | “A note for the concierge” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap.sa-grid > div.sa-tea-copy > p > a.sa-link` | index | desktop, phone | “Afternoon tea, in full” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap.sa-od-grid > aside.sa-card.sa-od-card > div > a.sa-send` | takeaway | desktop, phone | “Send the order” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap.sa-od-grid > aside.sa-card.sa-od-card > div > label.sa-l` | takeaway | desktop, phone | “To collect on” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap.sa-od-grid > aside.sa-card.sa-od-card > div > label.sa-l` | takeaway | desktop, phone | “At” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap.sa-visit-grid > div > p.sa-st > span` | index, visit | desktop, phone | “Open now · closes 11pm” 0.220em |
 | TYPE-02 | tracked-caps | `div.yt-occ > div.yt-cards > p.yt-card > span.yt-card-s` | index, afternoon-tea | desktop, phone | “Afternoon tea” 0.200em |
 | TYPE-02 | tracked-caps | `div.yt-set > fieldset.yt-f > legend > span` | index, afternoon-tea | desktop, phone | “Guest 1” 0.220em |
 | TYPE-02 | tracked-caps | `div.yt-who > div.yt-set > details.yt-avoid > summary` | index, afternoon-tea | desktop, phone | “Allergies” 0.220em |
-| TYPE-02 | tracked-caps | `div.yt-who > div.yt-set > fieldset.yt-f > legend` | index, afternoon-tea | desktop, phone | “Tea, for” 0.220em |
-| TYPE-02 | tracked-caps | `figure.spl-room > div.spl-in > button.spl-spot > span` | afternoon-tea | desktop, phone | “The gold velvet sofas” 0.200em |
+| TYPE-02 | tracked-caps | `div.yt-who > div.yt-set > fieldset.yt-f > legend` | index, afternoon-tea | desktop, phone | “Diet” 0.220em |
+| TYPE-02 | tracked-caps | `figure.spl-room > div.spl-in > button.spl-spot > span` | afternoon-tea | desktop, phone | “Among the palms” 0.200em |
 | TYPE-02 | tracked-caps | `footer.sa-foot > div.wrap > a.by > b` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “Sitefloor” 0.220em |
-| TYPE-02 | tracked-caps | `footer.sa-foot > div.wrap > nav.sa-foot-nav > a` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “The carte” 0.220em |
-| TYPE-02 | tracked-caps | `li.od-item.sa-cake > div.sa-cake-tx > p.sa-dm > span` | takeaway | desktop, phone | “Contains gluten, eggs, milk” 0.220em |
+| TYPE-02 | tracked-caps | `footer.sa-foot > div.wrap > nav.sa-foot-nav > a` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “Afternoon tea” 0.220em |
+| TYPE-02 | tracked-caps | `li.od-item.sa-cake > div.sa-cake-tx > p.sa-dm > span` | takeaway | desktop, phone | “Contains gluten, eggs, milk, tree nuts” 0.220em |
 | TYPE-02 | tracked-caps | `li.sa-ev-i > div.sa-ev-tx > p.sa-ev-cta > a.sa-send` | events | desktop, phone | “Reserve” 0.220em |
 | TYPE-02 | tracked-caps | `li.sa-ev-i > div.sa-ev-tx > p.sa-ev-cta > button.sa-link` | events | desktop, phone | “Add to calendar” 0.220em |
-| TYPE-02 | tracked-caps | `ol.sa-ev-list > li.sa-ev-i > div.sa-ev-tx > p.sa-when` | events | desktop, phone | “7:30pm until 10:30pm · £45 a guest” 0.220em |
+| TYPE-02 | tracked-caps | `ol.sa-ev-list > li.sa-ev-i > div.sa-ev-tx > p.sa-when` | events | desktop, phone | “10am until 12pm · £95 a guest” 0.220em |
 | TYPE-02 | tracked-caps | `section.sa-gp-box > div.wrap.sa-gp-box-in > div > a.sa-send` | gifts | desktop, phone | “Fill a box” 0.220em |
 | TYPE-02 | tracked-caps | `section.sa-page-head > div.wrap > p.sa-links > a.mpdf.sa-pdf` | menu | desktop, phone | “The printed carte (PDF)” 0.220em |
-| TYPE-02 | tracked-caps | `ul.mn-list.sa-dishes > li.sa-dish > p.sa-dm > abbr` | index | desktop, phone | “VG” 0.220em |
-| TYPE-02 | tracked-caps | `ul.mn-list.sa-dishes > li.sa-dish > p.sa-dm > span` | index | desktop, phone | “Contains gluten, eggs, milk” 0.220em |
+| TYPE-02 | tracked-caps | `ul.mn-list.sa-dishes > li.sa-dish > p.sa-dm > span` | index | desktop, phone | “Contains eggs, fish, milk” 0.220em |
 | TYPE-02 | tracked-caps | `ul.mn-list.sa-dishes > li.sa-dish > p.sa-dm > span.sa-out` | index | desktop, phone | “Sold out today” 0.220em |
-| TYPE-02 | tracked-caps | `ul.sa-dishes > li.sa-dish > p.sa-dm > abbr` | menu | desktop, phone | “VG” 0.220em |
-| TYPE-02 | tracked-caps | `ul.sa-dishes > li.sa-dish > p.sa-dm > span` | menu | desktop, phone | “Contains gluten, eggs, milk” 0.220em |
+| TYPE-02 | tracked-caps | `ul.sa-dishes > li.sa-dish > p.sa-dm > span` | menu | desktop, phone | “Contains eggs, fish, milk” 0.220em |
 | TYPE-02 | tracked-caps | `ul.sa-rooms > li.sa-room-c > div.sa-room-tx > p.sa-when` | private-dining | desktop, phone | “8–24 guests · minimum spend £1200” 0.220em |
 | TYPE-05 | heading-run | `#gs-h` | gifts | desktop, phone | “Give a sitting.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#main > section.sa-page-head > div.wrap > h1` | afternoon-tea, events, gifts, private-dining, takeaway, visit | desktop, phone | “The programme.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
+| TYPE-05 | heading-run | `#main > section.sa-page-head > div.wrap > h1` | afternoon-tea, events, gifts, private-dining, takeaway, visit | desktop, phone | “Afternoon tea.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
 | TYPE-05 | heading-run | `#questions > div.wrap > div.sa-sh > h2` | visit | desktop, phone | “Before you come.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
 | TYPE-05 | heading-run | `#sa-tn-h` | index | desktop, phone | “Candlelight tonight.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
 | TYPE-05 | heading-run | `#salon > div.wrap > div.sa-sh > h2` | afternoon-tea | desktop, phone | “Where would you like to sit?” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
@@ -2180,8 +2136,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | MOTION-01 (report) | shared-reveal | `body` | visit | desktop, phone | 5 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Halde” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Joining” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “12 Cotton Field Wharf, M4 6EZ” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Classes” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
 | TYPE-05 | heading-run | `#gtu-p-rig > div.gtu-w > h2` | club | desktop, phone | “01The rig” mixes weight (400 / 300) |
@@ -2200,13 +2156,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look length shows the shared Plan your visit page markup; give it src/looks/length/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look length shows the shared FAQ markup; give it src/looks/length/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look length shows the shared find-us block markup; give it src/looks/length/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, careers, gift-vouchers, the-salon, visit | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Selwyn Orr” 0.180em |
+| MOTION-01 (report) | shared-reveal | `body` | index, careers, gift-vouchers, the-salon, visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “11 Vane Mews, W1U 4QL” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | gift-vouchers | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-04 | thin-on-photo | `#lp-h` | index | desktop, phone | weight 300 at 46px: “Priced by your length.” |
+| TYPE-04 | thin-on-photo | `#lp-h` | index | desktop, phone | weight 300 at 78px: “Priced by your length.” |
 <!-- /site -->
 
 <!-- site demos/holiday-lets blocking=2 report=0 -->
@@ -2230,7 +2186,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Before we meet” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Thursby” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Your first meeting” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Fees” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `footer.foot.st-foot > div.wrap.st-foot-in > div.st-foot-top > p.st-foot-word` | index, 404, about, advisers, business-owners, check, fees, first-meeting, guides, independent, inheritance-tax, inheriting, insights, later-life, mortgages, old-pensions, parent-care, pensions, privacy, protection, regulatory, retiring, services, visit, your-year | desktop, phone | “Thursby” 0.300em |
 | TYPE-02 | tracked-caps | `header.nav.st-band > div.st-band-in > a.st-brand > span.st-word` | index, 404, about, advisers, business-owners, check, fees, first-meeting, guides, independent, inheritance-tax, inheriting, insights, later-life, mortgages, old-pensions, parent-care, pensions, privacy, protection, regulatory, retiring, services, visit, your-year | desktop, phone | “Thursby” 0.340em |
@@ -2238,7 +2194,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
 <!-- /site -->
 
-<!-- site demos/jeweller blocking=253 report=0 -->
+<!-- site demos/jeweller blocking=248 report=0 -->
 ### demos/jeweller (Aldous Marr)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -2296,12 +2252,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#m-2 > p.nc-label` | birthstones | desktop, phone | “Amethyst” 0.200em |
 | TYPE-02 | tracked-caps | `#m-3 > h2.jw-month-n` | birthstones | desktop, phone | “March” 0.050em |
 | TYPE-02 | tracked-caps | `#m-3 > p.nc-label` | birthstones | desktop, phone | “Aquamarine” 0.200em |
-| TYPE-02 | tracked-caps | `#m-4 > div.jw-month-p > a.nc-u.nc-label` | birthstones | desktop, phone | “The Solitaire” 0.200em |
+| TYPE-02 | tracked-caps | `#m-4 > div.jw-month-p > a.nc-u.nc-label` | birthstones | desktop, phone | “The Cushion Pendant” 0.200em |
 | TYPE-02 | tracked-caps | `#m-4 > h2.jw-month-n` | birthstones | desktop, phone | “April” 0.050em |
 | TYPE-02 | tracked-caps | `#m-4 > p.nc-label` | birthstones | desktop, phone | “Diamond” 0.200em |
 | TYPE-02 | tracked-caps | `#m-5 > h2.jw-month-n` | birthstones | desktop, phone | “May” 0.050em |
 | TYPE-02 | tracked-caps | `#m-5 > p.nc-label` | birthstones | desktop, phone | “Emerald” 0.200em |
-| TYPE-02 | tracked-caps | `#m-6 > div.jw-month-p > a.nc-u.nc-label` | birthstones | desktop, phone | “The Double Strand” 0.200em |
+| TYPE-02 | tracked-caps | `#m-6 > div.jw-month-p > a.nc-u.nc-label` | birthstones | desktop, phone | “Pearl Studs” 0.200em |
 | TYPE-02 | tracked-caps | `#m-6 > h2.jw-month-n` | birthstones | desktop, phone | “June” 0.050em |
 | TYPE-02 | tracked-caps | `#m-6 > p.nc-label` | birthstones | desktop, phone | “Pearl” 0.200em |
 | TYPE-02 | tracked-caps | `#m-7 > h2.jw-month-n` | birthstones | desktop, phone | “July” 0.050em |
@@ -2342,7 +2298,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#pv-tab-1` | visit | desktop, phone | “Walk” 0.220em |
 | TYPE-02 | tracked-caps | `#pv-tab-2` | visit | desktop, phone | “Car” 0.220em |
 | TYPE-02 | tracked-caps | `#questions > div.wrap > h2.nc-h3` | visit | desktop, phone | “Questions” 0.080em |
-| TYPE-02 | tracked-caps | `#questions > div.wrap > h3.nc-label.nc-muted` | visit | desktop, phone | “Visiting” 0.200em |
+| TYPE-02 | tracked-caps | `#questions > div.wrap > h3.nc-label.nc-muted` | visit | desktop, phone | “Aftercare” 0.200em |
 | TYPE-02 | tracked-caps | `#reviews > div.wrap > div.nc-sh.rv > h2` | visit | desktop, phone | “In their words” 0.040em |
 | TYPE-02 | tracked-caps | `#sp-round > div > h3.jw-name-l` | engagement | desktop, phone | “Round brilliant” 0.070em |
 | TYPE-02 | tracked-caps | `#sp-round > div > p.jw-in-shape > a.nc-u.nc-label` | engagement | desktop, phone | “The Solitaire” 0.200em |
@@ -2384,25 +2340,22 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `button[data-feature=drop-a-hint].nc-u.nc-label` | piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, wedding-bands | desktop, phone | “Drop a hint” 0.200em |
 | TYPE-02 | tracked-caps | `div.jw-appt-req.rv > form.nc-form.jw-appt-f > details.jw-appt-more > summary.nc-label` | index | desktop, phone | “Say what it's for and the day you'd like” 0.200em |
 | TYPE-02 | tracked-caps | `div.jw-bsp-t > ol.jw-steps > li.rv > h2.jw-name` | bespoke | desktop, phone | “A conversation” 0.060em |
-| TYPE-02 | tracked-caps | `div.jw-bsp-t > ol.jw-steps > li.rv > span.nc-label.nc-muted` | bespoke | desktop, phone | “Week 1” 0.200em |
-| TYPE-02 | tracked-caps | `div.jw-col-grid > figure.jw-card.rv > figcaption > b.jw-name` | collection-anniversary, collection-engagement, collection-pearls, collection-wedding | desktop, phone | “The Starburst” 0.060em |
-| TYPE-02 | tracked-caps | `div.jw-col-grid > figure.jw-card.rv > figcaption > span.nc-label.nc-muted` | collection-engagement, collection-wedding | desktop, phone | “Price on request” 0.200em |
+| TYPE-02 | tracked-caps | `div.jw-bsp-t > ol.jw-steps > li.rv > span.nc-label.nc-muted` | bespoke | desktop, phone | “Week 12” 0.200em |
+| TYPE-02 | tracked-caps | `div.jw-col-grid > figure.jw-card.rv > figcaption > b.jw-name` | collection-anniversary, collection-engagement, collection-pearls, collection-wedding | desktop, phone | “The Cushion Pendant” 0.060em |
+| TYPE-02 | tracked-caps | `div.jw-col-grid > figure.jw-card.rv > figcaption > span.nc-label.nc-muted` | collection-engagement, collection-wedding | desktop, phone | “From £18,500” 0.200em |
 | TYPE-02 | tracked-caps | `div.jw-eng-t > div > fieldset.nc-choice > legend.nc-label` | piece-gold-court, piece-two-tone-bands, wedding-bands | desktop, phone | “Lettering” 0.200em |
 | TYPE-02 | tracked-caps | `div.jw-eng-t > div > label.nc-field > span.nc-label` | piece-gold-court, piece-two-tone-bands, wedding-bands | desktop, phone | “The words, up to 24 letters” 0.200em |
-| TYPE-02 | tracked-caps | `div.jw-guide-c.rv > dl.jw-dl > div > dt.jw-name` | engagement | desktop, phone | “Platinum” 0.060em |
+| TYPE-02 | tracked-caps | `div.jw-guide-c.rv > dl.jw-dl > div > dt.jw-name` | engagement | desktop, phone | “Bezel” 0.060em |
 | TYPE-02 | tracked-caps | `div.jw-pair-in > div.jw-pair-bands > figure.jw-pair-b > figcaption.nc-label.nc-muted` | bridal, piece-oval-halo, piece-the-solitaire, wedding-bands | desktop, phone | “The Two Tone Bands · From £1,450” 0.200em |
-| TYPE-02 | tracked-caps | `div.jw-pp-t > dl.jw-facts > div > dt` | piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands | desktop, phone | “Metal” 0.200em |
-| TYPE-02 | tracked-caps | `div.jw-row > figure.jw-card.rv > figcaption > b.jw-name` | bridal, gifts, occasions | desktop, phone | “The Solitaire” 0.060em |
-| TYPE-02 | tracked-caps | `div.jw-row > figure.jw-card.rv > figcaption > span.nc-label.nc-muted` | bridal, occasions | desktop, phone | “Price on request” 0.200em |
+| TYPE-02 | tracked-caps | `div.jw-pp-t > dl.jw-facts > div > dt` | piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands | desktop, phone | “Dimensions” 0.200em |
+| TYPE-02 | tracked-caps | `div.jw-row > figure.jw-card.rv > figcaption > b.jw-name` | bridal, gifts, occasions | desktop, phone | “The Emerald Cut” 0.060em |
+| TYPE-02 | tracked-caps | `div.jw-row > figure.jw-card.rv > figcaption > span.nc-label.nc-muted` | bridal, occasions | desktop, phone | “From £1,450” 0.200em |
 | TYPE-02 | tracked-caps | `div.jw-tc-f.rv > form.nc-form > fieldset.nc-choice > legend.nc-label` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “The piece” 0.200em |
-| TYPE-02 | tracked-caps | `div.jw-tc-f.rv > form.nc-form > label.nc-field > span.nc-label` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “The card in the box” 0.200em |
-| TYPE-02 | tracked-caps | `div.nc-foot-in > a.nc-foot-mark > svg.nc-cartouche.nc-cartouche-s > text` | index, 404, aftercare, bespoke, birthstones, bridal, bridal-party, collection-anniversary, collection-engagement, collection-pearls, collection-wedding, engagement, family-pieces, gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines, occasions, piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, pieces, privacy, ring-size, stories, team, the-house, visit, wedding-bands, work | desktop, phone | “AM” 0.100em |
-| TYPE-02 | tracked-caps | `div.nc-gift-in > div.nc-gcard.rv > svg.nc-cartouche.nc-cartouche-s > text` | gifts | desktop, phone | “AM” 0.100em |
-| TYPE-02 | tracked-caps | `div.nc-head-in > a.nc-mark > svg.nc-cartouche > text` | index, 404, aftercare, bespoke, birthstones, bridal, bridal-party, collection-anniversary, collection-engagement, collection-pearls, collection-wedding, engagement, family-pieces, gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines, occasions, piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, pieces, privacy, ring-size, stories, team, the-house, visit, wedding-bands, work | desktop, phone | “AM” 0.100em |
+| TYPE-02 | tracked-caps | `div.jw-tc-f.rv > form.nc-form > label.nc-field > span.nc-label` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “Needed by” 0.200em |
 | TYPE-02 | tracked-caps | `div.nc-head-in > nav.nc-l > button.burger.nc-menu > span.nc-open` | index, 404, aftercare, bespoke, birthstones, bridal, bridal-party, collection-anniversary, collection-engagement, collection-pearls, collection-wedding, engagement, family-pieces, gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines, occasions, piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, pieces, privacy, ring-size, stories, team, the-house, visit, wedding-bands, work | desktop, phone | “Menu” 0.240em |
 | TYPE-02 | tracked-caps | `div.nc-visit-in > div.nc-visit-h.rv > p.nc-label.nc-now > span` | visit | desktop, phone | “Open now · closes 6pm” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div > div.nc-note.rv > h3.nc-label` | visit | desktop, phone | “Pay-by-phone bays, Bruton Street” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.jw-bench2-pair > figure.rv > figcaption.nc-label.nc-muted` | index, bespoke | desktop, phone | “The first drawing, in pencil and wash.” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap > div.jw-bench2-pair > figure.rv > figcaption.nc-label.nc-muted` | index, bespoke | desktop, phone | “Set, polished and collected.” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.jw-pair-in > figure.jw-pair-r > figcaption.nc-label.nc-muted` | bridal, piece-oval-halo, piece-the-solitaire, wedding-bands | desktop, phone | “The Solitaire” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.jw-prop-in > form.nc-form > a.nc-u.nc-label` | engagement | desktop, phone | “Send it privately” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.nc-arch-bar > div.nc-chips > button` | work | desktop, phone | “Everything” 0.220em |
@@ -2411,23 +2364,22 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > div.nc-rev-in > figure.rev.rv > figcaption.nc-label.nc-muted` | visit | desktop, phone | “Daniel R. · September 2026” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.nc-visit-in > div.nc-visit-a.rv > a.nc-u.nc-label` | visit | desktop, phone | “Directions” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.nc-visit-in > div.nc-visit-a.rv > p.nc-visit-addr` | visit | desktop, phone | “4 Oyster Court, off Bruton StreetMayfair” 0.040em |
-| TYPE-02 | tracked-caps | `div.wrap > dl.jw-dl.jw-dl-2 > div.rv > dt.jw-name` | aftercare, wedding-bands | desktop, phone | “Cleaning at home” 0.060em |
+| TYPE-02 | tracked-caps | `div.wrap > dl.jw-dl.jw-dl-2 > div.rv > dt.jw-name` | aftercare, wedding-bands | desktop, phone | “A yearly check” 0.060em |
 | TYPE-02 | tracked-caps | `div.wrap > dl.nc-dl > div > dt` | visit | desktop, phone | “Address” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > dl.nc-qa-dl > div > dt` | visit | desktop, phone | “Do I need an appointment?” 0.060em |
+| TYPE-02 | tracked-caps | `div.wrap > dl.nc-qa-dl > div > dt` | visit | desktop, phone | “Can you resize a ring?” 0.060em |
 | TYPE-02 | tracked-caps | `div.wrap > ol.jw-prep-l > li.rv > h3.jw-name` | visit | desktop, phone | “At the door” 0.060em |
 | TYPE-02 | tracked-caps | `div.wrap > ol.jw-words-l > li.rv > h2.jw-name` | bridal | desktop, phone | “Start with the stone” 0.060em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-anni-in > form.nc-form.jw-anni-f > fieldset.nc-choice > legend.nc-label` | gifts, occasion-anniversaries | desktop, phone | “Remind me” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap.jw-anni-in > form.nc-form.jw-anni-f > label.nc-field > span.nc-label` | aftercare, gifts, occasion-anniversaries | desktop, phone | “The piece” 0.200em |
+| TYPE-02 | tracked-caps | `div.wrap.jw-anni-in > form.nc-form.jw-anni-f > label.nc-field > span.nc-label` | aftercare, gifts, occasion-anniversaries | desktop, phone | “The day you collected it” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-appt-in > div.jw-appt-req.rv > form.nc-form.jw-appt-f > a.nc-btn` | index | desktop, phone | “Request a private appointment” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-bp-hero-in > div.jw-bp-t > p.jw-oc-by > span.nc-label.nc-muted` | bridal-party | desktop, phone | “In time” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-bp-o-in > form.nc-form.jw-bp-f > table.jw-bp-tab > caption.nc-label.nc-muted` | bridal-party | desktop, phone | “Each role, its piece and how many” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-bp-set-in > figure.jw-card.rv > figcaption > b.jw-name` | bridal-party | desktop, phone | “Pearl Studs” 0.060em |
-| TYPE-02 | tracked-caps | `div.wrap.jw-brand-in > div.jw-brand-t.rv > svg.nc-cartouche.jw-brand-mark > text` | index | desktop, phone | “AM” 0.100em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-eng-in > div.jw-eng-t > p.jw-acts > a.nc-u.nc-label` | piece-gold-court, piece-two-tone-bands, wedding-bands | desktop, phone | “Ask for this engraving” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap.jw-fam-in > div > label.jw-dc-ctl > span.nc-label` | family-pieces | desktop, phone | “Before” 0.200em |
+| TYPE-02 | tracked-caps | `div.wrap.jw-fam-in > div > label.jw-dc-ctl > span.nc-label` | family-pieces | desktop, phone | “After” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-hand-in > div.jw-hand-t > div > button.nc-u.nc-label` | piece-oval-halo, piece-the-solitaire | desktop, phone | “Show it at true size” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-oc-set-in > figure.jw-card.jw-card-l > figcaption > b.jw-name` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “The Sapphire Halo” 0.060em |
-| TYPE-02 | tracked-caps | `div.wrap.jw-oc-set-in > figure.jw-card.rv > figcaption > b.jw-name` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “The Starburst” 0.060em |
+| TYPE-02 | tracked-caps | `div.wrap.jw-oc-set-in > figure.jw-card.rv > figcaption > b.jw-name` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “The Line Bracelet” 0.060em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-oc-set-in > figure.jw-card.rv > figcaption > span.nc-label.nc-muted` | occasion-valentines | desktop, phone | “Price on request” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-pp-top > div.jw-pp-t > p.jw-acts > a.nc-u.nc-label` | piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands | desktop, phone | “See it in person” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-pp-top > div.jw-pp-t > p.jw-acts > button.nc-u.nc-label` | piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands | desktop, phone | “Set aside” 0.200em |
@@ -2435,46 +2387,45 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap.jw-rs-in > div.jw-rs-w.rv > div.jw-cal > button.nc-u.nc-label` | ring-size | desktop, phone | “The outline matches my card” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-rs-in > div.jw-rs-w.rv > label.nc-field > span.nc-label` | ring-size | desktop, phone | “The length, in mm” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap.jw-tc-in > div.jw-tc-stage.rv > div.jw-tc-card > span.jw-tc-from` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “Aldous Marr” 0.240em |
-| TYPE-02 | tracked-caps | `div.wrap.jw-tc-in > div.jw-tc-stage.rv > div.jw-tc-card > span.jw-tc-mono` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “AM” 0.300em |
 | TYPE-02 | tracked-caps | `div[data-feature=bridal-party] > section.nc-sec.jw-bp-o > div.wrap.jw-bp-o-in > a.nc-btn` | bridal-party | desktop, phone | “Ask about the party's pieces” 0.220em |
 | TYPE-02 | tracked-caps | `div[data-feature=custom-pages].nc-cp > figure.nc-cp-p.rv > figcaption.nc-label.nc-muted` | the-house | desktop, phone | “From the drawing drawer.” 0.200em |
 | TYPE-02 | tracked-caps | `div[data-feature=custom-pages].nc-cp > p.wrap.nc-cp-o > a.nc-u.nc-label` | the-house | desktop, phone | “Request a private appointment” 0.200em |
 | TYPE-02 | tracked-caps | `div[data-feature=custom-pages].nc-cp > section.wrap.nc-cp-t > h2.nc-h3` | the-house | desktop, phone | “One table, one tray” 0.080em |
 | TYPE-02 | tracked-caps | `div[data-feature=gift-shortlist].jw-sl > fieldset.nc-choice.jw-sl-b > legend.nc-label` | gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “Set aside three, within” 0.200em |
 | TYPE-02 | tracked-caps | `div[data-feature=team].wrap.nc-team > p.nc-acts > a.nc-u.nc-label` | team | desktop, phone | “Ask to see the workshop” 0.200em |
-| TYPE-02 | tracked-caps | `footer.foot.nc-foot > div.nc-foot-in > nav.nc-foot-l > a` | index, 404, aftercare, bespoke, birthstones, bridal, bridal-party, collection-anniversary, collection-engagement, collection-pearls, collection-wedding, engagement, family-pieces, gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines, occasions, piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, pieces, privacy, ring-size, stories, team, the-house, visit, wedding-bands, work | desktop, phone | “Pieces” 0.180em |
-| TYPE-02 | tracked-caps | `form.nc-form > div > fieldset.nc-choice > legend.nc-label` | engagement | desktop, phone | “What they wear” 0.200em |
-| TYPE-02 | tracked-caps | `form.nc-form > div > label.nc-field > span.nc-label` | engagement | desktop, phone | “The day you'll ask” 0.200em |
+| TYPE-02 | tracked-caps | `footer.foot.nc-foot > div.nc-foot-in > nav.nc-foot-l > a` | index, 404, aftercare, bespoke, birthstones, bridal, bridal-party, collection-anniversary, collection-engagement, collection-pearls, collection-wedding, engagement, family-pieces, gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines, occasions, piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, pieces, privacy, ring-size, stories, team, the-house, visit, wedding-bands, work | desktop, phone | “Aftercare” 0.180em |
+| TYPE-02 | tracked-caps | `form.nc-form > div > fieldset.nc-choice > legend.nc-label` | engagement | desktop, phone | “Budget” 0.200em |
+| TYPE-02 | tracked-caps | `form.nc-form > div > label.nc-field > span.nc-label` | engagement | desktop, phone | “Anything else” 0.200em |
 | TYPE-02 | tracked-caps | `form.nc-form > div.vc-fields > fieldset.nc-choice > legend.nc-label` | gifts | desktop, phone | “Amount” 0.200em |
-| TYPE-02 | tracked-caps | `form.nc-form > div.vc-fields > label.nc-field > span.nc-label` | gifts | desktop, phone | “For” 0.200em |
-| TYPE-02 | tracked-caps | `form.nc-form.jw-bp-f > div.jw-bp-more > label.nc-field > span.nc-label` | bridal-party | desktop, phone | “The wedding” 0.200em |
-| TYPE-02 | tracked-caps | `form.nc-form.jw-brief-f > div.jw-brief-g > fieldset.nc-choice > legend.nc-label` | bespoke | desktop, phone | “The piece” 0.200em |
+| TYPE-02 | tracked-caps | `form.nc-form > div.vc-fields > label.nc-field > span.nc-label` | gifts | desktop, phone | “A line for the card” 0.200em |
+| TYPE-02 | tracked-caps | `form.nc-form.jw-bp-f > div.jw-bp-more > label.nc-field > span.nc-label` | bridal-party | desktop, phone | “Anything we should know” 0.200em |
+| TYPE-02 | tracked-caps | `form.nc-form.jw-brief-f > div.jw-brief-g > fieldset.nc-choice > legend.nc-label` | bespoke | desktop, phone | “Budget” 0.200em |
 | TYPE-02 | tracked-caps | `form.nc-form.jw-brief-f > div.jw-brief-g > label.nc-field > span.nc-label` | bespoke | desktop, phone | “A stone in mind” 0.200em |
 | TYPE-02 | tracked-caps | `form.nc-form.jw-brief-f > div.jw-brief-g > label.nc-field.jw-brief-w > span.nc-label` | bespoke | desktop, phone | “The story behind it” 0.200em |
-| TYPE-02 | tracked-caps | `header.nav.nc-head > div.nc-head-in > nav.nc-l > a.nc-x` | index, 404, aftercare, bespoke, birthstones, bridal, bridal-party, collection-anniversary, collection-engagement, collection-pearls, collection-wedding, engagement, family-pieces, gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines, occasions, piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, pieces, privacy, ring-size, stories, team, the-house, visit, wedding-bands, work | desktop | “Pieces” 0.240em |
+| TYPE-02 | tracked-caps | `header.nav.nc-head > div.nc-head-in > nav.nc-l > a.nc-x` | index, 404, aftercare, bespoke, birthstones, bridal, bridal-party, collection-anniversary, collection-engagement, collection-pearls, collection-wedding, engagement, family-pieces, gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines, occasions, piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, pieces, privacy, ring-size, stories, team, the-house, visit, wedding-bands, work | desktop | “Bespoke” 0.240em |
 | TYPE-02 | tracked-caps | `header.nav.nc-head > div.nc-head-in > nav.nc-r > a` | index, 404, aftercare, bespoke, birthstones, bridal, bridal-party, collection-anniversary, collection-engagement, collection-pearls, collection-wedding, engagement, family-pieces, gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines, occasions, piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands, pieces, privacy, ring-size, stories, team, the-house, visit, wedding-bands, work | desktop, phone | “Appointment” 0.240em |
 | TYPE-02 | tracked-caps | `header.nc-ph.nc-404 > div.wrap > p.nc-acts > a.nc-u.nc-label` | 404 | desktop, phone | “Aldous Marr” 0.200em |
-| TYPE-02 | tracked-caps | `li > figure > figcaption > span.nc-label.nc-muted` | stories | desktop, phone | “1 of 4” 0.200em |
-| TYPE-02 | tracked-caps | `ol.jw-oc-months > li > a > span.nc-label.nc-muted` | occasion-birthdays | desktop, phone | “January” 0.200em |
+| TYPE-02 | tracked-caps | `li > figure > figcaption > span.nc-label.nc-muted` | stories | desktop, phone | “1 of 3” 0.200em |
+| TYPE-02 | tracked-caps | `ol.jw-oc-months > li > a > span.nc-label.nc-muted` | occasion-birthdays | desktop, phone | “April” 0.200em |
 | TYPE-02 | tracked-caps | `ol.jw-sl-p > li.jw-sl-i > p > b.jw-name` | gifts, occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “Pearl Studs” 0.060em |
 | TYPE-02 | tracked-caps | `section.nc-hero > div.nc-still > div.nc-hero-cap > a.nc-u.nc-label` | index | desktop, phone | “See it in person” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-hero > div.nc-still > div.nc-hero-cap > h1.nc-hero-name` | index | desktop, phone | “The Solitaire” 0.080em |
 | TYPE-02 | tracked-caps | `section.nc-hero > div.nc-still > div.nc-hero-cap > span.nc-label.nc-muted` | index | desktop, phone | “Price on request” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-guide > div.wrap > div.jw-guide-c.rv > h2.jw-h` | engagement | desktop, phone | “Metals” 0.080em |
-| TYPE-02 | tracked-caps | `section.nc-sec.jw-keep > div.wrap.jw-keep-in > ul.jw-labels > li.nc-label` | family-pieces | desktop, phone | “The stones” 0.200em |
+| TYPE-02 | tracked-caps | `section.nc-sec.jw-keep > div.wrap.jw-keep-in > ul.jw-labels > li.nc-label` | family-pieces | desktop, phone | “An engraving” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-next > div.wrap.jw-next-in > a.jw-next-a > span.jw-name-l` | bridal | desktop, phone | “Choosing a ring” 0.070em |
-| TYPE-02 | tracked-caps | `section.nc-sec.jw-next > div.wrap.jw-next-in > a.jw-next-a > span.nc-label.nc-muted` | bridal | desktop, phone | “Shapes, metals, sizes” 0.200em |
+| TYPE-02 | tracked-caps | `section.nc-sec.jw-next > div.wrap.jw-next-in > a.jw-next-a > span.nc-label.nc-muted` | bridal | desktop, phone | “At home, or by post” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-oc-story > div.wrap.jw-oc-story-in > p.jw-oc-by.rv > span.nc-label.nc-muted` | occasion-anniversaries, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “In time” 0.200em |
-| TYPE-02 | tracked-caps | `section.nc-sec.jw-occ > div.wrap.jw-occ-in > div.jw-occ-t > p.nc-label.nc-muted` | occasions | desktop, phone | “20 November to 1 January” 0.200em |
+| TYPE-02 | tracked-caps | `section.nc-sec.jw-occ > div.wrap.jw-occ-in > div.jw-occ-t > p.nc-label.nc-muted` | occasions | desktop, phone | “1 December to 24 December” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-pp-box > div.wrap.jw-pp-box-in > p.nc-body > span.nc-label.nc-muted` | piece-cushion-pendant, piece-emerald-cut, piece-gold-court, piece-line-bracelet, piece-oval-halo, piece-pearl-strand, piece-pearl-studs, piece-sapphire-halo, piece-starburst, piece-the-solitaire, piece-two-tone-bands | desktop, phone | “In the box” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-row-s > div.wrap > div.nc-sh.rv > span.nc-label` | bridal | desktop, phone | “Three pieces” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-rs > div.wrap.jw-rs-in > div.jw-rs-w.rv > a.nc-u.nc-label` | ring-size | desktop, phone | “Ask for a sizer” 0.200em |
-| TYPE-02 | tracked-caps | `section.nc-sec.jw-rs > div.wrap.jw-rs-in > div.jw-rs-w.rv > h2.jw-name-l` | ring-size | desktop, phone | “With a strip of paper” 0.070em |
+| TYPE-02 | tracked-caps | `section.nc-sec.jw-rs > div.wrap.jw-rs-in > div.jw-rs-w.rv > h2.jw-name-l` | ring-size | desktop, phone | “A sizer by post” 0.070em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-rs > div.wrap.jw-rs-in > div.jw-rs-w.rv > p.nc-label.nc-muted` | ring-size | desktop, phone | “One” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-sizes > div.wrap > div.nc-sh.rv > span.nc-label` | ring-size | desktop, phone | “H to Z” 0.200em |
 | TYPE-02 | tracked-caps | `section.nc-sec.jw-wrap-s > div.wrap.jw-wrap-in > div.rv > h2.jw-h` | gifts | desktop, phone | “Wrapped” 0.080em |
 | TYPE-02 | tracked-caps | `section.nc-sec.nc-arrive > div.wrap > p.nc-label.nc-now > span` | visit | desktop, phone | “Open now · closes 6pm” 0.200em |
-| TYPE-02 | tracked-caps | `section.nc-sec.nc-notes > div.wrap > div > h2.nc-h3` | visit | desktop, phone | “Parking” 0.080em |
+| TYPE-02 | tracked-caps | `section.nc-sec.nc-notes > div.wrap > div > h2.nc-h3` | visit | desktop, phone | “Access” 0.080em |
 | TYPE-02 | tracked-caps | `section.nc-sec.nc-ways > div.wrap > div.nc-leave > label.nc-label` | visit | desktop, phone | “Your appointment time. We'll say when to” 0.200em |
 | TYPE-02 | tracked-caps | `section[data-feature=aftercare-reminder].nc-sec.jw-anni > div.wrap.jw-anni-in > form.nc-form.jw-anni-f > button.nc-u.nc-label` | aftercare | desktop, phone | “Add to my calendar” 0.200em |
 | TYPE-02 | tracked-caps | `section[data-feature=gallery].nc-sec.nc-arch > div.wrap > div.nc-arch-bar > p.nc-label.nc-muted` | work | desktop, phone | “Showing 6 of 6” 0.200em |
@@ -2486,14 +2437,14 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `section[data-feature=the-card].nc-sec.jw-tc > div.wrap.jw-tc-in > div.jw-tc-f.rv > a.nc-btn` | occasion-anniversaries, occasion-birthdays, occasion-christmas, occasion-mothers-day, occasion-valentines | desktop, phone | “Ask us to arrange it” 0.220em |
 | TYPE-02 | tracked-caps | `section[data-feature=visit-prepared].nc-sec.jw-prep > div.wrap > div.nc-sh.rv > h2` | visit | desktop, phone | “Your visit” 0.040em |
 | TYPE-02 | tracked-caps | `section[data-feature=visit-prepared].nc-sec.jw-prep > div.wrap > div.nc-sh.rv > span.nc-label` | visit | desktop, phone | “About an hour” 0.200em |
-| TYPE-02 | tracked-caps | `section[data-feature=visit-prepared].nc-sec.jw-prep > div.wrap > p.jw-bring.rv > span.nc-label` | visit | desktop, phone | “A ring that fits” 0.200em |
+| TYPE-02 | tracked-caps | `section[data-feature=visit-prepared].nc-sec.jw-prep > div.wrap > p.jw-bring.rv > span.nc-label` | visit | desktop, phone | “A photograph of a family piece” 0.200em |
 | TYPE-02 | tracked-caps | `section[data-feature=visit-prepared].nc-sec.jw-prep > div.wrap > p.jw-bring.rv > span.nc-label.nc-muted` | visit | desktop, phone | “Bring, if you like” 0.200em |
 | TYPE-02 | tracked-caps | `table.jw-bp-tab > thead > tr > th` | bridal-party | desktop | “For” 0.120em |
-| TYPE-02 | tracked-caps | `table.jw-tbl > thead > tr > th` | ring-size | desktop, phone | “Size” 0.220em |
+| TYPE-02 | tracked-caps | `table.jw-tbl > thead > tr > th` | ring-size | desktop, phone | “Inside circumference” 0.220em |
 | TYPE-02 | tracked-caps | `table.nc-hrs > tbody > tr > th` | visit | desktop, phone | “Monday” 0.200em |
 | TYPE-02 | tracked-caps | `table.nc-hrs > tbody > tr.today > th` | visit | desktop, phone | “Friday” 0.200em |
-| TYPE-02 | tracked-caps | `ul.jw-slots > li > a.jw-slot > span.jw-slot-n` | pieces | desktop, phone | “The Solitaire” 0.080em |
-| TYPE-02 | tracked-caps | `ul.jw-slots > li > a.jw-slot > span.nc-label.nc-muted` | pieces | desktop, phone | “Price on request” 0.200em |
+| TYPE-02 | tracked-caps | `ul.jw-slots > li > a.jw-slot > span.jw-slot-n` | pieces | desktop, phone | “The Emerald Cut” 0.080em |
+| TYPE-02 | tracked-caps | `ul.jw-slots > li > a.jw-slot > span.nc-label.nc-muted` | pieces | desktop, phone | “From £18,500” 0.200em |
 | TYPE-02 | tracked-caps | `ul.nc-pl-row > li.rv > a.nc-pl-a > span.nc-label.nc-muted` | visit | desktop, phone | “From the first drawing” 0.200em |
 | TYPE-02 | tracked-caps | `ul.nc-pl-row > li.rv > a.nc-pl-a > span.nc-pl-n` | visit | desktop, phone | “Bespoke” 0.060em |
 <!-- /site -->
@@ -2530,7 +2481,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look logbook shows the shared find-us block markup; give it src/looks/logbook/features/visit.njk |
 <!-- /site -->
 
-<!-- site demos/law blocking=16 report=4 -->
+<!-- site demos/law blocking=13 report=4 -->
 ### demos/law (Calder Wyke)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -2543,14 +2494,11 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | our-firm | desktop, phone | “The firm” 0.220em |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `#mc-form > p.lw-mc-ex > button.lw-mc-try` | your-matter | desktop, phone | “CW7K2QX9” 0.080em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Calder Wyke” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Your first meeting” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “4 Wykeham Yard, WC2A 3QZ” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Confidentiality” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.lw-reg-in > dl.lw-plate > div.lw-plate-row > dt` | index | desktop, phone | “Regulator” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap.lw-reg-in > dl.lw-plate > div.lw-plate-row > dt` | index | desktop, phone | “Complaints” 0.140em |
 | TYPE-02 | tracked-caps | `footer.foot.pt-foot > div.wrap.pt-foot-in > div.pt-foot-name > p` | index, 404, agreements-before-marriage, being-an-executor, buying-a-house-in-london, challenging-a-will, choosing-trustees, companies, complaints, contact, digital-assets, disputes, estates, family, foundations, gather, gifts-to-charity, guides, house, insights, leasehold-checks, living-together, meeting, our-firm, passing-on-a-family-company, people, powers-of-attorney, practice, pricing, privacy, private-wealth, succession, visit, when-someone-dies, wills-property-abroad, words, your-matter | desktop, phone | “Calder Wyke” 0.260em |
-| TYPE-02 | tracked-caps | `footer.foot.pt-foot > div.wrap.pt-foot-in > div.pt-foot-name > span.pt-seal` | index, 404, agreements-before-marriage, being-an-executor, buying-a-house-in-london, challenging-a-will, choosing-trustees, companies, complaints, contact, digital-assets, disputes, estates, family, foundations, gather, gifts-to-charity, guides, house, insights, leasehold-checks, living-together, meeting, our-firm, passing-on-a-family-company, people, powers-of-attorney, practice, pricing, privacy, private-wealth, succession, visit, when-someone-dies, wills-property-abroad, words, your-matter | desktop, phone | “CW” 0.080em |
-| TYPE-02 | tracked-caps | `header.nav.pt-nav > div.wrap.pt-nav-in > a.pt-mark > span.pt-seal` | index, 404, agreements-before-marriage, being-an-executor, buying-a-house-in-london, challenging-a-will, choosing-trustees, companies, complaints, contact, digital-assets, disputes, estates, family, foundations, gather, gifts-to-charity, guides, house, insights, leasehold-checks, living-together, meeting, our-firm, passing-on-a-family-company, people, powers-of-attorney, practice, pricing, privacy, private-wealth, succession, visit, when-someone-dies, wills-property-abroad, words, your-matter | desktop, phone | “CW” 0.080em |
 | TYPE-02 | tracked-caps | `header.nav.pt-nav > div.wrap.pt-nav-in > a.pt-mark > span.pt-word` | index, 404, agreements-before-marriage, being-an-executor, buying-a-house-in-london, challenging-a-will, choosing-trustees, companies, complaints, contact, digital-assets, disputes, estates, family, foundations, gather, gifts-to-charity, guides, house, insights, leasehold-checks, living-together, meeting, our-firm, passing-on-a-family-company, people, powers-of-attorney, practice, pricing, privacy, private-wealth, succession, visit, when-someone-dies, wills-property-abroad, words, your-matter | desktop, phone | “Calder Wyke” 0.320em |
 | TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | people | desktop, phone | “The library” 0.220em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
@@ -2580,7 +2528,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look marese shows the shared Plan your visit page markup; give it src/looks/marese/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look marese shows the shared FAQ markup; give it src/looks/marese/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look marese shows the shared find-us block markup; give it src/looks/marese/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, alterations, for-her, team, visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, alterations, for-her, team, visit | desktop, phone | 12 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#dates > div.wrap.dates-in > div > label.lx-f.dates-pick` | bridal | desktop, phone | “Your wedding” 0.120em |
 | TYPE-02 | tracked-caps | `#drop > div.dr-t > p.lp-k` | index | desktop, phone | “The next drop” 0.260em |
 | TYPE-02 | tracked-caps | `#main > header.col-head > div.wrap.col-t > p.lp-k` | collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna | desktop, phone | “The collection” 0.260em |
@@ -2597,19 +2545,19 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `body > div.mr-strip > p.mr-mode > label` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “Boutique” 0.080em |
 | TYPE-02 | tracked-caps | `body > footer.foot.mr-foot > div.wrap.mr-foot-in > p.mr-foot-logo` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “Marese” 0.240em |
 | TYPE-02 | tracked-caps | `body > header.nav.mr-head > div.wrap.mr-head-in > a.mr-logo` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “Marese” 0.240em |
-| TYPE-02 | tracked-caps | `body > header.nav.mr-head > nav.mr-cats > a` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “New season” 0.180em |
-| TYPE-02 | tracked-caps | `div.bx-t > dl.bx-dl > div > dt` | index | desktop, phone | “The box” 0.140em |
+| TYPE-02 | tracked-caps | `body > header.nav.mr-head > nav.mr-cats > a` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “Bridal” 0.180em |
+| TYPE-02 | tracked-caps | `div.bx-t > dl.bx-dl > div > dt` | index | desktop, phone | “On the doorstep” 0.140em |
 | TYPE-02 | tracked-caps | `div.dr-t > p.dr-clock > span.dr-u > small` | index | desktop, phone | “days” 0.120em |
 | TYPE-02 | tracked-caps | `div.ff-body > div.ff-ans > p.ff-ask > span` | fitting, fuller-bust | desktop, phone | “Ask your fitter:” 0.120em |
-| TYPE-02 | tracked-caps | `div.her-t > form.lx-form > div.lx-fields.her-fields > label.lx-f` | index, for-her | desktop, phone | “Her size” 0.120em |
+| TYPE-02 | tracked-caps | `div.her-t > form.lx-form > div.lx-fields.her-fields > label.lx-f` | index, for-her | desktop, phone | “Budget” 0.120em |
 | TYPE-02 | tracked-caps | `div.her-t > form.lx-form > div.lx-fields.her-fields > label.lx-f.her-card` | index, for-her | desktop, phone | “The card” 0.120em |
 | TYPE-02 | tracked-caps | `div.pp-t > dl.pp-dl > div > dt` | piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings | desktop, phone | “Sizes” 0.140em |
 | TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “The fitting” 0.260em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Marese” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Fittings” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “3 Halden Mews, W1J 8BD” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Bridal” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.st-list > li > span.st-city` | story | desktop, phone | “Monaco” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap.fit-in > form.fit-form.lx-form > div.lx-fields > label.lx-f` | bridal, fitting | desktop, phone | “For” 0.120em |
+| TYPE-02 | tracked-caps | `div.wrap > ul.st-list > li > span.st-city` | story | desktop, phone | “Edinburgh” 0.120em |
+| TYPE-02 | tracked-caps | `div.wrap.fit-in > form.fit-form.lx-form > div.lx-fields > label.lx-f` | bridal, fitting | desktop, phone | “Day” 0.120em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | for-her | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `header.nav.mr-head > div.wrap.mr-head-in > button.burger.mr-burger > span.mr-open` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | phone | “Menu” 0.140em |
 | TYPE-02 | tracked-caps | `section[data-feature=fit-passport].ls-pass.wrap > form.pass-form > label.lx-f` | passport | desktop, phone | “The code” 0.120em |
@@ -2642,7 +2590,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-12 | pulse-dot | `div.lp-v-in > div.lp-v-week.rv > p.lp-now > span.dot` | index | desktop, phone | ping forever |
 | COMP-12 | pulse-dot | `div.lp-v-in.lp-v-only > div.lp-v-week.rv > p.lp-now > span.dot` | visit | desktop, phone | ping forever |
 | COMP-12 | pulse-dot | `div[data-feature=plan-visit].wrap.lp-pv > aside.lp-pv-side > p.lp-now > span.dot` | visit | desktop, phone | ping forever |
-| MOTION-01 (report) | shared-reveal | `body` | index, about, bridal, corporate, darkest-stain, events, natural, parties, styles, terms, travel, visit | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, about, bridal, corporate, darkest-stain, events, natural, parties, styles, terms, travel, visit | desktop, phone | 8 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 | TYPE-19 | giant-numeral | `#mh-gq-n` | index | desktop | “24” at 200px (cap 160px) |
 <!-- /site -->
@@ -2652,7 +2600,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| MOTION-01 (report) | shared-reveal | `body` | index, club, drops, fit, shell-01, shell-02, shell-03, shell-04, shells, visit, wind-01 | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, club, drops, fit, shell-01, shell-02, shell-03, shell-04, shells, visit, wind-01 | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 | TYPE-02 | tracked-caps | `div.wr-spreads > section.wr-spread.wr-colophon > div.wr-page > p.wr-cover-mark` | lookbook | desktop, phone | “ISOTACH” 0.340em |
 | TYPE-02 | tracked-caps | `div.wr-spreads > section.wr-spread.wr-cover > div.wr-page.wr-cover-l > p.wr-cover-mark` | lookbook | desktop, phone | “ISOTACH” 0.340em |
@@ -2694,7 +2642,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-12 | pulse-dot | `aside.ql-pv-side > div.ql-v-card > p.ql-v-now > span.dot` | visit | desktop, phone | ping forever |
 | COMP-12 | pulse-dot | `div.ql-v-in > div.ql-v-week.rv > p.ql-v-now > span.dot` | index | desktop, phone | ping forever |
 | COMP-12 | pulse-dot | `div.ql-v-in.ql-v-only > div.ql-v-week.rv > p.ql-v-now > span.dot` | visit | desktop, phone | ping forever |
-| MOTION-01 (report) | shared-reveal | `body` | index, aftercare, art, bridal, gifts, menu, shades, shapes, team, visit | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, aftercare, art, bridal, gifts, menu, shades, shapes, team, visit | desktop, phone | 8 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 | TYPE-02 | tracked-caps | `#questions > div.wrap > h3.ql-qa-topic` | visit | desktop, phone | “Before you book” 0.140em |
 | TYPE-02 | tracked-caps | `div.wrap > div.ql-v-in > div.ql-v-card.rv > p.ql-v-no` | index | desktop, phone | “No. 9” 0.160em |
@@ -2716,32 +2664,30 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | MOTION-01 (report) | shared-reveal | `body` | visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
 <!-- /site -->
 
-<!-- site demos/pilates blocking=18 report=4 -->
+<!-- site demos/pilates blocking=16 report=4 -->
 ### demos/pilates (Ottoline)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-11 | tick-bar | `div.wrap > ol.pl-rows > li.pl-row > span.pl-six` | index | desktop | 6 equal ticks 5×20 |
 | COMP-11 | tick-bar | `div[data-feature=timetable].mbar.du-bar > span.du-bar-t > span.pl-six` | index, class-foundation, class-prenatal, class-sculpt, class-stretch, class-tempo | phone | 6 equal ticks 3×15 |
-| COMP-11 | tick-bar | `footer.foot.du-foot > div.wrap.du-foot-in > div.du-foot-name > span.du-mark` | index, 404, class-foundation, class-prenatal, class-sculpt, class-stretch, class-tempo, classes, exercise-feet-in-straps, exercise-leg-springs, exercise-mermaid, exercise-pelvic-curl, exercise-standing-lunge, exercise-teaser, gifts, hire, method, our-studio, passport, prenatal, privacy, private, retreat-cotswolds-sep, retreat-santorini-may, retreats, settings, teacher-anna, teacher-tom, team, visit, work, workshops | desktop, phone | 6 equal ticks 5×34 |
-| COMP-11 | tick-bar | `header.nav.du-nav > div.wrap.du-nav-in > a.du-brand > span.du-mark` | index, 404, class-foundation, class-prenatal, class-sculpt, class-stretch, class-tempo, classes, exercise-feet-in-straps, exercise-leg-springs, exercise-mermaid, exercise-pelvic-curl, exercise-standing-lunge, exercise-teaser, gifts, hire, method, our-studio, passport, prenatal, privacy, private, retreat-cotswolds-sep, retreat-santorini-may, retreats, settings, teacher-anna, teacher-tom, team, visit, work, workshops | desktop, phone | 6 equal ticks 5×34 |
 | COMP-11 | tick-bar | `ol.pl-rail > li.pl-slot > a.pl-slot-a > span.pl-six` | index | desktop, phone | 6 equal ticks 5×20 |
 | COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look dune shows the shared Plan your visit page markup; give it src/looks/dune/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look dune shows the shared FAQ markup; give it src/looks/dune/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look dune shows the shared find-us block markup; give it src/looks/dune/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, classes, gifts, method, our-studio, private, retreats, team, visit, workshops | desktop, phone | 10 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, classes, gifts, method, our-studio, private, retreats, team, visit, workshops | desktop, phone | 9 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | our-studio, work | desktop, phone | “The studio” 0.220em |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 | TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Classes” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Ottoline” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Your first class” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “4 Hesketh Mews, W1U 4RX” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | gifts | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | visit | desktop, phone | “The front desk” 0.220em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-04 | thin-on-photo | `div.tease > a.tz.rv > span.tz-body > b` | index | desktop | weight 300 at 42px: “Your first class” |
+| TYPE-04 | thin-on-photo | `div.tease > a.tz.rv > span.tz-body > b` | index | desktop | weight 300 at 42px: “Six moves, explained” |
 | TYPE-04 | thin-on-photo | `footer.foot.du-foot > div.wrap.du-foot-in > div.du-foot-name > p.du-foot-word` | visit | desktop | weight 300 at 63px: “Ottoline” |
 <!-- /site -->
 
@@ -2758,7 +2704,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Sevrell” 0.180em |
 <!-- /site -->
 
-<!-- site demos/restaurant blocking=99 report=5 -->
+<!-- site demos/restaurant blocking=96 report=5 -->
 ### demos/restaurant (Saffra)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -2767,7 +2713,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look maison shows the shared FAQ markup; give it src/looks/maison/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look maison shows the shared find-us block markup; give it src/looks/maison/features/visit.njk |
 | LAYOUT-11 (report) | default-markup | `mobile-bar` | site.json | source | look maison shows the shared phone bar; give it src/looks/maison/mobile-bar.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, our-story, takeaway, team, visit | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, our-story, takeaway, team, visit | desktop, phone | 24 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#leila > div > span.b-role` | team | desktop, phone | “Pastry · Wed–Sun” 0.200em |
 | TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | our-story, team, work | desktop, phone | “About us” 0.320em |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.320em |
@@ -2775,14 +2721,14 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#main > section.phero.mp-hero > div.wrap > span.kick` | menu | desktop, phone | “The menu” 0.320em |
 | TYPE-02 | tracked-caps | `#menu > div.mn-card > header.mn-top > p.rs-k` | index | desktop, phone | “Saffra” 0.200em |
 | TYPE-02 | tracked-caps | `#menu-book > a.mb-closed > span.mb-cover > span.mb-sub` | index | desktop, phone | “Charcoal grill · Manchester” 0.320em |
-| TYPE-02 | tracked-caps | `#mn-lunch > div.mn-sec > h3` | index | desktop, phone | “Small plates” 0.280em |
+| TYPE-02 | tracked-caps | `#mn-lunch > div.mn-sec > h3` | index | desktop, phone | “Off the coals” 0.280em |
 | TYPE-02 | tracked-caps | `#mn-tab-brunch` | index | desktop, phone | “Brunch” 0.140em |
 | TYPE-02 | tracked-caps | `#mn-tab-brunch > small` | index | desktop, phone | “10am–12pm” 0.152em |
 | TYPE-02 | tracked-caps | `#mn-tab-dinner` | index | desktop, phone | “Dinner” 0.140em |
 | TYPE-02 | tracked-caps | `#mn-tab-dinner > small` | index | desktop, phone | “5pm–10:30pm” 0.152em |
 | TYPE-02 | tracked-caps | `#mn-tab-lunch` | index | desktop, phone | “Lunch” 0.140em |
 | TYPE-02 | tracked-caps | `#mn-tab-lunch > small` | index | desktop, phone | “12pm–3pm” 0.152em |
-| TYPE-02 | tracked-caps | `#mp-lunch > div.mp-cols > div.mp-sec > h3` | menu | desktop, phone | “Small plates” 0.260em |
+| TYPE-02 | tracked-caps | `#mp-lunch > div.mp-cols > div.mp-sec > h3` | menu | desktop, phone | “Off the coals” 0.260em |
 | TYPE-02 | tracked-caps | `#mp-tab-brunch` | menu | desktop, phone | “Brunch” 0.140em |
 | TYPE-02 | tracked-caps | `#mp-tab-brunch > small` | menu | desktop, phone | “10am–12pm” 0.152em |
 | TYPE-02 | tracked-caps | `#mp-tab-chart` | menu | desktop, phone | “Allergen chart” 0.140em |
@@ -2800,7 +2746,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#sam > div > span.b-role` | team | desktop, phone | “Front of house · Tue–Sun” 0.200em |
 | TYPE-02 | tracked-caps | `#specials > p.rs-k` | index | desktop, phone | “On the board” 0.200em |
 | TYPE-02 | tracked-caps | `#tonight > div.tn-walk > a.btn.ghost` | index | desktop, phone | “On our way” 0.220em |
-| TYPE-02 | tracked-caps | `#tonight > dl.tn-board > div > dt` | index | desktop, phone | “Walk-ins” 0.160em |
+| TYPE-02 | tracked-caps | `#tonight > dl.tn-board > div > dt` | index | desktop, phone | “Kitchen” 0.160em |
 | TYPE-02 | tracked-caps | `#tonight > p.rs-k` | index | desktop, phone | “Live” 0.200em |
 | TYPE-02 | tracked-caps | `#work > div.wrap > div.gal-foot > a.btn` | index | desktop, phone | “See all our work” 0.220em |
 | TYPE-02 | tracked-caps | `body > div.mbar > a.btn` | index, 404, events, menu, our-story, privacy, private-dining, takeaway, team, visit, work | phone | “Book on WhatsApp” 0.120em |
@@ -2808,40 +2754,37 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `body > header.nav > div.wrap.nav-in > a.btn` | index, 404, events, menu, our-story, privacy, private-dining, takeaway, team, visit, work | desktop, phone | “Book” 0.220em |
 | TYPE-02 | tracked-caps | `div > div.sh.rv > div > span.kick` | index | desktop, phone | “Before you come” 0.320em |
 | TYPE-02 | tracked-caps | `div.pr-grid > div.pr-out > div.pr-set > p.rs-k` | index | desktop, phone | “With Charred squash and pomegranate” 0.200em |
-| TYPE-02 | tracked-caps | `div.ps-ticket > dl.ps-facts > div > dt` | index | desktop, phone | “Marked” 0.180em |
+| TYPE-02 | tracked-caps | `div.ps-ticket > dl.ps-facts > div > dt` | index | desktop, phone | “Allergens” 0.180em |
 | TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Private dining” 0.320em |
-| TYPE-02 | tracked-caps | `div.tr-grid > div.tr-side > div > p.rs-k` | index | desktop, phone | “Walk-ins” 0.200em |
+| TYPE-02 | tracked-caps | `div.tr-grid > div.tr-side > div > p.rs-k` | index | desktop, phone | “Bigger groups” 0.200em |
 | TYPE-02 | tracked-caps | `div.tr-grid > form.tr-form > fieldset.tr-times > legend.rs-k` | index | desktop, phone | “Time” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Saffra” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Food” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index, takeaway | desktop, phone | “The pass” 0.320em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “41 Tib Street, M4 1LX” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Allergies” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index, takeaway | desktop, phone | “At home” 0.320em |
 | TYPE-02 | tracked-caps | `div.wrap > div.tr-grid > form.tr-form > a.btn.tr-send` | index | desktop, phone | “Send the request” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.vc > form.vc-form.rv > a.btn` | index | desktop, phone | “Order on WhatsApp” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > a.btn` | index, visit | desktop, phone | “Open in Google Maps” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.mx-in > div.mx-main > div.h-cta > a.btn` | index | desktop, phone | “Book a table” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.mx-in > div.mx-main > div.h-cta > a.btn.ghost` | index | desktop, phone | “Open the menu” 0.140em |
+| TYPE-02 | tracked-caps | `div.wrap.mx-in > div.mx-main > div.h-cta > a.btn` | index | desktop, phone | “Book a table” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap.mx-in > div.mx-main > div.h-cta > a.btn.ghost` | index | desktop, phone | “Open the menu” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap.od-grid > aside.od-tray > div > a.btn.od-send` | takeaway | desktop, phone | “Send the order” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap.od-grid > div.od-menu > div.od-sec > h2` | takeaway | desktop, phone | “Small plates” 0.260em |
+| TYPE-02 | tracked-caps | `div.wrap.od-grid > div.od-menu > div.od-sec > h2` | takeaway | desktop, phone | “Off the coals” 0.260em |
 | TYPE-02 | tracked-caps | `div.wrap.qs-grid > div > div.qs-more > a.btn` | index | desktop, phone | “Plan your visit” 0.220em |
 | TYPE-02 | tracked-caps | `div.wrap.qs-grid > div > div.qs-more > a.btn.ghost` | index | desktop, phone | “Ask us something else” 0.220em |
 | TYPE-02 | tracked-caps | `div[data-feature=team].wrap > div.team-book.rv > a.btn` | team | desktop, phone | “Book on WhatsApp” 0.220em |
-| TYPE-02 | tracked-caps | `footer.mn-foot > p.mn-key > span > abbr.rs-mark` | index | desktop, phone | “VG” 0.040em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > a.logo > span` | index, 404, events, menu, our-story, privacy, private-dining, takeaway, team, visit, work | desktop, phone | “Saffra” 0.340em |
-| TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > nav.links > a` | index, 404, events, menu, our-story, privacy, private-dining, takeaway, team, visit, work | desktop | “Menu” 0.160em |
+| TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > nav.links > a` | index, 404, events, menu, our-story, privacy, private-dining, takeaway, team, visit, work | desktop | “Events” 0.160em |
 | TYPE-02 | tracked-caps | `li.ev > div.ev-body > div.ev-cta > a.btn` | events | desktop, phone | “Book on WhatsApp” 0.220em |
 | TYPE-02 | tracked-caps | `li.ev > div.ev-body > div.ev-cta > button.btn.ghost` | events | desktop, phone | “Add to calendar” 0.220em |
-| TYPE-02 | tracked-caps | `li.od-item > div.od-text > p.rs-meta > abbr.rs-mark` | takeaway | desktop, phone | “VG” 0.040em |
 | TYPE-02 | tracked-caps | `li.pd-room > div.pd-text > p.pd-facts > span` | private-dining | desktop, phone | “10–24 guests” 0.080em |
-| TYPE-02 | tracked-caps | `ol.ev-list > li.ev > p.ev-date > span` | events | desktop, phone | “Nov” 0.200em |
-| TYPE-02 | tracked-caps | `section.hero.mx > div.wrap.mx-in > div.mx-main > p.mx-kick` | index | desktop, phone | “Charcoal grill · Northern Quarter” 0.240em |
+| TYPE-02 | tracked-caps | `ol.ev-list > li.ev > p.ev-date > span` | events | desktop, phone | “Dec” 0.200em |
+| TYPE-02 | tracked-caps | `section.hero.mx > div.wrap.mx-in > div.mx-main > p.mx-kick` | index | desktop, phone | “Charcoal grill · Northern Quarter” 0.380em |
 | TYPE-02 | tracked-caps | `section.phero.notfound > div.wrap > p.h-cta > a.btn` | 404 | desktop, phone | “Back to home” 0.220em |
 | TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | index | desktop, phone | “The grill” 0.320em |
 | TYPE-02 | tracked-caps | `section[data-feature=private-dining].pd > div.wrap > form.pd-ask > a.btn` | private-dining | desktop, phone | “Send the enquiry” 0.220em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-02 | tracked-caps | `ul.dv-apps > li > a > span.rs-k` | index, takeaway | desktop, phone | “Delivery” 0.200em |
-| TYPE-02 | tracked-caps | `ul.mn-list > li.rs-dish > p.rs-meta > abbr.rs-mark` | index, menu | desktop, phone | “VG” 0.040em |
+| TYPE-02 | tracked-caps | `ul.dv-apps > li > a > span.rs-k` | index, takeaway | desktop, phone | “Collection” 0.200em |
 | TYPE-05 | heading-run | `#dv-h` | index, takeaway | desktop, phone | “Delivery and collection.” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `#main > header.phero > div.wrap > h1` | our-story, team, work | desktop, phone | “Fire, saffron and a long table.” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `#main > section.phero > div.wrap > h1` | events, private-dining, takeaway | desktop, phone | “Nights at the grill.” mixes style (normal / italic) |
@@ -2879,8 +2822,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look palm shows the shared Plan your visit page markup; give it src/looks/palm/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look palm shows the shared FAQ markup; give it src/looks/palm/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look palm shows the shared find-us block markup; give it src/looks/palm/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, courses, groups, seasons, team, visit | desktop, phone | 1 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Clémence” 0.180em |
+| MOTION-01 (report) | shared-reveal | `body` | index, courses, groups, seasons, team, visit | desktop, phone | 11 blocks use the shared .rv reveal at core's 0.9s timing |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “2 Walton Yard, SW3 2HP” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap.sk-sd-in > div.sk-sd-side > figure.sk-gift > p.sk-gift-b` | gifts | desktop, phone | “Clémence” 0.420em |
@@ -2896,9 +2839,9 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look booth shows the shared Plan your visit page markup; give it src/looks/booth/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look booth shows the shared FAQ markup; give it src/looks/booth/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look booth shows the shared find-us block markup; give it src/looks/booth/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, clinicians, journal, smiles, studio, treatments, visit | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Marlie” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Whitening” 0.180em |
+| MOTION-01 (report) | shared-reveal | `body` | index, clinicians, journal, smiles, studio, treatments, visit | desktop, phone | 21 blocks use the shared .rv reveal at core's 0.9s timing |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “4 Calvert Yard, E2 7QX” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
 | TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding Calvert Yard.” mixes style (normal / italic) |
@@ -2928,8 +2871,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#edmund > div > span.b-role` | team | desktop, phone | “Head cutter · Mon–Fri” 0.200em |
 | TYPE-02 | tracked-caps | `#rosa > div > span.b-role` | team | desktop, phone | “Cutter · Tue–Sat” 0.200em |
 | TYPE-02 | tracked-caps | `#tomasz > div > span.b-role` | team | desktop, phone | “Coatmaker · Mon–Fri” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Ostley” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Your first appointment” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “3 Pellow Yard, W1S 2PQ” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “After” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | vouchers | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
@@ -2944,12 +2887,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look taroub shows the shared Plan your visit page markup; give it src/looks/taroub/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look taroub shows the shared FAQ markup; give it src/looks/taroub/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look taroub shows the shared find-us block markup; give it src/looks/taroub/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, care, delivery-and-returns, story, visit | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, care, delivery-and-returns, story, visit | desktop, phone | 12 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “The look” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Taroub” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Sizing” 0.180em |
+| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Eid” 0.220em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “4 Plashet Yard, E7 8LA” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Care” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
 | TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
@@ -2992,7 +2935,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 <!-- /site -->
 
-<!-- site demos/weddingfilm blocking=15 report=4 -->
+<!-- site demos/weddingfilm blocking=14 report=4 -->
 ### demos/weddingfilm (Larchmere)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
@@ -3004,16 +2947,15 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look premiere shows the shared Plan your visit page markup; give it src/looks/premiere/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look premiere shows the shared FAQ markup; give it src/looks/premiere/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look premiere shows the shared find-us block markup; give it src/looks/premiere/features/visit.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, destination, elopements, engagement, planning-around-the-light, studio, team, timelines-that-work, visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
+| MOTION-01 (report) | shared-reveal | `body` | index, destination, elopements, engagement, planning-around-the-light, studio, team, timelines-that-work, visit | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
 | TYPE-02 | tracked-caps | `#ash > div > span.b-role` | team | desktop, phone | “Photographs” 0.200em |
 | TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | destination, elopements, engagement, planning-around-the-light, studio, team, timelines-that-work | desktop, phone | “Destination weddings” 0.220em |
 | TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Meet us” 0.220em |
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 | TYPE-02 | tracked-caps | `#nell > div > span.b-role` | team | desktop, phone | “Films” 0.200em |
 | TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Larchmere” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
+| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Afterwards” 0.180em |
 | TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `li > button.wf-ch > span.wf-ch-n > b` | index | desktop, phone | “II” 0.060em |
 | TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
 | TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Larch Yard.” mixes style (normal / italic) |
 <!-- /site -->

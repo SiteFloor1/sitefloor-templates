@@ -42,7 +42,9 @@ export const REPORT_ONLY_RULES = new Set(["shared-reveal", "default-markup"]);
  */
 export function pageCues(opt) {
   const cap = opt.numeralCap ?? 160;
-  const ignoreSel = opt.ignore || "[data-demo-ribbon], [data-look-panel], [data-wa-preview]";
+  // Sitefloor's own chrome, which belongs to no look: the demo plan switch and previews, and the "Free mockup" bar
+  // on case studies (copied into each case study for now; it becomes one shared file in the case-study rework).
+  const ignoreSel = opt.ignore || "[data-demo-ribbon], [data-look-panel], [data-wa-preview], .sfbar";
   /** @type {{ code: string, rule: string, sel: string, eg: string }[]} */
   const out = [];
   const add = (/** @type {string} */ code, /** @type {string} */ rule, /** @type {Element} */ el, /** @type {string} */ eg) => {
@@ -91,6 +93,16 @@ export function pageCues(opt) {
     return x2 > x1 ? { left: x1, top: y1, right: x2, bottom: y2 } : null;
   };
 
+  /** The site's own home link in its header or footer: where the brand wordmark and mark live. */
+  const HOME = 'header a[href="/"], header a[href="./"], header a[rel="home"], footer a[href="/"], footer a[href="./"], footer a[rel="home"]';
+  /** Capitals that are a code, not words: every token digits, letters mixed with digits or a Roman numeral; or one short abbreviation. @param {string} t */
+  const codeLike = (t) => {
+    const tokens = t.trim().split(/\s+/);
+    const code = (/** @type {string} */ w) => /^[\d.,:/-]+$/.test(w) || (/\d/.test(w) && /\p{L}/u.test(w)) || /^[IVXLCDM]{1,4}$/.test(w);
+    const short = (/** @type {string} */ w) => w.split("-").every((p) => /^\p{L}{1,3}$/u.test(p));
+    return (tokens.length === 1 && short(tokens[0])) || (tokens.every((w) => code(w) || short(w)) && tokens.some(code));
+  };
+
   /** A repeating gradient across a thin strip that draws visible marks ≤ 2.5px wide, 4–24px apart: a tick ruler. @param {string} bg */
   const ticks = (bg) => {
     for (let i = bg.indexOf("repeating-linear-gradient("); i >= 0; i = bg.indexOf("repeating-linear-gradient(", i + 1)) {
@@ -134,9 +146,16 @@ export function pageCues(opt) {
     for (const [pseudo, s, t] of [["", cs, text], ...["::before", "::after"].map((p) => { const ps = getComputedStyle(el, p); const c = ps.content; return [p, ps, /^["']/.test(c) ? c.slice(1, -1) : ""]; })]) {
       const st = /** @type {CSSStyleDeclaration} */ (s), tx = /** @type {string} */ (t);
       if ((tx.match(/\p{L}/gu) ?? []).length < 2) continue;
-      const caps = st.textTransform === "uppercase" || /small-caps/.test(st.fontVariantCaps) || (tx === tx.toUpperCase() && tx !== tx.toLowerCase());
+      const styled = st.textTransform === "uppercase" || /small-caps/.test(st.fontVariantCaps);
+      // Capitals typed in the source are only a label when they read as words: not a reference number (FRN 000000,
+      // PG4K7M2Q, NW3), a Roman numeral (II, VII) or one short abbreviation (AM, SUV, LB-TUE).
+      // Uppercasing doesn't change a code that is already capitals (a "II" in an uppercase label is still a numeral).
+      const typedCaps = tx === tx.toUpperCase() && tx !== tx.toLowerCase();
+      const caps = (styled || typedCaps) && !(typedCaps && codeLike(tx));
       const em = px(st.letterSpacing) / (px(st.fontSize) || 16);
-      if (caps && em > 0.0201 && !excepted("TYPE-02", el)) add("TYPE-02", "tracked-caps", el, `${pseudo}“${tx.slice(0, 40)}” ${em.toFixed(3)}em`);
+      // The brand wordmark in the header or footer home link may carry light tracking (up to 0.06em).
+      const limit = el.closest(HOME) ? 0.0601 : 0.0201;
+      if (caps && em > limit && !excepted("TYPE-02", el)) add("TYPE-02", "tracked-caps", el, `${pseudo}“${tx.slice(0, 40)}” ${em.toFixed(3)}em`);
     }
   }
 
@@ -302,8 +321,12 @@ export function pageCues(opt) {
   }
 
   // COMP-11 tick-mark progress bars and segmented meters.
+  /** Class names of marks drawn inside the header or footer home link (the brand mark). */
+  const brandMarks = new Set([...document.querySelectorAll(HOME)].flatMap((a) => [a, ...a.querySelectorAll("*")]).map((e) => (typeof e.className === "string" ? e.className : "")).filter(Boolean));
   function tickBars() {
     for (const el of visible) {
+      // A brand mark made of bars (Datum) is a logo, not a meter: in the home link, and the same mark repeated elsewhere.
+      if (el.closest(HOME) || (el.classList.length && brandMarks.has(el.className))) continue;
       if (el.matches("progress, meter, [role=progressbar], [role=meter]")) { add("COMP-11", "tick-bar", el, el.tagName.toLowerCase()); continue; }
       const cs = getComputedStyle(el);
       const box = el.getBoundingClientRect(), thin = Math.min(box.width, box.height), long = Math.max(box.width, box.height);
