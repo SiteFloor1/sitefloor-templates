@@ -1,0 +1,20 @@
+{#- Title block header: the sheet's top edge, its zone letters A to F; under it the name left, the pages right and the
+    phone number (the booking channel). On a phone: the name, Menu, and the sheet of pages with the open status. -#}
+{%- set items = site.nav | navItems(pageId) %}
+<div class="tb-zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<header class="nav tb-nav">
+  <a class="tb-mark" href="{{ 'index' | href }}">
+    {%- if site.brand and site.brand.logo %}<img src="{{ site.brand.logo | img }}" alt="{{ site.business.name }}" height="30">{% else %}{{ site.business.name }}{% endif %}</a>
+  <nav class="tb-menu" aria-label="Main">
+    {%- for item in items %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}{% if item.page and item.page == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+  </nav>
+  <a class="tb-call" href="{{ site.messages.general | book }}">{{ site.contact.phone }}</a>
+  <button class="burger tb-burger" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+</header>
+<div class="mnav tb-sheet" id="mnav" hidden>
+  <nav aria-label="Pages">
+    <a href="{{ 'index' | href }}"{% if pageId == "index" %} aria-current="page"{% endif %}>Home</a>
+    {%- for item in items %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}{% if item.page and item.page == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+  </nav>
+  <p class="tb-sheet-now" data-live-status><span data-status-text>Opening hours</span></p>
+</div>

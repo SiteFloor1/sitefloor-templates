@@ -55,6 +55,7 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | round | Hahmlet | Hahmlet |
 | salon | Libre Caslon Display | Libre Caslon Text |
 | tissue (Laleh) | Tenor Sans | Spectral |
+| titleblock (Keswold) | B612 | B612 |
 
 ## Approved or chosen designs (not yet built)
 
@@ -92,6 +93,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Case study | Source | Trade | Display | Body | Other |
 |---|---|---|---|---|---|
 | Aldous Marr (jeweller) | case-studies/aldous-marr | jeweller | Italiana | Albert Sans | Pinyon Script |
+| Alnwood (day nursery) | case-studies/alnwood | nursery | Gentium Book Plus | Gentium Book Plus | |
 | Calder Wyke (law firm) | case-studies/calder-wyke | law | Literata | Geologica | |
 | Chalden (pop-up) | case-studies/chalden | pop-up | Bona Nova | Inclusive Sans | |
 | Clémence (skin clinic) | case-studies/clemence | beauty | Antic Didone | Baskervville | |
@@ -107,6 +109,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Isolde (bridal hair and makeup artist) | case-studies/isolde | bridal-beauty | Libre Bodoni | Faustina | |
 | Isotach (clothing brand) | case-studies/isotach | menswear | Host Grotesk | Rethink Sans | |
 | Kerrow (car film) | case-studies/kerrow | car-film | Trirong | Wix Madefor Text | Martian Mono |
+| Keswold (corporate B2B) | case-studies/keswold | corporate | B612 | B612 | |
 | Laleh (florist, social) | case-studies/laleh | florist | Tenor Sans | Spectral | |
 | Larchmere (wedding films) | case-studies/larchmere | wedding-film | Sorts Mill Goudy | Urbanist | |
 | Larrow (tour operator) | case-studies/larrow | tourism | Familjen Grotesk | Familjen Grotesk | |

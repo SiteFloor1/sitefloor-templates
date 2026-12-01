@@ -1,0 +1,14 @@
+---
+layout: core/layouts/base.njk
+feature: corp-industry-pages
+pagination:
+  data: site.industries.items
+  size: 1
+  alias: ind
+permalink: "{{ ind.id }}.html"
+eleventyComputed:
+  pageId: "{{ ind.id }}"
+  title: "{{ ind.name | plain }}"
+  description: "{{ ind.page.intro | plain }}"
+---
+{% include "kits/corp/features/corp-industry-pages/corp-industry-pages.njk" %}

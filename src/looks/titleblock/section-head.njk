@@ -1,0 +1,6 @@
+{#- Title block section opening: the section's name in bold, set on the sheet's rule, its line beneath; no label above.
+    `sec` = { kicker, title, intro }; the kicker is not shown. -#}
+<div class="tb-sh">
+  <h2 class="tb-sh-t">{{ sec.title | markup | safe }}</h2>
+  {%- if sec.intro %}<p class="tb-sh-i">{{ sec.intro }}</p>{% endif %}
+</div>

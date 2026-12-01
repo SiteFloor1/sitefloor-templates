@@ -1,0 +1,19 @@
+{#- The quote request's fields, shared by the quote page (corp-quote) and the title block (corp-quote-block). Set `qid`
+    (an id prefix). Every service's questions are in the markup; choosing a service shows its own. -#}
+{%- set q = site.quote %}
+<div class="qf-row">
+  <label class="qf-l" for="{{ qid }}-svc">Service</label>
+  <select class="qf-in" id="{{ qid }}-svc" name="service" data-qf-svc>
+    {%- for s in q.services %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+  </select>
+</div>
+{%- for s in q.services %}
+<div class="qf-asks" data-qf-asks="{{ s.id }}"{% if not loop.first %} hidden{% endif %}>
+  {%- for a in s.asks %}
+  <div class="qf-row"><label class="qf-l" for="{{ qid }}-{{ s.id }}-{{ loop.index }}">{{ a }}</label><input class="qf-in" id="{{ qid }}-{{ s.id }}-{{ loop.index }}" type="text" data-qf-ask="{{ a }}" autocomplete="off"></div>
+  {%- endfor %}
+</div>
+{%- endfor %}
+<div class="qf-row"><label class="qf-l" for="{{ qid }}-name">Your name</label><input class="qf-in" id="{{ qid }}-name" name="name" type="text" autocomplete="name" required></div>
+<div class="qf-row"><label class="qf-l" for="{{ qid }}-co">Company</label><input class="qf-in" id="{{ qid }}-co" name="company" type="text" autocomplete="organization"></div>
+<div class="qf-row"><label class="qf-l" for="{{ qid }}-reach">Email or phone</label><input class="qf-in" id="{{ qid }}-reach" name="reach" type="text" autocomplete="email" required></div>

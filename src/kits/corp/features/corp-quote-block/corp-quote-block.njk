@@ -1,0 +1,10 @@
+{#- The title block as the quote request (Signature): the fields, hidden until "Request a quote" is pressed, when they
+    take the place of the block's cells. Without JavaScript the quote cell goes to the quote page. -#}
+<form class="qf qb" id="qb" data-feature="corp-quote-block" data-qf hidden novalidate{{ "corp-quote-block" | tierAttr | safe }}>
+  {%- set qid = "qb" %}{% include "kits/corp/features/corp-quote/quote-fields.njk" %}
+  <div class="qb-act">
+    <button class="qf-send" type="submit">Open the email <b aria-hidden="true">→</b></button>
+    <button class="qb-back" type="button" data-qb-back>Back to the facts</button>
+  </div>
+  <p class="qf-done" data-qf-done role="status" hidden></p>
+</form>

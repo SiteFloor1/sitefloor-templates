@@ -1,0 +1,8 @@
+{#- Tap to measure (client only): points on the firm's own part photograph; each draws out its dimension, tolerance
+    and how it was checked, copied from that part's drawing. Never on a demo. -#}
+<div class="tm" data-feature="corp-measure">
+  {%- for m in site.titleblock.measure %}
+  <button class="tm-pt" type="button" style="--x: {{ m.x }}%; --y: {{ m.y }}%" aria-expanded="false" aria-controls="tm-{{ loop.index }}"><span class="sr-only">Show dimension {{ loop.index }}</span></button>
+  <p class="tm-tag" id="tm-{{ loop.index }}" style="--x: {{ m.x }}%; --y: {{ m.y }}%" hidden><b>{{ m.dim }}</b> {{ m.tol }} · {{ m.how }}</p>
+  {%- endfor %}
+</div>
