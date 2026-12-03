@@ -13,6 +13,8 @@ Vision rows (references, CREP-1 to 7, pages): [`docs/VISION.md`](../../VISION.md
 - **Pictures.** Real film and real photographs only (free stock, credited, one grade, until the client's own): the
   hero is film of a clean; the builder shows a real photo per material. No renders, never a drawn shoe. Logos cropped
   out or the shot not used. Round 1's rendered shoe was rejected (3 Dec 2026) and is dropped.
+- **Client's own clips.** Crep cleaners all film their work vertically for TikTok, so the kit takes the client's 9:16
+  videos: the hero is one of them, and Our work is a wall of them. The demo stands in with free stock of trainers.
 - **Feeling.** Smooth and swift: calm, one thing at a time, slow purposeful motion, very few words. No highlight boxes,
   arrows, badges or heavy condensed headline over the picture.
 - **Starter:** `crep-prices` (CREP-1: by service and material, turnaround on each), `crep-handover` (CREP-2: drop-off
