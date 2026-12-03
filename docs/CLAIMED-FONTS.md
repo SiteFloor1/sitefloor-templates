@@ -127,6 +127,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Tolven (construction) | case-studies/pellow-garth | construction | Big Shoulders Stencil Display | Kumbh Sans | |
 | Saffra (restaurant) | case-studies/saffron-and-ash | restaurant | Instrument Serif | Instrument Sans | |
 | Selwyn Orr (hair salon) | case-studies/selwyn-orr | hair | Darker Grotesque | Public Sans | |
+| Sett (appointment barber) | case-studies/sett | barber | Fira Sans Extra Condensed | Fira Sans | |
 | Sevrell (residences) | case-studies/sevrell | residences | Imbue | Inria Sans | |
 | Staith (walk-in barber) | case-studies/staith | barber | Bowlby One | Rubik | |
 | Taroub (modest fashion) | case-studies/taroub | modest | Shippori Mincho | Afacad | |
