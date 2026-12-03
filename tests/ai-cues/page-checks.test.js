@@ -93,11 +93,18 @@ test("every check honours an exception given for its code (and only for its code
   for (const [code, rule, , fail] of CASES) {
     const wrapped = `<div class="ok">${fail}</div>`;
     const found = (await rules(wrapped)).filter((x) => x.rule === rule && x.sel !== "body"); // MOTION-01 reports on <body>, outside any wrapper
-    if (!found.length) continue;
+    if (!found.length || found.some((x) => x.eg === "score labels beside numbers")) continue; // never excused: next test
     assert.deepEqual((await rules(wrapped, { exceptions: { [code]: [".ok"] } })).filter((x) => x.rule === rule && x.sel !== "body"), [], `${code} ${rule} ignores its exception`);
     const other = code === "TYPE-02" ? "COMP-04" : "TYPE-02";
     assert.ok((await rules(wrapped, { exceptions: { [other]: [".ok"] } })).some((x) => x.rule === rule), `${code} ${rule} is excused by another code's exception`);
   }
+});
+
+test("COMP-04: an exception can excuse naming Lighthouse or PageSpeed, never a panel of scores", async () => {
+  const ex = { "COMP-04": [".ok"] };
+  assert.deepEqual(await rules(`<div class="ok"><p>Test it free on PageSpeed Insights.</p></div>`, { exceptions: ex }), []);
+  const panel = `<div class="ok"><div><b>99</b><span>Performance</span></div><div><b>100</b><span>Accessibility</span></div></div>`;
+  assert.deepEqual((await rules(panel, { exceptions: ex })).map((x) => x.eg), ["score labels beside numbers"]);
 });
 
 test("TYPE-02: the car-film viewfinder and its timecodes may use tracked caps; the same caps elsewhere fail", async () => {
