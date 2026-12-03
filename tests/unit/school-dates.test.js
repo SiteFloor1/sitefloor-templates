@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { rollDemoDates } from "../../src/demo/dates.js";
+import { readFileSync } from "node:fs";
 
 // The dated samples the Mercombe demo will carry (design round 1), written for the 2025–26 school year.
 const SITE = {
@@ -41,5 +42,23 @@ test("every day for two years: terms end today or later, keep weekdays, gaps and
     });
     for (const o of r.openDays.items) { assert.ok(o.date >= on); assert.equal(wd(o.date), 6, `${on} ${o.id} not a Saturday`); }
     for (const t of r.schoolTerms.items) if (t.openMorning) assert.equal(wd(t.openMorning), 6, `${on} ${t.id} open morning not a Saturday`);
+  }
+});
+
+test("a one-off visit date comes round once a year, never every week", () => {
+  const demo = JSON.parse(readFileSync("sites/demos/school/site.json", "utf8"));
+  for (const site of [SITE, demo]) {
+    /** @type {Map<string, Set<string>>} */ const seen = new Map();
+    for (let n = 0; n < 3 * 365; n++) {
+      for (const o of rollDemoDates(site, addDays("2026-12-01", n)).openDays.items) {
+        if (!seen.has(o.id)) seen.set(o.id, new Set());
+        /** @type {Set<string>} */ (seen.get(o.id)).add(o.date);
+      }
+    }
+    for (const [id, dates] of seen) {
+      const list = [...dates].sort();
+      assert.ok(list.length <= 4, `${id}: ${list.length} dates in three years (${list.join(", ")})`);
+      for (let i = 1; i < list.length; i++) assert.ok(Date.parse(list[i]) - Date.parse(list[i - 1]) >= 350 * 864e5, `${id}: ${list[i - 1]} then ${list[i]}`);
+    }
   }
 });
