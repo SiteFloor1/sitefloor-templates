@@ -17,7 +17,7 @@ cleaning and restoration trade: it never sells shoes.
 | How much for mine? Is suede more? | CREP-1 prices by service and material, with turnaround, on the home page |
 | How long until I get them back? I need them for Friday. | turnaround on every price (CREP-1); the clean builder's total (CREP-6) |
 | Can you save these, or are they gone? | CREP-4 "Can you save these?": a WhatsApp that asks for side, sole and damage photos; the Restorations page (what can and can't be done, in the shop's words) |
-| Will the yellow come out of my soles? Icy soles? | Services and prices (sole whitening, ice soles); CREP-6 shows the sole yellow to white on the rendered shoe |
+| Will the yellow come out of my soles? Icy soles? | Services and prices (sole whitening, ice soles); the hero film shows a sole going from yellow to white |
 | Suede, nubuck, mesh, knit, canvas: do you do mine? Can you re-dye faded suede? | CREP-1 by material; CREP-6 material choice; Restorations |
 | What's the price going to be once you've seen them? Any extras? | CREP-6 gives the price before the order; the shop confirms on WhatsApp before starting (the shop's own policy, in FAQ) |
 | I don't live near you. Can I post them? How? | CREP-2 send-by-post steps; the Send by post page; CREP-7 printable packing slip |
