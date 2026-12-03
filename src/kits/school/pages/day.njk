@@ -1,0 +1,12 @@
+---
+layout: core/layouts/base.njk
+pageId: day
+permalink: day.html
+feature: school-day
+eleventyComputed:
+  title: "{{ site.dayPage.title | plain }}"
+  description: "A day at {{ site.business.name }}, {{ site.location.locality }}: the day by the clock for day pupils and boarders."
+---
+{%- set ph = site.dayPage %}
+{% include "kits/school/partials/page-head.njk" %}
+{% include "kits/school/features/school-day/school-day.njk" %}

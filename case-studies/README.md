@@ -9,6 +9,23 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   Solitaire under a loupe you move yourself; Table is the home page, Crown Starter, Girdle Plus, Pavilion Signature,
   Culet the facts and speed; live engraving inside a band). Media (four clips, stills, worn photographs) live in the
   published artifact under `media/`.
+- `alnwood/index.html`: the day nursery case study (the doorframe: families mark a child's height on a doorframe, a
+  pencil line for each birthday, and a nursery's bill follows the same marks. The page opens on a real painted door
+  casing, full height, with a pencil line across it for each age (born, 3 months, 9 months, 2, 3, 4) and, beside each,
+  the date she reaches it, her Alnwood room, the funded hours that start the term after, and what a sample week (Mon,
+  Tue and Thu, full days) then costs a month, worked out with the kit's own rules (`ageDate`, `termAfter`, `weekCost`)
+  on the demo's rates; the headline is the bill falling (£1,211.25 to £308.75 with working family hours). Change the
+  date of birth or due date, or say no to working family hours, and the frame redraws. Then Alnwood's first screen
+  on a laptop; the site in three pencil marks across the page (before the first visit: Starter; choosing: Plus;
+  starting: Signature), each with the parent's questions and the phone screens that answer them; the plans as three
+  woven name tapes; the sizes along a ruler; the close back at the frame. Alnwood's stone and ink, its rosehip for
+  the moving number and the tapes' thread, graphite for the marks; Gentium Book Plus (the demo's own), self-hosted
+  with the look's size-matched stand-ins). Media (the doorframe at two sizes, fourteen phone stills at 780×1688, the
+  home page on a laptop, the fonts) live in `media/` and the published artifact. Phone stills: 390×844 at 2x in
+  Chrome, en-GB, London time, Monday 30 November 2026 10:05, without the demo ribbon; Starter's at the Starter plan.
+  Motion: the marks fade as they redraw; none under reduced motion. Photograph (Unsplash, free licence): a white
+  door and its casing, Helen Shi, https://unsplash.com/photos/white-wooden-door-closed-near-white-wooden-door-rH0EIjHaWF4
+  (cropped to the door's edge and casing; one matte grade).
 - `calder-wyke/index.html`: the law firm case study (a deed between the firm and its website: an indenture-cut sheet,
   This Deed with its parties, Recitals (A)(B)(C), operative clauses 1–7 as the features with exhibits CW1–CW10 from the
   demo, a live probate estimator and a live if-there's-no-will; Schedules 1–3 are the plans; "time is of the essence"
@@ -184,6 +201,22 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   and films from the built demo at 390×844 and 2x in Chromium with `LANG=en_GB`, the demo ribbon hidden, on 29 November
   2026 with the forecast its build fetched; films by CDP screencast, H.264. The hero film plays muted once the page has
   loaded, never with reduced motion or Save-Data, with a pause button; the planner film plays only when asked.
+- `keswold/index.html`: the corporate B2B case study (the first-article inspection report: engineers prove a new part by
+  numbering every feature that matters and checking each one, and the page does the same to Keswold's website. It
+  opens on the report's header (part, for, trade, characteristics, inspected, result) and Keswold's first screen
+  ballooned 1 to 8 on a laptop (a phone shows its own five balloons); each balloon lights its row in the
+  characteristic list (sixteen rows: what a buyer asks, how the site meets it, Accept), and each row opens its part of
+  the page under its balloon drawn large. Live rigs use the kit's rules unchanged (src/kits/corp/lib/corp.js): how old
+  the lead times are (`leadCell`, old after seven days), the day the certificates are read (`certCurrent`), a closing
+  date as a sheet shows it (`sheetDay`), a green claim (`absoluteTerms`); the facts and the quote asked inside the title
+  block side by side; the shop floor at full width; every site on the drawn UK outline (two sample sites). Then the
+  non-conformances (what the site refuses to publish), the plans as drawing sheet sizes A4 Starter, A3 Plus, A2
+  Signature and A1 Bespoke drawn to their proportions, the measurements as an inspection table, and "Released" under
+  an Accepted stamp. White report paper, ink, haematite balloons; B612 (Keswold's own) self-hosted with the look's
+  size-matched stand-ins, Manrope for Sitefloor). Media (seven phone stills at 780×1688, four laptop screens at
+  1440×896, the shop floor, the fonts) live in `media/` and the published artifact. Stills from the built demo at
+  390×844 and 2x and 1440×900 in Chromium with an en-GB locale, the demo bar hidden, the clock at Tuesday 1 December
+  2026, 10:30.
 - `laleh/index.html`: the social-first florist case study (her Instagram DMs: the page is one conversation, each
   chapter a customer's message set huge in italic on the left, often with the post they shared, and the reply from
   the right as Laleh's website answering it on a phone; the hero thread arrives once on load; live replies to "can

@@ -1,0 +1,8 @@
+{#- A full-width photograph of the firm's own work (the shop floor, a part), one line beneath. -#}
+{%- set fp = site.floorPhoto %}
+<section class="cfp" data-feature="corp-photo" aria-label="{{ fp.caption }}">
+  <figure>
+    <img src="{{ fp.photo.src | img }}" width="{{ fp.photo.width }}" height="{{ fp.photo.height }}" alt="{{ fp.photo.alt }}"{% if fp.photo.focus %} style="object-position: {{ fp.photo.focus }}"{% endif %} loading="lazy" decoding="async">
+    <figcaption>{{ fp.caption }}</figcaption>
+  </figure>
+</section>

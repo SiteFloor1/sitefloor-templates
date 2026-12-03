@@ -156,7 +156,10 @@ Not a template shop: each trade gets its own kit, each design looks unrecognisab
 - `npm run build -- --site demos/barber` — build one site to `dist/`
 - `npm run build -- --site clients/<slug> --env production` — production build (indexable if the site allows)
 - `npm run check` — lint, house rules, typecheck, unit tests, build all, size budget, end-to-end tests
-- `npm run rules` — house rules only (tokens in features, banned fonts, look uniqueness, filler copy, docs indexes current)
+- `npm run rules` — house rules only (tokens in features, banned fonts, look uniqueness, filler copy, docs indexes current),
+  then the AI-cue rules on new and changed sites if they're built (CI's `ai-cues` job always runs them)
+- `npm run rules -- --ai-report [--only demos/<slug>,case-studies/<slug>]` — every AI-cue failure, written to
+  `docs/AI-CUES-BACKLOG.md` (generated; a changed site must be clean and leave it)
 - `npm run docs` — regenerate the shared docs indexes from the per-trade and per-case-study files
 - `npm run release -- --site clients/<slug>` — what Cloudflare runs: unit tests, rules, build, budget for one site
 - `npm run seasons -- --year 2027` — suggested UK dates for seasonal modes

@@ -20,7 +20,7 @@ export default [
   },
   {
     // Browser code. Tests are included because Playwright's evaluate() callbacks run in the page.
-    files: ["src/core/js/**/*.js", "src/features/**/*.js", "src/kits/*/features/**/*.js", "src/demo/**/*.js", "tests/e2e/**/*.js"],
+    files: ["src/core/js/**/*.js", "src/features/**/*.js", "src/kits/*/features/**/*.js", "src/demo/**/*.js", "tests/e2e/**/*.js", "scripts/lib/ai-cues/page.js"],
     languageOptions: { globals: { ...globals.browser } },
   },
 ];

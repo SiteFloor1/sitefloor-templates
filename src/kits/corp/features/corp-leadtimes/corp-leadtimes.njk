@@ -1,0 +1,5 @@
+{#- Live cells inside the title block: each figure from the firm's sheet with when it was updated. The markup holds the
+    label and an "ask us" line until the sheet is read; the script (started from the first cell) fills the figure, or marks it old or missing. -#}
+{%- for c in site.leadTimes.cells %}
+<div class="tb-cell tb-live" data-lt="{{ c.key }}" data-state="missing"{% if loop.first %} data-feature="corp-leadtimes"{% endif %}{{ "corp-leadtimes" | tierAttr | safe }}><dt>{{ c.label }}</dt><dd><span class="tb-val" data-lt-val>Ask us</span><span class="tb-upd" data-lt-note>Call for today's figure</span></dd></div>
+{%- endfor %}

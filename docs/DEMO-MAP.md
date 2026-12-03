@@ -147,6 +147,19 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 Taken by Tolven: the photo that becomes a 3D house, the key tag and the site-code strip, the planning limits and the sun drawn on the 3D, the building section
 (finished room above a ground line, the work below), duck egg as a fill, Castoro and Kumbh Sans.
 
+## Corporate and B2B firms (engineering, IT services, logistics, consultancy)
+_From `docs/trades/corporate/demo-map.md`._
+
+This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` (generated) before proposing a look.
+
+| Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
+|---|---|---|---|---|---|---|---|
+| Keswold | precision engineering (corporate B2B), `corp`, `titleblock` | an engineering drawing: **drawing-film off-white**, ink lines, the whole site inside a drawing border with zone letters A to F; neutral, cast-free photographs | iron ore (haematite) | haematite #8A2E1C (the quote cell only) on drawing film #F3F4F1, ink #1A1D21 | B612 / B612 | the drawing's view: the firm's part photographed on its drawings with leader labels, beside the title block of facts (live lead-time cells, the site's time) ending in the quote cell, which opens the quote fields in place | the first-article inspection report: the site's first screen ballooned 1 to 8, sixteen characteristics each accepted, live rigs, non-conformances, plans as sheet sizes A4 to A1 |
+
+Taken by Keswold: the drawing border and its zone letters, the title block (ruled label-and-value cells) as the hero and
+as the footer, B612, the haematite quote cell, the one neutral cast-free grade, ruled specification tables, four
+bordered industry views. Other B2B looks on the same kit (IT services, logistics, consultancy) must not reuse any of these.
+
 ## Dessert shops and chocolatiers
 _From `docs/trades/dessert/demo-map.md`._
 
@@ -450,6 +463,15 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 |---|---|---|---|---|---|---|---|
 | Saffra | restaurant, `restaurant`, `maison` | always dark bottle green, candlelit, warm | a grill at night | saffron #E0A03A on #0C1311 | Cormorant Garamond / Jost | the closed Menu Book on the table over a blurred fire loop | a ten-course tasting menu |
 | (Carte, no demo of its own) | restaurant, `carte` | printed menu card on a celadon wall | celadon and paprika | paprika #A3341A | Bodoni Moda / Schibsted Grotesk | the menu card itself | — |
+
+## Independent schools (prep and senior)
+_From `docs/trades/schools/demo-map.md`._
+
+This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` (generated) before proposing a look.
+
+| Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
+|---|---|---|---|---|---|---|---|
+| Mercombe ([demo](https://sitefloor1.github.io/sitefloor-templates/school/)) | independent day and boarding school 3 to 18, new `school`, `yearline` (built 29 Nov on `trade/schools`) | **a prospectus on laid paper**: pale stone ground, ink type, one blue; the main house large in a tall 4:5 frame in winter light; no pupils' faces anywhere | a slate roof after rain | school blue #2C4C80 on stone #F3F3EF, ink #16191E | Vollkorn alone (400, 400 italic, 600) | the question "Which year would your child join?" with three date boxes: the answer gives the year group and September, and one ruled year line marks every entry point and its deadlines, into the calendar | not yet |
 
 ## Street-food and dessert stalls (markets, pop-ups and parties)
 _From `docs/trades/stalls/demo-map.md`._

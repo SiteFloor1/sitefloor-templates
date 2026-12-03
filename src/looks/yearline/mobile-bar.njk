@@ -1,0 +1,8 @@
+{#- The year line, phone bar: the next open morning in plain type, "Book a visit" on ink. On the home page it waits
+    until the date boxes have scrolled away, so it never covers them (the year line's script sets the class). -#}
+{%- set om = (site | nextOpenMorning(build.today)) if site.schoolTerms else null %}
+{%- set visitMsg = site.visits.message if site.visits else site.messages.general %}
+<nav class="mbar yl-bar" aria-label="Quick links">
+  <span class="yl-bar-a">{% if om %}Open morning {{ om | dayShort }}{% else %}{{ site.business.name }}{% endif %}</span>
+  <a class="yl-bar-b" href="{{ visitMsg | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ visitMsg }}"{% endif %} target="_blank" rel="noopener">Book a visit</a>
+</nav>

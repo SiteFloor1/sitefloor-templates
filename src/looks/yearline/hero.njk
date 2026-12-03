@@ -1,0 +1,16 @@
+{#- The year line, hero: on the left the question, the date of birth, the answer and the school's span as one ruled
+    line (school-yearline, Plus); on a Starter site the school's line and the next open morning instead. On the right
+    the house itself, tall, 4:5. -#}
+{%- set h = site.hero %}
+{%- set yl = "school-yearline" | enabled %}
+<section class="hero yl-hero"><div class="wrap yl-hero-in">
+  <figure class="yl-photo"><img src="{{ h.photo.src | img }}" alt="{{ h.photo.alt }}" width="{{ h.photo.width }}" height="{{ h.photo.height }}" fetchpriority="high" decoding="async">{% if h.caption %}<figcaption>{{ h.caption }}</figcaption>{% endif %}</figure>
+  <div class="yl-tool">
+    {%- if yl %}{% include "kits/school/features/school-yearline/school-yearline.njk" %}{% endif %}
+    <div class="yl-starter">
+      {%- if yl %}<p class="yl-h1" aria-hidden="true">{{ h.title | markup | safe }}</p>{% else %}<h1 class="yl-h1" id="sc-h1">{{ h.title | markup | safe }}</h1>{% endif %}
+      <p class="yl-intro">{{ h.intro }}</p>
+      {%- if "school-open" | enabled %}{% include "kits/school/features/school-open/school-open.njk" %}{% endif %}
+    </div>
+  </div>
+</div></section>

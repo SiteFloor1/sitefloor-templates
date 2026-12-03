@@ -1,0 +1,11 @@
+{#- A day at the school (SCH-4): the day by the clock for each group (day pupils, weekly and full boarders), side by
+    side; one photograph of a room or an object. -#}
+{%- set d = site.day %}
+<section class="sc-day" data-feature="school-day"{{ "school-day" | tierAttr | safe }}><div class="wrap sc-day-in">
+  <div class="sc-day-cols">
+    {%- for g in d.groups %}
+    <div><h2>{{ g.name }}</h2><ul>{% for r in g.rows %}<li><span>{{ r.when }}</span>{{ r.what }}</li>{% endfor %}</ul></div>
+    {%- endfor %}
+  </div>
+  {%- if d.photo %}<figure class="sc-day-ph"><img src="{{ d.photo.src | img }}" alt="{{ d.photo.alt }}" width="{{ d.photo.width }}" height="{{ d.photo.height }}" loading="lazy" decoding="async"></figure>{% endif %}
+</div></section>

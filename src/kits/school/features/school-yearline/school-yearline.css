@@ -1,0 +1,50 @@
+/* The year line: three date boxes, the answer, one ruled line of Septembers with the entry points on short stems. */
+.sc-yl-q { font-family: var(--font-display); font-weight: 400; font-size: clamp(42px, 4.6vw, 66px); line-height: 1.02; letter-spacing: -.01em; margin: 0; }
+.sc-dob { display: flex; border-top: 2px solid var(--text); margin-top: 34px; max-width: 560px; }
+.sc-dob label { flex: 1; display: flex; flex-direction: column; padding: 12px 0 0; font-style: italic; font-size: 15px; line-height: 1; color: var(--muted); }
+.sc-dob label + label { border-left: 1px solid var(--line); padding-left: 18px; }
+.sc-dob select { appearance: none; -webkit-appearance: none; border: 0; border-radius: 0; background: none; font: 400 clamp(30px, 3vw, 40px)/1.25 var(--font-display); color: var(--text); padding: 6px 0 4px; cursor: pointer; font-variant-numeric: lining-nums; min-height: 44px; }
+.sc-dob select:focus-visible, .sc-ep button:focus-visible, .sc-ics:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-legend { font-style: italic; font-size: 15px; line-height: 1.3; color: var(--muted); margin: 10px 0 0; }
+.sc-answer { font-size: clamp(20px, 1.6vw, 22px); line-height: 1.5; margin: 26px 0 0; max-width: 30em; min-height: 2.9em; }
+.sc-answer b { font-weight: 600; color: var(--accent); }
+.sc-line { position: relative; margin: 22px 0 0; height: 196px; }
+.sc-line-plain { margin: 0; padding: 0; list-style: none; columns: 2; }
+.sc-rule { position: absolute; left: 0; right: 0; top: 98px; height: 1px; background: var(--text); }
+.sc-span { position: absolute; top: 95px; height: 7px; background: var(--accent); transition: left .8s ease, width .8s ease; }
+.sc-tick { position: absolute; top: 90px; width: 1px; height: 17px; background: var(--text); }
+.sc-tick.minor { height: 9px; top: 94px; }
+.sc-yend { position: absolute; left: 0; top: 114px; font-size: 13px; color: var(--muted); font-variant-numeric: lining-nums; }
+.sc-yend.r { left: auto; right: 0; }
+.sc-ep { position: absolute; top: 0; bottom: 0; width: 0; }
+.sc-dot { position: absolute; left: -6px; top: 92px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--text); box-sizing: border-box; }
+.sc-stem { position: absolute; left: 0; width: 1px; background: var(--text); }
+.sc-lab { position: absolute; white-space: nowrap; transform: translateX(-50%); text-align: center; }
+.sc-ep.up .sc-stem { top: 52px; height: 40px; } .sc-ep.up .sc-lab { bottom: 146px; }
+.sc-ep.down .sc-stem { top: 105px; height: 40px; } .sc-ep.down .sc-lab { top: 148px; }
+.sc-ep.first .sc-lab { transform: none; left: -6px; text-align: left; } .sc-ep.last .sc-lab { transform: translateX(-100%); text-align: right; }
+.sc-ep button { all: unset; cursor: pointer; display: block; padding: 2px 4px; font-size: 16px; line-height: 1.2; }
+.sc-ep button i, .sc-was { display: block; font-style: italic; font-size: 14px; line-height: 1.25; color: var(--muted); }
+.sc-ep.past, .sc-ep.past .sc-lab { color: var(--muted); } .sc-ep.past .sc-dot { border-color: var(--muted); }
+.sc-ep.on .sc-dot { background: var(--accent); border-color: var(--bg); border-width: 2.5px; width: 15px; height: 15px; left: -7px; top: 91px; }
+.sc-ep.on button { color: var(--accent); }
+.sc-dates { display: flex; flex-wrap: wrap; gap: 10px 36px; align-items: baseline; border-top: 1px solid var(--line); padding: 16px 0 0; font-size: 17px; }
+.sc-dates strong { font-weight: 600; }
+.sc-dates .past { color: var(--muted); text-decoration: line-through; }
+.sc-ics { all: unset; cursor: pointer; margin-left: auto; color: var(--accent); border-bottom: 1px solid currentColor; }
+@media (prefers-reduced-motion: reduce) { .sc-span { transition: none; } }
+@media (max-width: 760px) {
+  .sc-dob { margin-top: 20px; } .sc-dob label + label { padding-left: 12px; }
+  .sc-answer { margin-top: 16px; min-height: 4.5em; } /* three lines, the answer's length on a phone, so its first draw moves nothing */
+}
+@media (max-width: 374px) { .sc-answer { min-height: 6em; } }
+@media (max-width: 760px) {
+  .sc-line { height: auto; margin-top: 26px; }
+  .sc-rule, .sc-span, .sc-tick, .sc-yend { display: none; }
+  .sc-ep, .sc-ep.up, .sc-ep.down { position: relative; left: auto !important; width: auto; top: auto; bottom: auto; border-left: 1px solid var(--text); margin-left: 6px; padding: 0 0 16px 22px; }
+  .sc-stem { display: none; } .sc-dot { left: -7px; top: 3px; }
+  .sc-lab, .sc-ep.up .sc-lab, .sc-ep.down .sc-lab, .sc-ep.first .sc-lab, .sc-ep.last .sc-lab { position: static; transform: none; text-align: left; white-space: normal; }
+  .sc-ep.on { border-left: 3px solid var(--accent); margin-left: 5px; } .sc-ep.on .sc-dot { left: -9px; top: 2px; }
+  .sc-ep button { padding: 0; font-size: 18px; }
+  .sc-dates { flex-direction: column; gap: 8px; } .sc-ics { margin-left: 0; }
+}

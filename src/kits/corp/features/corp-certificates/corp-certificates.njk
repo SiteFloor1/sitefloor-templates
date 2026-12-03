@@ -1,0 +1,23 @@
+{#- Certificates: each standard set large, then its scope, number, issuing body, expiry and a link to the register.
+    Only the ones current on the build day are written; the script removes any that expire after the build. A demo's
+    are marked "Sample" once and leave out the issuing body (a client names its own). -#}
+{%- set sec = site.certificates %}
+{%- set certs = sec.items | corpCurrent(build.today) %}
+{%- set demo = site.mode == "demo" %}
+<section id="certificates" class="ce" data-feature="corp-certificates" aria-labelledby="ce-h"><div class="wrap">
+  <h2 class="ce-h" id="ce-h">{{ sec.title | markup | safe }}{% if demo %} <span class="tb-sample">Sample</span>{% endif %}</h2>
+  {%- if sec.intro %}<p class="ce-i">{{ sec.intro }}</p>{% endif %}
+  {%- if certs.length %}
+  <ul class="ce-list">
+    {%- for c in certs %}
+    <li class="ce-row" data-expires="{{ c.expires }}">
+      <p class="ce-std">{{ c.standard }}</p>
+      <p class="ce-scope">{{ c.scope }}</p>
+      <p class="ce-meta">Certificate {{ c.number }}{% if not demo %} · issued by {{ c.body }}{% endif %}<br>Expires {{ c.expires | corpDate }}</p>
+      <a class="ce-chk" href="{{ c.checkUrl }}" target="_blank" rel="noopener">Check it <span aria-hidden="true">↗</span></a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <p class="ce-none" data-ce-none{% if certs.length %} hidden{% endif %}>Ask us for our current certificates.</p>
+</div></section>

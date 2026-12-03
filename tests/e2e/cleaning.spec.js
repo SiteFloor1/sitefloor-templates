@@ -1,7 +1,7 @@
 // Cleaning kit and the Plumb look, as a customer uses them: the first screen says what the company is and shows the
 // strip; the strip, the bill and the message always show the same minutes and price; the postcode check and its free
 // days (failing closed on a client's stale sheet); the move-out planner; offices out of hours; the optional 3D.
-import { test, expect, site, start, watchErrors } from "./helpers.js";
+import { test, expect, site, start, watchErrors, OPEN_TIME } from "./helpers.js";
 
 const demo = site("demos/cleaning");
 const client = site("_fixtures/test-cleaning-client");
@@ -161,6 +161,7 @@ test("the strip is drawn at its final size before its script runs, so nothing mo
   const srv = await start(demo);
   const read = async (/** @type {boolean} */ js, /** @type {{ width: number, height: number }} */ viewport) => {
     const p = await browser.newPage({ viewport });
+    await p.clock.setFixedTime(OPEN_TIME); // made outside the fixture, so pin the time here too
     if (!js) await p.route("**/*.js", (r) => r.abort());
     await p.goto(srv.base + "/"); await p.waitForTimeout(js ? 800 : 300);
     const out = await p.evaluate(() => ({
