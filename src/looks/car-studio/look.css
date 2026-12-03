@@ -38,6 +38,12 @@ b, strong { font-weight: 600; }
 .kick { color: var(--muted); letter-spacing: 0; text-transform: none; font-size: 14px; font-weight: 500; }
 /* no tracked capitals anywhere in this look: shared parts' small labels are set in sentence case */
 body :not(h1, h2, h3) { text-transform: none !important; letter-spacing: normal !important; }
+/* By hand never tracks or capitalises a word, never sets a run of a heading in italic and never pulses: headings and
+   generated labels included, whatever a shared feature asks for. */
+body :is(h1, h2, h3) { text-transform: none !important; letter-spacing: .002em !important; }
+body *::before, body *::after { text-transform: none !important; letter-spacing: normal !important; }
+:is(h1, h2, h3) :is(em, i) { font-style: normal; }
+.dot { animation: none; }
 
 /* actions: one accent block; quieter actions are underlined words */
 .btn { border-radius: 0; min-height: 52px; padding: 0 22px; font-weight: 600; font-size: 16px; background: var(--accent); color: var(--on-accent); }

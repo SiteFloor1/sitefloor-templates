@@ -12,10 +12,13 @@
     <nav class="bh-foot-links" aria-label="Footer">
       <a href="{{ 'index' | href }}">Home</a>
       {%- for item in site.nav | navItems(pageId) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}>{{ item.label }}</a>{% endfor %}
-      {%- if "custom-pages" | enabled %}{% for pg in site.pages %}<a href="{{ pg.slug | href }}"{{ "custom-pages" | tierAttr | safe }}>{{ pg.title }}</a>{% endfor %}{% endif %}
+      {%- if "custom-pages" | enabled %}{% for pg in site.pages %}<a href="{{ pg.slug | href }}"{{ "custom-pages" | tierAttr | safe }}>{{ pg.title | plain }}</a>{% endfor %}{% endif %}
       <a href="{{ 'privacy' | href }}">Privacy</a>
     </nav>
   </div>
-  {%- if site.hero.credit %}<p class="bh-foot-cr">{{ site.hero.credit }}</p>{% endif %}
+  {%- if site.hero.credit %}<p class="bh-foot-cr">
+    {%- if site.hero.credit is string %}{{ site.hero.credit }}
+    {%- else %}{% for k in site.hero.credit %}{% if k.href %}<a href="{{ k.href }}" rel="noopener">{{ k.text }}</a>{% else %}{{ k.text }}{% endif %}{% endfor %}{% endif -%}
+  </p>{% endif %}
   <p class="bh-foot-by"><a class="by" href="https://sitefloor.com" rel="noopener">Website by <b>Sitefloor</b></a></p>
 </div></footer>

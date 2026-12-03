@@ -77,6 +77,7 @@ export function checkCar(site, err) {
   checkProtection(site.protection, err, jobRef);
   checkEdges(site.edges, site, err);
   checkLight(site.light, site, err);
+  checkCredit(site.hero?.credit, err);
   checkServicePages(site, err);
   checkBay(site, err);
   checkModels(site.models, err, jobRef, vehicles);
@@ -394,4 +395,12 @@ function checkLight(l, site, err) {
   });
   if (l.credits !== undefined && (!Array.isArray(l.credits) || l.credits.some((/** @type {any} */ k) => !isObj(k) || !isStr(k.text) || (k.href !== undefined && !/^https:\/\//.test(k.href)))))
     err("light.credits", "a list of { text, href? } (https links)");
+}
+
+/** The photo credit: plain text, or runs of { text, href? } so a licence that asks for links (CC BY-SA) gets them.
+ * @param {any} c @param {Report} err */
+function checkCredit(c, err) {
+  if (c === undefined || isStr(c)) return;
+  if (!Array.isArray(c) || !c.length || c.some((/** @type {any} */ k) => !isObj(k) || !isStr(k.text) || (k.href !== undefined && !/^https:\/\//.test(k.href))))
+    err("hero.credit", "text, or a list of { text, href? } (https links)");
 }

@@ -1,7 +1,9 @@
 # Photo credits: Keddon demo (sites/demos/car-studio)
 
-Every photo is from Unsplash, free to use under the Unsplash License (https://unsplash.com/license), checked
-26 October 2026. None is an Unsplash+ photo. They are stock photos of other people's cars, not work by a real
+The hero is from Wikimedia Commons (CC BY-SA 4.0, credited with links in the footer), three work photos are from
+Pexels (Pexels License) and the In your light pictures are rendered (see the end of this file); every other photo is
+from Unsplash, free to use under the Unsplash License (https://unsplash.com/license), checked 26 October 2026. None
+is an Unsplash+ photo. They are stock photos of other people's cars, not work by a real
 studio: the demo is fictional. Makes and models are tagged only where the photo page says which car it is.
 Cropped and converted to WebP for this demo. No other Sitefloor demo uses these photos.
 
