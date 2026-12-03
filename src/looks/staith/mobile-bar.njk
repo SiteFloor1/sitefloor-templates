@@ -1,0 +1,6 @@
+{#- Staith bar, phones only, and only once the hero's Directions has scrolled away (core.js barAfter): Message (the
+    shop's channel) and Directions. -#}
+<div class="mbar sh-bar">
+  <a class="sh-bar-msg" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">{{ "Ask how long the queue is" if build.booking.whatsapp else build.booking.label }}</a>
+  <a class="sh-bar-go" href="{{ site.location | directions }}" target="_blank" rel="noopener">Directions</a>
+</div>

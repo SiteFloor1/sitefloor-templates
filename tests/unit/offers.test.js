@@ -116,6 +116,9 @@ test("queue settings: typos, wrong hour counts, simulated data on a client site 
 
 test("loyalty, memberships, before/after and voucher settings are checked", () => {
   const s = street();
+  // Before/after is client-only (no demo shows it): borrow the client fixture's pair.
+  s.features.push("before-after");
+  s.beforeAfter = JSON.parse(readFileSync(new URL("../fixtures/sites/test-barber-street/site.json", import.meta.url), "utf8")).beforeAfter;
   s.loyalty.stamps = 1;
   s.loyalty.compareService = "nope";
   s.memberships.plans[0].cuts = 0;
@@ -151,13 +154,13 @@ test("will I make it: the best time left today is the quietest hour by the shop'
 });
 
 test("will I make it: the reminder is a calendar event in UTC with a 15-minute alert", () => {
-  const ics = reminderIcs({ startMs: Date.parse("2026-10-26T14:00:00Z"), minutes: 20, title: "Skin fade at Swift Cuts", place: "Swift Cuts, Leeds", note: "Walk-in; check the queue", uid: "x@sitefloor", stamp: new Date("2026-10-26T12:00:00Z") });
+  const ics = reminderIcs({ startMs: Date.parse("2026-10-26T14:00:00Z"), minutes: 20, title: "Skin fade at Staith", place: "Staith, Leeds", note: "Walk-in; check the queue", uid: "x@sitefloor", stamp: new Date("2026-10-26T12:00:00Z") });
   assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
   assert.match(ics, /DTSTART:20261026T140000Z\r\n/);
   assert.match(ics, /DTEND:20261026T142000Z\r\n/);
   assert.match(ics, /DTSTAMP:20261026T120000Z/);
   assert.doesNotMatch(ics, /TZID/, "no local time zone references that need a VTIMEZONE block");
-  assert.match(ics, /LOCATION:Swift Cuts\\, Leeds/);
+  assert.match(ics, /LOCATION:Staith\\, Leeds/);
   assert.match(ics, /DESCRIPTION:Walk-in\\; check the queue/);
   assert.match(ics, /TRIGGER:-PT15M/);
 });

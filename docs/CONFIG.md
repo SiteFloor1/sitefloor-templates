@@ -8,7 +8,7 @@ Validated by `src/core/lib/config.js` before every build. Errors name the exact 
 | `id` | yes | lowercase-dashes; unique |
 | `mode` | yes | `"demo"` or `"client"` |
 | `plan` | yes | `starter` / `plus` / `signature` |
-| `kit`, `look` | yes | e.g. `barber`, `barber-noir` or `barber-street` |
+| `kit`, `look` | yes | e.g. `barber`, `sett` or `staith` |
 | `url` | yes | `https://domain` (no trailing slash). Used for canonical URLs, sitemap, JSON-LD |
 | `indexable` | yes | `false` for demos (enforced). Client sites are only indexed in production builds |
 | `lang` | yes | `en-GB` |
@@ -23,6 +23,8 @@ Validated by `src/core/lib/config.js` before every build. Errors name the exact 
 | `addonPages` | no | extra pages sold on top of the plan (whole number); each general page counts as one. A generated collection (a fleet with its class and car pages) counts as one page; unlisted utility pages (a deposit status) don't count |
 | `reviews` | with `reviews` | `source` (`google` on client sites), `items`: `text`, `author` (first name + initial), `rating` (that review's own stars, 1–5), `date` (`YYYY-MM` or `YYYY-MM-DD`, never "2 weeks ago") |
 | `chairBoard` | with `chair-board` | `source` (`sheet` on client sites), `csvUrl`, `staleAfterMinutes?` (default 20). See the feature README for the sheet format |
+| `fadeGuide` | with `barber-grade` | `skin` and `taper`: each `{ service, barbers }` (a service id; barbers from `staff`, may be empty). See `src/kits/barber/features/barber-grade/README.md` |
+| `barberFilm` | with `barber-film` | `{ src: "img/….mp4", width, height, alt }`: a short silent loop cut to the look's shape. See its README |
 | `queue` | with `walk-in-queue` | `source` (`sheet` on client sites), `csvUrl`, `staleAfterMinutes?` (default 15), `chairs`, `minutesPerCut`, `busyness` (`mon`…`sun`: one level 0–3 per open hour from the opening hour), `busynessSource`. See the feature README |
 | `loyalty` | with `loyalty` | `stamps` (3–20), `reward`, `rules`, `compareService` (a `services` id), `card?` (`paper`/`app`) |
 | `memberships` | with `memberships` | `compareService`, `plans` (1–4: `name`, `price` a month, `cuts` 1–8 or `"unlimited"`, `includes?`, `featured?`), `terms` (cancelling, minimum term, payment), `join?` |
@@ -33,7 +35,7 @@ Validated by `src/core/lib/config.js` before every build. Errors name the exact 
 | `work` | with `work` | `{ kicker, title, intro? }` |
 | `questions` | with `questions` | `[{ topic, q, a, home? }]`; questions end with `?` |
 | `visitInfo` | with `plan-visit` | `{ kicker, title, intro?, checked, journeys?, parking?, access?, accessNote?, payment? }` (at least one). `checked` (`YYYY-MM`, the month the facts were checked with the business) is required on client sites. Car parks with charging hours need `bankHolidays` (`sunday`, `normal`, `free`); `open` and dated `exceptions` are optional. See `src/features/plan-visit/README.md` |
-| `brand` | no | The client's own look on top of the look: `accent` (`#RRGGBB`, must be readable on the look, 4.5:1), `type` (one of the look's type options, e.g. Noir: `classic`, `garamond`, `modern`; Street: `classic`, `plain`), `logo` (`img/…svg`/`.webp`/`.png`, under 40 KB, no script). See `src/core/lib/brand.js` |
+| `brand` | no | The client's own look on top of the look: `accent` (`#RRGGBB`, must be readable on the look, 4.5:1), `type` (one of the look's type options, every look has `classic`; some offer more, e.g. `plain`), `logo` (`img/…svg`/`.webp`/`.png`, under 40 KB, no script). See `src/core/lib/brand.js` |
 | `pages` | with `custom-pages` | General pages: `[{ slug, title, kicker?, description, intro?, blocks }]`; blocks are `text` (`heading?`, `body` with blank lines between paragraphs), `photo` (`src` WebP in `img/`, `alt`, `caption?`), `list` (`heading?`, `items`), `book` (`text`, `label?`). Each page counts towards the plan |
 | `pricesPage` | with `price-page` | `{ kicker, title, intro?, footnote? }` |
 | `seasons` | with `seasonal` | `[{ name, from, to, banner, link?, tint? }]`; `npm run seasons -- --year N` suggests dates |

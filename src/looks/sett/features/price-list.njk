@@ -1,0 +1,20 @@
+{#- Sett prices: written as what to ask for. Each group in the condensed face, then ruled rows: the cut large, its
+    price, then the shop's note and its time beneath. No dot leaders. -#}
+{%- set sec = site.sections.prices %}
+<section id="prices" class="sec-prices se-prices" data-feature="price-list"{{ "price-list" | tierAttr | safe }}><div class="wrap">
+  {% include "core/partials/section-head.njk" %}
+  <div class="se-pl">
+    {%- set short = "price-page" | enabled %}
+    {%- for group in site.priceList %}
+    <div class="se-pl-g">
+      <h3 class="se-pl-h">{{ group.group }}</h3>
+      {%- for line in (group.items | batch(3) | first if short else group.items) %}{% set item = line | priceItem %}
+      <div class="se-pl-row"><span class="se-pl-n">{{ item.name }}</span><span class="se-pl-p">{{ item.price }}</span>
+        {%- if item.note or item.minutes %}<p class="se-pl-note">{% if item.minutes %}{{ item.minutes }} minutes. {% endif %}{{ item.note }}</p>{% endif %}</div>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- if short %}<p class="se-pl-all"><a href="{{ 'prices' | href }}"{{ "price-page" | tierAttr | safe }}>Every price, with times</a></p>{% endif %}
+  {%- if sec.footnote %}<p class="se-pl-foot">{{ sec.footnote }}</p>{% endif %}
+</div></section>

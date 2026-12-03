@@ -1,0 +1,32 @@
+{#- Staith hero: the shop from its door. On the left, on the brick, the line, the queue as one calm sentence (when the
+    walk-in queue is on) and when the shop last updated it, Directions from the station, then the board. On the right,
+    full height, the still and, on Signature, the film over it (barber-film), cut 3:4 so it is never upscaled. On a
+    phone the film comes first. -#}
+{%- set h = site.hero %}
+<section class="hero sh-hero" aria-labelledby="sh-h1">
+  <div class="sh-side">
+    <div class="sh-intro">
+      <h1 id="sh-h1" class="sh-h1">{{ h.title | plain }}</h1>
+      <p class="sh-where">{{ h.intro }}</p>
+      <p class="sh-now" data-live-status><span class="dot" aria-hidden="true"></span> <span data-status-text>Opening hours</span></p>
+      {%- if "walk-in-queue" | enabled %}
+      <p class="sh-queue"{{ "walk-in-queue" | tierAttr | safe }}><span data-q-hero-line hidden></span> <span class="sh-upd" data-q-hero-upd hidden></span></p>
+      {%- endif %}
+      <a class="btn sh-go" data-bar-after href="{{ site.location | directions }}" target="_blank" rel="noopener">Directions from the station</a>
+    </div>
+    {%- set first = site.priceList[0] if site.priceList else null %}
+    {%- if first %}
+    <div class="sh-board" aria-label="{{ first.group }}">
+      {%- for line in first.items | batch(5) | first %}{% set item = line | priceItem %}
+      <p class="sh-row"><span>{{ item.name }}</span>{% if item.minutes %}<small>{{ item.minutes }} min</small>{% endif %}<b>{{ item.price }}</b></p>
+      {%- endfor %}
+      <p class="sh-board-foot">{% if "price-page" | enabled %}<a href="{{ 'prices' | href }}"{{ "price-page" | tierAttr | safe }}>Every price</a>{% else %}<a href="#prices">Every price</a>{% endif %}. The price on the board is the price you pay.</p>
+    </div>
+    {%- endif %}
+  </div>
+  <figure class="sh-film">
+    {%- if h.photo %}<img src="{{ h.photo.src | img }}" width="{{ h.photo.width }}" height="{{ h.photo.height }}" alt="{{ h.photo.alt }}" fetchpriority="high" decoding="async">{% endif %}
+    {%- if "barber-film" | enabled %}{% include "kits/barber/features/barber-film/barber-film.njk" %}{% endif %}
+    {%- if site.mode == "demo" %}<figcaption class="sh-fine">Fictional shop. The queue and prices are samples.</figcaption>{% endif %}
+  </figure>
+</section>

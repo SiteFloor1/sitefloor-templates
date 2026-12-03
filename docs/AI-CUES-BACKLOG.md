@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**93 of 97 sites have blocking failures: 1941 rows, plus 137 report-only rows.**
+**91 of 98 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -50,6 +50,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/saffron-and-ash | 39 | 0 |
 | case-studies/selwyn-orr | 3 | 0 |
 | case-studies/sevrell | 1 | 0 |
+| case-studies/staith | 0 | 0 |
 | case-studies/taroub | 13 | 0 |
 | case-studies/thursby | 29 | 0 |
 | case-studies/tollgarth | 51 | 0 |
@@ -62,8 +63,8 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/wexley | 28 | 0 |
 | case-studies/wrenna | 25 | 0 |
 | demos/ballet | 9 | 0 |
-| demos/barber | 30 | 5 |
-| demos/barber-street | 23 | 5 |
+| demos/barber | 0 | 2 |
+| demos/barber-street | 0 | 2 |
 | demos/bridal | 36 | 4 |
 | demos/bridalbeauty | 4 | 4 |
 | demos/cafe | 61 | 5 |
@@ -932,6 +933,12 @@ Clean.
 | COMP-13 | device-frame | `#plans > div.wrap > div.laptops` | index | desktop, phone | screen frame 1328×268 |
 <!-- /site -->
 
+<!-- site case-studies/staith blocking=0 report=0 -->
+### case-studies/staith
+
+Clean.
+<!-- /site -->
+
 <!-- site case-studies/taroub blocking=13 report=0 -->
 ### case-studies/taroub
 
@@ -1262,81 +1269,22 @@ Clean.
 | TYPE-06 | heading-colour | `#rd-h1` | index | desktop, phone | “Ballet, two to eighteen.” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/barber blocking=30 report=5 -->
-### demos/barber (Fade District)
+<!-- site demos/barber blocking=0 report=2 -->
+### demos/barber (Sett)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div > div.h-kick > span.chip > span.dot` | index | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `header.nav > div.wrap.nav-in > span.nstat > span.dot` | index, 404, about, prices, privacy, style-guide, team, visit, work | desktop | ping forever |
-| COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look barber-noir shows the shared Plan your visit page markup; give it src/looks/barber-noir/features/plan-visit.njk |
-| COMP-25 (report) | default-markup | `features/questions` | site.json | source | look barber-noir shows the shared FAQ markup; give it src/looks/barber-noir/features/questions.njk |
-| COMP-25 (report) | default-markup | `features/visit` | site.json | source | look barber-noir shows the shared find-us block markup; give it src/looks/barber-noir/features/visit.njk |
-| LAYOUT-11 (report) | default-markup | `mobile-bar` | site.json | source | look barber-noir shows the shared phone bar; give it src/looks/barber-noir/mobile-bar.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, about, prices, style-guide, team, visit | desktop, phone | 22 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#ash > div > span.b-role` | team | desktop, phone | “Barber · Wed–Sun” 0.200em |
-| TYPE-02 | tracked-caps | `#danny > div > span.b-role` | team | desktop, phone | “Senior barber · Mon–Fri” 0.200em |
-| TYPE-02 | tracked-caps | `#kofi > div > span.b-role` | team | desktop, phone | “Owner · Tue–Sat” 0.200em |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | about, prices, style-guide, team, work | desktop, phone | “Since 2014” 0.220em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `#rio > div > span.b-role` | team | desktop, phone | “Barber · Thu–Sun” 0.200em |
-| TYPE-02 | tracked-caps | `#tf-label` | team | desktop, phone | “Who's best for” 0.180em |
-| TYPE-02 | tracked-caps | `div > div.sh.rv > div > span.kick` | index | desktop, phone | “Before you come in” 0.220em |
-| TYPE-02 | tracked-caps | `div.board > article.chair > p.c-next > span` | index | desktop, phone | “Next free” 0.140em |
-| TYPE-02 | tracked-caps | `div.cut-vis > div.head > svg.diagram > text.dg-label` | index | desktop, phone | “FADE LINE” 0.150em |
-| TYPE-02 | tracked-caps | `div.cut.rv > form.cut-ctl > div.grp > label.grp-label` | index | desktop, phone | “Length on top” 0.180em |
-| TYPE-02 | tracked-caps | `div.cut.rv > form.cut-ctl > fieldset.grp > legend` | index | desktop, phone | “Barber” 0.180em |
-| TYPE-02 | tracked-caps | `div.f-txt > dl > div.f-row > dt` | style-guide | desktop, phone | “Ask for” 0.160em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Meet the team” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.hire.rv > div > span.kick` | team | desktop, phone | “We're hiring” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “14 Kirkgate, LS1 6BY” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Getting here” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index | desktop, phone | “4.9 on Google · 380 reviews” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.hero-in > div > div.h-kick > span.kick` | index | desktop, phone | “Barbers · Leeds · Since 2014” 0.220em |
-| TYPE-02 | tracked-caps | `div[data-feature=style-guide].wrap.art > nav.toc > span` | style-guide | desktop | “On this page” 0.180em |
-| TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | index | desktop, phone | “Inside” 0.220em |
-| TYPE-02 | tracked-caps | `table.grades > thead > tr > th` | style-guide | desktop, phone | “Grade” 0.160em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `section.hero > div.wrap.hero-in > div > h1` | index | desktop, phone | “Sharpfades.No rush.” mixes style (normal / italic), weight (600 / 500) |
-| TYPE-06 | heading-colour | `section.hero > div.wrap.hero-in > div > h1` | index | desktop, phone | “Sharpfades.No rush.” in 2 colours |
+| COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look sett shows the shared Plan your visit page markup; give it src/looks/sett/features/plan-visit.njk |
+| COMP-25 (report) | default-markup | `features/questions` | site.json | source | look sett shows the shared FAQ markup; give it src/looks/sett/features/questions.njk |
 <!-- /site -->
 
-<!-- site demos/barber-street blocking=23 report=5 -->
-### demos/barber-street (Swift Cuts)
+<!-- site demos/barber-street blocking=0 report=2 -->
+### demos/barber-street (Staith)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `div.wrap.st-in > aside.st-ticket > p.st-now > span.dot` | index | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `header.nav > div.wrap.nav-in > span.nstat > span.dot` | index, 404, prices, privacy, visit | desktop | ping forever |
-| COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look barber-street shows the shared Plan your visit page markup; give it src/looks/barber-street/features/plan-visit.njk |
-| COMP-25 (report) | default-markup | `features/questions` | site.json | source | look barber-street shows the shared FAQ markup; give it src/looks/barber-street/features/questions.njk |
-| COMP-25 (report) | default-markup | `features/visit` | site.json | source | look barber-street shows the shared find-us block markup; give it src/looks/barber-street/features/visit.njk |
-| LAYOUT-11 (report) | default-markup | `mobile-bar` | site.json | source | look barber-street shows the shared phone bar; give it src/looks/barber-street/mobile-bar.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, prices, visit | desktop, phone | 34 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | prices | desktop, phone | “Prices” 0.120em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.120em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.120em |
-| TYPE-02 | tracked-caps | `div > div.sh.rv > div > span.kick` | index | desktop, phone | “Before you come in” 0.120em |
-| TYPE-02 | tracked-caps | `div.fc > div.fc-out.rv > div.fc-bar > i.fc-dead` | index | desktop, phone | ::after“your time” 0.080em |
-| TYPE-02 | tracked-caps | `div.ly > div.ly-card.rv > div.ly-top > span` | index | desktop, phone | “Loyalty card” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > div.mb-plans > article.mb-plan.rv > p.mb-tag` | index | desktop, phone | “Most popular” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “31 Boar Lane, LS1 6EZ” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Getting here” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.q-grid > div.q-live.rv > p.q-k` | index | desktop, phone | “Right now” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.q-grid > div.q-week.rv > p.q-k` | index | desktop, phone | “Usually” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index | desktop, phone | “4.8 on Google · 210 reviews” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.st-in > aside.st-ticket > a.st-queue > span.st-qk` | index | desktop, phone | “Queue now” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap.st-in > div.st-main > p.st-plate > small` | index | desktop, phone | “Leeds” 0.120em |
-| TYPE-02 | tracked-caps | `figure.ba.rv > div.ba-frame > div.ba-side.ba-after > span.ba-lab` | index | desktop, phone | “Finished” 0.100em |
-| TYPE-02 | tracked-caps | `figure.ba.rv > div.ba-frame > div.ba-side.ba-before > span.ba-lab` | index | desktop, phone | “In progress” 0.100em |
-| TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
-| TYPE-02 | tracked-caps | `section.hero > div.wrap.st-in > aside.st-ticket > p.st-k` | index | desktop, phone | “Cuts” 0.120em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
+| COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look staith shows the shared Plan your visit page markup; give it src/looks/staith/features/plan-visit.njk |
+| COMP-25 (report) | default-markup | `features/questions` | site.json | source | look staith shows the shared FAQ markup; give it src/looks/staith/features/questions.njk |
 <!-- /site -->
 
 <!-- site demos/bridal blocking=36 report=4 -->

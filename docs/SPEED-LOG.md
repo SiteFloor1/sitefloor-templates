@@ -212,6 +212,27 @@ Fallback fonts are size-matched from the font files against Liberation Sans (Fig
 that cannot wrap; the queue's number and figures have reserved height. The layout-shift browser test (360/390/412 px,
 open and closed, fonts delayed) passes on both Street sites.
 
+### New looks: Sett (demos/barber) and Staith (demos/barber-street), 30 Nov 2026
+Both earlier looks (barber-noir, barber-street) were replaced; the rows above are their history.
+Sett's film-free hero is one photo (a 1600 px WebP, 276 KB; 92 KB phone crop). Staith's film (8 s, 1.27 MB MP4, no sound)
+loads only after the page has loaded, never on reduced motion or Data Saver; the poster still is the first-screen image.
+
+| Site | JS (gz) | CSS (gz) | Fonts | Largest page HTML (gz) | Images, home (first screen) | Third-party requests |
+|---|---|---|---|---|---|---|
+| demos/barber (Sett, Signature, 8 pages) | 37.4 KB (14.4) | 58.5 KB (12.5) | 95.6 KB (Fira Sans Extra Condensed + Fira Sans) | style-guide 10.5 KB | 928 KB (366 KB) | none |
+| demos/barber-street (Staith, Signature, 4 pages) | 37.2 KB (14) | 50.7 KB (11.1) | 76.7 KB (Bowlby One + Rubik) | index 11 KB | 345 KB (41 KB) + 1.27 MB film after load | none |
+| client fixture (Sett, Signature, Google Sheet) | 33.2 KB (13.1) | 48.3 KB (10.5) | 95.6 KB | index ~5 KB | 0 KB | Google Sheets CSV (chair board) |
+| client fixture (Sett, Starter) | 12.2 KB (5.1) | 34.5 KB (8) | 95.6 KB | index 2.7 KB | 0 KB | none |
+| client fixture (Staith) | 34.5 KB (13.4) | 46.5 KB (10.3) | 76.7 KB | index 8.9 KB | 138 KB | Google Sheets CSV (queue) |
+
+Layout shift, Chromium with the CPU slowed 4x and, separately, with the web fonts held back 800 ms; phone 390 px /
+desktop 1366 and 1440 px, every page, worst of three runs: Sett 0.009 (work, phone), every other page 0.000;
+Staith 0.010 (privacy, desktop), 0.008 (visit). Sett's fonts use font-display: optional: a narrow stand-in face is not on
+every device, so size matching could not stop the headline jumping when Fira arrived late. Now the stand-in stays for
+that page view if Fira is late (it is cached for the next page), so nothing moves. Sett's Getting here values sit under
+their labels, so a value filled in on the day never moves the row. A client sheet that fails no longer moves the page:
+with no hero photo the Sett hero fills the first screen, so the chair board settles below it.
+
 ## Facialists and skin clinics
 _From `docs/trades/beauty/speed.md`._
 
@@ -512,6 +533,13 @@ Budget, car demo (Signature): JS 16.3 KB gz, CSS 15.8 KB gz, fonts 55.6 KB, home
 1,104 KB of 2,000 (first screen 119 KB of 400).
 Lighthouse mobile, demo home, one run: performance 98, accessibility 100, layout shift 0.001, TBT 130 ms, LCP 1.9 s.
 Layout-shift test (fonts delayed) and the car e2e, accessibility and smoke tests pass.
+
+### 3 Dec 2026 — audit fixes: layout shift on inner pages
+Stand-in fonts re-measured against Anybody (Liberation Sans/Arial metrics): text 107.9%, headings 67.4%. Page intro
+widths now in em, not ch (a ch differs in the stand-in, so intros re-wrapped). The work page's style chips sit in a
+one-line row whose height is kept before the script shows them. CPU slowed 4×, fonts 220 ms late, worst of 3 runs:
+work 0.010 (1280) / 0.010 (1440) / 0.012 (390), was 0.43 / 0.04 / 0.23; PPF, aftercare and your-car 0.012 or less;
+home, prices, tint, visit 0.003 or less.
 
 ## Domestic and commercial cleaning
 _From `docs/trades/cleaning/speed.md`._

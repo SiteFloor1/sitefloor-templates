@@ -31,7 +31,7 @@ Requires Node 22 (see `.nvmrc`). End-to-end tests need Playwright's Chromium (`n
 ## Templates
 | Kit | Demo | Look | Pages | Showpiece features |
 |---|---|---|---|---|
-| barber | Fade District, Leeds | Barber Noir | Home, The barbers, Style guide | Live chair board, build-your-cut, face-shape picker |
+| barber | Sett, Leeds (appointments); Staith, Leeds (walk-in) | Sett; Staith | Home, The barbers, Our work, Style guide, About; Home, Prices, Getting here | The grade (fade picker), live chair board, build-your-cut; the live queue, Catching a train, the film |
 | smile | Marlie, Shoreditch | Booth | Home, Whitening, Treatments (and one per treatment), Visit by visit, Consultation, Aftercare, Clinicians, Smiles, Weddings, Journal, The studio, Patient information | Booth-strip hero, "tell me what you'd change", wedding countdown, arriving re-timed |
 
 See `docs/SPEED-LOG.md` for measured page weights.

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased (barber redo: Sett and Staith)
+- Both barber demos redone from scratch, same folders: **Sett** (`demos/barber`, look `sett`, was Fade District /
+  `barber-noir`) and **Staith** (`demos/barber-street`, look `staith`, was Swift Cuts / `barber-street`). New
+  photography and film for both, one grade per demo, credited.
+- New barber features: `barber-grade` (Signature: the fade read off the clipper grades, with the shop's price, time and
+  who cuts it; `src/kits/barber/lib/grade.js`) and `barber-film` (Signature: a silent loop of the shop's own footage
+  over the hero's still). Settings `fadeGuide` and `barberFilm`, checked by the new `src/kits/barber/config.js`.
+- Barbers: before/after is now client-only (`clientOnly` in `src/kits/barber/kit.js`); no demo shows it.
+- Shared, additions only: core.js keeps a look's phone bar away until its hero's action has scrolled off
+  (`[data-bar-after]`, `html.bar-wait` / `.bar-on`); the walk-in queue can write its live state as one line for a look
+  (`[data-q-hero-line]`, `[data-q-hero-upd]`).
+
 ## Unreleased (demo names: one word each)
 - Four demos renamed to one word: restaurant **Saffra** (was Saffron & Ash), construction **Tolven** (was Pellow & Garth),
   electrician **Larrick** (was Corbel Light & Power), tailor **Ostley** (was Fennick & Lowe). Demo and case-study

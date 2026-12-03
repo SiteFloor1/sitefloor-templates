@@ -31,7 +31,7 @@ test.describe("demo plan switcher", () => {
 
   test("WhatsApp links open a preview instead of leaving the page", async ({ page }) => {
     await page.goto(srv.base + "/");
-    await page.locator(".hero").getByRole("link", { name: /Book on WhatsApp/ }).click();
+    await page.locator(".nav").getByRole("link", { name: "Book", exact: true }).click();
     await expect(page.locator("[data-wa-preview]")).toBeVisible();
     await expect(page.locator("[data-wa-bubble]")).toContainText("can I book in for a cut");
     await page.keyboard.press("Escape");

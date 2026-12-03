@@ -1,0 +1,15 @@
+{#- Sett reviews: ruled quotes, the words large in the condensed face, who and when beneath. No stars drawn, no
+    cards; the rating stays for screen readers. -#}
+{%- set sec = site.sections.reviews %}
+<section id="reviews" class="sec-reviews se-revs-sec" data-feature="reviews"{{ "reviews" | tierAttr | safe }}><div class="wrap">
+  {% include "core/partials/section-head.njk" %}
+  <div class="se-revs">
+    {%- for r in site.reviews.items %}
+    <figure class="se-rev">
+      <blockquote><p>{{ r.text }}</p></blockquote>
+      <figcaption>{{ r.author }}, {{ r.date | monthYear }}<span class="sr-only">. Rated {{ r.rating }} out of 5</span></figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  {%- if site.reviews.source == "sample" %}<p class="se-note">Sample reviews for the demo. On a live site these are the shop's real Google reviews.</p>{% endif %}
+</div></section>
