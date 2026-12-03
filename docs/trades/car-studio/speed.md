@@ -93,3 +93,10 @@ Budget, car demo (Signature): JS 16.3 KB gz, CSS 15.8 KB gz, fonts 55.6 KB, home
 1,104 KB of 2,000 (first screen 119 KB of 400).
 Lighthouse mobile, demo home, one run: performance 98, accessibility 100, layout shift 0.001, TBT 130 ms, LCP 1.9 s.
 Layout-shift test (fonts delayed) and the car e2e, accessibility and smoke tests pass.
+
+## 3 Dec 2026 — audit fixes: layout shift on inner pages
+Stand-in fonts re-measured against Anybody (Liberation Sans/Arial metrics): text 107.9%, headings 67.4%. Page intro
+widths now in em, not ch (a ch differs in the stand-in, so intros re-wrapped). The work page's style chips sit in a
+one-line row whose height is kept before the script shows them. CPU slowed 4×, fonts 220 ms late, worst of 3 runs:
+work 0.010 (1280) / 0.010 (1440) / 0.012 (390), was 0.43 / 0.04 / 0.23; PPF, aftercare and your-car 0.012 or less;
+home, prices, tint, visit 0.003 or less.
