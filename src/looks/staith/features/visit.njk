@@ -1,0 +1,35 @@
+{#- Staith visit: the walk from the station first (the shop's own steps, when it gives them), then the week's hours,
+    the address and the map link. The open status leads the hours. -#}
+{%- set sec = { kicker: site.sections.visit.kicker, title: site.sections.visit.title, intro: site.location.area } %}
+{%- set walk = site.visitInfo.journeys[0] if (site.visitInfo and site.visitInfo.journeys and site.visitInfo.journeys[0].steps) else null %}
+<section id="visit" class="sec-visit sh-visit-sec" data-feature="visit"><div class="wrap">
+  {%- if visitHeading == false %}<h2 class="sh-pv-h">Opening hours</h2>{% else %}{% include "core/partials/section-head.njk" %}{% endif %}
+  <div class="sh-visit">
+    {%- if walk %}
+    <div class="sh-walk">
+      <p class="sh-walk-h">From {{ walk.from }}, {{ walk.minutes }} minutes on foot</p>
+      <ol>{% for s in walk.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    </div>
+    {%- endif %}
+    <div class="sh-hours" data-hours>
+      <p class="sh-now2" data-live-status><span class="dot" aria-hidden="true"></span><span data-status-text>Opening hours</span></p>
+      <p class="sh-sub" data-status-detail></p>
+      <table class="sh-hrs">
+        <caption class="sr-only">Opening hours</caption>
+        <tbody>
+        {%- for row in site.hours | hoursRows %}
+          <tr data-day="{{ row.dayIndex }}"><th scope="row">{{ row.day }}</th><td>{{ row.label }}</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+      {%- set upcoming = site.hours | upcomingExceptions(build.today) %}
+      {%- if upcoming.length %}
+      <ul class="sh-exc">{% for ex in upcoming %}<li><b>{{ ex.dateLabel }}</b> {{ ex.note or ex.label }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </div>
+    <div class="sh-where">
+      <address>{{ site.business.name }}<br>{{ site.location.streetAddress }}<br>{{ site.location.locality }} {{ site.location.postcode }}</address>
+      <a class="btn" href="{{ site.location | directions }}" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </div>
+</div></section>

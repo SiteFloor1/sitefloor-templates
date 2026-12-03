@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staith Case Study</title>
+<meta name="description" content="A Saturday on Boar Lane: the website for Staith, a walk-in barber two minutes from Leeds station, answering each customer's question at the hour they ask it.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/rubik-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Layout: a Saturday on Boar Lane. The case study is the shop's day sheet: from before the door opens to the last
+   train, each time a customer asks something, with the page that answers it. The film opens it; the plans are
+   chalked up like the price board; the numbers are measured on a phone. Ground: Staith's oxblood; paper for the
+   sheet; one sky-blue accent. Type: Bowlby One and Rubik (Staith's own), Manrope for Sitefloor.
+   Motion: none, and the film plays only when asked. */
+@font-face { font-family: "Bowlby One"; font-weight: 400; font-display: swap; src: url("media/fonts/bowlby-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 400; font-display: swap; src: url("media/fonts/rubik-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 500; font-display: swap; src: url("media/fonts/rubik-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 600; font-display: swap; src: url("media/fonts/manrope-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 700; font-display: swap; src: url("media/fonts/manrope-latin-700-normal.woff2") format("woff2"); }
+/* Size-matched stand-ins (the demo's own measurements), so nothing re-wraps when the fonts arrive. */
+@font-face { font-family: "Bowlby Fallback"; src: local("Arial Black"), local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 129.4%; ascent-override: 85.9%; descent-override: 35.2%; line-gap-override: 0%; }
+@font-face { font-family: "Rubik Fallback"; font-weight: 300 450; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 105.6%; ascent-override: 88.5%; descent-override: 23.7%; line-gap-override: 0%; }
+@font-face { font-family: "Rubik Fallback"; font-weight: 451 550; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 109.3%; ascent-override: 85.6%; descent-override: 22.9%; line-gap-override: 0%; }
+:root {
+  --ox: #6B2A1E; --ox-2: #56211A; --paper: #F7F3EE; --ink: #16242C; --sky: #A9D4EC;
+  --soft: #E7D6CF; --rule: rgba(247, 243, 238, .22); --prule: #D9CBC2; --pink: #6E3A2E;
+  --display: "Bowlby One", "Bowlby Fallback", "Arial Black", sans-serif;
+  --body: "Rubik", "Rubik Fallback", Arial, sans-serif;
+  --brand: "Manrope", Arial, sans-serif;
+  --sf-paper: #FBFAF7; --sf-ink: #0E0F11; --sf-tomato: #E8613C; --sf-line: rgba(14,15,17,.12);
+  --edge: clamp(20px, 4vw, 56px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ox); -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; font-synthesis: none; }
+body { margin: 0; background: var(--ox); color: var(--paper); font: 400 18px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.02; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+.gut { padding-left: max(var(--edge), env(safe-area-inset-left, 0px)); padding-right: max(var(--edge), env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1440px; margin: 0 auto; }
+/* ------------------------------------------------------------------ Sitefloor bar (shared) */
+.sfbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--sf-paper); color: var(--sf-ink); border-bottom: 1px solid var(--sf-line); }
+.sfbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 66px; gap: 16px; }
+.wm { display: inline-flex; align-items: center; font: 700 22px var(--brand); letter-spacing: -.04em; text-decoration: none; color: var(--sf-ink); }
+.wm svg { margin: 0 1px; }
+.sfbar nav { display: flex; gap: 28px; font-family: var(--brand); font-size: 14px; font-weight: 600; }
+.sfbar nav a { text-decoration: none; color: var(--sf-ink); }
+.sfbar nav a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--sf-ink); }
+.sfbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: var(--sf-ink); color: var(--sf-paper); font: 700 12px var(--brand); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.sfbtn:hover { background: var(--sf-tomato); }
+@media (max-width: 760px) { .sfbar nav { display: none; } }
+@media (max-width: 420px) { .sfbar .sfbtn { display: none; } }
+
+/* ------------------------------------------------------------------ opening: the film and one line */
+.open { display: grid; grid-template-columns: minmax(0, 1fr) min(calc((100svh - 66px) * .75), 50vw, 720px); min-height: calc(100svh - 66px); }
+.open-t { display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 48px var(--edge) 48px max(var(--edge), calc((100vw - 1440px) / 2 + var(--edge))); }
+.open h1 { font-size: clamp(44px, 6vw, 96px); max-width: 11ch; }
+.open-t > p { max-width: 34ch; font-size: clamp(19px, 1.6vw, 23px); color: var(--soft); }
+.open-t .run { font-size: 16px; color: var(--soft); }
+.open-t .run a { color: var(--paper); }
+.film { position: relative; margin: 0; background: var(--ox-2); }
+.film video, .film img { width: 100%; height: 100%; object-fit: cover; }
+.film button { position: absolute; left: 20px; bottom: 20px; min-height: 48px; padding: 0 20px; border: 0; background: var(--sky); color: var(--ink); font-weight: 500; cursor: pointer; }
+.film figcaption { position: absolute; right: 20px; bottom: 26px; font-size: 13px; color: var(--paper); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+@media (max-width: 860px) {
+  .open { display: flex; flex-direction: column-reverse; min-height: 0; }
+  .film { aspect-ratio: 3 / 4; max-height: 78svh; }
+  .open-t { padding: 32px var(--edge) 40px; }
+}
+/* ------------------------------------------------------------------ the day sheet */
+.sheet { background: var(--paper); color: var(--ink); padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
+.sheet-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; padding-bottom: 32px; border-bottom: 3px solid var(--ink); }
+.sheet-h h2 { font-size: clamp(34px, 4vw, 60px); }
+.sheet-h p { max-width: 46ch; color: #3E4A50; }
+.hr { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; padding: 48px 0; border-bottom: 1px solid var(--prule); }
+.hr-t { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); column-gap: 28px; align-content: start; }
+.hr-t time { grid-row: 1 / span 3; font: 400 30px/1.1 var(--display); color: var(--pink); }
+.hr-t h2 { font-size: clamp(28px, 2.8vw, 42px); }
+.hr-t p { margin-top: 16px; max-width: 52ch; color: #2F3B41; }
+.hr-t .plan { margin-top: 14px; font-size: 15px; font-weight: 500; color: var(--pink); }
+.still { margin: 0; justify-self: end; width: min(100%, 340px);  box-shadow: 0 0 0 1px var(--prule); }
+.still img { width: 100%; }
+.hr.wide { grid-template-columns: 1fr; }
+.hr.wide .hr-t p { max-width: 70ch; }
+.hr.wide .still { justify-self: stretch; width: 100%; max-height: none; margin-left: calc(6.2rem + 28px); width: calc(100% - 6.2rem - 28px); }
+@media (max-width: 860px) {
+  .hr { grid-template-columns: 1fr; }
+  .hr-t { grid-template-columns: 1fr; }
+  .hr-t time { grid-row: auto; margin-bottom: 8px; }
+  .still, .hr.wide .still { justify-self: start; width: 100%; margin-left: 0; }
+  .sheet-h { grid-template-columns: 1fr; }
+}
+/* ------------------------------------------------------------------ the plans, chalked up like the board */
+.plans { padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(48px, 6vw, 88px); }
+.plans h2 { font-size: clamp(36px, 4.4vw, 64px); }
+.plans > .wrap > p { margin-top: 14px; max-width: 56ch; color: var(--soft); }
+.board { margin-top: 40px; border-top: 1px solid var(--rule); }
+.row { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 15rem) minmax(0, 1fr); gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.row h3 { font-size: 30px; }
+.row .price { font: 400 22px/1.2 var(--display); }
+.row .price small { display: block; margin-top: 6px; font: 400 15px/1.4 var(--body); color: var(--soft); }
+.row p.what { color: var(--soft); max-width: 60ch; }
+.row p.what b { color: var(--paper); font-weight: 500; }
+.terms { margin-top: 20px; font-size: 15px; color: var(--soft); }
+@media (max-width: 760px) { .row { grid-template-columns: 1fr; } }
+/* ------------------------------------------------------------------ measured */
+.meas { padding-top: 8px; padding-bottom: clamp(56px, 7vw, 104px); }
+.meas h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.meas dl { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 40px; }
+.meas dl div { padding: 16px 0; border-top: 1px solid var(--rule); }
+.meas dt { font: 400 26px/1.1 var(--display); }
+.meas dd { margin: 6px 0 0; font-size: 16px; color: var(--soft); }
+.meas dl div:first-child { grid-column: span 2; }
+@media (max-width: 560px) { .meas dl div:first-child { grid-column: auto; } }
+/* ------------------------------------------------------------------ exit */
+.exit { background: var(--ox-2); padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
+.exit h2 { font-size: clamp(40px, 5.6vw, 88px); max-width: 13ch; }
+.exit p { margin-top: 20px; max-width: 46ch; font-size: 20px; color: var(--soft); }
+.acts { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: var(--sky); color: var(--ink); font-weight: 500; text-decoration: none; }
+.btn:hover { background: var(--paper); }
+.quiet { color: var(--paper); text-underline-offset: 5px; }
+.mail { display: block; margin-top: 28px; font-size: 16px; color: var(--soft); }
+footer { padding-top: 28px; padding-bottom: 40px; background: var(--ox-2); border-top: 1px solid var(--rule); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; font-size: 13px; color: var(--soft); }
+footer p { max-width: 110ch; }
+@media (max-width: 640px) { footer .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="sfbar gut"><div class="wrap">
+  <a class="wm" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su" aria-label="Sitefloor home">sitefl<svg width="28" height="14" viewBox="0 0 42 21" aria-hidden="true"><rect x="1.9" y="1.9" width="38.2" height="17.2" rx="8.6" fill="none" stroke="#0E0F11" stroke-width="3.8"/><circle cx="31.5" cy="10.5" r="5.2" fill="#E8613C"/></svg>r</a>
+  <nav aria-label="Main"><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#live">Features</a><a href="#top" aria-current="page">Work</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#pricing">Pricing</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#guides">Guides</a></nav>
+  <a class="sfbtn" href="#mockup"><span>Free mockup</span><span aria-hidden="true">→</span></a>
+</div></div>
+
+<main id="top">
+
+<section class="open" aria-labelledby="h-open">
+  <div class="open-t">
+    <h1 id="h-open">A Saturday on Boar Lane.</h1>
+    <p>Staith is a walk-in barber two minutes from Leeds station. Its website answers what people ask before they leave the house, at the hour they ask it.</p>
+    <p class="run"><a href="#t0752">Start at 07:52</a>, or <a href="https://sitefloor1.github.io/sitefloor-templates/barber-street/">walk through the demo</a>.</p>
+  </div>
+  <figure class="film">
+    <video id="film" src="media/film.mp4" poster="media/film-still.webp" width="1080" height="1440" muted loop playsinline preload="none" aria-label="Clippers taking a fade up the back of a customer's neck, in close-up"></video>
+    <button type="button" id="play" aria-controls="film">Play the film</button>
+    <figcaption>The film on Staith's home page</figcaption>
+  </figure>
+</section>
+
+<section class="sheet gut" aria-labelledby="h-day"><div class="wrap">
+  <div class="sheet-h">
+    <h2 id="h-day">The day sheet</h2>
+    <p>Seven questions from one Saturday, from before the door opens to the last train. Each still is the demo at that time.</p>
+  </div>
+  <article class="hr" id="t0752">
+    <div class="hr-t"><time>07:52</time><h2>Are they open yet?</h2><p>The line under the headline is worked out from the shop's hours on the visitor's own phone, bank holidays and the Christmas hours included. Before eight on a Saturday it says when the door opens; after eight it says when it closes.</p><p class="plan">Every plan</p></div>
+    <figure class="still"><img src="media/p-open.webp" width="600" height="842" alt="A phone still of Staith's home page before opening: closed, opens today at 8am, the directions button and the first four prices" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="hr" id="t0910">
+    <div class="hr-t"><time>09:10</time><h2>Which way from the station?</h2><p>Getting here starts from Leeds station, because that's where most of the shop's customers come from. Parking comes with its price and the walk, and the quietest times to come in sit with the hours.</p><p class="plan">Every plan</p></div>
+    <figure class="still"><img src="media/p-visit.webp" width="600" height="1298" alt="A phone still of the Getting here page: the address, opening hours, and the two car parks with their prices and walking times" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="hr" id="t1140">
+    <div class="hr-t"><time>11:40</time><h2>How long's the wait?</h2><p>The desk taps the number waiting into a Google Sheet from a phone. The site turns it into a wait and a time in the chair, says how old the number is, and hides it once it's more than 15 minutes old rather than guess. Underneath, the week shows when it's usually quiet.</p><p class="plan">Signature</p></div>
+    <figure class="still"><img src="media/p-queue.webp" width="600" height="1328" alt="A phone still of the live queue: 5 waiting, about 30 minutes, updated 1 minute ago by the shop, and a week of busy and quiet hours" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="hr wide" id="t1215">
+    <div class="hr-t"><time>12:15</time><h2>What's a skin fade cost?</h2><p>The board on the wall, on the page: every cut with how long it takes and what it costs. The first four sit in the first screen, next to the film, so nobody scrolls for a price.</p><p class="plan">Every plan</p></div>
+    <figure class="still"><img src="media/d-prices.webp" width="1440" height="729" alt="A desktop still of the price board: cuts, quick extras and kids and over 65s, each with its minutes and price" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="hr" id="t1430">
+    <div class="hr-t"><time>14:30</time><h2>Here twice a month. Is there a deal?</h2><p>Slide to how often you come in and each plan shows what it costs against paying each time, worked out from the shop's own price. Joining is a WhatsApp message to the shop.</p><p class="plan">Plus and Signature</p></div>
+    <figure class="still"><img src="media/p-members.webp" width="600" height="1400" alt="A phone still of the memberships: a slider for how often you come, what that costs paying each time, and three monthly plans" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="hr" id="t1605">
+    <div class="hr-t"><time>16:05</time><h2>Can I give my brother a cut?</h2><p>Pick an amount, write the names and a message, and it goes to the shop as a WhatsApp message. The shop replies with its own payment link; nothing to run and no fee to us.</p><p class="plan">Plus and Signature</p></div>
+    <figure class="still"><img src="media/p-vouchers.webp" width="600" height="1250" alt="A phone still of the gift voucher: a £16 voucher card, the amounts, who it's for and from, and the order on WhatsApp button" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="hr" id="t1720">
+    <div class="hr-t"><time>17:20</time><h2>Can I fit one in before my train?</h2><p>Say when you need to be done, what you're having and where you're coming from. It checks against the live queue and the walk, then says yes or no, and when to leave.</p><p class="plan">Signature</p></div>
+    <figure class="still"><img src="media/p-fit.webp" width="600" height="924" alt="A phone still of the answer from Catching a train: yes, done by 5:52pm, leave by 5:31pm, with each step from the station and back" loading="lazy" decoding="async"></figure>
+  </article>
+</div></section>
+
+<section class="plans gut" aria-labelledby="h-plans"><div class="wrap">
+  <h2 id="h-plans">The board</h2>
+  <p>Each plan is a site of your own, with your prices, your hours and your photographs.</p>
+  <div class="board">
+    <div class="row"><h3>Starter</h3><p class="price">£99<small>then £25 a month</small></p><p class="what">The home page and Getting here. <b>07:52, 09:10 and 12:15</b>: open or closed, the way from the station, the price board.</p></div>
+    <div class="row"><h3>Plus</h3><p class="price">£199<small>then £30 a month</small></p><p class="what">Up to five pages, with every price on its own page. Adds <b>14:30 and 16:05</b>: memberships and gift vouchers.</p></div>
+    <div class="row"><h3>Signature</h3><p class="price">£349<small>then £35 a month</small></p><p class="what">Up to twenty pages. Adds <b>11:40 and 17:20</b>: the live queue and Catching a train, and the film on the first screen.</p></div>
+    <div class="row"><h3>Bespoke</h3><p class="price">From £1,399<small>quoted after a call; monthly fee quoted</small></p><p class="what">Made from scratch for one shop, when the day sheet looks nothing like this one.</p></div>
+  </div>
+  <p class="terms">12-month minimum, then month to month. Any feature can be added on its own.</p>
+</div></section>
+
+<section class="meas gut" aria-labelledby="h-meas"><div class="wrap">
+  <h2 id="h-meas">Measured on a phone</h2>
+  <dl>
+    <div><dt>£0 a month</dt><dd>For the tools behind it: a Google Sheet for the queue, WhatsApp for memberships and vouchers, the shop's own payment link.</dd></div>
+    <div><dt>11 KB</dt><dd>The home page itself, compressed; 14 KB of script on top</dd></div>
+    <div><dt>41 KB</dt><dd>Of images on the first screen; the film comes after the page has loaded, and not at all on Data Saver</dd></div>
+    <div><dt>0.05</dt><dd>Layout shift on the worst page, under Google's 0.1</dd></div>
+  </dl>
+</div></section>
+
+<section class="exit gut" id="mockup" aria-labelledby="h-exit"><div class="wrap">
+  <h2 id="h-exit">Your shop, open on a phone.</h2>
+  <p>Send us your price board, your hours and a few photographs of the work. We'll make a free mockup of your home page.</p>
+  <div class="acts">
+    <a class="btn" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#free">Get a free mockup</a>
+    <a class="quiet" href="https://sitefloor1.github.io/sitefloor-templates/barber-street/">Walk through the demo</a>
+  </div>
+  <span class="mail">hello@sitefloor.com</span>
+</div></section>
+
+</main>
+
+<footer class="gut"><div class="wrap">
+  <p>Staith is a fictional walk-in barber made to show the Sitefloor barber kit. Its prices, queue, hours, reviews and address are demo data. Film: Edgar Fernandez on Mixkit. Photographs: Maria Orlova on Pexels; Michael DeMoya, Yiquan Zhang, William Argueta, Ibrahim guetar, Georgi Kalaydzhiev and Alex G on Unsplash (free licences). The stills are of the Staith demo.</p>
+  <span>© 2026 Sitefloor</span>
+</div></footer>
+
+<script>
+(() => {
+  const v = document.getElementById("film"), b = document.getElementById("play");
+  b.addEventListener("click", () => {
+    if (v.paused) { v.play(); b.textContent = "Pause the film"; } else { v.pause(); b.textContent = "Play the film"; }
+  });
+})();
+</script>
+</body>
+</html>

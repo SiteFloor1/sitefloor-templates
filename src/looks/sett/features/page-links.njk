@@ -1,0 +1,13 @@
+{#- Sett page links: each page as a ruled row, its photograph small at the left, the page's name large, where it goes
+    on the right. -#}
+{%- set links = site.pageLinks | enabledLinks %}
+{%- if links.length %}
+<section class="sec-more se-more" data-feature="page-links"{{ "page-links" | tierAttr | safe }}><div class="wrap">
+  {%- for l in links %}
+  <a class="se-more-row" href="{{ l.page | href }}">
+    <img src="{{ l.image | img }}" alt="" loading="lazy" decoding="async" width="720" height="900">
+    <b>{{ l.title | plain }}</b><span>{{ l.cta }}</span>
+  </a>
+  {%- endfor %}
+</div></section>
+{%- endif %}

@@ -1,4 +1,4 @@
-// Barber Street features (walk-in queue, memberships, loyalty, before/after, vouchers), as a customer uses them.
+// Walk-in barber features (Staith look) (walk-in queue, memberships, loyalty, before/after, vouchers), as a customer uses them.
 import { test, expect, site, start, OPEN_TIME, CLOSED_TIME } from "./helpers.js";
 
 const demo = site("demos/barber-street");
@@ -12,7 +12,8 @@ test.describe("walk-in queue", () => {
     await page.goto(srv.base + "/");
     await expect(page.locator("[data-q-waiting]")).toHaveText(/^\d+$/);
     await expect(page.locator("[data-q-wait]")).toHaveText(/No wait|Wait about/);
-    await expect(page.locator("[data-q-hero]")).toHaveText(/^\d+ waiting · /);
+    await expect(page.locator("[data-q-hero-line]")).toHaveText(/^\d+ waiting, (no wait|about \d+ minutes)\.$/);
+    await expect(page.locator("[data-q-hero-upd]")).toHaveText(/^Updated (just now|\d+ min ago)\.$/);
     await expect(page.locator('[data-q-day="1"]')).toHaveClass(/today/);
     await expect(page.locator('[data-q-day="1"] .now')).toHaveCount(1);
     await srv.close();
@@ -26,7 +27,8 @@ test.describe("walk-in queue", () => {
     await expect(page.locator("[data-q-line] li")).toHaveCount(5); // four people and you
     await expect(page.locator("[data-q-wait]")).toHaveText("Wait about 30 min. Walk in now and you're in the chair by about 11am.");
     await expect(page.locator("[data-q-updated]")).toHaveText("Updated 5 min ago by the shop");
-    await expect(page.locator("[data-q-hero]")).toHaveText("4 waiting · about 30 min");
+    await expect(page.locator("[data-q-hero-line]")).toHaveText("4 waiting, about 30 minutes.");
+    await expect(page.locator("[data-q-hero-upd]")).toHaveText("Updated 5 min ago.");
     await expect(page.locator("[data-q-best]")).toContainText("quietest left today: 10am");
     await srv.close();
   });
@@ -43,7 +45,7 @@ test.describe("walk-in queue", () => {
       await expect(page.locator("[data-q-fallback]")).toBeVisible();
       await expect(page.locator("[data-q-live]")).toBeHidden();
       await expect(page.locator(".q-heat")).toBeVisible();
-      await expect(page.locator("[data-q-hero]")).toBeHidden();
+      await expect(page.locator("[data-q-hero-line]")).toBeHidden();
       await srv.close();
     });
   }
@@ -190,12 +192,13 @@ test.describe("offers", () => {
   });
 });
 
-test("Street demo shows its own features, not Fade District's", async ({ page }) => {
+test("Staith demo shows its own features, not Sett's; before/after is client-only", async ({ page }) => {
   const srv = await start(demo);
   await page.clock.setFixedTime(OPEN_TIME);
   await page.goto(srv.base + "/");
-  for (const id of ["walk-in-queue", "fit-a-cut", "memberships", "loyalty", "before-after", "vouchers"]) await expect(page.locator(`[data-feature="${id}"]`)).toHaveCount(1);
-  for (const id of ["chair-board", "build-your-cut", "photo-band"]) await expect(page.locator(`[data-feature="${id}"]`)).toHaveCount(0);
+  for (const id of ["barber-film", "walk-in-queue", "fit-a-cut", "memberships", "loyalty", "vouchers"]) await expect(page.locator(`[data-feature="${id}"]`)).toHaveCount(1);
+  // the photo band's photograph sits inside the queue section in this look, so the band itself draws nothing
+  for (const id of ["chair-board", "build-your-cut", "barber-grade", "before-after", "photo-band"]) await expect(page.locator(`[data-feature="${id}"]`)).toHaveCount(0);
   await expect(page.locator("main > section").nth(1)).toHaveAttribute("id", "queue");
   await srv.close();
 });

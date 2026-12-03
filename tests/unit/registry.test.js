@@ -53,7 +53,7 @@ test("every feature id is used once: two kits can't register the same id", () =>
 test("client-only features are one kit.js list, of features the trade offers (own or shared)", () => {
   assert.deepEqual([...clientOnlyFor("garden")].sort(), ["before-after", "through-the-year"]);
   assert.deepEqual([...clientOnlyFor("detailing")], ["inspection-light"]);
-  assert.equal(clientOnlyFor("barber").size, 0);
+  assert.deepEqual([...clientOnlyFor("barber")], ["before-after"]);
   assert.deepEqual(FEATURES.filter((f) => "clientOnly" in f).map((f) => f.id), [], "no per-feature flag any more");
   for (const k of KIT_MODULES) for (const id of k.clientOnly ?? []) assert.ok(featuresFor(k.id).some((f) => f.id === id && forKit(f, k.id)), `${k.id}: ${id}`);
 });

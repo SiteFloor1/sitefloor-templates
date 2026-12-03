@@ -391,6 +391,14 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   stand-ins). Media (the render at 2000×1125 and 1080×1350 plus a darkened crop for the close, nine phone stills at
   780×1688, three laptop screens at 1440×900, the fonts) live in `media/` and the published artifact. Phone stills
   from the built demo at 390×844 and 2x in Chrome with `LANG=en_GB.UTF-8`; the render is Blender Cycles with AgX.
+- `staith/index.html`: the walk-in barber case study (the day sheet: "A Saturday on Boar Lane". It opens on Staith's
+  film, played only when asked, beside one line. Then the shop's Saturday as a day sheet on paper: seven times, from
+  07:52 to 17:20, each with the question a customer asks then and a still of the demo answering it (open or closed,
+  the way from the station, the live queue, the price board, memberships, gift vouchers, Catching a train). The plans
+  are chalked up like Staith's price board, each naming the hours it covers; then the phone numbers, and the exit).
+  Oxblood ground, a paper sheet, one sky-blue accent; Bowlby One and Rubik (Staith's own), self-hosted with
+  size-matched stand-ins. Media (six phone stills and two desktop stills of the demo, taken at set Saturday times
+  without the demo ribbon, the demo's film and its first frame, the fonts) live in `media/`.
 - `taroub/index.html`: the modest fashion case study (the exhibition: the site hung as a gallery show, "Where the hem
   falls", in seven rooms and an entrance. The entrance is the exhibit you can touch: the Layl full height, with the
   shop's five lengths drawn across her as hairlines to scale from the shoulder and an enlarged detail of the last

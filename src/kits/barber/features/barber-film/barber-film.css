@@ -1,0 +1,6 @@
+/* barber-film: the loop sits over the look's still and fades in once it plays (tokens only). */
+.bfilm { position: absolute; inset: 0; }
+.bfilm-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+.bfilm-v.on { opacity: 1; }
+.bfilm-pause { position: absolute; right: 12px; top: 12px; min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .bfilm-v { display: none; } .bfilm-pause { display: none; } }
