@@ -319,6 +319,25 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   ten phone stills, the home page on a laptop, the fonts) live in `media/` and the published artifact. Phone stills:
   390×844 at 2x in Chromium with `--lang=en-GB`, London time, 26 November 2026, without the demo ribbon. Motion: slow
   fades, only when asked; none under reduced motion.
+- `mercombe/index.html`: the independent school case study (the honours board: every old school has one in its
+  hall, dark oak with a gilt rule and a line of gold leaf for each year. The page opens on a real dark wood board
+  photograph with a double gilt frame, Mercombe lettered in flat gold leaf above "A website for a school founded in 1611", and
+  six gilded lines answered today with the demo's own rules, ported line for line in one marked block (`board rules`):
+  `src/demo/dates.js`'s roll (each term and open day on its own, by whole years, pulled back to its weekday) and the
+  school kit's `weekLine`, `nextOpenMorning`, `groupOn`, `timeline` and `nextEntry` on the demo's data, copied whole;
+  `tests/unit/case-mercombe.test.js` checks the block against them every day to 2033: this week of term, the next open morning, the year a child joins and the deadline
+  before it (from a month and year of birth, chosen under the board), the day fees for Years 9 to 11 with VAT, and the
+  first coach from Frome. Changing the birth date regilds the two lines it moves with one glint of fresh leaf (none under
+  reduced motion). Then Mercombe's first screen on a laptop; the plans as the school year's three terms on a ruler
+  from September to July with today marked (Michaelmas, when families look round: Starter; Lent, when forms go in:
+  Plus; Summer, before they start: Signature), each with three parent's questions and the phone screens that answer
+  them (each row a labelled, focusable region), then Bespoke in one line; four rules the site keeps, numbered I to IV; what a phone downloads as a ruled ledger; the close back on the
+  oak, "Bring us your prospectus." in gold. Mercombe's stone, ink and school blue; gold leaf on the oak only. Vollkorn
+  (the demo's own) in 400, italic and 600, self-hosted with the look's size-matched stand-ins). Media (the board at
+  two sizes, nine phone stills at 780×1688, the home page on a laptop at 1920×1200, the fonts) live in `media/`.
+  Phone stills: 390×844 at 2x in Chrome, en-GB, London time, Tuesday 1 December 2026 10:05, without the demo ribbon,
+  each at its own plan. Photograph (Unsplash, free licence): dark brown wood grain, The Cleveland Museum of Art,
+  https://unsplash.com/photos/dark-brown-wood-grain-texture-AD8nr59mr5c (cropped; one darker, cooler grade).
 - `morrow/index.html`: the coffee house case study (one weekday at the counter, 7:30am to 4pm, a clock column down the
   page). Media (three phone clips, stills from the demo) live only in the published artifact.
 - `ottoline/index.html`: the reformer Pilates case study (six reformers, one room: the hero is the studio's room seen
@@ -359,6 +378,14 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   figures; the free mockup; the demo's own Darker Grotesque and Public Sans). Media (the demo's cut photograph and
   hair layer at 2000 wide, six phone stills at 780×1688) live in `media/` and the published artifact. Stills:
   Playwright at 390×844 and 2x, the demo ribbon hidden, clock fixed.
+- `sett/index.html`: the appointment barber case study ("Down the grades". It opens on Sett's fade photograph beside
+  one line. Then the page runs down the clipper grades like the demo's own rail: seven steps from 4 at the crown to 0,
+  each a question an appointment customer asks (is this a fade shop, what to ask for, who's free, prices, the whole
+  cut, will it suit my face, where to park) with a still of the demo answering it. Skin is the booking, on an ink
+  band with a table of what each plan answers; then the phone numbers and the exit). Pale stone ground, paper behind
+  the stills, lime only as a fill; Fira Sans Extra Condensed and Fira Sans (Sett's own), self-hosted with size-matched
+  stand-ins. Media (two desktop and five phone stills of the demo, taken on a Saturday morning without the demo
+  ribbon, the demo's hero photograph, the fonts) live in `media/`.
 - `sevrell/index.html`: the residences case study (the turndown: the page opens from above on turned-down linen, a
   fig-green chocolate and the housekeeper's card, a Blender render labelled as one; the card's face is printed live
   by the page, mapped onto the card with a CSS matrix3d from the render's corner coordinates, and reprints when you
@@ -372,6 +399,14 @@ chat can reuse the Sitefloor bar, footer and patterns without re-reading a publi
   stand-ins). Media (the render at 2000×1125 and 1080×1350 plus a darkened crop for the close, nine phone stills at
   780×1688, three laptop screens at 1440×900, the fonts) live in `media/` and the published artifact. Phone stills
   from the built demo at 390×844 and 2x in Chrome with `LANG=en_GB.UTF-8`; the render is Blender Cycles with AgX.
+- `staith/index.html`: the walk-in barber case study (the day sheet: "A Saturday on Boar Lane". It opens on Staith's
+  film, played only when asked, beside one line. Then the shop's Saturday as a day sheet on paper: seven times, from
+  07:52 to 17:20, each with the question a customer asks then and a still of the demo answering it (open or closed,
+  the way from the station, the live queue, the price board, memberships, gift vouchers, Catching a train). The plans
+  are chalked up like Staith's price board, each naming the hours it covers; then the phone numbers, and the exit).
+  Oxblood ground, a paper sheet, one sky-blue accent; Bowlby One and Rubik (Staith's own), self-hosted with
+  size-matched stand-ins. Media (six phone stills and two desktop stills of the demo, taken at set Saturday times
+  without the demo ribbon, the demo's film and its first frame, the fonts) live in `media/`.
 - `taroub/index.html`: the modest fashion case study (the exhibition: the site hung as a gallery show, "Where the hem
   falls", in seven rooms and an entrance. The entrance is the exhibit you can touch: the Layl full height, with the
   shop's five lengths drawn across her as hairlines to scale from the shoulder and an enlarged detail of the last

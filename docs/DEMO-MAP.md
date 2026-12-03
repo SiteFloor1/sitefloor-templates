@@ -10,23 +10,23 @@ each look's `look.json`, `look.css` and README on `main`, 28 Oct 2026.
 ## What is taken (don't reuse), up to 3 Nov 2026
 From then on each trade lists what its demos take in its own section below.
 
-- **Grounds and moods:** near-black warm (Fade District); dark bottle green candlelit (Saffra); roasted-cocoa
-  dark (Velvet Spoon); cool basalt grey, photograph-led (Isotach); pink-silver pearl daylight (Aldous Marr); warm cream with gilt and a candlelit evening (Grenat); warm paper (Swift Cuts); oat daylight
+- **Grounds and moods:** cool pale stone with a cut-lime accent (Sett); dark bottle green candlelit (Saffra); roasted-cocoa
+  dark (Velvet Spoon); cool basalt grey, photograph-led (Isotach); pink-silver pearl daylight (Aldous Marr); warm cream with gilt and a candlelit evening (Grenat); oxblood with a sky-blue accent (Staith); oat daylight
   (Morrow); cool white studio cyclorama (Apex Studio); pure white and ivory daylight salon (Wexley); bone-and-sand morning sun (Ottoline); mid-light Portland stone with sepia photographs (Calder Wyke); warm egg-tan stone in daylight with one umber band (Verrall). The owner calls Grenat and Velvet Spoon the "dark, warm luxury"
   pair: no new demo may feel like them.
-- **Signature colours:** gold, enamel blue, signal red, saffron, paprika, tile teal, garnet, pistachio, wet-rock steel, dove violet, conch pink, carved-shadow blue-grey, sea-glass (and the polish-colour chip), dune shadow brown.
+- **Signature colours:** cut lime, sky blue, signal red, saffron, paprika, tile teal, garnet, pistachio, wet-rock steel, dove violet, conch pink, carved-shadow blue-grey, sea-glass (and the polish-colour chip), dune shadow brown.
 - **Fonts (each look's display, body and accent must be unique; `npm run rules` checks):** Playfair Display, Manrope,
   Bricolage Grotesque, Figtree, Hanken Grotesk, Cormorant Garamond, Jost, Bodoni Moda, Schibsted Grotesk, Gloock, Onest,
   Libre Caslon Display, Libre Caslon Text, DM Serif Display, Archivo, Host Grotesk, Rethink Sans, Gilda Display, Mulish, Italiana, Albert Sans, Noto Serif Display, Red Hat Text, Marcellus, Source Sans 3, Old Standard TT, Plus Jakarta Sans. Banned everywhere: Inter, DM Sans, Poppins,
   Montserrat. Sitefloor's own Manrope belongs to Sitefloor; no look uses Sitefloor's paper, ink or tomato.
-- **Hero ideas:** stacked headline + barber pole; street plate + queue ticket; car on a white cyclorama; a book on a
+- **Hero ideas:** a fade photograph beside the grade rail (Sett); the film full height beside the calm queue line and the price board (Staith); car on a white cyclorama; a book on a
   table over fire; a menu card; a photo in an arch with live tags; a room in a gilt frame; a full-screen pour under a
   ribbon; a full-bleed campaign photo of a person moving with one drop line; a gown in a three-way mirror; a reformer photograph with today's classes and their reformers along its foot; full-screen
   editorial gowns with a credit; one still macro piece with no headline; one carved sentence beside a tall interior photograph with the SRA badge under the call to action; one line over a hand, a shade card overlapping it, a swatch rail. Never reuse a hero composition.
-- **Packaging motifs:** the barber pole, the street plate, the Menu Book and polaroids, the brass arch, the gilt frame
+- **Packaging motifs:** the clipper-guard grade, the price board, the Menu Book and polaroids, the brass arch, the gilt frame
   and the stand, the ribbon, the seal and the chocolate box, the lookbook as a printed book, the fitting ticket, the six-reformer mark and the punched class card, the blind-embossed initials seal and the regulation plate, the shade card and the flat swatch.
-- **Case-study metaphors:** spec sheet, tasting menu, three-tier stand, the box; Swift Cuts and Fade District each have
-  their own. Never mimic an earlier case study's structure either (the owner's instruction for Velvet Spoon).
+- **Case-study metaphors:** spec sheet, tasting menu, three-tier stand, the box; Staith is a Saturday day sheet; the earlier
+  barber case studies each have their own. Never mimic an earlier case study's structure either (the owner's instruction for Velvet Spoon).
 
 Links to every published demo and case study are in each handover's "Published links".
 
@@ -46,8 +46,8 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 
 | Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
 |---|---|---|---|---|---|---|---|
-| Fade District | barber, `barber`, `barber-noir` | dark gentleman's club, warm | brass and leather | gold #C9A46A on near-black #0F0D0C | Playfair Display / Manrope | stacked three-line headline, a pure-CSS spinning barber pole | its own |
-| Swift Cuts | barber, `barber`, `barber-street` | daylight express shop, warm paper | an enamel street sign | enamel blue #1F4BD1 on paper #F3EFE6 | Bricolage Grotesque / Figtree | street-name plate, live queue ticket | its own |
+| Sett | barber, `barber`, `sett` | appointment shop for skin fades and textured hair; concrete grey and paper, ruled lists, no cards | the clipper guard set | cut lime #B9CF2B (a fill under ink only) on concrete #E7E8E5 | Fira Sans Extra Condensed / Fira Sans | the fade from behind with the guard grades (skin to 4) on the photograph; two taps read the fade, its price and who cuts it; then four chairs edge to edge | its own |
+| Staith | barber, `barber`, `staith` | walk-in shop by the station, seen from its door; red brick, chalk, rows | Leeds red brick; a barber's comb jar | barber-jar blue #A9D4EC on brick #6B2A1E | Bowlby One / Rubik | film of a fade taken up the neck, full height (3:4, never upscaled), beside the queue as one calm line and the board | the Street case study, in this look |
 
 ## Facialists and skin clinics
 _From `docs/trades/beauty/demo-map.md`._
@@ -480,7 +480,7 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 
 | Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
 |---|---|---|---|---|---|---|---|
-| Mercombe ([demo](https://sitefloor1.github.io/sitefloor-templates/school/)) | independent day and boarding school 3 to 18, new `school`, `yearline` (built 29 Nov on `trade/schools`) | **a prospectus on laid paper**: pale stone ground, ink type, one blue; the main house large in a tall 4:5 frame in winter light; no pupils' faces anywhere | a slate roof after rain | school blue #2C4C80 on stone #F3F3EF, ink #16191E | Vollkorn alone (400, 400 italic, 600) | the question "Which year would your child join?" with three date boxes: the answer gives the year group and September, and one ruled year line marks every entry point and its deadlines, into the calendar | not yet |
+| Mercombe ([demo](https://sitefloor1.github.io/sitefloor-templates/school/)) | independent day and boarding school 3 to 18, new `school`, `yearline` (built 29 Nov on `trade/schools`) | **a prospectus on laid paper**: pale stone ground, ink type, one blue; the main house large in a tall 4:5 frame in winter light; no pupils' faces anywhere | a slate roof after rain | school blue #2C4C80 on stone #F3F3EF, ink #16191E | Vollkorn alone (400, 400 italic, 600) | the question "Which year would your child join?" with three date boxes: the answer gives the year group and September, and one ruled year line marks every entry point and its deadlines, into the calendar | the honours board: gold leaf on dark oak, lettered with what the site answers today |
 
 ## Street-food and dessert stalls (markets, pop-ups and parties)
 _From `docs/trades/stalls/demo-map.md`._

@@ -1,0 +1,22 @@
+{#- The fade, read off the clipper grades: the rail (neck at the bottom, crown at the top) and what it says to ask
+    for. Renders its starting reading on the server, so it reads the same without JavaScript; the script makes the
+    rail answer taps. The root has display: contents, so a look can place the rail and the reading in its own grid
+    (the Sett hero puts the rail on the photograph and the reading beside it). -#}
+{%- set g = build.fadeStart %}
+<div class="grade" data-feature="barber-grade"{{ "barber-grade" | tierAttr | safe }}>
+  <div class="grade-rail" role="group" aria-label="Clipper grades, from the neck up" data-grade-rail>
+    <span class="grade-end" aria-hidden="true">crown</span>
+    {%- for x in build.fadeGrades | reverse %}{% set i = build.fadeGrades.length - loop.index %}
+    <button type="button" data-grade="{{ i }}" aria-pressed="{{ 'true' if (i == build.fadeStartAt[0] or i == build.fadeStartAt[1]) else 'false' }}"{% if i > build.fadeStartAt[0] and i < build.fadeStartAt[1] %} class="is-between"{% endif %}>{{ x }}</button>
+    {%- endfor %}
+    <span class="grade-end" aria-hidden="true">neck</span>
+  </div>
+  <div class="grade-read" aria-live="polite">
+    <p class="grade-q">Tap where your fade starts and where it ends.</p>
+    <p class="grade-title" data-grade-title>{{ g.title }}</p>
+    <p class="grade-ask" data-grade-ask>{{ g.ask }}</p>
+    <p class="grade-facts" data-grade-facts>{{ g.facts }}</p>
+    <a class="btn grade-book" data-grade-book href="{{ g.message | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ g.message }}"{% endif %} target="_blank" rel="noopener">Book {{ "a skin fade" if g.kind == "skin" else "a taper fade" }}</a>
+    {%- if "build-your-cut" | enabled %}<a class="grade-more" href="#cut"{{ "build-your-cut" | tierAttr | safe }}>Add a beard or a design</a>{% endif %}
+  </div>
+</div>

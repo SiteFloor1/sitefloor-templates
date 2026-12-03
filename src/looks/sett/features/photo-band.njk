@@ -1,0 +1,9 @@
+{#- Sett photo band: the shop floor across the page, the caption beneath it on the ground, not on the photograph. -#}
+{%- set p = site.photoBand %}
+<section class="se-shot" data-feature="photo-band"{{ "photo-band" | tierAttr | safe }} aria-label="{{ p.kicker }}">
+  <picture>
+    {%- if p.srcMobile %}<source media="(max-width:760px)" srcset="{{ p.srcMobile | img }}">{% endif %}
+    <img src="{{ p.src | img }}" alt="{{ p.alt }}" loading="lazy" decoding="async" width="{{ p.width }}" height="{{ p.height }}">
+  </picture>
+  <p class="se-shot-cap wrap">{{ p.caption }}</p>
+</section>

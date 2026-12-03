@@ -1,0 +1,21 @@
+{#- Staith footer: on the deep brick, the name large, the address and the way from the station, the hours, the pages,
+    the credits, then the Sitefloor credit. -#}
+<footer class="foot sh-foot"><div class="sh-foot-in">
+  <p class="sh-foot-name">{{ site.business.name }}</p>
+  <div class="sh-foot-a">
+    <address>{{ site.location.streetAddress }}, {{ site.location.locality }} {{ site.location.postcode }}<br>
+      <a href="tel:{{ site.contact.phone | replace(' ', '') }}">{{ site.contact.phone }}</a>{% if site.contact.email %} · <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}</address>
+    <p>{{ site.location.area }}</p>
+  </div>
+  <ul class="sh-foot-hours" aria-label="Opening hours">
+    {%- for row in site.hours | hoursRows %}<li data-day="{{ row.dayIndex }}"><span>{{ row.day }}</span> <span>{{ row.label }}</span></li>{% endfor %}
+  </ul>
+  <nav class="sh-foot-links" aria-label="Footer">
+    <a href="{{ 'index' | href }}">Home</a>
+    {%- for item in site.nav | navItems(pageId) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}>{{ item.label }}</a>{% endfor %}
+    {%- if "custom-pages" | enabled %}{% for pg in site.pages %}<a href="{{ pg.slug | href }}"{{ "custom-pages" | tierAttr | safe }}>{{ pg.title | plain }}</a>{% endfor %}{% endif %}
+    <a href="{{ 'privacy' | href }}">Privacy</a>
+  </nav>
+  {%- if site.hero.credit %}<p class="sh-foot-cr">{{ site.hero.credit }}</p>{% endif %}
+  <p class="sh-foot-by"><a class="by" href="https://sitefloor.com" rel="noopener">Website by <b>Sitefloor</b></a></p>
+</div></footer>

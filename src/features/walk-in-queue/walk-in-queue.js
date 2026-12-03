@@ -45,6 +45,7 @@ export function init(root, ctx) {
     off.hidden = !live.hidden;
     const num = $("[data-q-waiting]"), line = $("[data-q-line]"), wait = $("[data-q-wait]"), upd = $("[data-q-updated]");
     const hero = /** @type {HTMLElement|null} */ (document.querySelector("[data-q-hero]"));
+    heroLine(null); // a look's calm line stays hidden until there is a live number
     if (!status.open) {
       num.textContent = "0"; $("[data-q-unit]").textContent = "waiting";
       line.replaceChildren();
@@ -64,6 +65,7 @@ export function init(root, ctx) {
     wait.textContent = mins === 0 ? "No wait: walk straight in." : `Wait ${waitWords(mins)}. Walk in now and you're in the chair by about ${formatTime12(seen)}.`;
     const ago = Math.max(0, Math.round((Date.now() - state.updatedAt) / 60_000));
     upd.textContent = `Updated ${ago === 0 ? "just now" : `${ago} min ago`} by the shop`;
+    heroLine({ waiting: state.waiting, mins, ago });
     if (hero) {
       hero.hidden = false;
       hero.textContent = `${state.waiting} waiting · ${mins === 0 ? "no wait" : waitWords(mins)}`;
@@ -85,4 +87,18 @@ export function init(root, ctx) {
   };
   refresh();
   ctx.everyMinute(refresh);
+}
+
+/**
+ * A look may show the queue as one calm line instead of the hero chip: [data-q-hero-line] ("2 waiting, about 15
+ * minutes.") and [data-q-hero-upd] ("Updated 4 min ago."). Hidden with no live number.
+ * @param {{ waiting: number, mins: number, ago: number } | null} q
+ */
+function heroLine(q) {
+  const line = /** @type {HTMLElement|null} */ (document.querySelector("[data-q-hero-line]"));
+  const upd = /** @type {HTMLElement|null} */ (document.querySelector("[data-q-hero-upd]"));
+  for (const el of [line, upd]) if (el) el.hidden = !q;
+  if (!q) return;
+  if (line) line.textContent = `${q.waiting} waiting, ${q.mins === 0 ? "no wait" : q.mins < 60 ? `about ${q.mins} minutes` : waitWords(q.mins)}.`;
+  if (upd) upd.textContent = `Updated ${q.ago === 0 ? "just now" : `${q.ago} min ago`}.`;
 }

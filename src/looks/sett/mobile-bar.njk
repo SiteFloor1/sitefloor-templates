@@ -1,0 +1,5 @@
+{#- Sett bar, phones only: Book (the shop's booking channel) and Call. -#}
+<div class="mbar se-bar">
+  <a class="se-bar-book" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">{{ build.booking.label }}</a>
+  <a class="se-bar-call" href="tel:{{ site.contact.phone | replace(' ', '') }}">Call</a>
+</div>

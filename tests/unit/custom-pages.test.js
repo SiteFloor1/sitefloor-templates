@@ -40,5 +40,5 @@ test("menu links must point at a page the site builds; headlines fit the look on
   const errs = (s) => validateSite(s, { catalog }).join("\n");
   assert.match(errs({ ...client, nav: [...client.nav, { label: "About", page: "about-us" }] }), /"about-us" isn't a page on this site/);
   assert.doesNotMatch(errs(client), /isn't a page/);
-  assert.match(errs({ ...client, hero: { ...client.hero, title: "Northgate *test.*" } }), /hero\.title: the line "Northgate test\." is 15 characters/);
+  assert.match(errs({ ...client, look: "taroub", hero: { ...client.hero, title: "Northgate barbers on *test.*" } }), /hero\.title: the line "Northgate barbers on test\." is 26 characters; this look fits 22/);
 });

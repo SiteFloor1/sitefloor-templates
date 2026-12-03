@@ -29,8 +29,6 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | Look | Display | Body |
 |---|---|---|
 | atelier | Chonburi | Golos Text |
-| barber-noir | Playfair Display | Manrope |
-| barber-street | Bricolage Grotesque | Figtree |
 | basalt | Host Grotesk | Rethink Sans |
 | bluehour | Encode Sans Expanded | Encode Sans |
 | Booth (smile kit, Marlie demo) | Reddit Sans 200/300 (Brygada 1918 italic for the clinician's words) | Reddit Sans 300/400 |
@@ -63,6 +61,8 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 
 | Trade / design | Branch | Display | Body |
 |---|---|---|---|
+| sett (Sett, The grade) | trade/barber-redo | Fira Sans Extra Condensed | Fira Sans |
+| staith (Staith, On film) | trade/barber-redo | Bowlby One | Rubik |
 | Skin, Clémence (round 6) | trade/beauty | Antic Didone | Baskervville |
 | Isolde, the cover (round 4) | trade/bridal-beauty | Libre Bodoni | Faustina |
 | Cleaning, Plan (A) | trade/cleaning | Anek Latin | Anek Latin |
@@ -121,13 +121,16 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Marlie (teeth whitening) | case-studies/marlie | teeth | Reddit Sans | Reddit Sans | Reddit Mono, Brygada 1918 |
 | Marrick (personal trainer) | case-studies/marrick | personal-trainer | Ibarra Real Nova | Ibarra Real Nova | |
 | Maudry (event designer) | case-studies/maudry | events | Eczar | Eczar | |
+| Mercombe (independent school) | case-studies/mercombe | schools | Vollkorn | Vollkorn | |
 | Morrow (café) | case-studies/morrow | cafe | Gloock | Onest | |
 | Ottoline (pilates) | case-studies/ottoline | pilates | Noto Serif Display | Red Hat Text | |
 | Pastillage (celebration cakes) | case-studies/pastillage | cakes | Chonburi | Golos Text | |
 | Tolven (construction) | case-studies/pellow-garth | construction | Big Shoulders Stencil Display | Kumbh Sans | |
 | Saffra (restaurant) | case-studies/saffron-and-ash | restaurant | Instrument Serif | Instrument Sans | |
 | Selwyn Orr (hair salon) | case-studies/selwyn-orr | hair | Darker Grotesque | Public Sans | |
+| Sett (appointment barber) | case-studies/sett | barber | Fira Sans Extra Condensed | Fira Sans | |
 | Sevrell (residences) | case-studies/sevrell | residences | Imbue | Inria Sans | |
+| Staith (walk-in barber) | case-studies/staith | barber | Bowlby One | Rubik | |
 | Taroub (modest fashion) | case-studies/taroub | modest | Shippori Mincho | Afacad | |
 | Thursby (financial advisers) | case-studies/thursby | financial-advisers | Frank Ruhl Libre | Frank Ruhl Libre | |
 | Tollgarth (garden design) | case-studies/tollgarth | landscaping | Cinzel | Alegreya | |

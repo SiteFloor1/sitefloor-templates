@@ -1,0 +1,23 @@
+{#- Sett hero: the work from behind, the neck line in the middle of the frame. With the fade guide (barber-grade,
+    Signature) the clipper grades sit on the photograph, neck to crown, and the reading stands beside it under the
+    shop's one line; without it, the line, a sentence and Book. On a phone the photograph comes first, the grades along
+    its foot. -#}
+{%- set h = site.hero %}
+<section class="hero se-hero" aria-labelledby="se-h1">
+  {%- if h.photo %}
+  <figure class="se-photo">
+    <picture>
+      {%- if h.photo.srcMobile %}<source media="(max-width: 760px)" srcset="{{ h.photo.srcMobile | img }}">{% endif %}
+      <img src="{{ h.photo.src | img }}" width="{{ h.photo.width }}" height="{{ h.photo.height }}" alt="{{ h.photo.alt }}" fetchpriority="high" decoding="async">
+    </picture>
+  </figure>
+  {%- endif %}
+  <div class="se-plain">
+    <h1 id="se-h1" class="se-h1">{{ h.title | plain }}</h1>
+    <p class="se-intro">{{ h.intro }}</p>
+    <a class="btn se-book" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">{{ build.booking.label }}</a>
+    <p class="se-now" data-live-status><span class="dot" aria-hidden="true"></span> <span data-status-text>Opening hours</span></p>
+  </div>
+  {%- if "barber-grade" | enabled %}{% include "kits/barber/features/barber-grade/barber-grade.njk" %}{% endif %}
+  {%- if site.mode == "demo" %}<p class="se-fine">Fictional shop. Barbers, prices and the chair board are samples.</p>{% endif %}
+</section>
