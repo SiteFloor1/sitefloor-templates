@@ -1,9 +1,11 @@
-{#- Bring them or post them: the drop-off in the shop's words with today's hours, and posting in one sentence. -#}
+{#- Handing a pair over, on the home page: one line and where to read the rest. The drop-off details and hours are on
+    Plan your visit; the posting steps on Send by post (or on Plan your visit where a site has no such page). -#}
 {%- set h = site.handover %}
 <section id="handover" class="cr-hand" data-feature="crep-handover">
-  <h2>{{ (site.sections.handover or {}).title or "Bring them, or post them" }}</h2>
-  <div class="cr-hand-in">
-    <div><p>{{ h.dropOff }}</p><p class="cr-now" data-live-status><span data-status-text>Opening hours</span></p></div>
-    <div><p>{{ h.post.text }}</p>{% if "crep-post" | enabled %}<p><a href="{{ 'post' | href }}"{{ "crep-post" | tierAttr | safe }}>How to send them</a></p>{% endif %}</div>
-  </div>
+  <h2 class="sr-only">{{ (site.sections.handover or {}).title or "Bring them, or post them" }}</h2>
+  <p class="cr-hand-line">{{ h.line }}</p>
+  <p class="cr-more">
+    {%- if "crep-post" | enabled %}<a href="{{ 'post' | href }}"{{ "crep-post" | tierAttr | safe }}>How to post them</a>{% endif %}
+    {%- if "plan-visit" | enabled %}<a href="{{ 'visit' | href }}">Hours and how to find us</a>{% endif %}
+  </p>
 </section>

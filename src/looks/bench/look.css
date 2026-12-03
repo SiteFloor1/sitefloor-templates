@@ -65,6 +65,9 @@ main { padding: 0 32px 0 var(--bn-in); }
 main section { padding-block: 0; margin-top: var(--sec); }
 .bn-intro { font-size: 19px; max-width: 30em; margin: -8px 0 26px; }
 
+/* Our work on the home page runs edge to edge; its heading stays in the column. */
+.cr-work.is-home .cr-clips { margin: 0 -32px 0 calc(-1 * var(--bn-in)); }
+
 /* Hero: the film (never wider or taller than it was shot) and the line. */
 .bn-hero { margin: 0 -32px 0 calc(-1 * var(--bn-in)); display: grid; grid-template-columns: minmax(var(--bn-rail), 1fr) minmax(0, 1772px); grid-template-rows: var(--bn-film) var(--bn-line); }
 .bn-hero .cr-film { grid-column: 2; grid-row: 1; min-height: 360px; }
@@ -179,6 +182,7 @@ main .wrap { width: auto; max-width: 980px; margin-inline: 0; }
   .bn-sheet a { font-size: 22px; padding: 8px 0; }
   .bn-sheet { z-index: 35; }
   body.menu-open .bn-rail, body[data-page="index"].menu-open .bn-rail { position: fixed; z-index: 36; top: 0; left: 0; right: 0; transform: none; background: var(--bg); padding-bottom: 14px; }
+  .cr-work.is-home .cr-clips { margin: 0 -18px; }
   .bn-hero { margin: 0 -18px; display: block; }
   .bn-hero .cr-film { height: var(--bn-film); min-height: 0; }
   .bn-hero .cr-film img, .bn-hero .cr-film video { object-position: 50% 30%; }

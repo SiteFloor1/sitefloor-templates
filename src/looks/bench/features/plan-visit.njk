@@ -87,11 +87,30 @@
 {%- endif %}
 </div>
 
+<section class="cr-hand-more">
+  <h2>Dropping them off</h2>
+  <p>{{ site.handover.dropOff }}</p>
+</section>
 {%- set visitHeading = false %}
 {% include "features/visit/visit.njk" %}
+
+{#- Posting, where the site has no Send by post page; every question, where it has no questions page. On a demo both
+    are built, and each shows only while its page is switched off. -#}
+{%- set postOn = "crep-post" | enabled %}
+{%- if site.mode == "demo" or not postOn %}
+{%- if postOn %}<i class="cr-has"{{ "crep-post" | tierAttr | safe }}></i>{% endif %}
+<section class="cr-hand-more cr-alt" id="post">
+  <h2>Posting them</h2>
+  <p>{{ site.handover.post.text }}</p>
+  {% include "kits/crep/partials/post-steps.njk" %}
+  <p>Send to {{ site.business.name }}, {{ site.location.streetAddress }}, {{ site.location.locality }} {{ site.location.postcode }}. Return postage: {{ site.handover.post.returnPost }}.</p>
+</section>
+{%- endif %}
+{%- set faqOn = "crep-faq" | enabled %}
 {%- set groups = site | questionTopics %}
-{%- if groups.length and not ("crep-faq" | enabled) %}
-<section class="cr-faq" id="questions">
+{%- if groups.length and (site.mode == "demo" or not faqOn) %}
+{%- if faqOn %}<i class="cr-has"{{ "crep-faq" | tierAttr | safe }}></i>{% endif %}
+<section class="cr-faq cr-alt" id="questions">
   {%- for t in groups %}
   <div class="cr-faq-t"><h2>{{ t.topic }}</h2>
     <dl>{% for item in t.items %}<div><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div>{% endfor %}</dl>

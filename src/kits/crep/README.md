@@ -20,8 +20,8 @@ counter or by post. Never a sneaker shop. Look: `bench`. Demo: Dunnick (`sites/d
 | Id | Code | Plan | What it is |
 |---|---|---|---|
 | `crep-film` | | starter | the film and the line: a service, its price, the day it comes back |
-| `crep-prices` | CREP-1 | starter | prices by service and material, with the open days each takes |
-| `crep-handover` | CREP-2 | starter | drop-off (open now, from the hours) and posting in a sentence |
+| `crep-prices` | CREP-1 | starter | prices by service and material, with the open days each takes (on the home page only where there is no builder) |
+| `crep-handover` | CREP-2 | starter | one line on the home page; drop-off on Plan your visit; posting steps there too where there is no Send by post page |
 | `crep-prices-page` | | plus | the price table with what each service is |
 | `crep-post` | CREP-2 | plus | Send by post: steps, address, return postage |
 | `crep-status` | CREP-3 | plus | Where's my pair? from the shop's Google Sheet |
@@ -35,6 +35,10 @@ counter or by post. Never a sneaker shop. Look: `bench`. Demo: Dunnick (`sites/d
 
 Shared features this kit uses: `visit`, `plan-visit`, `questions`. It refuses `gallery`, `work`, `photo-band`, `team`,
 `page-links`, `vouchers`, `seasonal`, `reviews` and `custom-pages`: the look has no drawing for them yet.
+
+## The home page
+The film and the line, the builder, Our work (large, edge to edge) and one hand-over line. Nothing else is stacked
+there: prices, questions, posting and the hours each have their own page.
 
 ## Settings
 `hero.title` is the page's main heading for screen readers and search engines (the visible first line is the line under

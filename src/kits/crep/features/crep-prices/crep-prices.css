@@ -9,6 +9,8 @@
 .cr-prices td.t { font-size: 16px; color: var(--muted); white-space: nowrap; }
 .cr-prices tbody tr:last-child th, .cr-prices tbody tr:last-child td { border-bottom: 1px solid var(--line); }
 .cr-more { margin: 26px 0 0; font-size: 17px; }
+/* On the home page the table stands in for the builder: never both. */
+.cr-build:not(.tier-off) ~ .cr-prices { display: none; }
 @media (max-width: 820px) {
   .cr-prices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .cr-prices table, .cr-prices tbody, .cr-prices tr, .cr-prices th, .cr-prices td { display: block; }

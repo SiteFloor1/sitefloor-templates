@@ -5,7 +5,7 @@ one grade, sound removed. On a live site the shop's own clips and photographs re
 
 ## Tima Miroshnichenko (https://www.pexels.com/@tima-miroshnichenko/)
 - film-wide.mp4, film-wide.webp, work-1.mp4, work-1.webp: video 8738471
-- film-tall.mp4, film-tall.webp, work-2.mp4, work-2.webp: video 8738285
+- film-tall.mp4, film-tall.webp, work-2.mp4, work-2.webp, work-3.mp4, work-3.webp: video 8738285
 
 ## Material photographs
 - leather.webp: Eva Bronzini, photo 7598669

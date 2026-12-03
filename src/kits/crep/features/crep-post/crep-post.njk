@@ -1,7 +1,8 @@
 {#- Send by post: the shop's steps as a ruled list led by a verb, the return postage, and where to send them. -#}
 {%- set p = site.handover.post %}
 <section class="cr-post" data-feature="crep-post">
-  <dl class="cr-steps">{% for s in p.steps %}<div><dt>{{ s.verb }}</dt><dd>{{ s.text }}</dd></div>{% endfor %}</dl>
+  <div><p class="cr-post-t">{{ p.text }}</p>
+  {% include "kits/crep/partials/post-steps.njk" %}</div>
   <div class="cr-to">
     <h2>Send them to</h2>
     <address>{{ site.business.name }}<br>{{ site.location.streetAddress }}<br>{{ site.location.locality }} {{ site.location.postcode }}</address>

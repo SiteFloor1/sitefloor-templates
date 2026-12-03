@@ -1,8 +1,8 @@
-{#- Our work: the shop's own upright clips. On the home page the first three in a row; on its own page all of them.
-    Each is a still until tapped, then plays muted in place; tap again to stop. -#}
+{#- Our work: the shop's own clips. On the home page up to four, large, across the whole page; on its own page all of
+    them as a wall. Each is a still until tapped, then plays muted in place; tap again to stop. -#}
 {%- set w = site.work %}
 {%- set home = pageId == "index" %}
-{%- set clips = w.clips.slice(0, 3) if home else w.clips %}
+{%- set clips = w.clips.slice(0, 4) if home else w.clips %}
 <section id="work" class="cr-work{% if home %} is-home{% endif %}" data-feature="crep-work"{{ "crep-work" | tierAttr | safe }}>
   {%- if home %}<h2>{{ (site.sections.work or {}).title or "Our work" }}</h2>{% endif %}
   <div class="cr-clips">
@@ -13,5 +13,5 @@
     </figure>
     {%- endfor %}
   </div>
-  {%- if home %}<p class="cr-more"><a href="{{ 'our-work' | href }}">All of it</a></p>{% elif w.note %}<p class="cr-fine">{{ w.note }}</p>{% endif %}
+  {%- if home %}{% if w.clips.length > 4 %}<p class="cr-more"><a href="{{ 'our-work' | href }}">All of it</a></p>{% endif %}{% elif w.note %}<p class="cr-fine">{{ w.note }}</p>{% endif %}
 </section>

@@ -124,8 +124,10 @@ function checkServices(c, err, exists) {
 
 /** @param {any} h @param {Report} err */
 function checkHandover(h, err) {
-  if (!isObj(h)) { err("handover", "{ dropOff, post }"); return; }
-  onlyKeys(h, ["dropOff", "post"], "handover", err);
+  if (!isObj(h)) { err("handover", "{ line, dropOff, post }"); return; }
+  onlyKeys(h, ["line", "dropOff", "post"], "handover", err);
+  text(err, "handover.line", h.line);
+  if (isStr(h.line) && h.line.length > 110) err("handover.line", "one line for the home page, up to 110 characters");
   text(err, "handover.dropOff", h.dropOff);
   if (!isObj(h.post)) { err("handover.post", "{ text, steps, returnPost, note? }"); return; }
   onlyKeys(h.post, ["text", "steps", "returnPost", "note"], "handover.post", err);

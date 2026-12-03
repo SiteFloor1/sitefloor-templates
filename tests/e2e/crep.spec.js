@@ -85,6 +85,33 @@ test("an order number gives its stage; an unknown one gives a plain sentence and
   await srv.close();
 });
 
+test("the home page is the film, the builder, the clips and one line; the rest has its own page", async ({ page }) => {
+  const srv = await start(demo);
+  await page.goto(srv.base + "/");
+  expect(await page.locator("main > section").evaluateAll((els) => els.filter((e) => getComputedStyle(e).display !== "none").map((e) => e.id || e.className))).toEqual(["hero bn-hero", "builder", "work", "handover"]);
+  expect(await page.locator("main table, main dl").evaluateAll((els) => els.filter((e) => /** @type {HTMLElement} */ (e).offsetParent !== null).length)).toBe(0);
+  // The clips run edge to edge and are never shown wider than the narrowest was shot.
+  const clips = await page.locator(".cr-work.is-home .cr-clip").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [Math.round(r.left), Math.round(r.width)]));
+  expect(clips[0][0]).toBe(0);
+  for (const [, w] of clips) expect(w).toBeLessThanOrEqual(560);
+  // Without the builder (Starter), the price table stands in for it; with it, never both.
+  await page.locator("[data-tier-pick='starter']").click();
+  await expect(page.locator("[data-feature='crep-builder']")).toBeHidden();
+  await expect(page.locator("main [data-feature='crep-prices'] table")).toBeVisible();
+  await page.locator("[data-tier-pick='signature']").click();
+  await expect(page.locator("main [data-feature='crep-prices']")).toBeHidden();
+  // Hours and the drop-off are on Visit; the posting steps are there only while Send by post is off.
+  await page.goto(srv.base + "/visit");
+  await expect(page.locator(".bn-hrs")).toBeVisible();
+  await expect(page.locator("#post")).toBeHidden();
+  await expect(page.locator("#questions")).toBeHidden();
+  await page.locator("[data-tier-pick='starter']").click();
+  await expect(page.locator("#post .cr-steps dt").first()).toHaveText("Message");
+  await expect(page.locator("#questions dt").first()).toBeVisible();
+  await page.locator("[data-tier-pick='signature']").click();
+  await srv.close();
+});
+
 test("a clip is a still until tapped, and only one plays at a time", async ({ page }) => {
   const srv = await start(demo);
   await page.goto(srv.base + "/our-work");
@@ -119,6 +146,10 @@ test("a Plus client site has the prices, posting and order status, and no Signat
   await page.goto(srv.base + "/post");
   expect(await page.locator("[data-feature='crep-slip']").count()).toBe(0);
   await expect(page.locator(".cr-steps dt").first()).toHaveText("Message");
+  // A Plus site has Send by post but no questions page: Visit carries the questions, not the posting steps.
+  await page.goto(srv.base + "/visit");
+  expect(await page.locator("#post").count()).toBe(0);
+  await expect(page.locator("#questions dt").first()).toBeVisible();
   // The sheet can't be read here (no network in tests): the page says so plainly and shows no stage.
   await page.route("**/pub?output=csv", (r) => r.abort());
   await page.goto(srv.base + "/status#D-2418");

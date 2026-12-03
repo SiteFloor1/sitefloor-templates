@@ -33,6 +33,11 @@ test("prices are numbers for materials the shop lists, and the line names real s
   assert.match(errorsFor((s) => { s.crep.sevices = []; }), /crep\.sevices: unknown setting/);
 });
 
+test("the home page's hand-over line is one line", () => {
+  assert.match(errorsFor((s) => { delete s.handover.line; }), /handover\.line/);
+  assert.match(errorsFor((s) => { s.handover.line = "x".repeat(140); }), /handover\.line/);
+});
+
 test("a client site reads its own sheet and carries nothing from the demo", () => {
   assert.match(errorsFor((s) => { s.status.source = "simulated"; }, client), /status\.source/);
   assert.match(errorsFor((s) => { s.status.csvUrl = "http://example.com/x.csv"; }, client), /status\.csvUrl/);
