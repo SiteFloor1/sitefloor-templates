@@ -48,6 +48,7 @@ export function pageCues(opt) {
   /** @type {{ code: string, rule: string, sel: string, eg: string }[]} */
   const out = [];
   const add = (/** @type {string} */ code, /** @type {string} */ rule, /** @type {Element} */ el, /** @type {string} */ eg) => {
+    if (excepted(code, el)) return; // every check honours the exceptions given for its code
     out.push({ code, rule, sel: selectorOf(el), eg: String(eg).replace(/\s+/g, " ").trim().slice(0, 120) });
   };
   const excepted = (/** @type {string} */ code, /** @type {Element} */ el) => (opt.exceptions?.[code] ?? []).some((s) => el.closest(s));

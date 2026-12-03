@@ -89,6 +89,17 @@ for (const [code, rule, pass, fail, opt] of CASES) {
   });
 }
 
+test("every check honours an exception given for its code (and only for its code)", async () => {
+  for (const [code, rule, , fail] of CASES) {
+    const wrapped = `<div class="ok">${fail}</div>`;
+    const found = (await rules(wrapped)).filter((x) => x.rule === rule && x.sel !== "body"); // MOTION-01 reports on <body>, outside any wrapper
+    if (!found.length) continue;
+    assert.deepEqual((await rules(wrapped, { exceptions: { [code]: [".ok"] } })).filter((x) => x.rule === rule && x.sel !== "body"), [], `${code} ${rule} ignores its exception`);
+    const other = code === "TYPE-02" ? "COMP-04" : "TYPE-02";
+    assert.ok((await rules(wrapped, { exceptions: { [other]: [".ok"] } })).some((x) => x.rule === rule), `${code} ${rule} is excused by another code's exception`);
+  }
+});
+
 test("TYPE-02: the car-film viewfinder and its timecodes may use tracked caps; the same caps elsewhere fail", async () => {
   const vf = `<div data-feature="carfilm-viewfinder"><p style="text-transform:uppercase;letter-spacing:.12em">Rec</p></div><span class="cf-mark" style="letter-spacing:.1em">TC 01:00:12</span>`;
   assert.equal(has(await rules(vf, { exceptions: LOOK_EXCEPTIONS.viewfinder }), "tracked-caps"), false);
