@@ -1,0 +1,9 @@
+{#- Staith: with the walk-in queue on, the shop floor sits beside "How the queue works" (features/walk-in-queue.njk)
+    and this band draws nothing. Without the queue it is a full-width photograph with its caption on the brick. -#}
+{%- if not ("walk-in-queue" | enabled) %}
+{%- set p = site.photoBand %}
+<section class="sh-band" data-feature="photo-band"{{ "photo-band" | tierAttr | safe }} aria-label="{{ p.kicker }}">
+  <img src="{{ p.src | img }}" alt="{{ p.alt }}" loading="lazy" decoding="async" width="{{ p.width }}" height="{{ p.height }}">
+  <p class="sh-band-cap">{{ p.caption }}</p>
+</section>
+{%- endif %}

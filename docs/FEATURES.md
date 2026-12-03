@@ -27,8 +27,9 @@ The source of truth is `src/features/registry.js` (shared features) and each kit
 | Walk-in queue (live wait + usual busyness) | signature | all | `src/features/walk-in-queue/README.md` |
 | Will I make it? (fit a cut in before your train) | signature | all | `src/features/fit-a-cut/README.md` |
 
-**Which demo shows what:** Fade District (Noir) shows the chair board, build your cut, style guide, team, our work, photo band,
-page links and general pages; Swift Cuts (Street) shows Will I make it?, the walk-in queue, memberships, loyalty card, before/after and gift vouchers.
+**Which demo shows what:** Sett shows the fade guide (barber-grade), the chair board, build your cut, style guide, team, our work, photo band,
+page links and general pages; Staith shows the film (barber-film), Will I make it?, the walk-in queue, memberships, loyalty card and gift vouchers.
+Before/after is client-only for barbers (no free photo set shows one real head twice); the client fixture covers it.
 Both show prices, visit, plan your visit, questions, gallery, reviews and seasons. Every feature works with either look.
 
 **Pages per plan** (counting home; Plan your visit and privacy don't count): Starter 1, Plus 5, Signature unlimited.

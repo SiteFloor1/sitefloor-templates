@@ -94,6 +94,7 @@ for (const s of testedSites()) {
         expectBooking(await book.getAttribute("href"));
 
         await phone.goto(srv.base + pathOf(page));
+        await phone.evaluate(() => scrollTo(0, document.body.scrollHeight)); // a look may hold its bar until the hero has gone (core.js barAfter)
         const wa = phone.locator(`.mbar ${bookLink}`).filter({ visible: true }).first();
         await expect(wa, `a booking link in the phone bar on ${pathOf(page)}`).toBeVisible();
         expectBooking(await wa.getAttribute("href"));

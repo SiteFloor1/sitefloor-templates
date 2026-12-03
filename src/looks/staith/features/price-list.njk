@@ -1,0 +1,19 @@
+{#- Staith: the board. Every price in rows across the brick, the time small, the price in Bowlby One; groups side by
+    side. -#}
+{%- set sec = site.sections.prices %}
+<section id="prices" class="sec-prices sh-prices" data-feature="price-list"{{ "price-list" | tierAttr | safe }}><div class="wrap">
+  {% include "core/partials/section-head.njk" %}
+  <div class="sh-pl">
+    {%- set short = "price-page" | enabled %}
+    {%- for group in site.priceList %}
+    <div class="sh-pl-g">
+      <h3>{{ group.group }}</h3>
+      {%- for line in (group.items | batch(4) | first if short else group.items) %}{% set item = line | priceItem %}
+      <p class="sh-row"><span>{{ item.name }}{% if item.note %}<em>{{ item.note }}</em>{% endif %}</span>{% if item.minutes %}<small>{{ item.minutes }} min</small>{% endif %}<b>{{ item.price }}</b></p>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- if short %}<p class="sh-pl-all"><a href="{{ 'prices' | href }}"{{ "price-page" | tierAttr | safe }}>Every price, with times</a></p>{% endif %}
+  {%- if sec.footnote %}<p class="sh-pl-foot">{{ sec.footnote }}</p>{% endif %}
+</div></section>
