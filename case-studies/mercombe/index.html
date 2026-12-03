@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercombe Case Study</title>
+<meta name="description" content="Mercombe, a website for an independent day and boarding school: which year a child would join, the next open morning, fees as published with VAT, term dates and the school coach, answered before the first visit.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/fonts/vollkorn-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/board.webp" as="image" media="(min-width: 761px)">
+<link rel="preload" href="media/board-780.webp" as="image" media="(max-width: 760px)">
+<style>
+/* Layout: the honours board. Every old school has one in its hall: dark oak, a gilt rule, and a line of gold leaf
+   for each year. Mercombe's board is lettered with what its website answers, worked out today with the school kit's
+   own rules on the demo's dates: this week of term, the next open morning, the year a child joins and the deadline
+   before it (from a month and year of birth), the fees as published and the first coach. Changing the birth date
+   regilds the two lines it moves (one glint of fresh leaf; none under reduced motion). Then the first screen on a laptop;
+   then the plans as the school year's three terms (Michaelmas when families look round: Starter; Lent when forms go
+   in: Plus; Summer before they start: Signature), each with the parent's questions and the phone screens that answer
+   them; the four rules the site keeps, numbered in roman; what a phone downloads, set as a ruled ledger; the close
+   back on the oak. Mercombe's stone and ink and its school blue; gold leaf for the board only. Vollkorn (the demo's
+   own) in 400, italic and 600, self-hosted with the look's size-matched stand-ins; Manrope for Sitefloor. */
+@font-face { font-family: "Vollkorn"; font-style: normal; font-weight: 400; font-display: swap; src: url("media/fonts/vollkorn-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Vollkorn"; font-style: italic; font-weight: 400; font-display: swap; src: url("media/fonts/vollkorn-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Vollkorn"; font-style: normal; font-weight: 600; font-display: swap; src: url("media/fonts/vollkorn-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Vollkorn Fallback"; font-style: normal; font-weight: 100 549; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 105.6%; ascent-override: 90.2%; descent-override: 41.8%; line-gap-override: 0%; }
+@font-face { font-family: "Vollkorn Fallback"; font-style: normal; font-weight: 550 900; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("LiberationSerif-Bold"); size-adjust: 104.4%; ascent-override: 91.2%; descent-override: 42.2%; line-gap-override: 0%; }
+@font-face { font-family: "Vollkorn Fallback"; font-style: italic; font-weight: 100 900; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("LiberationSerif-Italic"); size-adjust: 92.7%; ascent-override: 102.7%; descent-override: 47.6%; line-gap-override: 0%; }
+@font-face { font-family: "Manrope"; font-weight: 600; font-display: swap; src: url("media/fonts/manrope-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-weight: 700; font-display: swap; src: url("media/fonts/manrope-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --stone: #F3F3EF; --paper: #FBFBF8; --ink: #16191E; --muted: #585D66; --line: #C9CBC6; --blue: #2C4C80;
+  --oak: #2A1C13; --leaf: #D9B76A; --leaf-hi: #F6E2A6; --leaf-lo: #A27B34;
+  --sf-paper: #FBFAF7; --sf-ink: #0E0F11; --sf-tomato: #E8613C; --sf-line: rgba(14,15,17,.12);
+  --font: "Vollkorn", "Vollkorn Fallback", Georgia, serif;
+  --brand: "Manrope", Arial, sans-serif;
+  --edge: clamp(18px, 4vw, 56px);
+  --bar: 66px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--stone); scroll-padding-top: 80px; }
+body { margin: 0; background: var(--stone); color: var(--ink); font: 400 18px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+h1, h2, h3, p, figure, ul, ol, dl, dd, dt { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 400; letter-spacing: -.015em; line-height: 1.06; text-wrap: balance; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.gut { padding-left: max(var(--edge), env(safe-area-inset-left, 0px)); padding-right: max(var(--edge), env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1320px; margin: 0 auto; }
+.fine { font-size: 14px; line-height: 1.5; color: var(--muted); font-style: italic; }
+.nb { white-space: nowrap; }
+
+/* ------------------------------------------------------------------ Sitefloor bar (shared) */
+.sfbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--sf-paper); color: var(--sf-ink); border-bottom: 1px solid var(--sf-line); }
+.sfbar .wrap { display: flex; justify-content: space-between; align-items: center; height: var(--bar); gap: 16px; max-width: 1440px; }
+.wm { display: inline-flex; align-items: center; font: 700 22px var(--brand); letter-spacing: -.04em; text-decoration: none; color: var(--sf-ink); }
+.wm svg { margin: 0 1px; transform: translateY(1px); }
+.sfbar nav { display: flex; gap: 28px; font-family: var(--brand); font-size: 14px; font-weight: 600; }
+.sfbar nav a { text-decoration: none; color: var(--sf-ink); }
+.sfbar nav a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--sf-ink); }
+.sfbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: var(--sf-ink); color: var(--sf-paper); font: 700 12px var(--brand); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.sfbtn:hover { background: var(--sf-tomato); }
+.sfbar :focus-visible { outline-color: var(--sf-ink); }
+@media (max-width: 760px) { .sfbar nav { display: none; } }
+@media (max-width: 420px) { .sfbar .sfbtn { display: none; } }
+
+/* ------------------------------------------------------------------ the honours board */
+.oak { background: var(--oak) url("media/board.webp") center / cover no-repeat; }
+.board { padding-top: clamp(20px, 3vw, 40px); padding-bottom: clamp(20px, 3vw, 40px); }
+.board .wrap { position: relative; padding: clamp(34px, 5vw, 72px) clamp(20px, 5vw, 88px) clamp(30px, 4vw, 56px); }
+/* the gilt frame: a broad rule and a fine one inside it */
+.board .wrap::before, .board .wrap::after { content: ""; position: absolute; pointer-events: none; border: 2px solid var(--leaf); opacity: .78; }
+.board .wrap::before { inset: 0; border-width: 3px; }
+.board .wrap::after { inset: 9px; border-width: 1px; opacity: .55; }
+.gilt { color: var(--leaf); text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 -1px 0 rgba(246,226,166,.18); }
+.board h1 { text-align: center; }
+.board h1 { font-weight: 600; font-size: clamp(52px, 8.4vw, 124px); line-height: .95; letter-spacing: -.01em; }
+.board .sub { margin-top: 14px; text-align: center; font-size: clamp(17px, 1.7vw, 22px); font-style: italic; color: #E9D9B4; }
+.flank { display: flex; align-items: center; gap: 18px; justify-content: center; margin: clamp(22px, 3vw, 36px) auto 6px; max-width: 760px; color: var(--leaf); font-size: 17px; font-style: italic; }
+.flank::before, .flank::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
+.roll { max-width: 980px; margin: 0 auto; }
+.roll div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 8px 32px; padding: 13px 0 12px; border-bottom: 1px solid rgba(217,183,106,.28); align-items: baseline; }
+.roll dt { text-align: right; color: #E9D9B4; font-size: 17px; font-style: italic; }
+.roll dd { font-size: clamp(20px, 2.1vw, 28px); line-height: 1.25; min-height: 1.25em; }
+.roll dd .gilt { font-weight: 600; }
+.roll .fresh .gilt { animation: gild 1.4s ease-out 1; }
+@keyframes gild { from { color: var(--leaf-hi); text-shadow: 0 0 14px rgba(246,226,166,.45), 0 1px 0 rgba(0,0,0,.6); } to { color: var(--leaf); text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 -1px 0 rgba(246,226,166,.18); } }
+.pick { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; justify-content: center; margin: clamp(22px, 3vw, 34px) auto 0; color: #E9D9B4; }
+.pick label { display: grid; gap: 4px; font-size: 14px; font-style: italic; }
+.pick select { appearance: none; -webkit-appearance: none; min-height: 46px; padding: 0 34px 0 12px; font-size: 19px; color: #F6E2A6; background: rgba(20,12,7,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D9B76A' stroke-width='1.6'/%3E%3C/svg%3E") right 12px center no-repeat; border: 1px solid rgba(217,183,106,.7); border-radius: 0; cursor: pointer; }
+.pick select option { color: var(--ink); background: #fff; }
+.pick p { flex-basis: 100%; text-align: center; font-size: 14px; font-style: italic; opacity: .85; }
+.under { padding-top: 14px; padding-bottom: 6px; }
+.under p { max-width: 980px; margin: 0 auto; text-align: center; }
+@media (max-width: 760px) {
+  .oak { background-image: url("media/board-780.webp"); }
+  .roll div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 0 11px; }
+  .roll dt { text-align: left; font-size: 15px; }
+  .roll [data-k="term"] dd, .roll [data-k="join"] dd { min-height: 2.5em; }
+  .board .wrap::after { inset: 7px; }
+}
+
+/* ------------------------------------------------------------------ sections on stone */
+.sec { padding-top: clamp(64px, 9vw, 128px); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 56px; align-items: end; border-top: 2px solid var(--ink); padding-top: 18px; }
+.head h2 { font-size: clamp(36px, 4.6vw, 66px); }
+.head p { max-width: 46ch; color: var(--muted); }
+@media (max-width: 860px) { .head { grid-template-columns: minmax(0, 1fr); } }
+
+.first { margin-top: clamp(28px, 4vw, 48px); }
+.first img { width: 100%; border: 1px solid var(--line); background: var(--paper); }
+.first figcaption { margin-top: 10px; }
+
+/* the school year: three terms */
+.year { margin-top: clamp(28px, 4vw, 44px); display: grid; grid-template-columns: 100fr 26fr 79fr 26fr 72fr; position: relative; }
+.year a { display: block; text-decoration: none; padding-top: 14px; border-top: 14px solid var(--ink); }
+.year a span { display: block; font-style: italic; font-size: clamp(16px, 1.7vw, 22px); line-height: 1.2; }
+.year a small { display: block; font-size: 14px; color: var(--muted); }
+.year a:hover { border-top-color: var(--blue); }
+.year i { border-top: 1px solid var(--line); margin-top: 6.5px; }
+.year .today { position: absolute; top: -10px; height: 34px; width: 2px; background: var(--leaf-lo); transform: translateX(-1px); }
+.year .today::after { content: "Today"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 13px; font-style: italic; color: var(--muted); white-space: nowrap; }
+.year .ends { position: absolute; right: 0; top: -24px; font-size: 13px; font-style: italic; color: var(--muted); }
+.year .starts { position: absolute; left: 0; top: -24px; font-size: 13px; font-style: italic; color: var(--muted); }
+@media (max-width: 600px) { .year { margin-top: 52px; } .year a small { display: none; } .year a span { font-size: 15px; } }
+
+.terms { margin-top: clamp(28px, 4vw, 48px); }
+.term { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 24px 48px; padding: clamp(28px, 4vw, 48px) 0; border-top: 1px solid var(--line); }
+.term:first-child { border-top: 0; padding-top: 8px; }
+.term h3 { font-size: clamp(40px, 4.4vw, 60px); font-style: italic; }
+.term .when { margin-top: 8px; font-size: 17px; }
+.term .plan { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--ink); font-size: 16px; line-height: 1.45; }
+.term .plan b { font-weight: 600; color: var(--blue); }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); }
+.phones figure { display: grid; gap: 12px; align-content: start; }
+.phones figcaption { font-size: 19px; line-height: 1.3; }
+.phones img { width: 100%; border: 1px solid var(--line); background: var(--paper); }
+.phones:focus-visible { outline-offset: 6px; }
+.bespoke { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 8px 48px; align-items: baseline; }
+.bespoke b { font-weight: 600; color: var(--blue); }
+.when-shot { margin-top: 18px; }
+@media (max-width: 860px) { .bespoke { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .term { grid-template-columns: minmax(0, 1fr); }
+  .phones { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .phones figure { scroll-snap-align: start; }
+}
+
+/* rules the site keeps */
+.rules { margin-top: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; counter-reset: r; }
+.rules li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
+.rules li span { font-weight: 600; color: var(--blue); }
+@media (max-width: 760px) { .rules { grid-template-columns: minmax(0, 1fr); } .rules li { font-size: 19px; } }
+
+/* what a phone downloads */
+.ledger { margin-top: clamp(24px, 3vw, 40px); width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ledger th, .ledger td { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: baseline; }
+.ledger thead th { font-size: 14px; font-style: italic; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.ledger td:last-child, .ledger th:last-child { text-align: right; white-space: nowrap; }
+.ledger td { font-size: 20px; }
+.ledger td:last-child { font-size: clamp(26px, 3vw, 38px); }
+.ledger small { font-size: .5em; margin-left: 4px; color: var(--muted); }
+
+/* the close, back on the oak */
+.close { margin-top: clamp(72px, 10vw, 140px); padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(56px, 8vw, 110px); text-align: center; }
+.close h2 { font-size: clamp(40px, 6vw, 86px); }
+.close h2 { font-weight: 600; }
+.close p { margin: 20px auto 0; max-width: 46ch; color: #E9D9B4; }
+.close .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: center; align-items: center; color: #F6E2A6; }
+.close .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--leaf); color: var(--oak); text-decoration: none; font-size: 18px; font-weight: 600; }
+.close .btn:hover { background: var(--leaf-hi); }
+.close .mail { display: block; margin-top: 20px; color: #E9D9B4; font-size: 16px; }
+
+footer { padding-top: 32px; padding-bottom: 40px; }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; font-size: 13px; color: var(--muted); max-width: 1440px; }
+footer p { max-width: 116ch; }
+@media (max-width: 640px) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .roll .fresh .gilt { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="sfbar gut"><div class="wrap">
+  <a class="wm" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su" aria-label="Sitefloor home">sitefl<svg width="28" height="14" viewBox="0 0 42 21" aria-hidden="true"><rect x="1.9" y="1.9" width="38.2" height="17.2" rx="8.6" fill="none" stroke="#0E0F11" stroke-width="3.8"/><circle cx="31.5" cy="10.5" r="5.2" fill="#E8613C"/></svg>r</a>
+  <nav aria-label="Main"><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#live">Features</a><a href="#top" aria-current="page">Work</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#pricing">Pricing</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#guides">Guides</a></nav>
+  <a class="sfbtn" href="#mockup"><span>Free mockup</span><span aria-hidden="true">→</span></a>
+</div></div>
+
+<main id="top">
+
+<!-- ================================================================ the honours board -->
+<section class="oak board gut" aria-labelledby="h-board"><div class="wrap">
+  <h1 id="h-board" class="gilt">Mercombe</h1>
+  <p class="sub">A website for a school founded in 1611</p>
+  <p class="flank" aria-hidden="true">Answered today</p>
+  <dl class="roll" id="roll">
+    <div data-k="term"><dt>This term</dt><dd><span class="gilt">Michaelmas: Week 13 of 15. Carol service in 9 days.</span></dd></div>
+    <div data-k="open"><dt>Next open morning</dt><dd><span class="gilt">Saturday 27 February 2027</span></dd></div>
+    <div data-k="join"><dt>Your child joins</dt><dd><span class="gilt">At 11+: Year 7, September 2030</span></dd></div>
+    <div data-k="reg"><dt>Register by</dt><dd><span class="gilt">1 November 2029</span></dd></div>
+    <div><dt>Day fees, Years 9 to 11</dt><dd><span class="gilt">£9,720 a term, VAT included</span></dd></div>
+    <div><dt>First coach from Frome</dt><dd><span class="gilt">07:24, Market Place</span></dd></div>
+  </dl>
+  <form class="pick" id="pick" aria-label="Your child's date of birth">
+    <label>Born in<select id="bm" aria-label="Month of birth"></select></label>
+    <label>Year<select id="by" aria-label="Year of birth"></select></label>
+    <p id="now">Born March 2019: Year 3 now.</p>
+  </form>
+</div></section>
+<div class="under gut"><p class="fine">Worked out today from Mercombe's sample terms, entry points and deadlines, with the same rules its site uses. Mercombe is fictional.</p></div>
+
+<!-- ================================================================ the first screen -->
+<section class="sec gut" aria-labelledby="h-first"><div class="wrap">
+  <div class="head">
+    <h2 id="h-first">The question comes first.</h2>
+    <p>Mercombe opens on the question parents arrive with. A date of birth goes in; out come the year group, the September it starts and every deadline on the way, ready for the calendar. The house stands beside it.</p>
+  </div>
+  <figure class="first">
+    <img src="media/lt-home.webp" width="1920" height="1200" alt="Mercombe's home page on a laptop: the question Which year would your child join?, a date of birth, the answer and the year line, beside a tall photograph of the school's stone house" loading="lazy" decoding="async">
+    <figcaption class="fine">Mercombe's first screen on a laptop, 1 December 2026.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ================================================================ the school year -->
+<section class="sec gut" aria-labelledby="h-year"><div class="wrap">
+  <div class="head">
+    <h2 id="h-year">One school year, three terms.</h2>
+    <p>Each plan answers what parents ask at that point in the year: looking round, applying, then getting ready to start.</p>
+  </div>
+  <div class="year" id="year" aria-label="The school year">
+    <span class="starts">September</span><span class="ends">July</span>
+    <a href="#h-mich"><span>Michaelmas</span><small>Starter</small></a><i></i>
+    <a href="#h-lent"><span>Lent</span><small>Plus</small></a><i></i>
+    <a href="#h-summer"><span>Summer</span><small>Signature</small></a>
+    <b class="today" id="today" hidden></b>
+  </div>
+  <div class="terms">
+    <article class="term" aria-labelledby="h-mich">
+      <div>
+        <h3 id="h-mich">Michaelmas</h3>
+        <p class="when">Autumn, when families look round.</p>
+        <p class="plan"><b>Starter</b>, £99 then £25 a month. The home page and Plan your visit.</p>
+      </div>
+      <div class="phones" role="region" tabindex="0" aria-label="Michaelmas: phone screens">
+        <figure><figcaption>When can we come and look?</figcaption><img src="media/ph-open.webp" width="780" height="1688" alt="Phone: Mercombe's first screen at Starter, with the house, the school's line, the next open morning and a Book a visit button" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>What are the fees, with VAT?</figcaption><img src="media/ph-fees.webp" width="780" height="1688" alt="Phone: the fees per term by year group for day, weekly and full boarding, including VAT, with the date they were checked" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>How do we get there?</figcaption><img src="media/ph-visit.webp" width="780" height="1688" alt="Phone: the Getting here page with office hours, the drive from Shepton Mallet and the walk from Castle Cary station" loading="lazy" decoding="async"></figure>
+      </div>
+    </article>
+    <article class="term" aria-labelledby="h-lent">
+      <div>
+        <h3 id="h-lent">Lent</h3>
+        <p class="when">Spring, when the forms go in.</p>
+        <p class="plan"><b>Plus</b>, £199 then £30 a month. Up to five pages.</p>
+      </div>
+      <div class="phones" role="region" tabindex="0" aria-label="Lent: phone screens">
+        <figure><figcaption>Which year would she join?</figcaption><img src="media/ph-line.webp" width="780" height="1688" alt="Phone: the date of birth 14 March 2019 and the answer, Year 3 now, joining at 11+ in Year 7, September 2030, with the year line and its deadlines" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>When are the holidays?</figcaption><img src="media/ph-term.webp" width="780" height="1688" alt="Phone: the Michaelmas term card, week 13 of 15, with exeat, half term, open morning, carol service and the last day" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>What is a day like?</figcaption><img src="media/ph-day.webp" width="780" height="1688" alt="Phone: A day at Mercombe, from coaches arriving at 08:15 to coaches leaving at 17:45" loading="lazy" decoding="async"></figure>
+      </div>
+    </article>
+    <article class="term" aria-labelledby="h-summer">
+      <div>
+        <h3 id="h-summer">Summer</h3>
+        <p class="when">Before they start in September.</p>
+        <p class="plan"><b>Signature</b>, £349 then £35 a month. Up to twenty pages, and something made only for the school.</p>
+      </div>
+      <div class="phones" role="region" tabindex="0" aria-label="Summer: phone screens">
+        <figure><figcaption>Is there a coach from our town?</figcaption><img src="media/ph-coach.webp" width="780" height="1688" alt="Phone: the school coach with Wells chosen: 07:35 from Princes Road, the stops and the arrival at Mercombe at 08:14" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>Where would he sleep?</figcaption><img src="media/ph-houses.webp" width="780" height="1688" alt="Phone: the boarding houses, beginning with the Lodge, a room under a sloping roof with the window open" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>And the Sixth Form?</figcaption><img src="media/ph-sixth.webp" width="780" height="1688" alt="Phone: the Sixth Form page with a study bedroom in Upper House" loading="lazy" decoding="async"></figure>
+      </div>
+    </article>
+  </div>
+  <p class="bespoke"><span><b>Bespoke</b>, from £1,399</span><span>Made from scratch for one school, quoted after a call; the monthly fee is quoted too.</span></p>
+  <p class="fine when-shot">The screens show Mercombe on Tuesday 1 December 2026; the board above is worked out on the day you read it.</p>
+</div></section>
+
+<!-- ================================================================ rules the site keeps -->
+<section class="sec gut" aria-labelledby="h-rules"><div class="wrap">
+  <div class="head">
+    <h2 id="h-rules">Four rules it keeps.</h2>
+    <p>A school's site is read by parents, inspectors and the press. These hold on every page.</p>
+  </div>
+  <ol class="rules">
+    <li><span>I</span>No child's face, anywhere. Buildings, rooms, work and hands.</li>
+    <li><span>II</span>Fees exactly as the school publishes them, VAT included, with the date they were checked.</li>
+    <li><span>III</span>The inspection report linked in full. Never a quoted line, never a grade in other words.</li>
+    <li><span>IV</span>Results only as the school publishes them. No league tables.</li>
+  </ol>
+</div></section>
+
+<!-- ================================================================ what a phone downloads -->
+<section class="sec gut" aria-labelledby="h-size"><div class="wrap">
+  <div class="head">
+    <h2 id="h-size">What a phone downloads.</h2>
+    <p>Compressed, as sent, measured on the Mercombe demo.</p>
+  </div>
+  <table class="ledger">
+    <thead><tr><th scope="col">Mercombe's home page</th><th scope="col">Size</th></tr></thead>
+    <tbody>
+      <tr><td>The page itself</td><td>7.3<small>KB</small></td></tr>
+      <tr><td>Styles for the whole site</td><td>9.4<small>KB</small></td></tr>
+      <tr><td>Scripts: the year line, the term card and the coach finder</td><td>10<small>KB</small></td></tr>
+      <tr><td>One typeface, three styles</td><td>78<small>KB</small></td></tr>
+      <tr><td>The house, the only photograph on the first screen</td><td>197<small>KB</small></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- ================================================================ the close -->
+<section class="oak close gut" id="mockup" aria-labelledby="h-close"><div class="wrap">
+  <h2 id="h-close" class="gilt">Bring us your prospectus.</h2>
+  <p>Your fees table, term dates and entry deadlines. We'll make a free mockup of your home page with your own dates on it.</p>
+  <div class="acts"><a class="btn" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#free">Get a free mockup</a><a href="https://sitefloor1.github.io/sitefloor-templates/school/">Try the demo first</a></div>
+  <span class="mail">hello@sitefloor.com</span>
+</div></section>
+
+</main>
+
+<footer class="gut"><div class="wrap">
+  <p>Mercombe is a fictional school made to show the Sitefloor school kit. Its address, terms, open mornings, entry points, deadlines, fees, coach routes, houses and inspection link are demo data. The board is worked out from them today, with England and Wales's 1 September cut-off; a school's own admissions office decides entry. Children are never shown: buildings, rooms and hands only. Board photograph: The Cleveland Museum of Art (Unsplash), free licence. The screens are of the Mercombe demo; its photographs (T, Fiona Doan, JR Harris and Kirsten Miles on Unsplash; Matthew Henry on Burst) are credited there.</p>
+  <span>© 2026 Sitefloor</span>
+</div></footer>
+
+<script>
+{
+  "use strict";
+  // board rules: start
+  // Mercombe's sample terms, open days and entry points, copied whole from sites/demos/school/site.json, and the rules
+  // its site uses, line for line: src/demo/dates.js (each term and open day moved on by whole years, pulled back to its
+  // own weekday), src/kits/school/lib/school.js (the term line, the next open morning) and admissions.js (the year
+  // group, the next entry point and its deadlines). tests/unit/case-mercombe.test.js checks the two agree every day.
+  const BOARD = (() => {
+    const TERMS = [{"id": "michaelmas", "name": "Michaelmas Term", "starts": "2026-09-02", "exeatFrom": "2026-10-02", "exeatTo": "2026-10-05", "halfTermFrom": "2026-10-16", "halfTermTo": "2026-11-01", "openMorning": "2026-11-14", "carols": "2026-12-10", "ends": "2026-12-11"}, {"id": "lent", "name": "Lent Term", "starts": "2027-01-06", "halfTermFrom": "2027-02-12", "halfTermTo": "2027-02-21", "openMorning": "2027-02-27", "exeatFrom": "2027-03-05", "exeatTo": "2027-03-08", "ends": "2027-03-26"}, {"id": "summer-term", "name": "Summer Term", "starts": "2027-04-21", "openMorning": "2027-05-08", "halfTermFrom": "2027-05-21", "halfTermTo": "2027-05-30", "exeatFrom": "2027-06-18", "exeatTo": "2027-06-21", "ends": "2027-07-02"}];
+    const WORDS = {"starts": "Term begins", "halfTerm": "Half term", "exeat": "Exeat weekend", "openMorning": "Open morning", "carols": "Carol service", "ends": "Term ends"};
+    const ONE_OFFS = [{"id": "sixth-form-morning", "label": "Sixth Form morning", "date": "2027-01-15"}];
+    const ENTRIES = [{"id": "3", "label": "3+", "yearGroup": -1, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 3, "yearsBefore": 0}]}, {"id": "4", "label": "4+", "yearGroup": 0, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 1, "yearsBefore": 0}]}, {"id": "7", "label": "7+", "yearGroup": 3, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 12, "yearsBefore": 1}, {"id": "taster", "label": "Taster day", "day": 23, "month": 1, "yearsBefore": 0}]}, {"id": "11", "label": "11+", "yearGroup": 7, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 11, "yearsBefore": 1}, {"id": "test", "label": "Assessment", "day": 15, "month": 1, "yearsBefore": 0}]}, {"id": "13", "label": "13+", "yearGroup": 9, "deadlines": [{"id": "reg", "label": "Register by", "day": 1, "month": 10, "yearsBefore": 2}, {"id": "pre", "label": "Pre-test", "day": 10, "month": 11, "yearsBefore": 2}]}, {"id": "16", "label": "16+", "yearGroup": 12, "deadlines": [{"id": "apply", "label": "Apply by", "day": 1, "month": 11, "yearsBefore": 1}, {"id": "interview", "label": "Interviews", "day": 20, "month": 11, "yearsBefore": 1}]}];
+    const TERM_KEYS = ["starts", "halfTermFrom", "halfTermTo", "exeatFrom", "exeatTo", "openMorning", "carols", "ends"];
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const DAY = 86400000;
+    const ms = (d) => Date.parse(`${d}T00:00:00Z`);
+    const addDays = (d, n) => new Date(ms(d) + n * DAY).toISOString().slice(0, 10);
+    const between = (a, b) => Math.round((ms(b) - ms(a)) / DAY);
+    const leap = (y) => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    const addYears = (d, n) => { const y = Number(d.slice(0, 4)) + n, md = d.slice(5, 10); return md === "02-29" && !leap(y) ? `${y}-02-28` : `${y}-${md}`; };
+    const latest = (ds) => ds.reduce((a, b) => (a > b ? a : b));
+    const weekday = (d) => new Date(ms(d)).getUTCDay();
+    const ukDate = (d, wd = true) => `${wd ? `${DAYS[weekday(d)]} ` : ""}${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+
+    // dates.js: nextOccasion (no preset matches these ids, so the same calendar days in a later year) and rollWindow
+    const nextOccasion = (dates, today) => {
+      if (latest(dates) >= today) return dates;
+      for (let n = 1; n <= 12; n++) { const moved = dates.map((d) => addYears(d, n)); if (latest(moved) >= today) return moved; }
+      return dates;
+    };
+    const rollWindow = (item, keyList, anchorKey, today) => {
+      const keys = keyList.filter((k) => typeof item[k] === "string");
+      let moved = nextOccasion(keys.map((k) => item[k]), today);
+      const anchor = keys.indexOf(anchorKey), from = item[anchorKey], want = weekday(from);
+      const keepGaps = (ds) => keys.map((k) => addDays(item[k], between(from, ds[anchor])));
+      const pull = (ds) => { const by = [0, -1, -2, -3, -4, -5, -6].find((n) => weekday(addDays(ds[anchor], n)) === want) ?? 0; return ds.map((d) => addDays(d, by)); };
+      moved = pull(keepGaps(moved));
+      for (let n = 0; n < 3 && latest(moved) < today; n++) moved = pull(keepGaps(nextOccasion(moved, today)));
+      const out = { ...item }; keys.forEach((k, i) => { out[k] = moved[i]; }); return out;
+    };
+    const roll = (today) => ({
+      terms: TERMS.map((t) => rollWindow(t, TERM_KEYS, "starts", today)),
+      oneOffs: ONE_OFFS.map((o) => rollWindow(o, ["date"], "date", today)),
+    });
+
+    // school.js
+    const byStart = (ts) => [...ts].sort((a, b) => a.starts.localeCompare(b.starts));
+    const termEvents = (t, oneOffs) => {
+      const row = (kind, date, end) => (date && WORDS[kind] ? [{ date, ...(end ? { end } : {}), label: WORDS[kind] }] : []);
+      return [
+        ...row("starts", t.starts), ...row("halfTerm", t.halfTermFrom, t.halfTermTo), ...row("exeat", t.exeatFrom, t.exeatTo),
+        ...row("openMorning", t.openMorning), ...row("carols", t.carols), ...row("ends", t.ends),
+        ...oneOffs.filter((o) => o.date >= t.starts && o.date <= t.ends).map((o) => ({ date: o.date, label: o.label })),
+      ].sort((a, b) => a.date.localeCompare(b.date));
+    };
+    const weekLine = (t, rows, today) => {
+      if (today < t.starts) return `Begins ${ukDate(t.starts)}.`;
+      const len = Math.max(1, between(t.starts, t.ends)), gone = between(t.starts, today), weeks = Math.ceil((len + 1) / 7);
+      const week = gone < 0 ? 0 : Math.min(weeks, Math.floor(gone / 7) + 1);
+      const nx = rows.find((r) => (r.end ?? r.date) >= today) ?? null;
+      if (!nx) return `Week ${week} of ${weeks}.`;
+      const d = between(today, nx.date);
+      const when = nx.date <= today ? (nx.end && nx.end > today ? "now" : "today") : d === 1 ? "tomorrow" : `in ${d} days`;
+      return `Week ${week} of ${weeks}. ${nx.label} ${when}.`;
+    };
+    const term = (today) => {
+      const { terms, oneOffs } = roll(today), t = byStart(terms).find((x) => x.ends >= today) ?? null;
+      return t ? { name: t.name, line: weekLine(t, termEvents(t, oneOffs), today), starts: t.starts, ends: t.ends } : null;
+    };
+    const openMorning = (today) => byStart(roll(today).terms).map((t) => t.openMorning).filter((d) => d && d >= today).sort()[0] ?? null;
+    const year = (today) => { const ts = byStart(roll(today).terms); return { from: ts[0].starts, to: ts[ts.length - 1].ends }; };
+
+    // admissions.js
+    const receptionYear = (y, m) => (m >= 9 ? y + 1 : y) + 4;
+    const schoolYearOf = (d) => Number(d.slice(0, 4)) - (Number(d.slice(5, 7)) >= 9 ? 0 : 1);
+    const groupName = (g) => (g === -1 ? "Nursery" : g === 0 ? "Reception" : g === 12 ? "Year 12 (Lower Sixth)" : g === 13 ? "Year 13 (Upper Sixth)" : `Year ${g}`);
+    const child = (today, y, m) => {
+      const r = receptionYear(y, m), g = schoolYearOf(today) - r;
+      const line = [...ENTRIES].sort((a, b) => a.yearGroup - b.yearGroup).map((e) => {
+        const yr = r + e.yearGroup, start = `${yr}-09-01`;
+        const deadlines = e.deadlines.map((x) => {
+          const date = `${yr - x.yearsBefore}-${String(x.month).padStart(2, "0")}-${String(x.day).padStart(2, "0")}`;
+          return { label: x.label, date, past: date < today };
+        }).sort((a, b) => a.date.localeCompare(b.date));
+        return { id: e.id, label: e.label, group: groupName(e.yearGroup), year: yr, past: start < today, deadlines };
+      });
+      const next = line.find((e) => !e.past && e.deadlines.every((x) => !x.past)) ?? line.find((e) => !e.past) ?? null;
+      return { now: g < -1 ? "too young" : g > 13 ? "left" : groupName(g), next, deadline: next ? next.deadlines.find((x) => !x.past) ?? null : null };
+    };
+    return { term, openMorning, year, child, ukDate, MONTHS, data: { TERMS, WORDS, ONE_OFFS, ENTRIES } };
+  })();
+  // board rules: end
+
+  const today = (() => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date()); } catch { return new Date().toISOString().slice(0, 10); } })();
+  const row = (k) => document.querySelector(`#roll [data-k="${k}"]`);
+  const set = (k, text, label) => {
+    const r = row(k); if (!r) return;
+    if (label) r.querySelector("dt").textContent = label;
+    const span = r.querySelector(".gilt"); if (span.textContent === text) return;
+    span.textContent = text; r.classList.remove("fresh"); void r.offsetWidth; r.classList.add("fresh");
+  };
+  const t = BOARD.term(today);
+  if (t) set("term", `${t.name.replace(/ Term$/, "")}: ${t.line}`);
+  const open = BOARD.openMorning(today);
+  set("open", open ? BOARD.ukDate(open) : "Dates for next year to follow");
+
+  // today on the year ruler, from the first day of the school year's first term to the last day of its last
+  const mark = document.getElementById("today"), yr = BOARD.year(today);
+  if (mark && today >= yr.from && today <= yr.to) { mark.style.left = `${(100 * (Date.parse(today) - Date.parse(yr.from))) / (Date.parse(yr.to) - Date.parse(yr.from))}%`; mark.hidden = false; }
+
+  const bm = document.getElementById("bm"), by = document.getElementById("by"), note = document.getElementById("now");
+  const thisYear = Number(today.slice(0, 4));
+  bm.innerHTML = BOARD.MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
+  by.innerHTML = Array.from({ length: 17 }, (_, i) => thisYear - 2 - i).map((y) => `<option value="${y}">${y}</option>`).join("");
+  bm.value = "3"; by.value = String(thisYear - 7);
+  const draw = () => {
+    const y = Number(by.value), m = Number(bm.value), c = BOARD.child(today, y, m);
+    note.textContent = `Born ${BOARD.MONTHS[m - 1]} ${y}: ${c.now === "too young" ? "not yet at school age" : c.now === "left" ? "left school by now" : `${c.now} now`}.`;
+    if (!c.next) { set("join", "Past the last entry point"); set("reg", "Ask the Registrar", "Next date"); return; }
+    set("join", `At ${c.next.label}: ${c.next.group}, September ${c.next.year}`);
+    if (c.deadline) set("reg", BOARD.ukDate(c.deadline.date, false), c.deadline.label);
+    else set("reg", "Ask the Registrar", "Next date");
+  };
+  bm.addEventListener("change", draw); by.addEventListener("change", draw);
+  draw();
+}
+</script>
+</body>
+</html>
