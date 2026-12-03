@@ -66,6 +66,9 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | Skin, Clémence (round 6) | trade/beauty | Antic Didone | Baskervville |
 | Isolde, the cover (round 4) | trade/bridal-beauty | Libre Bodoni | Faustina |
 | Cleaning, Plan (A) | trade/cleaning | Anek Latin | Anek Latin |
+| Dunnick, One shot (A, round 2) | trade/crep-cleaner | Hubot Sans | Hubot Sans |
+| Dunnick, The question (B, round 2) | trade/crep-cleaner | Readex Pro | Readex Pro |
+| Dunnick, The sentence (C, round 2) | trade/crep-cleaner | Parkinsans | Parkinsans |
 | Verge (driving) | trade/driving | Lexend | Lexend |
 | Maudry, The doors | trade/events | Eczar | Eczar |
 | Thursby, The statement (light) | trade/financial-advisers | Frank Ruhl Libre | Frank Ruhl Libre |
