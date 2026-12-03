@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**91 of 98 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
+**91 of 99 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -49,6 +49,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/pellow-garth | 26 | 0 |
 | case-studies/saffron-and-ash | 39 | 0 |
 | case-studies/selwyn-orr | 3 | 0 |
+| case-studies/sett | 0 | 0 |
 | case-studies/sevrell | 1 | 0 |
 | case-studies/staith | 0 | 0 |
 | case-studies/taroub | 13 | 0 |
@@ -923,6 +924,12 @@ Clean.
 | COMP-04 | score-panel | `div.wrap > div.meas > div > span` | index | desktop, phone | “Lighthouse performance, mobile, Selwyn Orr's home page” |
 | COMP-13 | device-frame | `#top > section.feat.gut > div.wrap > div.ph` | index | desktop | phone frame 390×844 |
 | COMP-13 | device-frame | `#top > section.feat.r > div.wrap > div.ph` | index | desktop | phone frame 390×844 |
+<!-- /site -->
+
+<!-- site case-studies/sett blocking=0 report=0 -->
+### case-studies/sett
+
+Clean.
 <!-- /site -->
 
 <!-- site case-studies/sevrell blocking=1 report=0 -->

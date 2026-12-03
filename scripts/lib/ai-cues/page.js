@@ -47,8 +47,12 @@ export function pageCues(opt) {
   const ignoreSel = opt.ignore || "[data-demo-ribbon], [data-look-panel], [data-wa-preview], .sfbar";
   /** @type {{ code: string, rule: string, sel: string, eg: string }[]} */
   const out = [];
-  const add = (/** @type {string} */ code, /** @type {string} */ rule, /** @type {Element} */ el, /** @type {string} */ eg) => {
+  /** Records a cue whatever the exceptions say: for the few things no exception may excuse. */
+  const record = (/** @type {string} */ code, /** @type {string} */ rule, /** @type {Element} */ el, /** @type {string} */ eg) => {
     out.push({ code, rule, sel: selectorOf(el), eg: String(eg).replace(/\s+/g, " ").trim().slice(0, 120) });
+  };
+  const add = (/** @type {string} */ code, /** @type {string} */ rule, /** @type {Element} */ el, /** @type {string} */ eg) => {
+    if (!excepted(code, el)) record(code, rule, el, eg); // every check honours the exceptions given for its code
   };
   const excepted = (/** @type {string} */ code, /** @type {Element} */ el) => (opt.exceptions?.[code] ?? []).some((s) => el.closest(s));
 
@@ -279,7 +283,8 @@ export function pageCues(opt) {
       if (m) { scored.add(p); add("COMP-04", "score-panel", p, `“${(n.textContent ?? "").trim().slice(0, 60)}”`); }
     }
     // Lighthouse's own category names; a car's "Performance" alone, or one spec table, is not a score panel.
-    const LABELS = /^(performance|accessibility|best[ -]practices|seo)$/i;
+    // A panel of scores is what COMP-04 exists to stop, so no exception excuses it (an exception may excuse naming a tool).
+  const LABELS = /^(performance|accessibility|best[ -]practices|seo)$/i;
     /** @type {Set<Element>} */ const panels = new Set();
     for (const el of visible.filter((e) => LABELS.test(ownText(e)))) {
       /** @type {Element | null} */ let a = el.parentElement, found = null;
@@ -289,7 +294,7 @@ export function pageCues(opt) {
         if (labels.size >= 2 && nums >= 2) found = a;
       }
       a = found;
-      if (a && ![...panels, ...scored].some((p) => p.contains(/** @type {Element} */ (a)) || /** @type {Element} */ (a).contains(p))) { panels.add(a); add("COMP-04", "score-panel", a, "score labels beside numbers"); }
+      if (a && ![...panels, ...scored].some((p) => p.contains(/** @type {Element} */ (a)) || /** @type {Element} */ (a).contains(p))) { panels.add(a); record("COMP-04", "score-panel", a, "score labels beside numbers"); }
     }
   }
 
