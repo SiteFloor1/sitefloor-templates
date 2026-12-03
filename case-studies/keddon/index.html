@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keddon Case Study</title>
+<meta name="description" content="Keddon, a website for a tint, wrap and paint protection film studio: one car in three lights, where the film stops on every panel, how dark each tint looks from the driver's seat, and where your car is in the bay.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Keddon's own ground, ink and indigo; Anybody, the demo's one family, condensed and heavy for headings, normal width
+   for text. The page reads as the studio's ruled job list: each line a question, the feature that answers it, its plan. */
+@font-face { font-family: "Anybody"; font-style: normal; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("media/fonts/anybody-latin-standard-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "Anybody Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 110.4%; ascent-override: 72%; descent-override: 21.7%; line-gap-override: 0%; }
+@font-face { font-family: "Anybody Display Fallback"; font-weight: 100 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 67.8%; ascent-override: 117.3%; descent-override: 35.4%; line-gap-override: 0%; }
+:root {
+  --ground: #F4F4F1; --white: #FFFFFF; --ink: #111215; --muted: #4A4D55; --rule: rgba(17,18,21,.16); --rule-2: #111215;
+  --indigo: #33367C; --night: #111215; --night-fg: #EDEDE8; --night-mute: #A7A9B0; --night-rule: rgba(237,237,232,.18);
+  --sf-paper: #FBFAF7; --sf-ink: #0E0F11; --sf-tomato: #E8613C; --sf-line: rgba(14,15,17,.12);
+  --text: "Anybody", "Anybody Fallback", Arial, sans-serif;
+  --display: "Anybody", "Anybody Display Fallback", "Arial Narrow", sans-serif;
+  --brand: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --bar: 66px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar) + 12px + env(safe-area-inset-top, 0px)); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 var(--text); font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: var(--sf-paper); }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-stretch: 58%; font-weight: 800; letter-spacing: .002em; line-height: .92; margin: 0; text-wrap: balance; }
+
+/* Sitefloor's own bar */
+.sfbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--sf-paper); color: var(--sf-ink); border-bottom: 1px solid var(--sf-line); }
+.sfbar .wrap { display: flex; justify-content: space-between; align-items: center; height: var(--bar); gap: 16px; }
+.wm { display: inline-flex; align-items: center; font: 700 22px var(--brand); letter-spacing: -.04em; text-decoration: none; color: var(--sf-ink); }
+.wm svg { margin: 0 1px; transform: translateY(1px); }
+.sfbar nav { display: flex; gap: 28px; font-family: var(--brand); font-size: 14px; font-weight: 600; }
+.sfbar nav a { text-decoration: none; color: var(--sf-ink); }
+.sfbar nav a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--sf-ink); }
+.sfbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: var(--sf-ink); color: var(--sf-paper); font: 700 14px var(--brand); text-decoration: none; }
+.sfbar :focus-visible { outline-color: var(--sf-ink); }
+@media (max-width: 760px) { .sfbar nav { display: none; } }
+@media (max-width: 420px) { .sfbar .sfbtn { display: none; } }
+
+/* Hero: the name, and the showpiece working */
+.hero { padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.hero h1 { font-size: clamp(88px, 15vw, 232px); line-height: .82; letter-spacing: -.005em; }
+.hero .sub { font-size: clamp(19px, 1.6vw, 22px); max-width: 30ch; margin-top: 22px; }
+.hero .what { color: var(--muted); max-width: 46ch; margin-top: 14px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; background: var(--indigo); color: var(--white); font-weight: 600; text-decoration: none; }
+.btn:hover { background: var(--ink); }
+.txt { font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+.lt { margin: 0; }
+.lt-pics { position: relative; aspect-ratio: 1600 / 889; overflow: hidden; background: var(--ink); }
+.lt-pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+.lt-pics img.on { opacity: 1; }
+.lt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; margin-top: 14px; }
+.lt-cap b { font-family: var(--display); font-stretch: 58%; font-weight: 800; font-size: 26px; line-height: 1; margin-right: 12px; }
+.lt-cap span { color: var(--muted); }
+.strip { display: flex; gap: 10px; }
+.strip button { display: grid; gap: 6px; width: clamp(84px, 9vw, 120px); padding: 0; border: 0; background: none; color: inherit; font: 600 14px var(--text); text-align: left; cursor: pointer; }
+.strip img { width: 100%; outline: 1px solid var(--rule); outline-offset: 3px; opacity: .62; transition: opacity .3s; }
+.strip button:hover img { opacity: 1; }
+.strip button[aria-pressed="true"] img { opacity: 1; outline: 2px solid var(--ink); }
+.strip button[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.strip button:focus-visible { outline: none; }
+.strip button:focus-visible img { outline: 3px solid var(--indigo); }
+@media (max-width: 640px) { .lt-row { grid-template-columns: minmax(0, 1fr); } .strip button { width: auto; flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .lt-pics img { transition: none; } }
+.lt-note { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(36px, 4vw, 56px) 0 0; border-top: 3px solid var(--rule-2); }
+.facts div { padding: 14px 16px 0 0; }
+.facts dt { font-size: 14px; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font-family: var(--display); font-stretch: 58%; font-weight: 800; font-size: 30px; line-height: 1; }
+@media (max-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } }
+
+/* The list: every question, the feature that answers it, its plan */
+.list { padding-block: clamp(56px, 7vw, 104px); background: var(--white); }
+.list h2 { font-size: clamp(48px, 6.4vw, 96px); max-width: 12ch; }
+.list .lede { color: var(--muted); max-width: 58ch; margin-top: 18px; }
+.rows { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; border-top: 3px solid var(--rule-2); }
+.rows li { border-bottom: 1px solid var(--rule); }
+.rows a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 7.5em; gap: 18px; align-items: baseline; padding: 16px 0; text-decoration: none; }
+.rows a:hover q { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.rows q { font-family: var(--display); font-stretch: 58%; font-weight: 800; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; quotes: "\201C" "\201D"; }
+.rows span { color: var(--muted); }
+.rows em { font-style: normal; font-weight: 600; text-align: right; }
+@media (max-width: 760px) { .rows a { grid-template-columns: minmax(0, 1fr) auto; } .rows span { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Chapters */
+.ch { padding-block: clamp(64px, 8vw, 120px); border-top: 1px solid var(--rule); }
+.ch.white { background: var(--white); }
+.ch.dark { background: var(--night); color: var(--night-fg); border-top: 0; }
+.ch.dark .muted, .ch.dark p.body, .ch.dark .how li, .ch.dark figcaption { color: var(--night-mute); }
+.ch.dark .plan { box-shadow: inset 0 0 0 1px var(--night-rule); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
+@media (max-width: 900px) { .head { grid-template-columns: minmax(0, 1fr); } }
+.head h2 { font-size: clamp(52px, 7vw, 108px); }
+.head .ask { font-size: 15px; font-weight: 600; margin-bottom: 14px; display: block; }
+.head p.body { color: var(--muted); max-width: 54ch; }
+.plan { display: inline-block; margin-top: 16px; padding: 6px 12px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--rule-2); }
+.shot { margin: 0; min-width: 0; }
+.shot .f { background: var(--white); box-shadow: 0 0 0 1px var(--rule); }
+.ch.dark .shot .f { box-shadow: 0 0 0 1px var(--night-rule); }
+.shot figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 72ch; }
+.phone { width: min(330px, 100%); border-radius: 36px; background: #0b0c0e; padding: 8px; box-shadow: 0 0 0 1px #2c2f34 inset; }
+.phone img { border-radius: 29px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.pair.rev { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); }
+@media (max-width: 860px) { .pair, .pair.rev { grid-template-columns: minmax(0, 1fr); } .pair .phone { margin: 0 auto; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); margin-top: clamp(32px, 4vw, 56px); align-items: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.how { list-style: none; margin: 0; padding: 0; border-top: 3px solid currentColor; }
+.how li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.ch.dark .how li { border-color: var(--night-rule); }
+.how b { color: var(--ink); font-weight: 600; }
+.ch.dark .how b { color: var(--night-fg); }
+
+/* Plans */
+.tw { overflow-x: auto; border-top: 3px solid var(--rule-2); }
+.pt { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 15.5px; }
+.pt th, .pt td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.pt thead th { font-weight: 400; color: var(--muted); }
+.pt thead th b { display: block; font-family: var(--display); font-stretch: 58%; font-weight: 800; font-size: 34px; line-height: 1; color: var(--ink); }
+.pt .y { font-weight: 600; }
+.pt .n { color: #8C8F96; }
+.pnote { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 80ch; }
+
+/* Numbers */
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--rule-2); }
+.nums div { padding: 16px 18px 18px 0; border-bottom: 1px solid var(--rule); }
+.nums b { display: block; font-family: var(--display); font-stretch: 58%; font-weight: 800; font-size: clamp(44px, 5vw, 72px); line-height: .95; }
+.nums span { font-size: 14.5px; color: var(--muted); display: block; margin-top: 6px; max-width: 28ch; }
+@media (max-width: 860px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.checks { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.checks li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+@media (max-width: 760px) { .checks { grid-template-columns: minmax(0, 1fr); } }
+
+/* Close and footer */
+.close { background: var(--night); color: var(--night-fg); padding-block: clamp(80px, 10vw, 150px); }
+.close h2 { font-size: clamp(64px, 10vw, 156px); max-width: 10ch; }
+.close p { color: var(--night-mute); font-size: 19px; max-width: 46ch; margin-top: 22px; }
+.close .btn { background: var(--white); color: var(--ink); }
+.close .btn:hover { background: var(--sf-tomato); color: var(--white); }
+.close .txt { color: var(--night-fg); }
+.mail { display: block; margin-top: 22px; color: var(--night-mute); font-size: 14px; user-select: all; }
+footer { background: var(--night); color: var(--night-mute); font-size: 13px; border-top: 1px solid var(--night-rule); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; padding-block: 28px 40px; }
+footer p { max-width: 112ch; margin-bottom: 8px; }
+footer a { color: var(--night-fg); }
+@media (max-width: 700px) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="sfbar"><div class="wrap">
+  <a class="wm" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su" aria-label="Sitefloor home">sitefl<svg width="28" height="14" viewBox="0 0 42 21" aria-hidden="true"><rect x="1.9" y="1.9" width="38.2" height="17.2" rx="8.6" fill="none" stroke="#0E0F11" stroke-width="3.8"/><circle cx="31.5" cy="10.5" r="5.2" fill="#E8613C"/></svg>r</a>
+  <nav aria-label="Main"><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#live">Features</a><a href="#top" aria-current="page">Work</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#pricing">Pricing</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#guides">Guides</a></nav>
+  <a class="sfbtn" href="#mockup">Free mockup →</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1>Keddon.</h1>
+      <p class="sub">A website for a tint, wrap and paint protection film studio.</p>
+      <p class="what">Keddon's customers want to see the colour in real light, know where the film stops, and check a tint is legal before they book. The site answers all three, then tells them when their car is ready.</p>
+      <div class="btns"><a class="btn" href="https://sitefloor1.github.io/sitefloor-templates/car-studio/">Open the Keddon demo</a><a class="txt" href="#plans">What each plan includes</a></div>
+    </div>
+    <figure class="lt" data-lt>
+      <div class="lt-pics">
+        <img class="on" data-big="noon" src="media/light-noon.webp" srcset="media/light-noon-900.webp 900w, media/light-noon.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="889" alt="An SUV wrapped in racing green, parked in a bay in an open car park under hard midday sun">
+        <img data-big="grey" data-src="media/light-grey.webp" data-srcset="media/light-grey-900.webp 900w, media/light-grey.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="889" alt="The same racing green SUV in the same bay under a flat grey sky" aria-hidden="true">
+        <img data-big="night" data-src="media/light-night.webp" data-srcset="media/light-night-900.webp 900w, media/light-night.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="889" alt="The same racing green SUV at night, under white and orange street lamps, the wet tarmac reflecting them" aria-hidden="true">
+      </div>
+      <div class="lt-row">
+        <figcaption class="lt-cap" aria-live="polite"><b data-label>Noon</b><span data-note>Hard sun, open car park.</span></figcaption>
+        <div class="strip" role="group" aria-label="Pick the light">
+          <button type="button" aria-pressed="true" data-lt="noon" data-l="Noon" data-n="Hard sun, open car park."><img src="media/light-noon-t.webp" width="360" height="200" alt=""><span>Noon</span></button>
+          <button type="button" aria-pressed="false" data-lt="grey" data-l="Grey day" data-n="Flat cloud, soft shadow."><img src="media/light-grey-t.webp" width="360" height="200" alt="" loading="lazy"><span>Grey day</span></button>
+          <button type="button" aria-pressed="false" data-lt="night" data-l="Night" data-n="Street lamps on wet tarmac."><img src="media/light-night-t.webp" width="360" height="200" alt="" loading="lazy"><span>Night</span></button>
+        </div>
+      </div>
+      <p class="lt-note">In your light, Keddon's Signature showpiece, working here as it does on the demo. Pick a light.</p>
+    </figure>
+  </div>
+  <dl class="facts">
+    <div><dt>Trade</dt><dd>Car studios</dd></div>
+    <div><dt>Look</dt><dd>By hand</dd></div>
+    <div><dt>Shown on</dt><dd>Signature</dd></div>
+    <div><dt>Pages</dt><dd>13, one private</dd></div>
+  </dl>
+</div></section>
+
+<section class="list"><div class="wrap">
+  <h2>Six things every customer asks.</h2>
+  <p class="lede">A studio's work is visual and its prices depend on the car, so a gallery and a "message us" button leave every one of these to the DMs. Keddon answers them on the page, in this order.</p>
+  <ol class="rows">
+    <li><a href="#light"><q>What will it look like outside?</q><span>In your light</span><em>Signature</em></a></li>
+    <li><a href="#work"><q>How much for mine?</q><span>The work, priced from the studio's own jobs</span><em>Starter</em></a></li>
+    <li><a href="#edges"><q>Where does the film stop?</q><span>Where the film stops, panel by panel</span><em>Plus</em></a></li>
+    <li><a href="#tint"><q>How dark is dark, and is it legal?</q><span>The driver's seat view and the Tint page</span><em>Plus</em></a></li>
+    <li><a href="#ppf"><q>Which panels need film?</q><span>Protection planner and stone chip test</span><em>Signature</em></a></li>
+    <li><a href="#live"><q>Is it ready yet?</q><span>Where's my car?</span><em>Signature</em></a></li>
+  </ol>
+</div></section>
+
+<section class="ch dark" id="light"><div class="wrap">
+  <div class="head">
+    <div><span class="ask">“What will it look like outside?”</span><h2>In your light.</h2></div>
+    <div>
+      <p class="body">A wrap colour looks different on the drive at noon, on a grey day and under the street lamps. Keddon shows one car in racing green, one of the studio's own colours, in all three. Only the light changes.</p>
+      <span class="plan">Signature</span>
+    </div>
+  </div>
+  <div class="pair">
+    <ul class="how">
+      <li><b>A strip of small frames.</b> Each one is a light. Pick it and the big picture fades over.</li>
+      <li><b>Light first, weight later.</b> Only the first picture loads with the page. The others load the first time someone picks them, or points at their frame.</li>
+      <li><b>The same car, the same bay.</b> Same camera, same paint. A studio uses its own matched set: one finished car, photographed in two to four lights.</li>
+      <li><b>Credited on the page.</b> The demo's pictures are rendered, and the page says so, naming the car modellers and the licence.</li>
+    </ul>
+    <div class="phone"><img src="media/ph-light.webp" width="780" height="1446" alt="In your light on a phone: the racing green SUV at noon, with Noon, Grey day and Night frames below it." loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="ch" id="work"><div class="wrap">
+  <div class="head">
+    <div><span class="ask">“How much for mine?”</span><h2>Fitted by hand.</h2></div>
+    <div>
+      <p class="body">The first screen is the work: clear film going over a headlamp, wet and still lifting at the edge. Under the name sit "from" prices worked out from the studio's own job list, never typed twice.</p>
+      <span class="plan">Starter</span>
+    </div>
+  </div>
+  <div class="pair">
+    <figure class="shot"><div class="f"><img src="media/lt-home.webp" width="1440" height="900" alt="Keddon's first screen on a laptop: a close photograph of film being squeegeed over a headlamp, the words Fitted by hand. in very condensed black type, and from prices for rear window tint and headlamps in clear film." loading="lazy"></div><figcaption>The first screen on a laptop.</figcaption></figure>
+    <div class="phone"><img src="media/ph-home.webp" width="780" height="1688" alt="The same first screen on a phone, the name and Fitted by hand. above the photograph." loading="lazy"></div>
+  </div>
+  <div class="two">
+    <figure class="shot"><div class="f"><img src="media/lt-work.webp" width="1440" height="1308" alt="The work: three photographs, a wrap being worked round an edge, tint being cut on the glass and film laid over a bonnet, each with a line about how it's fitted and a from price." loading="lazy"></div><figcaption>The work: wrap, tint and film going on, each with how it's done and its from price.</figcaption></figure>
+    <figure class="shot"><div class="f"><img src="media/lt-prices.webp" width="1440" height="734" alt="From prices: window tint, wrap and paint protection film, with detailing below." loading="lazy"></div><figcaption>From prices, for a small hatch; the prices page gives every size of car, with times.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="ch white" id="edges"><div class="wrap">
+  <div class="head">
+    <div><span class="ask">“Where does the film stop?”</span><h2>Where the film stops.</h2></div>
+    <div>
+      <p class="body">The question a careful buyer asks before paying for film. Every panel gets one line in the studio's own words, how far the film goes and how the edge is finished, priced for the size of car picked.</p>
+      <span class="plan">Plus</span>
+    </div>
+  </div>
+  <div class="pair">
+    <figure class="shot"><div class="f"><img src="media/lt-edges.webp" width="1440" height="645" alt="Where the film stops: a ruled list of bonnet, front bumper, front wings, doors, headlights and mirrors, each with how the film is finished and a price." loading="lazy"></div><figcaption>Six panels, six edges, six prices.</figcaption></figure>
+    <div class="phone"><img src="media/ph-edges.webp" width="780" height="2034" alt="The same list on a phone, one panel under another." loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="ch" id="tint"><div class="wrap">
+  <div class="head">
+    <div><span class="ask">“How dark is dark, and is it legal?”</span><h2>From the driver's seat.</h2></div>
+    <div>
+      <p class="body">A percentage means nothing until you sit behind it. Pick a shade for each window and see the car from outside, then the road from the driver's seat, by day and at night, with the UK rule for that window beside it.</p>
+      <span class="plan">Plus</span>
+    </div>
+  </div>
+  <figure class="shot"><div class="f"><img src="media/lt-dv.webp" width="1440" height="1024" alt="How dark is dark: a saloon side-on with its windows tinted, shade pickers for front sides, rear and windscreen, three views from the driver's seat, and the rule for each window." loading="lazy"></div><figcaption>The front side windows need at least 70% of light through and the windscreen 75%; the rear has no limit. A darker shade still previews, and is marked.</figcaption></figure>
+  <div class="two">
+    <figure class="shot"><div class="f"><img src="media/lt-tint.webp" width="1440" height="900" alt="The Window tint page: every shade on a real window, inside and out, with what's legal on each window." loading="lazy"></div><figcaption>The Tint page: every shade the studio fits, through real glass, linked to the rules on gov.uk.</figcaption></figure>
+    <ul class="how">
+      <li><b>Each window its own shade,</b> from 75% to 5% limo, plus chameleon films.</li>
+      <li><b>The law beside every choice,</b> including the older rule for cars first used before April 1985.</li>
+      <li><b>The prices for every size of car,</b> how the film goes on and the questions people ask about tint.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="ch white" id="ppf"><div class="wrap">
+  <div class="head">
+    <div><span class="ask">“Which panels need film?”</span><h2>Tap what to protect.</h2></div>
+    <div>
+      <p class="body">Paint protection film is hard to picture and hard to price. Tap panels on the car, or start from a pack, and the price follows; if a pack covers the same panels for less, the pack is used. Then throw a stone at it.</p>
+      <span class="plan">Signature</span>
+    </div>
+  </div>
+  <div class="two" style="margin-top:0">
+    <figure class="shot"><div class="f"><img src="media/lt-protection.webp" width="1440" height="926" alt="The protection planner: a car from above with the front panels picked, vehicle sizes, packs, a list of parts, a price and an Ask about this cover button." loading="lazy"></div><figcaption>The planner: twelve parts from above or the side, priced for the size picked.</figcaption></figure>
+    <figure class="shot"><div class="f"><img src="media/lt-chip.webp" width="1440" height="947" alt="The stone chip test: the front of a car, the left half bare paint and the right half under film, with counters for chips in the paint and through the film." loading="lazy"></div><figcaption>The chip test: bare paint on the left, film on the right. It says plainly that it's an illustration, not a lab test.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="ch" id="live"><div class="wrap">
+  <div class="pair rev">
+    <div class="phone"><img src="media/ph-live.webp" width="780" height="1688" alt="Where's my car? on a phone: the code DEMO24 entered, a photograph of film going on, the stage Fitting, updated 11 minutes ago, a note from the studio and the five stages from Checked in to Ready to collect." loading="lazy"></div>
+    <div>
+      <span class="ask" style="font-weight:600;display:block;margin-bottom:14px">“Is it ready yet?”</span>
+      <h2 style="font-size:clamp(52px,7vw,108px)">Where's my car?</h2>
+      <span class="plan">Signature</span>
+      <p style="color:var(--muted);max-width:52ch;margin:22px 0 24px">When the car is dropped off, the studio sends a code. The customer opens a private page and sees the stage, when it changed, a note and a photo from the bay.</p>
+      <ul class="how">
+        <li><b>One row in a free Google Sheet.</b> The studio changes the stage from its phone.</li>
+        <li><b>No names, plates or phone numbers,</b> only a code and how far along the work is.</li>
+        <li><b>Never stale.</b> If an update is a day old or the sheet can't be read, the page says so and offers a WhatsApp message with the code filled in.</li>
+        <li><b>On the demo,</b> code DEMO24 is a made-up car that moves on a stage every 20 seconds.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="ch white" id="more"><div class="wrap">
+  <div class="head">
+    <div><h2>And the rest, on every plan.</h2></div>
+    <p class="body">Colours and finishes as a swatch book, a quote written out as one WhatsApp message, aftercare with calendar reminders, the next free day in the bay, gift vouchers, reviews, a team page and a free Plan your visit page.</p>
+  </div>
+  <figure class="shot"><div class="f"><img src="media/lt-finish.webp" width="1440" height="775" alt="The swatch book: a large sample of the chosen wrap colour and finish, with chips for every colour and finish the studio stocks." loading="lazy"></div><figcaption>The swatch book, on Starter.</figcaption></figure>
+  <ul class="checks" style="margin-top:32px">
+    <li>Also for a studio's own site: the 3D Showroom, an add-on on any plan, puts the studio's colours, finishes and tint on a car the size of the customer's.</li>
+    <li>And a before-and-after slider, made from the studio's own photographs of the same car.</li>
+  </ul>
+</div></section>
+
+<section class="ch" id="plans"><div class="wrap">
+  <div class="head"><div><h2>What each plan includes.</h2></div></div>
+  <div class="tw">
+    <table class="pt">
+      <thead><tr><th scope="col">Feature</th><th scope="col">Starter<b>£99</b>then £25 a month</th><th scope="col">Plus<b>£199</b>then £30 a month</th><th scope="col">Signature<b>£349</b>then £35 a month</th></tr></thead>
+      <tbody>
+        <tr><td>The look, your photographs, prices for every size of car, the work, swatch book, quote on WhatsApp, aftercare card</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><td>Plan your visit page</td><td class="y">Free</td><td class="y">Free</td><td class="y">Free</td></tr>
+        <tr><td>Pages</td><td class="y">Home page</td><td class="y">Up to 5</td><td class="y">Up to 20</td></tr>
+        <tr><td>Where the film stops, driver's seat view, Tint and PPF pages, Have you done my car?, next free bay, aftercare reminders</td><td class="n">Add-on</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><td>In your light, protection planner, stone chip test, Where's my car?</td><td class="n">Add-on</td><td class="n">Add-on</td><td class="y">Yes</td></tr>
+        <tr><td>Something made just for your studio</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pnote">Prices are per site. 12-month minimum, then month to month. Page counts include the home page; Plan your visit doesn't count. Any feature can be added to any plan on its own, and extra pages singly. The demo has a switch to see Keddon as Starter, Plus or Signature.</p>
+</div></section>
+
+<section class="ch white" id="speed"><div class="wrap">
+  <div class="head"><div><h2>Quick on a phone.</h2></div><p class="body">Measured on the Keddon demo's home page as Signature, every feature on.</p></div>
+  <div class="nums">
+    <div><b>98</b><span>Lighthouse mobile performance; accessibility 100.</span></div>
+    <div><b>1.9 s</b><span>Until the largest picture shows, on Lighthouse's mobile test.</span></div>
+    <div><b>0.001</b><span>Layout shift. Nothing jumps while the page loads.</span></div>
+    <div><b>16 KB</b><span>JavaScript, compressed, for every feature on the page.</span></div>
+  </div>
+  <ul class="checks">
+    <li>No cookies, ads, trackers or analytics scripts.</li>
+    <li>Without JavaScript, prices, the tint rules and every page still read.</li>
+    <li>Live data, the bay date and the car tracker, is hidden when old, never shown as current.</li>
+    <li>119 KB of pictures on the first screen; the rest load as they're needed.</li>
+    <li>One font family, self-hosted: no requests to Google.</li>
+    <li>Every rendered picture and photograph is credited.</li>
+  </ul>
+</div></section>
+
+<section class="close" id="mockup"><div class="wrap">
+  <h2>Run a tint, wrap or film studio?</h2>
+  <p>Send us your Instagram or Google listing. We'll make a free mockup of your site with your name, your work and your prices.</p>
+  <div class="btns"><a class="btn" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#free">Get a free mockup</a><a class="txt" href="https://sitefloor1.github.io/sitefloor-templates/car-studio/">Try the demo first</a></div>
+  <span class="mail">hello@sitefloor.com</span>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <p>Keddon is a fictional studio made to show the Sitefloor car studio kit. Its address, phone number, prices, reviews, bay dates and tracked car are demo data. The screens are of the Keddon demo, taken in December with its seasonal voucher band showing.</p>
+    <p>Photographs: Dmitry757 (Wikimedia Commons, CC BY-SA 4.0), Nathan Poncet, Helena Jankovičová Kovačová and WAYYVISUALS (Pexels), and others from Unsplash; stock photos of other people's work. In your light is rendered: SUV by <a href="https://sketchfab.com/3d-models/mersedes-benz-maybach-gls-600-34c4687ba8204efaa7551afea9f5689f">Black Snow</a>, saloon by <a href="https://sketchfab.com/3d-models/volvo-s90-recharge-free-9462b07c10244fd4a28d86846dc9e3a9">lazercar</a>, hatchback by <a href="https://sketchfab.com/3d-models/milano-95-low-poly-model-122a22d210234596ad23623588d0d166">Daniel Zhabotinsky</a>, adapted, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; car park, sky and tarmac from <a href="https://polyhaven.com">Poly Haven</a> (CC0). Every credit is in the demo.</p>
+  </div>
+  <span>© 2026 Sitefloor</span>
+</div></footer>
+
+<script>
+(() => {
+  const root = document.querySelector("[data-lt]"); if (!root) return;
+  const label = root.querySelector("[data-label]"), note = root.querySelector("[data-note]");
+  const frames = [...root.querySelectorAll("[data-lt]")].filter((b) => b.tagName === "BUTTON");
+  const big = (id) => root.querySelector(`[data-big="${id}"]`);
+  const load = (img) => { if (img.dataset.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.src; } return img.decode ? img.decode().catch(() => {}) : Promise.resolve(); };
+  let want = "noon";
+  frames.forEach((b) => {
+    const id = b.dataset.lt;
+    b.addEventListener("pointerenter", () => load(big(id)), { once: true });
+    b.addEventListener("focus", () => load(big(id)), { once: true });
+    b.addEventListener("click", async () => {
+      if (id === want) return; want = id;
+      frames.forEach((f) => f.setAttribute("aria-pressed", String(f === b)));
+      label.textContent = b.dataset.l; note.textContent = b.dataset.n;
+      await load(big(id)); if (want !== id) return;
+      frames.forEach((f) => { const i = big(f.dataset.lt), on = f === b; i.classList.toggle("on", on); i.setAttribute("aria-hidden", String(!on)); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
