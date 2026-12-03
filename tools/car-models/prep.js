@@ -10,6 +10,7 @@ import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { dedup, weld, prune, textureCompress, meshopt, flatten, simplifyPrimitive } from "@gltf-transform/functions";
 import { MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer";
 import sharp from "sharp";
+import { capHubs } from "./hubs.js";
 
 const [id, src] = process.argv.slice(2);
 const profile = JSON.parse(readFileSync(new URL("./profiles.json", import.meta.url), "utf8"))[id];
@@ -23,6 +24,9 @@ await doc.transform(flatten());
 // 1. Badges, number plates, floors.
 const drop = re(profile.drop);
 for (const n of root.listNodes()) if (drop && n.getMesh() && drop.test(`${n.getName()} ${n.getMesh()?.listPrimitives().map((p) => p.getMaterial()?.getName()).join(" ")}`)) n.dispose();
+
+// Makers' marks moulded into the wheel centres: a plain cap instead (hubs.js).
+if (profile.hubCap) capHubs(doc, profile.hubCap);
 
 // 2. The parts a visitor changes, under the names the Showroom looks for.
 const one = (/** @type {string} */ name, /** @type {any} */ from) => root.listMaterials().find((m) => m.getName() === name) ?? from.clone().setName(name);

@@ -12,7 +12,7 @@ From then on each trade lists what its demos take in its own section below.
 
 - **Grounds and moods:** cool pale stone with a cut-lime accent (Sett); dark bottle green candlelit (Saffra); roasted-cocoa
   dark (Velvet Spoon); cool basalt grey, photograph-led (Isotach); pink-silver pearl daylight (Aldous Marr); warm cream with gilt and a candlelit evening (Grenat); oxblood with a sky-blue accent (Staith); oat daylight
-  (Morrow); cool white studio cyclorama (Apex Studio); pure white and ivory daylight salon (Wexley); bone-and-sand morning sun (Ottoline); mid-light Portland stone with sepia photographs (Calder Wyke); warm egg-tan stone in daylight with one umber band (Verrall). The owner calls Grenat and Velvet Spoon the "dark, warm luxury"
+  (Morrow); cool paper with film going on by hand (Keddon); pure white and ivory daylight salon (Wexley); bone-and-sand morning sun (Ottoline); mid-light Portland stone with sepia photographs (Calder Wyke); warm egg-tan stone in daylight with one umber band (Verrall). The owner calls Grenat and Velvet Spoon the "dark, warm luxury"
   pair: no new demo may feel like them.
 - **Signature colours:** cut lime, sky blue, signal red, saffron, paprika, tile teal, garnet, pistachio, wet-rock steel, dove violet, conch pink, carved-shadow blue-grey, sea-glass (and the polish-colour chip), dune shadow brown.
 - **Fonts (each look's display, body and accent must be unique; `npm run rules` checks):** Playfair Display, Manrope,
@@ -121,7 +121,7 @@ This trade's demos and what they take. Read every trade's in `docs/DEMO-MAP.md` 
 
 | Demo | Trade, kit, look | Ground and feel | Palette from | Signature colour | Display / body type | Hero idea | Case-study metaphor |
 |---|---|---|---|---|---|---|---|
-| Apex Studio | car studio, `car`, `car-studio` | **cool white cyclorama, engineered** | a manufacturer's photo studio | signal red #C8102E on #F1F3F5 | Hanken Grotesk (both) | a real car on the studio floor, 3D Showroom on Signature, a build sheet of "from" prices | a studio spec sheet |
+| Keddon | car studio, `car`, `car-studio` (look "By hand") | **cool paper, a fitting bay up close** | a fitting bay, film going on by hand | bilberry #33367C on #F4F4F1 | Anybody (both: 58% width heavy for display, normal width for text) | one large real photo of film going on, the headline on a paper label cut into its lower edge, four from prices beside it | a fitter's job card |
 
 ## Domestic and commercial cleaning
 _From `docs/trades/cleaning/demo-map.md`._

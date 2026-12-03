@@ -1,30 +1,27 @@
-{#- Car Studio hero: a bright photo-studio backdrop with the studio car as the hero. On Signature the
-    Showroom sits here, above the fold; otherwise the same studio shows a still car and a build sheet
-    of the studio's own "from" prices. -#}
-<section class="hero"><div class="wrap">
-  <div class="sx-top">
-    <p class="sx-tag">{{ site.hero.kicker }}</p>
-    <h1>{{ site.hero.title | markup | safe }}</h1>
-    <div class="sx-side">
-      <p class="h-sub">{{ site.hero.intro }}</p>
-      <div class="h-cta">
-        <a class="btn" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">{% if build.booking.whatsapp %}{% include "core/partials/icon-whatsapp.njk" %}{% endif %}{{ build.booking.label }}</a>
-        {%- set cta = site.hero.secondaryCta %}
-        {%- if cta and (not cta.feature or (cta.feature | enabled)) %}<a class="btn ghost" href="{{ cta.href }}"{{ cta.feature | tierAttr | safe }}>{{ cta.label }}</a>{% endif %}
-      </div>
+{#- By hand hero: one large real photograph of film going on by hand, edge to edge; the headline set on a paper label
+    cut into its lower edge; beside it the studio in one line, four "from" prices from its own jobs and WhatsApp. On a
+    phone the headline comes first, the photograph is cropped to the hands, then the prices. -#}
+{%- set h = site.hero %}
+<section class="hero bh-first" aria-label="{{ h.title | replace('|', ' ') }}">
+  {%- if h.photo %}
+  <figure class="bh-photo">
+    <picture>
+      {%- if h.photo.srcMobile %}<source media="(max-width: 760px)" srcset="{{ h.photo.srcMobile | img }}">{% endif %}
+      <img src="{{ h.photo.src | img }}" width="{{ h.photo.width }}" height="{{ h.photo.height }}" alt="{{ h.photo.alt }}" fetchpriority="high" decoding="async"{% if h.photo.focus %} style="object-position: {{ h.photo.focus }}"{% endif %}>
+    </picture>
+  </figure>
+  {%- endif %}
+  <div class="wrap bh-lead{% if not h.photo %} no-photo{% endif %}">
+    <h1 class="bh-h1">{% for line in h.title.split("|") %}<span>{{ line }}</span>{% endfor %}</h1>
+    {%- if h.photo and h.photo.caption %}<p class="bh-cap">{{ h.photo.caption }}</p>{% endif %}
+    <div class="bh-side">
+      <p class="bh-intro">{{ h.intro }}</p>
+      {%- if h.prices %}
+      <ul class="bh-from">
+        {%- for p in h.prices %}{% set j = site.jobs | job(p.job) %}<li><span>{{ p.label or j.name }}</span><b>from {{ j | fromPrice | money }}</b></li>{% endfor %}
+      </ul>
+      {%- endif %}
+      <a class="btn bh-ask" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">{{ "Ask for a price on WhatsApp" if build.booking.whatsapp else build.booking.label }}</a>
     </div>
   </div>
-  {%- if "showroom" | enabled %}{% include "kits/car/features/showroom/showroom.njk" %}{% endif %}
-  <div class="sx-still">
-    {%- set v0 = site.vehicles[1] if (site.vehicles | length) > 1 else site.vehicles[0] %}{% set c = (v0.body if v0 else "supercar") | carFor %}
-    <div class="sx-car"><img src="{{ c.poster | img }}" srcset="{{ c.small | img }} 900w, {{ c.poster | img }} 1600w" sizes="(max-width: 960px) 100vw, 60vw" width="{{ c.w }}" height="{{ c.h }}" alt="A car in the studio" loading="lazy"><p class="sx-credit"><a href="{{ c.credit.url }}" target="_blank" rel="noopener">{{ c.credit.text }}</a></p></div>
-    {%- set first = site.priceList[0] if site.priceList else null %}
-    {%- if first %}
-    <dl class="sx-sheet">
-      {%- for line in first.items | batch(4) | first %}{% set item = line | priceItem %}
-      <div><dt>{{ item.name }}</dt><dd>{{ item.price }}</dd></div>
-      {%- endfor %}
-    </dl>
-    {%- endif %}
-  </div>
-</div></section>
+</section>

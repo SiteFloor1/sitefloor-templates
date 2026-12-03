@@ -1,0 +1,11 @@
+/* Where the film stops: a ruled list, the part, the studio's note and the part price. Tokens only. */
+.ed-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text); }
+.ed-row { display: grid; grid-template-columns: minmax(140px, 14rem) minmax(0, 1fr) auto; gap: 6px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.ed-part { font-family: var(--font-display); font-weight: 700; }
+.ed-note { color: var(--muted); }
+.ed-price { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.ed-for { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 640px) {
+  .ed-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ed-note { grid-column: 1 / -1; grid-row: 2; }
+}
