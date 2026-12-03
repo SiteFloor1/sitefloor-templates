@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 4,
+  "id": "REPLACE_ME",
+  "mode": "client",
+  "plan": "REPLACE_ME",
+  "kit": "crep",
+  "look": "bench",
+  "url": "https://REPLACE_ME.co.uk",
+  "indexable": true,
+  "lang": "en-GB",
+  "business": {
+    "name": "REPLACE_ME",
+    "schemaType": "LocalBusiness",
+    "description": "REPLACE_ME one sentence: what you do and where.",
+    "priceRange": "££",
+    "sameAs": []
+  },
+  "contact": {
+    "whatsapp": "REPLACE_ME",
+    "phone": "REPLACE_ME",
+    "email": "REPLACE_ME"
+  },
+  "booking": {
+    "provider": "whatsapp"
+  },
+  "location": {
+    "streetAddress": "REPLACE_ME",
+    "locality": "REPLACE_ME",
+    "postcode": "REPLACE_ME",
+    "country": "GB",
+    "area": "REPLACE_ME one line: how to find the door.",
+    "directionsUrl": "REPLACE_ME"
+  },
+  "hours": {
+    "timezone": "Europe/London",
+    "weekly": {
+      "mon": "REPLACE_ME opening times, e.g. [[\"09:00\",\"18:00\"]], or [] if closed",
+      "tue": "REPLACE_ME opening times, e.g. [[\"09:00\",\"18:00\"]], or [] if closed",
+      "wed": "REPLACE_ME opening times, e.g. [[\"09:00\",\"18:00\"]], or [] if closed",
+      "thu": "REPLACE_ME opening times, e.g. [[\"09:00\",\"18:00\"]], or [] if closed",
+      "fri": "REPLACE_ME opening times, e.g. [[\"09:00\",\"18:00\"]], or [] if closed",
+      "sat": "REPLACE_ME opening times, e.g. [[\"09:00\",\"18:00\"]], or [] if closed",
+      "sun": "REPLACE_ME opening times, e.g. [[\"09:00\",\"18:00\"]], or [] if closed"
+    },
+    "exceptions": []
+  },
+  "nav": [
+    {
+      "label": "Prices",
+      "page": "prices",
+      "feature": "crep-prices-page",
+      "fallback": "#prices"
+    },
+    {
+      "label": "Track a pair",
+      "page": "status",
+      "feature": "crep-status"
+    },
+    {
+      "label": "Restorations",
+      "page": "restorations",
+      "feature": "crep-restorations"
+    },
+    {
+      "label": "Send by post",
+      "page": "post",
+      "feature": "crep-post",
+      "fallback": "#handover"
+    },
+    {
+      "label": "Visit",
+      "page": "visit",
+      "feature": "plan-visit",
+      "fallback": "#visit"
+    }
+  ],
+  "features": [
+    "crep-film",
+    "crep-prices",
+    "crep-handover",
+    "visit",
+    "plan-visit",
+    "questions"
+  ],
+  "hero": {
+    "kicker": "REPLACE_ME what you do, town",
+    "title": "REPLACE_ME what you do, in your town",
+    "intro": "REPLACE_ME one sentence on what you do.",
+    "film": {
+      "label": "REPLACE_ME what the film shows, for people who can't see it",
+      "wide": {
+        "src": "img/film-wide.mp4",
+        "poster": "img/film-wide.webp",
+        "width": 1772,
+        "height": 996
+      },
+      "tall": {
+        "src": "img/film-tall.mp4",
+        "poster": "img/film-tall.webp",
+        "width": 1080,
+        "height": 1920
+      }
+    }
+  },
+  "sections": {
+    "builder": {
+      "title": "What are they made of?",
+      "need": "What do they need?"
+    },
+    "prices": {
+      "title": "What it costs"
+    },
+    "work": {
+      "title": "Our work"
+    },
+    "handover": {
+      "title": "Bring them, or post them"
+    },
+    "questions": {
+      "title": "Before you hand them over"
+    },
+    "visit": {
+      "title": "Where we are"
+    }
+  },
+  "messages": {
+    "general": "Hi REPLACE_ME, quick question:"
+  },
+  "crep": {
+    "materials": [
+      {
+        "id": "leather",
+        "name": "Leather",
+        "photo": {
+          "src": "img/leather.webp",
+          "width": 720,
+          "height": 720,
+          "alt": "REPLACE_ME what the photograph shows"
+        }
+      },
+      {
+        "id": "suede",
+        "name": "Suede",
+        "photo": {
+          "src": "img/suede.webp",
+          "width": 720,
+          "height": 720,
+          "alt": "REPLACE_ME what the photograph shows"
+        }
+      }
+    ],
+    "services": [
+      {
+        "id": "deep-clean",
+        "name": "Deep clean",
+        "plural": "Deep cleans",
+        "days": "REPLACE_ME your open days it takes, a whole number",
+        "prices": {
+          "leather": "REPLACE_ME pounds, a number",
+          "suede": "REPLACE_ME pounds, a number"
+        },
+        "note": "REPLACE_ME what's included, one sentence."
+      }
+    ],
+    "line": [
+      "deep-clean"
+    ],
+    "order": {
+      "opener": "Hi REPLACE_ME, I'd like to book a pair in.",
+      "dropOff": "I'll drop them off",
+      "post": "I'll post them"
+    }
+  },
+  "handover": {
+    "dropOff": "REPLACE_ME when and how to drop a pair off.",
+    "post": {
+      "text": "REPLACE_ME one sentence on posting.",
+      "steps": [
+        {
+          "verb": "Message",
+          "text": "REPLACE_ME"
+        },
+        {
+          "verb": "Pack",
+          "text": "REPLACE_ME"
+        },
+        {
+          "verb": "Post",
+          "text": "REPLACE_ME"
+        }
+      ],
+      "returnPost": "REPLACE_ME what return postage costs"
+    }
+  },
+  "status": {
+    "source": "sheet",
+    "csvUrl": "REPLACE_ME the published CSV link of your orders sheet",
+    "staleAfterHours": 48,
+    "stages": [
+      {
+        "id": "arrived",
+        "name": "Arrived"
+      },
+      {
+        "id": "cleaning",
+        "name": "Cleaning"
+      },
+      {
+        "id": "drying",
+        "name": "Drying"
+      },
+      {
+        "id": "ready",
+        "name": "Ready"
+      }
+    ]
+  },
+  "save": {
+    "title": "Can you save these?",
+    "text": "REPLACE_ME one sentence: what you'll tell them.",
+    "asks": [
+      "One side, in daylight",
+      "The sole",
+      "The damage, close up"
+    ],
+    "message": "Hi REPLACE_ME, can you save these? Photos attached."
+  },
+  "restorations": {
+    "items": [
+      {
+        "id": "deep",
+        "name": "REPLACE_ME",
+        "text": "REPLACE_ME what it is, one sentence.",
+        "service": "deep-clean"
+      }
+    ],
+    "cant": [
+      "REPLACE_ME something you don't take on"
+    ]
+  },
+  "pricesPage": {
+    "title": "Prices"
+  },
+  "postPage": {
+    "title": "Send by post"
+  },
+  "statusPage": {
+    "title": "Where's my pair?"
+  },
+  "restorationsPage": {
+    "title": "Restorations"
+  },
+  "questions": [
+    {
+      "topic": "Before you book",
+      "q": "REPLACE_ME a question customers ask",
+      "a": "REPLACE_ME your answer",
+      "home": true
+    }
+  ],
+  "visitInfo": {
+    "kicker": "Visit",
+    "title": "Visit",
+    "intro": "REPLACE_ME where the shop is.",
+    "journeys": [
+      {
+        "mode": "walk",
+        "from": "REPLACE_ME (nearest station)",
+        "origin": "REPLACE_ME, Town",
+        "minutes": "REPLACE_ME whole minutes, timed on foot",
+        "steps": [
+          "REPLACE_ME",
+          "REPLACE_ME"
+        ]
+      }
+    ],
+    "parking": [
+      {
+        "name": "REPLACE_ME",
+        "walk": "REPLACE_ME whole minutes on foot to the door",
+        "price": "REPLACE_ME",
+        "paid": "REPLACE_ME \"always\", \"never\", or the hours you pay, like opening hours: {\"mon\": [[\"08:00\",\"18:00\"]], …, \"sun\": []}"
+      }
+    ],
+    "access": [
+      {
+        "label": "Step-free entrance",
+        "yes": "REPLACE_ME true or false, checked with the client"
+      },
+      {
+        "label": "Accessible toilet",
+        "yes": "REPLACE_ME true or false, checked with the client"
+      }
+    ],
+    "checked": "REPLACE_ME YYYY-MM, the month you checked these with the shop"
+  }
+}

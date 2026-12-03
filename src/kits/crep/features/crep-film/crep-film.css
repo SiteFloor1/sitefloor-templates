@@ -1,0 +1,8 @@
+/* The film: a still with the film over it. The look gives the box its size; both fill it. */
+.cr-film { position: relative; margin: 0; overflow: hidden; background: var(--surface-2); }
+.cr-film picture, .cr-film img, .cr-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cr-film video { opacity: 0; transition: opacity 1.2s ease; }
+.cr-film video.on { opacity: 1; }
+.cr-line { transition: opacity 1.2s ease; }
+.cr-line.is-out { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .cr-film video, .cr-line { transition: none; } }

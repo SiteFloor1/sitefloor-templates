@@ -1,0 +1,9 @@
+{#- Bring them or post them: the drop-off in the shop's words with today's hours, and posting in one sentence. -#}
+{%- set h = site.handover %}
+<section id="handover" class="cr-hand" data-feature="crep-handover">
+  <h2>{{ (site.sections.handover or {}).title or "Bring them, or post them" }}</h2>
+  <div class="cr-hand-in">
+    <div><p>{{ h.dropOff }}</p><p class="cr-now" data-live-status><span data-status-text>Opening hours</span></p></div>
+    <div><p>{{ h.post.text }}</p>{% if "crep-post" | enabled %}<p><a href="{{ 'post' | href }}"{{ "crep-post" | tierAttr | safe }}>How to send them</a></p>{% endif %}</div>
+  </div>
+</section>

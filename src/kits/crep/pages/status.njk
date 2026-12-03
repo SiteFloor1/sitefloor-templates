@@ -1,0 +1,12 @@
+---
+layout: core/layouts/base.njk
+pageId: status
+permalink: status.html
+feature: crep-status
+eleventyComputed:
+  title: "{{ site.statusPage.title | plain }}"
+  description: "Where your pair is at {{ site.business.name }}: type the order number from our WhatsApp."
+---
+{%- set ph = site.statusPage %}
+{% include "kits/crep/partials/page-head.njk" %}
+{% include "kits/crep/features/crep-status/crep-status.njk" %}

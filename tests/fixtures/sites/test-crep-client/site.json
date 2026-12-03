@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 4,
+  "id": "test-crep-client",
+  "mode": "client",
+  "plan": "plus",
+  "kit": "crep",
+  "look": "bench",
+  "url": "https://crep-test.co.uk",
+  "indexable": true,
+  "lang": "en-GB",
+  "business": {
+    "name": "Test Crep Client",
+    "schemaType": "LocalBusiness",
+    "description": "Trainer cleaning and restoration in Leicester, at the counter or by post.",
+    "priceRange": "££",
+    "sameAs": []
+  },
+  "contact": {
+    "whatsapp": "442079460463",
+    "phone": "+44 20 7946 0463",
+    "email": "hello@crep-test.co.uk"
+  },
+  "booking": {
+    "provider": "whatsapp"
+  },
+  "location": {
+    "streetAddress": "3 Test Lane",
+    "locality": "Leicester",
+    "postcode": "LE1 5AA",
+    "country": "GB",
+    "area": "Opposite the clock tower.",
+    "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Leicester%20LE1"
+  },
+  "hours": {
+    "timezone": "Europe/London",
+    "weekly": {
+      "mon": [],
+      "tue": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "sun": []
+    },
+    "exceptions": []
+  },
+  "nav": [
+    {
+      "label": "Prices",
+      "page": "prices",
+      "feature": "crep-prices-page",
+      "fallback": "#prices"
+    },
+    {
+      "label": "Track a pair",
+      "page": "status",
+      "feature": "crep-status"
+    },
+    {
+      "label": "Restorations",
+      "page": "restorations",
+      "feature": "crep-restorations"
+    },
+    {
+      "label": "Send by post",
+      "page": "post",
+      "feature": "crep-post",
+      "fallback": "#handover"
+    },
+    {
+      "label": "Visit",
+      "page": "visit",
+      "feature": "plan-visit",
+      "fallback": "#visit"
+    }
+  ],
+  "features": [
+    "crep-film",
+    "crep-prices",
+    "crep-handover",
+    "visit",
+    "plan-visit",
+    "questions",
+    "crep-prices-page",
+    "crep-post",
+    "crep-status",
+    "crep-save",
+    "crep-restorations"
+  ],
+  "hero": {
+    "kicker": "Trainer cleaning and restoration, Leicester",
+    "title": "Trainer cleaning and restoration in Leicester",
+    "intro": "Deep cleans, suede re-dyes, sole work and repaints, at the counter or by post.",
+    "film": {
+      "label": "A fine brush repainting the side of a white leather trainer, held in the hand",
+      "wide": {
+        "src": "img/film-wide.mp4",
+        "poster": "img/film-wide.webp",
+        "width": 320,
+        "height": 180
+      },
+      "tall": {
+        "src": "img/film-tall.mp4",
+        "poster": "img/film-tall.webp",
+        "width": 180,
+        "height": 320
+      }
+    }
+  },
+  "sections": {
+    "prices": {
+      "title": "What it costs"
+    },
+    "handover": {
+      "title": "Bring them, or post them"
+    },
+    "questions": {
+      "title": "Before you hand them over"
+    },
+    "visit": {
+      "title": "Where we are"
+    }
+  },
+  "messages": {
+    "general": "Hi Test Crep, quick question:"
+  },
+  "crep": {
+    "materials": [
+      {
+        "id": "leather",
+        "name": "Leather",
+        "photo": {
+          "src": "img/leather.webp",
+          "width": 120,
+          "height": 120,
+          "alt": "Grained leather, close up"
+        }
+      },
+      {
+        "id": "suede",
+        "name": "Suede",
+        "photo": {
+          "src": "img/suede.webp",
+          "width": 120,
+          "height": 120,
+          "alt": "Suede nap, close up"
+        }
+      },
+      {
+        "id": "mesh",
+        "name": "Mesh",
+        "photo": {
+          "src": "img/mesh.webp",
+          "width": 120,
+          "height": 120,
+          "alt": "Knitted mesh, close up"
+        }
+      },
+      {
+        "id": "canvas",
+        "name": "Canvas",
+        "photo": {
+          "src": "img/canvas.webp",
+          "width": 120,
+          "height": 120,
+          "alt": "Canvas weave, close up"
+        }
+      }
+    ],
+    "services": [
+      {
+        "id": "deep-clean",
+        "name": "Deep clean",
+        "plural": "Deep cleans",
+        "days": 3,
+        "prices": {
+          "leather": 25,
+          "suede": 32,
+          "mesh": 28,
+          "canvas": 25
+        },
+        "note": "Uppers, midsoles, outsoles, laces and insoles, by hand. Laces come back washed or replaced like for like."
+      },
+      {
+        "id": "redye",
+        "name": "Suede re-dye",
+        "plural": "Suede re-dyes",
+        "days": 5,
+        "prices": {
+          "suede": 30
+        },
+        "note": "Faded or water-marked suede taken back to its colour, then brushed so the nap stands again."
+      },
+      {
+        "id": "whiter-soles",
+        "name": "Whiter soles",
+        "days": 3,
+        "prices": {
+          "leather": 12,
+          "suede": 12,
+          "mesh": 12,
+          "canvas": 12
+        },
+        "note": "Midsoles and sole edges scrubbed back to white."
+      },
+      {
+        "id": "unyellow",
+        "name": "Un-yellowing",
+        "days": 5,
+        "prices": {
+          "leather": 18,
+          "suede": 18,
+          "mesh": 18,
+          "canvas": 18
+        },
+        "note": "Clear and white rubber that has gone yellow, treated over two days. It lightens; on old pairs it doesn't always come back fully."
+      },
+      {
+        "id": "sole-touch",
+        "name": "Sole touch-up",
+        "plural": "Sole touch-ups",
+        "days": 3,
+        "prices": {
+          "leather": 15,
+          "suede": 15,
+          "mesh": 15,
+          "canvas": 15
+        },
+        "note": "Chipped or scuffed paint on midsoles matched and repainted."
+      },
+      {
+        "id": "repaint",
+        "name": "Repaint",
+        "plural": "Repaints",
+        "days": 7,
+        "from": true,
+        "prices": {
+          "leather": 60,
+          "canvas": 60
+        },
+        "note": "Cracked or worn paint stripped, repainted in the original colours and sealed. Priced after photos; more colours and panels cost more."
+      },
+      {
+        "id": "protect",
+        "name": "Protection",
+        "days": 1,
+        "prices": {
+          "leather": 6,
+          "suede": 6,
+          "mesh": 6,
+          "canvas": 6
+        },
+        "note": "A water and stain repellent, two coats. Lasts about a month of regular wear."
+      }
+    ],
+    "line": [
+      "repaint",
+      "redye",
+      "sole-touch",
+      "deep-clean"
+    ],
+    "order": {
+      "opener": "Hi Test Crep, I'd like to book a pair in.",
+      "dropOff": "I'll drop them off",
+      "post": "I'll post them"
+    }
+  },
+  "handover": {
+    "dropOff": "Drop them at the counter, Tuesday to Saturday. No appointment. You get an order number on WhatsApp before you leave.",
+    "post": {
+      "text": "Or post them from anywhere in the UK. We message when they arrive and again when they're on their way back.",
+      "steps": [
+        {
+          "verb": "Message",
+          "text": "Tell us the pair and the work on WhatsApp. We reply with a price and an order number."
+        },
+        {
+          "verb": "Pack",
+          "text": "Box them with the packing slip on top. No need for the original box."
+        },
+        {
+          "verb": "Post",
+          "text": "Send them tracked to the address here. Keep the receipt until we confirm they've arrived."
+        },
+        {
+          "verb": "Pay",
+          "text": "We send a payment link once the work is done and you've seen photos."
+        },
+        {
+          "verb": "Back",
+          "text": "They come back tracked, usually the next working day."
+        }
+      ],
+      "returnPost": "£5, tracked"
+    }
+  },
+  "status": {
+    "source": "sheet",
+    "csvUrl": "https://docs.google.com/spreadsheets/d/e/TEST/pub?output=csv",
+    "staleAfterHours": 48,
+    "stages": [
+      {
+        "id": "arrived",
+        "name": "Arrived"
+      },
+      {
+        "id": "cleaning",
+        "name": "Cleaning"
+      },
+      {
+        "id": "restoring",
+        "name": "Restoring"
+      },
+      {
+        "id": "drying",
+        "name": "Drying"
+      },
+      {
+        "id": "ready",
+        "name": "Ready"
+      }
+    ]
+  },
+  "save": {
+    "title": "Can you save these?",
+    "text": "Send three photos and we'll tell you honestly what will come back and what won't, with a price.",
+    "asks": [
+      "One side, in daylight",
+      "The sole",
+      "The damage, close up"
+    ],
+    "message": "Hi Test Crep, can you save these? Photos attached: side, sole and the damage."
+  },
+  "restorations": {
+    "items": [
+      {
+        "id": "repaint",
+        "name": "Repaints",
+        "text": "Cracked toe boxes, worn heel tabs, paint that has lifted. Stripped, repainted in the original colours and sealed.",
+        "service": "repaint"
+      },
+      {
+        "id": "redye",
+        "name": "Suede re-dye",
+        "text": "Sun-faded or water-marked suede, back to its colour with the nap brushed up.",
+        "service": "redye"
+      },
+      {
+        "id": "soles",
+        "name": "Sole touch-ups",
+        "text": "Chips and scuffs on painted midsoles, colour-matched by eye and repainted.",
+        "service": "sole-touch"
+      },
+      {
+        "id": "unyellow",
+        "name": "Un-yellowing",
+        "text": "Yellowed clear and white rubber, lightened over two days.",
+        "service": "unyellow"
+      }
+    ],
+    "cant": [
+      "Split or crumbling midsoles: the foam has gone and paint won't hold it.",
+      "Re-gluing a full sole. A cobbler does that properly.",
+      "Anything we think won't last. We say so before you pay."
+    ]
+  },
+  "pricesPage": {
+    "title": "Prices",
+    "intro": "By what they're made of. Days are our open days from when they reach us."
+  },
+  "postPage": {
+    "title": "Send by post",
+    "intro": "From anywhere in the UK. Five steps."
+  },
+  "statusPage": {
+    "title": "Where's my pair?"
+  },
+  "restorationsPage": {
+    "title": "Restorations",
+    "intro": "The work that brings a pair back, and what we won't take on."
+  },
+  "questions": [
+    {
+      "topic": "Before you book",
+      "q": "Do I need to book?",
+      "a": "No. Drop them in when we're open, or message first if you want a price.",
+      "home": true
+    },
+    {
+      "topic": "Before you book",
+      "q": "How long does it take?",
+      "a": "A deep clean is three open days. Re-dyes five, repaints seven. The day is on every price.",
+      "home": true
+    },
+    {
+      "topic": "Before you book",
+      "q": "Can you get creases out?",
+      "a": "We can soften them on leather. They won't vanish, and we won't say they will.",
+      "home": true
+    },
+    {
+      "topic": "Before you book",
+      "q": "Do you clean other shoes?",
+      "a": "Trainers only. Boots and dress shoes are a cobbler's job."
+    },
+    {
+      "topic": "Paying",
+      "q": "When do I pay?",
+      "a": "When the work is done. At the counter by card, or by payment link if you posted them.",
+      "home": true
+    },
+    {
+      "topic": "Paying",
+      "q": "What if a stain doesn't come out?",
+      "a": "We tell you before we start if we think it won't. If it surprises us, we show you before you pay."
+    },
+    {
+      "topic": "Post",
+      "q": "Is posting safe?",
+      "a": "Send them tracked and keep the receipt. We photograph every pair the day it arrives.",
+      "home": true
+    },
+    {
+      "topic": "Post",
+      "q": "Do I need the original box?",
+      "a": "No. Any sturdy box, with the packing slip on top."
+    },
+    {
+      "topic": "After",
+      "q": "How do I keep them clean?",
+      "a": "The aftercare page has it by material. The short version: no washing machine, no radiator.",
+      "home": true
+    }
+  ],
+  "visitInfo": {
+    "kicker": "Visit",
+    "title": "Visit",
+    "intro": "3 Test Lane, opposite the clock tower.",
+    "journeys": [
+      {
+        "mode": "walk",
+        "from": "Leicester station",
+        "origin": "Leicester station",
+        "minutes": 9,
+        "steps": [
+          "Up Granby Street to the clock tower",
+          "Test Lane is on the left"
+        ]
+      }
+    ],
+    "access": [
+      {
+        "label": "Step-free entrance",
+        "yes": true
+      },
+      {
+        "label": "Customer toilet",
+        "yes": false
+      }
+    ],
+    "payment": "Card and contactless at the counter. Payment link for posted pairs.",
+    "checked": "2026-11"
+  }
+}

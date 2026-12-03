@@ -1,0 +1,24 @@
+/* Prices: a ruled table, one row a service; on a phone each service is a block with its prices in a line. */
+.cr-prices table { border-collapse: collapse; width: 100%; max-width: 980px; table-layout: fixed; }
+.cr-prices th:first-child { width: 28%; }
+.cr-prices th:last-child, .cr-prices td.t { width: 12%; }
+.cr-prices th, .cr-prices td { text-align: left; padding: 18px 16px 18px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+.cr-prices thead th { border-top: 0; font-weight: 400; font-size: 16px; color: var(--muted); padding-bottom: 10px; }
+.cr-prices tbody th { font-weight: 700; font-size: 21px; }
+.cr-prices td { font-size: 20px; }
+.cr-prices td.t { font-size: 16px; color: var(--muted); white-space: nowrap; }
+.cr-prices tbody tr:last-child th, .cr-prices tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+.cr-more { margin: 26px 0 0; font-size: 17px; }
+@media (max-width: 820px) {
+  .cr-prices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cr-prices table, .cr-prices tbody, .cr-prices tr, .cr-prices th, .cr-prices td { display: block; }
+  .cr-prices tr { border-top: 1px solid var(--line); padding: 14px 0 15px; }
+  .cr-prices tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  .cr-prices th, .cr-prices td, .cr-prices tbody tr:last-child th, .cr-prices tbody tr:last-child td { border: 0; padding: 0; }
+  .cr-prices tbody th { font-size: 19px; margin-bottom: 4px; }
+  .cr-prices th:first-child, .cr-prices td.t { width: auto; }
+  .cr-prices td { display: inline-block; white-space: nowrap; margin-right: 16px; font-size: 16.5px; }
+  .cr-prices td[data-m]:not(.no)::before { content: attr(data-m) " "; color: var(--muted); }
+  .cr-prices td.no { display: none; }
+  .cr-prices td.t { display: block; margin-top: 4px; font-size: 15px; }
+}

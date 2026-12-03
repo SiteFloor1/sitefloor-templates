@@ -3,7 +3,7 @@
 What to build for this trade (kit `crep`, to come). The ground rules and the steps for a new kit: [`docs/TRADE-PLAYBOOK.md`](../../TRADE-PLAYBOOK.md).
 Vision rows (references, CREP-1 to 7, pages): [`docs/VISION.md`](../../VISION.md). Questions: [`questions.md`](questions.md).
 
-## Sneaker cleaning and restoration (new `crep` kit, demo Dunnick) — design stage, nothing built
+## Sneaker cleaning and restoration (`crep` kit, look `bench`, demo Dunnick) — built 3 Dec 2026
 - Customer: young, UK, arrives from TikTok or Instagram on a phone with one pair in mind. The site's job: price that
   pair by material, say when it comes back, take the order on WhatsApp (drop-off or post) and show where it is after.
 - Cleaning and restoration only: never a sneaker shop, no brand logos, stripes or model names anywhere, in photos,

@@ -1,0 +1,18 @@
+{#- The bench, header: no bar. The name and three links stand in a rail down the left of the film (a row under it on a
+    phone); "Menu" opens every page. -#}
+{%- set items = site.nav | navItems(pageId) %}
+<header class="nav bn-rail">
+  <a class="bn-mark" href="{{ 'index' | href }}"{% if pageId == "index" %} aria-current="page"{% endif %}>{{ site.business.name }}</a>
+  <nav class="bn-links" aria-label="Main">
+    {%- for item in items.slice(0, 2) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}{% if item.page and item.page == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+    <button class="burger bn-menu" type="button" aria-expanded="false" aria-controls="mnav"><span class="bn-open">Menu</span><span class="bn-close">Close</span></button>
+    <a class="bn-order" href="{{ site.crep.order.opener | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.crep.order.opener }}"{% endif %} target="_blank" rel="noopener">Order on WhatsApp</a>
+  </nav>
+</header>
+<div class="mnav bn-sheet" id="mnav" hidden>
+  <nav aria-label="Pages">
+    <a href="{{ 'index' | href }}"{% if pageId == "index" %} aria-current="page"{% endif %}>Home</a>
+    {%- for item in items %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}{% if item.page and item.page == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+  </nav>
+  <p class="bn-now" data-live-status><span data-status-text>Opening hours</span></p>
+</div>
