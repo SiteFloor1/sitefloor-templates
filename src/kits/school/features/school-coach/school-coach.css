@@ -1,0 +1,21 @@
+/* The school coach: a ruled list of towns beside the chosen route's times. No route line, no dots. */
+.sc-coach { padding: clamp(44px, 6vw, 72px) 0; }
+.sc-coach-in { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; }
+.sc-coach h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 3.2vw, 44px); line-height: 1.05; margin: 0; }
+.sc-coach-i { color: var(--muted); margin: 12px 0 22px; max-width: 28em; }
+.sc-towns { display: flex; flex-direction: column; border-top: 2px solid var(--text); margin-top: 22px; }
+.sc-towns button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 24px; padding: 9px 0; border-bottom: 1px solid var(--line); min-height: 44px; }
+.sc-towns button span { font-size: 15px; color: var(--muted); font-variant-numeric: lining-nums; }
+.sc-towns button[aria-pressed="true"] { color: var(--accent); }
+.sc-towns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-coach-big { font-size: clamp(42px, 4vw, 56px); line-height: 1; font-variant-numeric: lining-nums; margin: 0 0 26px; }
+.sc-coach-big i { font-size: 22px; color: var(--muted); }
+.sc-stops { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.sc-stops li { display: grid; grid-template-columns: 80px 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.sc-stops li.end { color: var(--accent); }
+.sc-stops time { font-variant-numeric: lining-nums tabular-nums; }
+.sc-facts { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: 18px; padding-top: 14px; font-size: 16px; }
+.sc-facts b { display: block; font-weight: 400; font-size: 28px; font-variant-numeric: lining-nums; }
+.sc-facts a { font-size: 20px; color: var(--accent); }
+.sc-fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+@media (max-width: 760px) { .sc-coach-in { grid-template-columns: 1fr; gap: 28px; } .sc-facts { gap: 12px 24px; } .sc-facts b { font-size: 24px; } .sc-facts a { font-size: 17px; } }

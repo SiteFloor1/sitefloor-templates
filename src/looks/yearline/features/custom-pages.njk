@@ -1,0 +1,30 @@
+{#- The year line, general pages (Sixth Form, music, sport…): one reading column like a prospectus page. A text block's
+    heading is a short ruled line above its paragraphs; a photograph runs the column's width at 4:5 with its caption in
+    italic; a list is a plain ruled list; the request closes the page with one ink button. -#}
+{%- set ph = { kicker: cp.kicker or "", title: cp.title, intro: cp.intro } %}
+{% include "kits/school/partials/page-head.njk" %}
+<div class="yl-gp" data-feature="custom-pages"><div class="wrap"><div class="yl-gp-col">
+  {%- for b in cp.blocks %}
+  {%- if b.type == "text" %}
+  <section class="yl-gp-text rv">
+    {%- if b.heading %}<h2>{{ b.heading }}</h2>{% endif %}
+    {%- for para in b.body | paragraphs %}<p>{{ para }}</p>{% endfor %}
+  </section>
+  {%- elif b.type == "photo" %}
+  <figure class="yl-gp-fig rv">
+    <img src="{{ b.src | img }}" alt="{{ b.alt }}" loading="lazy" decoding="async">
+    {%- if b.caption %}<figcaption>{{ b.caption }}</figcaption>{% endif %}
+  </figure>
+  {%- elif b.type == "list" %}
+  <section class="yl-gp-text rv">
+    {%- if b.heading %}<h2>{{ b.heading }}</h2>{% endif %}
+    <ul class="yl-gp-list">{% for item in b.items %}<li>{{ item }}</li>{% endfor %}</ul>
+  </section>
+  {%- elif b.type == "book" %}
+  <section class="yl-gp-book rv">
+    <p>{{ b.text }}</p>
+    <a class="sc-solid" href="{{ site.messages.general | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.messages.general }}"{% endif %} target="_blank" rel="noopener">{{ b.label or build.booking.label }}</a>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+</div></div></div>

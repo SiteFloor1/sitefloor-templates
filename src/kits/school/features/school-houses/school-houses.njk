@@ -1,0 +1,13 @@
+{#- Boarding houses (SCH-7): each house with who it's for and what it's like, and a photograph of a room or the house
+    itself (never a child's face). -#}
+<section class="sc-houses" data-feature="school-houses"{{ "school-houses" | tierAttr | safe }}><div class="wrap">
+  {%- if site.houses.intro %}<p class="sc-houses-i">{{ site.houses.intro }}</p>{% endif %}
+  <div class="sc-houses-list">
+    {%- for h in site.houses.items %}
+    <article class="sc-house">
+      {%- if h.photo %}<img src="{{ h.photo.src | img }}" alt="{{ h.photo.alt }}" width="{{ h.photo.width }}" height="{{ h.photo.height }}" loading="lazy" decoding="async">{% endif %}
+      <h2>{{ h.name }}</h2><p class="sc-house-who">{{ h.who }}</p><p>{{ h.text }}</p>
+    </article>
+    {%- endfor %}
+  </div>
+</div></section>

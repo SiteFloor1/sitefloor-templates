@@ -1,0 +1,7 @@
+{#- Open mornings and visits (SCH-1), in the hero: the next open morning from the school's own terms, and the visit
+    request. The look also names the open morning in its header and phone bar. -#}
+{%- set om = site | nextOpenMorning(build.today) %}
+<div class="sc-open" data-feature="school-open">
+  {%- if om %}<p class="sc-open-next">Next open morning <b>{{ om | dayLong }}</b></p>{% endif %}
+  <p class="sc-open-act"><a class="sc-solid" href="{{ site.visits.message | book }}"{% if build.booking.whatsapp %} data-wa-text="{{ site.visits.message }}"{% endif %} target="_blank" rel="noopener">Book a visit</a>{% if site.visits.note %}<span>{{ site.visits.note }}</span>{% endif %}</p>
+</div>

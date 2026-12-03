@@ -1,0 +1,19 @@
+{#- The year line, getting here (home and Plan your visit): the address and the way in on the left; the office's week
+    as a ruled list on the right, today marked, with whether the office is open now. -#}
+{%- set sec = { title: site.sections.visit.title, intro: site.location.area } %}
+<section id="visit" class="yl-v" data-feature="visit"><div class="wrap yl-v-in">
+  <div>
+    {%- if visitHeading == false %}<h2 class="yl-h2">Office hours</h2>{% else %}{% include "core/partials/section-head.njk" %}{% endif %}
+    <address class="yl-addr"><b>{{ site.business.name }}</b><br>{{ site.location.streetAddress }}<br>{{ site.location.locality }} {{ site.location.postcode }}</address>
+    <a class="yl-link" href="{{ site.location | directions }}" target="_blank" rel="noopener">Directions</a>
+  </div>
+  <div data-hours>
+    <p class="yl-now" data-live-status><span class="dot" aria-hidden="true"></span><span data-status-text>Office hours</span></p>
+    <p class="yl-fine" data-status-detail></p>
+    <table class="yl-hrs"><caption class="sr-only">Office hours</caption><tbody>
+      {%- for row in site.hours | hoursRows %}<tr data-day="{{ row.dayIndex }}"><th scope="row">{{ row.day }}</th><td>{{ row.label }}</td></tr>{% endfor %}
+    </tbody></table>
+    {%- set upcoming = site.hours | upcomingExceptions(build.today) %}
+    {%- if upcoming.length %}<ul class="yl-ex">{% for ex in upcoming %}<li><b>{{ ex.dateLabel }}</b> {{ ex.note or ex.label }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+</div></section>

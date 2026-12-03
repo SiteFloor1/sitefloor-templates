@@ -20,6 +20,9 @@
  * 9. Kit feature ids are unique across the shared features and every kit, here and on every other open branch
  *    (scripts/lib/feature-ids.js).
  * 10. No demo link is left on an old demo address (demo-hosting.json, scripts/demo-links.js).
+ * 11. AI cues (scripts/lib/ai-cues/): tracked caps, mixed-style headings, light type on photos, giant numerals, device
+ *     frames, score panels, "X & Y" names, fill-in sentences, tick bars, pulsing dots. New and changed sites must be
+ *     clean; existing failures are listed in docs/AI-CUES-BACKLOG.md (`npm run rules -- --ai-report`).
  */
 import { readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -29,6 +32,7 @@ import { docsProblems } from "./docs-index.js";
 import { featureIdProblems } from "./lib/feature-ids.js";
 import { demoLinkProblems } from "./demo-links.js";
 import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
 
 const RAW_COLOUR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?)\(/gi;
 export const BANNED_FONTS = ["Inter", "DM Sans", "Poppins", "Montserrat"];
@@ -211,10 +215,18 @@ async function walkDirs(dir, name) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const problems = await checkRules(process.cwd());
+  // AI-cue rules on built pages (scripts/lib/ai-cues/index.js): --ai-only skips the source rules and needs a build,
+  // --ai-report [--only id,id] writes docs/AI-CUES-BACKLOG.md, --base REF is what "changed" is measured from.
+  const { values: a } = parseArgs({ options: { "ai-only": { type: "boolean" }, "ai-report": { type: "boolean" }, only: { type: "string" }, base: { type: "string" }, jobs: { type: "string" } } });
+  const { checkAiCues } = await import("./lib/ai-cues/index.js");
+  const problems = a["ai-only"] || a["ai-report"] ? [] : await checkRules(process.cwd());
+  if (!a["ai-only"] && !a["ai-report"] && !problems.length) console.log("House rules: OK (tokens in features, fonts, look uniqueness, copy, no kit names in shared build files, docs indexes current, fonts claimed once, kit feature ids unique, demo links current)");
+  const ai = await checkAiCues(process.cwd(), { report: a["ai-report"], only: a.only?.split(","), base: a.base, requireBuild: a["ai-only"], jobs: a.jobs ? Number(a.jobs) : undefined, log: (s) => console.log(s) })
+    .catch((/** @type {Error} */ e) => ({ problems: [e.message], notes: [] }));
+  for (const n of ai.notes) console.log(n);
+  problems.push(...ai.problems);
   if (problems.length) {
     console.error(`House rules: ${problems.length} problem(s)\n  ${problems.join("\n  ")}`);
     process.exit(1);
   }
-  console.log("House rules: OK (tokens in features, fonts, look uniqueness, copy, no kit names in shared build files, docs indexes current, fonts claimed once, kit feature ids unique, demo links current)");
 }
