@@ -71,7 +71,7 @@ a { color: inherit; }
 .rd-hero { position: relative; display: grid; grid-template-columns: minmax(500px, 37%) 1fr; min-height: calc(100svh - var(--nav-h)); min-height: max(760px, calc(100svh - var(--nav-h))); overflow: hidden; }
 .rd-lead { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px; padding: 40px 0 34px var(--gut); }
 .rd-h1 { margin: 0; font-weight: 200; font-size: clamp(54px, 5vw, 74px); line-height: 1; letter-spacing: -.025em; }
-.rd-h1 em { font-style: normal; font-weight: 700; color: var(--accent); }
+.rd-h1 em { font-style: normal; font-weight: inherit; color: inherit; }
 .rd-hero .bt-finder { margin-top: 14px; }
 .rd-hero .bt-ages button { font-weight: 300; font-size: 34px; line-height: 1.15; }
 .rd-hero .bt-ages button[aria-pressed="true"] { font-weight: 640; }
@@ -100,8 +100,8 @@ a { color: inherit; }
 .rd-ph-k { margin: 0; color: var(--muted); font-size: 15px; }
 .rd-ph-k a { color: inherit; }
 .rd-ph-t { margin: 0; font-weight: 200; font-size: clamp(54px, 7vw, 104px); line-height: .98; letter-spacing: -.03em; max-width: 9.1em; }
-.rd-ph-t em, .rd-sh-t em { font-style: normal; font-weight: 700; }
-/* A heading's heavy words always take their own line, and on a phone each line is sized to fit whole: the line count
+.rd-ph-t em, .rd-sh-t em { font-style: normal; font-weight: inherit; }
+/* A heading's second part (its em) always takes its own line, in the heading's own weight, and on a phone each line is sized to fit whole: the line count
    never depends on which font has arrived, so nothing below moves when Hahmlet replaces its stand-in. */
 .rd-ph-t em, .rd-sh-t em { display: block; }
 .rd-ph-i { margin: 0; max-width: 36rem; font-size: 21px; color: var(--muted); }
@@ -279,3 +279,6 @@ a { color: inherit; }
   body { background: #fff; font-size: 12pt; }
 }
 @media (prefers-reduced-motion: reduce) { .rd-dome-img { animation: none; } }
+
+/* the shared privacy label in Hahmlet, sentence case */
+.phero .kick { font: 400 16px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }

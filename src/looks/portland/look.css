@@ -51,7 +51,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pt-nav-in { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 40px); height: var(--nav-h); }
 .pt-mark { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .pt-mark img { display: block; height: 24px; width: auto; }
-.pt-word { font-family: var(--font-display); font-size: 19px; letter-spacing: .32em; text-transform: uppercase; white-space: nowrap; }
+.pt-word { font-family: var(--font-display); font-size: 23px; letter-spacing: .01em; white-space: nowrap; }
 .pt-links { display: flex; gap: clamp(16px, 2.2vw, 36px); margin-left: auto; font-size: 15px; }
 .pt-links a { text-decoration: none; padding-block: 6px; }
 .pt-links a:hover, .pt-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 8px; }
@@ -63,7 +63,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pt-menu[aria-expanded="true"] .pt-close { display: inline; }
 @media (max-width: 1100px) { .pt-tel { display: none; } }
 @media (max-width: 900px) { .pt-links { display: none; } .pt-speak { margin-left: auto; } .pt-menu { display: block; } }
-@media (max-width: 480px) { .pt-word { font-size: 15px; letter-spacing: .24em; } .pt-speak { display: none; } .pt-menu { margin-left: auto; } .pt-seal { width: 30px; height: 30px; font-size: 11px; } }
+@media (max-width: 480px) { .pt-word { font-size: 19px; } .pt-speak { display: none; } .pt-menu { margin-left: auto; } .pt-seal { width: 30px; height: 30px; font-size: 11px; } }
 .mnav.pt-sheet { top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); background: var(--bg); }
 .pt-sheet a { font-family: var(--font-display); font-weight: 400; font-size: 30px; border-bottom-color: var(--line-2); }
 .pt-sheet p { font-weight: 400; }
@@ -95,7 +95,7 @@ main section.lw-enq, main section.lw-mats, main section.lw-people { padding-top:
 main section.lw-reg { background: var(--surface); padding-block: clamp(56px, 7vw, 104px); }
 .lw-reg-t { font-family: var(--font-display); }
 .lw-plate { border-color: var(--text); }
-.lw-plate dt { font-family: var(--font-display); letter-spacing: .14em; font-size: 13px; text-transform: uppercase; padding-top: 2px; }
+.lw-plate dt { font-family: var(--font-display); letter-spacing: 0; font-size: 16px; text-transform: none; padding-top: 2px; }
 .lw-ph-t, .lw-art-t, .lw-svc-t, .lw-pp-t { font-family: var(--font-display); }
 .lw-crumb { letter-spacing: .02em; }
 .kick, .crumb { color: var(--muted); }
@@ -128,7 +128,7 @@ main section.lw-reg { background: var(--surface); padding-block: clamp(56px, 7vw
 .pt-foot a { color: inherit; text-decoration-color: rgba(237,233,224,.35); }
 .pt-foot-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr); gap: 32px clamp(24px, 4vw, 64px); align-items: start; }
 .pt-foot-name { display: flex; align-items: center; gap: 14px; }
-.pt-foot-name p { margin: 0; font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 30px); letter-spacing: .26em; text-transform: uppercase; }
+.pt-foot-name p { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 36px); letter-spacing: .01em; }
 .pt-foot .pt-seal { color: var(--text); background: var(--text); box-shadow: inset 1px 1px 0 rgba(255,255,255,.14), inset -1px -1px 0 rgba(0,0,0,.5); text-shadow: 1px 1px 0 rgba(255,255,255,.16), -1px -1px 0 rgba(0,0,0,.6); }
 .pt-foot-a { font-style: normal; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .pt-foot-links { display: grid; gap: 6px; font-size: 15px; }
@@ -145,3 +145,9 @@ main section.lw-reg { background: var(--surface); padding-block: clamp(56px, 7vw
 @media (max-width: 760px) { body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px)); } }
 
 @media (prefers-reduced-motion: reduce) { .pt-cta span, .lw-index-n, .nav.pt-nav { transition: none; } }
+
+/* shared labels (page titles, find us, plan your visit, photo captions) in Source Sans 3 600, sentence case, as the
+   firm's other small labels; the open mark is still */
+.kick, .pv-board-head span, .pv-topic h3, .where-k { font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.hrs tr.today th::after { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.now .dot { animation: none; }
