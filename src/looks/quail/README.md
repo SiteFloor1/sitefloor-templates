@@ -11,7 +11,7 @@ the comparison with every other look are in `sitefloor-internal/docs/design/nail
 - **Hero:** one confident line over the hand; the hand large, the shade card overlapping its edge like a jewellery tag;
   the next free time and Book under the card; the house shades as a rail of flat swatches beneath. On phones the card
   sits inside the photo's corner so its name never sits under the bottom bar.
-- **Header:** "Menu" left (opens every page), the name in Old Standard centred, Book right as a shade chip.
+- **Header:** "Menu" left (opens every page), the name in capitals centred, Book right as a shade chip.
 - **Section openings:** the name very large; its line beneath, set in from the left on the fourth column.
 - **Home:** the hand and shades, the month's edit on the umber band, the menu by the hour, the salon (colour wall and
   a counter detail), the visit. `onPages` moves gel or BIAB, build your set, infills and reviews to the menu page, the

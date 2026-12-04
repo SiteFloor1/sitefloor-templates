@@ -61,7 +61,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ql-menu[aria-expanded="true"] .ql-close { display: inline; }
 .ql-mark { text-decoration: none; justify-self: center; }
 .ql-mark img { display: block; height: 26px; width: auto; }
-.ql-word { font-family: var(--font-display); font-size: 34px; letter-spacing: 0; }
+/* the name in the header's home link: capitals, at the 0.06em the rules allow a wordmark */
+.ql-word { font-family: var(--font-display); font-size: 30px; letter-spacing: .06em; text-transform: uppercase; }
 .ql-chip-s { justify-self: end; min-height: 40px; padding: 0 16px; }
 .mnav.ql-sheet { top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); background: var(--bg); padding: 0; border-top: 1px solid var(--line); }
 .ql-sheet-in { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s3); padding-block: var(--s3) 120px; }
@@ -547,7 +548,7 @@ main .ql-band { padding-top: var(--s2); }
   .nl-bt-l li, .nl-steps li { grid-template-columns: 1fr; }
   .nl-bt-l li > *, .nl-steps li > * { grid-column: 1 !important; grid-row: auto !important; }
 }
-@media (max-width: 420px) { .ql-word { font-size: 28px; } .ql-chip-s { padding: 0 12px; } .nl-cmp-t thead th { font-size: 22px; } }
+@media (max-width: 420px) { .ql-word { font-size: 24px; } .ql-chip-s { padding: 0 12px; } .nl-cmp-t thead th { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .ql-card { animation: none; } .ql-layer, .ql-chip, .nl-chipbook, .ql-swatch { transition: none; } }
 
 /* the shared privacy label in Plus Jakarta Sans 600, sentence case; open marks are still */
