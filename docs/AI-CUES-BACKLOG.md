@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**85 of 101 sites have blocking failures: 1798 rows, plus 131 report-only rows.**
+**79 of 101 sites have blocking failures: 1709 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -71,7 +71,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/bridalbeauty | 4 | 4 |
 | demos/cafe | 61 | 5 |
 | demos/cakes | 9 | 4 |
-| demos/car-hire | 67 | 2 |
+| demos/car-hire | 0 | 2 |
 | demos/car-studio | 0 | 3 |
 | demos/chalden | 2 | 2 |
 | demos/cleaning | 6 | 3 |
@@ -82,14 +82,14 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/driving | 15 | 4 |
 | demos/electrician | 39 | 1 |
 | demos/elsden | 0 | 4 |
-| demos/florist | 6 | 1 |
-| demos/florist-social | 3 | 2 |
+| demos/florist | 0 | 1 |
+| demos/florist-social | 0 | 2 |
 | demos/garden | 0 | 4 |
 | demos/grand-cafe | 89 | 1 |
 | demos/gym | 0 | 4 |
 | demos/hair | 9 | 4 |
 | demos/holiday-lets | 2 | 0 |
-| demos/ifa | 10 | 3 |
+| demos/ifa | 0 | 3 |
 | demos/jeweller | 248 | 0 |
 | demos/kerrow | 2 | 4 |
 | demos/keswold | 1 | 0 |
@@ -97,11 +97,11 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/law | 0 | 4 |
 | demos/letting | 5 | 1 |
 | demos/lingerie | 42 | 4 |
-| demos/maudry | 1 | 3 |
+| demos/maudry | 0 | 3 |
 | demos/mehndi | 5 | 1 |
 | demos/menswear | 0 | 1 |
 | demos/nail-salon | 12 | 1 |
-| demos/nursery | 2 | 1 |
+| demos/nursery | 0 | 1 |
 | demos/pilates | 16 | 4 |
 | demos/residences | 2 | 4 |
 | demos/restaurant | 96 | 5 |
@@ -1447,80 +1447,13 @@ Clean.
 | TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding the studio” mixes style (normal / italic) |
 <!-- /site -->
 
-<!-- site demos/car-hire blocking=67 report=2 -->
+<!-- site demos/car-hire blocking=0 report=2 -->
 ### demos/car-hire (Datum Hire)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look datum shows the shared Plan your visit page markup; give it src/looks/datum/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look datum shows the shared find-us block markup; give it src/looks/datum/features/visit.njk |
-| TYPE-02 | tracked-caps | `#chauffeur-quote > form.hr-ch-form > label.hr-field > span` | chauffeur | desktop, phone | “Car” 0.140em |
-| TYPE-02 | tracked-caps | `#hal > div > span.b-role` | team | desktop, phone | “Chauffeur · By arrangement” 0.200em |
-| TYPE-02 | tracked-caps | `#hr-cmp-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “Compare” 0.140em |
-| TYPE-02 | tracked-caps | `#hr-dc-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “You can request this car if” 0.140em |
-| TYPE-02 | tracked-caps | `#hr-fcal-h` | fleet | desktop, phone | “The fortnight” 0.140em |
-| TYPE-02 | tracked-caps | `#hr-range-h` | index | desktop, phone | “And the rest of the range” 0.140em |
-| TYPE-02 | tracked-caps | `#hr-rules-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “The rules” 0.140em |
-| TYPE-02 | tracked-caps | `#hr-sd-h` | fleet | desktop, phone | “The spec dial” 0.140em |
-| TYPE-02 | tracked-caps | `#hr-spec-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “The car” 0.140em |
-| TYPE-02 | tracked-caps | `#hr-ten-h` | cars/bmw-m5, cars/ferrari-sf90, cars/mercedes-amg-g63, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “The first ten minutes” 0.140em |
-| TYPE-02 | tracked-caps | `#ines > div > span.b-role` | team | desktop, phone | “Owner, the fleet · Mon–Sat” 0.200em |
-| TYPE-02 | tracked-caps | `#kofi > div > span.b-role` | team | desktop, phone | “Deliveries · Evenings” 0.200em |
-| TYPE-02 | tracked-caps | `#main > section.dt-top > div.wrap > p.dt-top-k` | before-your-hire, deposit, handover-check | desktop, phone | “Before your hire” 0.140em |
-| TYPE-02 | tracked-caps | `article[data-feature=fleet-page].hr-cp > div.wrap.hr-cp-head > p.dt-top-k > a` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/ferrari-f8, cars/ferrari-sf90, cars/mclaren-600lt, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “Everyday luxury” 0.140em |
-| TYPE-02 | tracked-caps | `div.dt-hero-copy > div.wrap > p.dt-hero-k > span.dt-film-note` | index | desktop, phone | “· animated from one photograph for the d” 0.080em |
-| TYPE-02 | tracked-caps | `div.hr-dt-grid > div.hr-dt-controls > label.hr-field > span` | index | desktop, phone | “The car” 0.140em |
-| TYPE-02 | tracked-caps | `div.hr-jp-plan > div.hr-jp-top > label.hr-field > span` | chauffeur | desktop, phone | “For the card” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Arch 9, Linford Yard, SW8 4ZZ” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Deposit” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > form.hr-filters > fieldset.hr-seg > legend` | fleet | desktop, phone | “Class” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.dt-qs-grid > div.dt-qs-list > div.hr-df > h3.hr-df-h` | index | desktop, phone | “Send your driver details before the day” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-bf-grid > div.hr-bf-b > div.hr-df > h3.hr-df-h` | before-your-hire | desktop, phone | “Send your driver details before the day” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-cp-body > section.hr-cp-spec > div.hr-tuned > h3` | cars/bmw-m4 | desktop, phone | “Driver” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-cp-extra > div.hr-cp-before > div.hr-df > h3.hr-df-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Send your driver details before the day” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-dep-grid > form.hr-dep-form > label.hr-field > span` | deposit | desktop, phone | “Your reference” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-hc-grid > div.hr-hc-who > fieldset.hr-seg.hr-hc-when > legend` | handover-check | desktop, phone | “Now” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-hc-grid > div.hr-hc-who > label.hr-field > span` | handover-check | desktop, phone | “The car” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-jp-grid > div.hr-jp-side > figure.hr-jp-card > p.hr-jp-card-k` | chauffeur | desktop, phone | “Datum Hire” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-pc-grid > div.hr-pc-tool > form.hr-pc-form > label` | index | desktop, phone | “Your postcode” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-pc-grid > div.hr-pc-tool > table.hr-zones > caption` | index | desktop, phone | “Delivery and collection, by postcode” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-q-grid > div.hr-q-side > fieldset.hr-q-extras > legend` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Extras” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-q-grid > div.hr-q-side > fieldset.hr-q-how > legend` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “How it reaches you” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-q-grid > div.hr-q-side > label.hr-field.hr-q-miles > span` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Miles you expect to drive, if you know” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-q-grid > div.hr-q-side > table.hr-rates > caption` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Our rates for this car” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap.hr-rq-grid > form.hr-rq-form > label.hr-field > span` | index | desktop, phone | “Car” 0.140em |
-| TYPE-02 | tracked-caps | `div[data-feature=bring-list].hr-bring > h3.hr-bring-h` | index, before-your-hire, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “What to bring” 0.140em |
-| TYPE-02 | tracked-caps | `div[data-feature=date-range].dr > fieldset.dr-fields > legend.dr-legend` | index, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Your dates” 0.140em |
-| TYPE-02 | tracked-caps | `div[data-feature=hire-film].dt-hero-pic > button.motion-pause > span` | index | desktop, phone | “Pause” 0.140em |
-| TYPE-02 | tracked-caps | `fieldset.dr-fields > div.dr-pair > label.dr-field > span` | index, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Collected” 0.140em |
-| TYPE-02 | tracked-caps | `form.hr-filters > div.hr-fl-js > label.hr-field > span` | fleet | desktop, phone | “Make or model” 0.140em |
-| TYPE-02 | tracked-caps | `form.hr-hc-form > div.hr-hc-gauges > label.hr-field > span` | handover-check | desktop, phone | “Mileage on the dash” 0.140em |
-| TYPE-02 | tracked-caps | `form.hr-hc-form > div.hr-hc-gauges > label.hr-field.hr-hc-fuel > span` | handover-check | desktop, phone | “Fuel or charge” 0.140em |
-| TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
-| TYPE-02 | tracked-caps | `header.nav.dt-nav > div.wrap.dt-nav-in > a.dt-brand > span.dt-word` | index, 404, before-your-hire, cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s, chauffeur, deposit, fleet, fleet/chauffeur, fleet/everyday, fleet/performance, fleet/supercar, fleet/suv, fleet/tuned, handover-check, long-term, our-arches, privacy, team, visit, weddings, work | desktop, phone | “DATUM” 0.500em |
-| TYPE-02 | tracked-caps | `ol.hr-hc-panels > li > label.hr-field > span` | handover-check | desktop, phone | “Bonnet” 0.140em |
-| TYPE-02 | tracked-caps | `ol.hr-jp-stops > li.hr-jp-stop > label.hr-field > span` | chauffeur | desktop, phone | “Ceremony” 0.140em |
-| TYPE-02 | tracked-caps | `ol.hr-jp-stops > li.hr-jp-stop > label.hr-field.hr-jp-time > span` | chauffeur | desktop, phone | “Time” 0.140em |
-| TYPE-02 | tracked-caps | `section.dt-hero > div.dt-hero-copy > div.wrap > p.dt-hero-k` | index | desktop, phone | “Performance and luxury hire · London” 0.140em |
-| TYPE-02 | tracked-caps | `section.dt-top.has-photo > div.dt-top-copy > div.wrap > p.dt-top-k` | chauffeur, fleet/chauffeur, fleet/everyday, fleet/performance, fleet/supercar, fleet/suv, fleet/tuned, long-term, weddings | desktop, phone | “Chauffeur” 0.140em |
-| TYPE-02 | tracked-caps | `section[data-feature=compare].wrap.hr-cmp > label.hr-field > span` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “With” 0.140em |
-| TYPE-02 | tracked-caps | `section[data-feature=driver-check].hr-dc > form.hr-dc-form > label.hr-field > span` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/porsche-911-gt3-rs, cars/tesla-model-s | desktop, phone | “Points on it” 0.140em |
-| TYPE-02 | tracked-caps | `section[data-feature=handover-check].hr-hc > div.wrap.hr-hc-grid > div.hr-hc-out > h2.hr-cp-sh` | handover-check | desktop, phone | “Your record” 0.140em |
-| TYPE-02 | tracked-caps | `section[data-feature=longterm-page].hr-lt > div.wrap.hr-lt-grid > table.hr-lt-rates > caption` | long-term | desktop, phone | “A month, by car” 0.140em |
-| TYPE-02 | tracked-caps | `section[data-feature=longterm-page].hr-lt > form.wrap.hr-lt-form > label.hr-field > span` | long-term | desktop, phone | “Company, if any” 0.140em |
-| TYPE-02 | tracked-caps | `table.hr-fcal-t > tbody > tr.hr-fcal-cls > th` | fleet | desktop, phone | “Everyday luxury” 0.140em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-04 | thin-on-photo | `#dt-hero-h` | index | desktop, phone | weight 300 at 101px: “Yours for the weekend.” |
-| TYPE-04 | thin-on-photo | `div.dt-top-copy > div.wrap > h1.dt-top-h > em` | chauffeur, long-term, weddings | desktop, phone | weight 300 at 86px: “quietly.” |
-| TYPE-04 | thin-on-photo | `section.dt-top.has-photo > div.dt-top-copy > div.wrap > h1.dt-top-h` | chauffeur, fleet/chauffeur, fleet/everyday, fleet/performance, fleet/supercar, fleet/suv, fleet/tuned, long-term, weddings | desktop, phone | weight 300 at 86px: “Driven,” |
-| TYPE-05 | heading-run | `#hr-cp-h` | cars/audi-a6, cars/audi-r8, cars/audi-rs6-avant, cars/bentley-flying-spur, cars/bmw-5-series, cars/bmw-m4, cars/bmw-m5, cars/bmw-x5, cars/ferrari-f8, cars/ferrari-sf90, cars/lamborghini-urus, cars/mclaren-600lt, cars/mercedes-amg-g63, cars/mercedes-amg-gt, cars/mercedes-c-class, cars/mercedes-e-class, cars/mercedes-maybach-s-class, cars/porsche-911-gt3-rs, cars/rolls-royce-cullinan, cars/tesla-model-s | desktop, phone | “Audi A6” mixes weight (300 / 600) |
-| TYPE-05 | heading-run | `#main > header.phero > div.wrap > h1` | our-arches, team, work | desktop, phone | “Under the railway.” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “The arches, Battersea.” mixes style (normal / italic) |
-| TYPE-06 | heading-colour | `#hr-ho-h` | index | desktop, phone | “At your door, after dark.” in 2 colours |
-| TYPE-06 | heading-colour | `#main > section.dt-top > div.wrap > h1.dt-top-h` | before-your-hire, handover-check | desktop, phone | “Before the day.” in 2 colours |
-| TYPE-06 | heading-colour | `section.dt-top.has-photo > div.dt-top-copy > div.wrap > h1.dt-top-h` | chauffeur, long-term, weddings | desktop, phone | “Driven, quietly.” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/car-studio blocking=0 report=3 -->
@@ -1816,30 +1749,21 @@ Clean.
 | MOTION-01 (report) | shared-reveal | `body` | index, terms, visit | desktop, phone | 10 blocks use the shared .rv reveal at core's 0.9s timing |
 <!-- /site -->
 
-<!-- site demos/florist blocking=6 report=1 -->
+<!-- site demos/florist blocking=0 report=1 -->
 ### demos/florist (Ambry)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.wrap.mt-door-in > div.mt-door-a > p.mt-door-now > span.dot` | visit | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `div.wrap.mt-hours-in > div > p.mt-door-now > span.dot` | visit | desktop, phone | ping forever |
 | MOTION-01 (report) | shared-reveal | `body` | index, every-week, visit, weddings, workshops | desktop, phone | 10 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-05 | heading-run | `#m11 > div.fl-cal-t > h2.fl-cal-h` | calendar | desktop, phone | “November · this month” mixes face (Hedvig Letters Serif / Hedvig Letters Sans) |
-| TYPE-05 | heading-run | `#main > header.fl-ph > div.wrap.fl-ph-in > h1.fl-ph-t` | visit | desktop, phone | “The studio, off Warwick Way” mixes style (normal / italic) |
-| TYPE-06 | heading-colour | `#m11 > div.fl-cal-t > h2.fl-cal-h` | calendar | desktop, phone | “November · this month” in 2 colours |
-| TYPE-06 | heading-colour | `#main > header.fl-ph > div.wrap.fl-ph-in > h1.fl-ph-t` | delivery-sw1, delivery-sw10, delivery-sw11, delivery-sw3, delivery-sw5, delivery-sw6, delivery-sw7, delivery-w8 | desktop, phone | “SW1 Belgravia, Pimlico and Westminster” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/florist-social blocking=3 report=2 -->
+<!-- site demos/florist-social blocking=0 report=2 -->
 ### demos/florist-social (Laleh)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look tissue shows the shared FAQ markup; give it src/looks/tissue/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look tissue shows the shared find-us block markup; give it src/looks/tissue/features/visit.njk |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-05 | heading-run | `header.ts-head > div.wrap > div.ts-head-in > h1` | delivery-b1, delivery-b15, delivery-b17, delivery-b5 | desktop, phone | “B1 City centre and the Jewellery Quarter” mixes style (normal / italic), weight (400 / 300), face (Tenor Sans / Spectra |
-| TYPE-06 | heading-colour | `header.ts-head > div.wrap > div.ts-head-in > h1` | delivery-b1, delivery-b15, delivery-b17, delivery-b5 | desktop, phone | “B1 City centre and the Jewellery Quarter” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/garden blocking=0 report=4 -->
@@ -1990,24 +1914,14 @@ Clean.
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 <!-- /site -->
 
-<!-- site demos/ifa blocking=10 report=3 -->
+<!-- site demos/ifa blocking=0 report=3 -->
 ### demos/ifa (Thursby)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look statement shows the shared Plan your visit page markup; give it src/looks/statement/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look statement shows the shared FAQ markup; give it src/looks/statement/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look statement shows the shared find-us block markup; give it src/looks/statement/features/visit.njk |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Before we meet” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Thursby” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Fees” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `footer.foot.st-foot > div.wrap.st-foot-in > div.st-foot-top > p.st-foot-word` | index, 404, about, advisers, business-owners, check, fees, first-meeting, guides, independent, inheritance-tax, inheriting, insights, later-life, mortgages, old-pensions, parent-care, pensions, privacy, protection, regulatory, retiring, services, visit, your-year | desktop, phone | “Thursby” 0.300em |
-| TYPE-02 | tracked-caps | `header.nav.st-band > div.st-band-in > a.st-brand > span.st-word` | index, 404, about, advisers, business-owners, check, fees, first-meeting, guides, independent, inheritance-tax, inheriting, insights, later-life, mortgages, old-pensions, parent-care, pensions, privacy, protection, regulatory, retiring, services, visit, your-year | desktop, phone | “Thursby” 0.340em |
-| TYPE-02 | tracked-caps | `section.hero.st-hero > div.wrap.st-lead > div.st-lead-t > p.st-kick` | index | desktop, phone | “Independent financial advisers · City of” 0.080em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
 <!-- /site -->
 
 <!-- site demos/jeweller blocking=248 report=0 -->
@@ -2374,12 +2288,11 @@ Clean.
 | TYPE-06 | heading-colour | `div.wrap.her-in > div.her-t > div.mr-sh > h2.mr-sh-t` | index, for-her | desktop, phone | “Tell us about her. We'll do the rest.” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/maudry blocking=1 report=3 -->
+<!-- site demos/maudry blocking=0 report=3 -->
 ### demos/maudry (Maudry)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look doors shows the shared Plan your visit page markup; give it src/looks/doors/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look doors shows the shared FAQ markup; give it src/looks/doors/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look doors shows the shared find-us block markup; give it src/looks/doors/features/visit.njk |
@@ -2426,13 +2339,11 @@ Clean.
 | TYPE-05 | heading-run | `#ql-h1` | index | desktop, phone | “Colour, finished by hand.” mixes style (normal / italic) |
 <!-- /site -->
 
-<!-- site demos/nursery blocking=2 report=1 -->
+<!-- site demos/nursery blocking=0 report=1 -->
 ### demos/nursery (Alnwood)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.cp-v-in > div.cp-card > p.cp-now > span.dot` | index | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `section.cp-pv-top.wrap > div.cp-card > p.cp-now > span.dot` | visit | desktop, phone | ping forever |
 | MOTION-01 (report) | shared-reveal | `body` | visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
 <!-- /site -->
 
