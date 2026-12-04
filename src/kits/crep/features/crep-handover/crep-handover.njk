@@ -1,0 +1,11 @@
+{#- Handing a pair over, on the home page: one line and where to read the rest. The drop-off details and hours are on
+    Plan your visit; the posting steps on Send by post (or on Plan your visit where a site has no such page). -#}
+{%- set h = site.handover %}
+<section id="handover" class="cr-hand" data-feature="crep-handover">
+  <h2 class="sr-only">{{ (site.sections.handover or {}).title or "Bring them, or post them" }}</h2>
+  <p class="cr-hand-line">{{ h.line }}</p>
+  <p class="cr-more">
+    {%- if "crep-post" | enabled %}<a href="{{ 'post' | href }}"{{ "crep-post" | tierAttr | safe }}>How to post them</a>{% endif %}
+    {%- if "plan-visit" | enabled %}<a href="{{ 'visit' | href }}">Hours and how to find us</a>{% endif %}
+  </p>
+</section>

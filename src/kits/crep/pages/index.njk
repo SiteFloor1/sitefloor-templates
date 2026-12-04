@@ -1,0 +1,9 @@
+---
+layout: core/layouts/base.njk
+pageId: index
+permalink: index.html
+---
+{#- The price table is on the home page only where there is no builder to give the price (on a demo both are built,
+    and the look shows the table only while the builder is switched off). -#}
+{% include "looks/" + site.look + "/hero.njk" %}
+{%- for id in homeParts.order %}{% if id | enabled and not (id == "crep-prices" and "crep-builder" | enabled and site.mode != "demo") %}{% include homeParts.paths[id] %}{% endif %}{% endfor %}

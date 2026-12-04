@@ -1,0 +1,15 @@
+{#- The packing slip: the order written out to print and put in the box. Filled from the last choice in the builder
+    when there is one; every line can be typed over. Nothing leaves the page. -#}
+<section id="slip" class="cr-slip" data-feature="crep-slip"{{ "crep-slip" | tierAttr | safe }}>
+  <h2>Packing slip</h2>
+  <p class="cr-slip-t">Fill it in, print it, put it on top in the box.</p>
+  <div class="cr-slip-paper" data-cr-slip>
+    <p class="cr-slip-to"><b>{{ site.business.name }}</b><span>{{ site.location.streetAddress }}, {{ site.location.locality }} {{ site.location.postcode }}</span></p>
+    <label>Order number<input name="order" autocomplete="off" inputmode="text" maxlength="16"></label>
+    <label>Your name<input name="name" autocomplete="name" maxlength="60"></label>
+    <label>The pair<input name="pair" autocomplete="off" maxlength="80" placeholder="Colour, material, size"></label>
+    <label>Work<input name="work" autocomplete="off" maxlength="120" data-cr-slip-work></label>
+    <label>Send them back to<textarea name="back" rows="3" autocomplete="street-address" maxlength="200"></textarea></label>
+  </div>
+  <p class="cr-send"><button type="button" class="cr-btn" data-cr-print>Print the slip</button></p>
+</section>

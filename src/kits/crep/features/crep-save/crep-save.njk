@@ -1,0 +1,8 @@
+{#- "Can you save these?": what to photograph, and a WhatsApp that asks for exactly that. -#}
+{%- set s = site.save %}
+<section id="save" class="cr-save" data-feature="crep-save"{{ "crep-save" | tierAttr | safe }}>
+  <h2>{{ s.title }}</h2>
+  <p class="cr-save-t">{{ s.text }}</p>
+  <ul class="cr-asks">{% for a in s.asks %}<li>{{ a }}</li>{% endfor %}</ul>
+  <p class="cr-send"><a class="cr-btn" href="{{ s.message | wa }}" data-wa-text="{{ s.message }}" target="_blank" rel="noopener">Send us the photos</a></p>
+</section>

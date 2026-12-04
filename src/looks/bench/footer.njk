@@ -1,0 +1,12 @@
+{#- The bench, footer: one bold line (the name, the address, whether it's open now), then the pages as plain links,
+    the film and photograph credits, and the Sitefloor credit last. -#}
+<footer class="foot bn-foot">
+  <p class="bn-foot-line">{{ site.business.name }}. {{ site.location.streetAddress }}, {{ site.location.locality }} {{ site.location.postcode }}. <span data-live-status><span data-status-text>Opening hours</span></span>.</p>
+  <nav aria-label="Footer">
+    {%- for item in site.nav | navItems(pageId) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}>{{ item.label }}</a>{% endfor %}
+    <a href="{{ 'privacy' | href }}">Privacy</a>
+    {%- if site.contact.phone %}<a href="tel:{{ site.contact.phone | replace(' ', '') }}">{{ site.contact.phone }}</a>{% endif %}
+    {%- if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}
+  </nav>
+  <p class="bn-foot-small">{% if site.mode == "demo" %}<span>{{ site.business.name }} is a fictional shop: a Sitefloor template demo. Prices, days and the order shown are samples.</span> {% endif %}{% if site.hero.credit %}<span>{{ site.hero.credit }}</span> {% endif %}<a class="by" href="https://sitefloor.com" rel="noopener">Website by <b>Sitefloor</b></a></p>
+</footer>

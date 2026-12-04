@@ -1,0 +1,16 @@
+{#- Restorations: each kind of work in the shop's words with its price from the price list, then what it doesn't do,
+    then "Can you save these?". -#}
+{%- set r = site.restorations %}
+<section class="cr-rest" data-feature="crep-restorations">
+  <dl class="cr-rest-list">
+    {%- for x in r.items %}
+    {%- set s = site | crepService(x.service) if x.service else null %}
+    <div><dt>{{ x.name }}</dt><dd>{{ x.text }}{% if s %} <b>{{ s.priceWords }}, {{ s.days }} {{ "day" if s.days == 1 else "days" }}.</b>{% endif %}</dd></div>
+    {%- endfor %}
+  </dl>
+  {%- if r.cant %}
+  <div class="cr-cant"><h2>What we don't do</h2><ul>{% for c in r.cant %}<li>{{ c }}</li>{% endfor %}</ul></div>
+  {%- endif %}
+  {%- if r.note %}<p class="cr-fine">{{ r.note }}</p>{% endif %}
+</section>
+{%- if "crep-save" | enabled %}{% include "kits/crep/features/crep-save/crep-save.njk" %}{% endif %}

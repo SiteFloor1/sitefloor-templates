@@ -1,0 +1,27 @@
+{#- The clean builder: what they're made of (a real photograph each), what they need (rows that fill when tapped),
+    then the price and the day as one sentence and the order on WhatsApp. -#}
+{%- set c = site.crep %}
+{%- set sec = site.sections.builder or {} %}
+{%- set first = c.materials[0] %}
+<section id="builder" class="cr-build" data-feature="crep-builder"{{ "crep-builder" | tierAttr | safe }}>
+  <div class="cr-b-made">
+    <h2 id="cr-made-h">{{ sec.title }}</h2>
+    <div class="cr-mats" role="group" aria-labelledby="cr-made-h">
+      {%- for m in c.materials %}
+      <button type="button" data-cr-mat="{{ m.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><img src="{{ m.photo.src | img }}" alt="{{ m.photo.alt }}" width="{{ m.photo.width }}" height="{{ m.photo.height }}" loading="lazy" decoding="async"><span>{{ m.name }}</span></button>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="cr-b-need">
+    <h2 id="cr-need-h">{{ sec.need or "What do they need?" }}</h2>
+    <div class="cr-rows" role="group" aria-labelledby="cr-need-h">
+      {%- for s in c.services %}
+      {%- set p = s.prices[first.id] %}
+      <button type="button" class="cr-row" data-cr-svc="{{ s.id }}" aria-pressed="{{ 'true' if loop.first and p is defined else 'false' }}"{% if p is not defined %} disabled{% endif %}><i aria-hidden="true"></i><span>{{ s.name }}</span><b data-cr-price>{% if p is defined %}{{ "from " if s.from }}{{ p | pounds }}{% else %}not on {{ first.name | lower }}{% endif %}</b></button>
+      {%- endfor %}
+    </div>
+    <p class="cr-sum" data-cr-sum aria-live="polite">{{ site | crepStart(build.today) }}</p>
+    <p class="cr-send"><a class="cr-btn" data-cr-send="dropOff" href="{{ c.order.opener | wa }}" data-wa-text="{{ c.order.opener }}" target="_blank" rel="noopener">Send this on WhatsApp</a>{% if "crep-post" | enabled %}<a class="cr-or" href="{{ 'post' | href }}"{{ "crep-post" | tierAttr | safe }}>How posting works</a>{% endif %}</p>
+    {%- if c.note %}<p class="cr-fine">{{ c.note }}</p>{% endif %}
+  </div>
+</section>

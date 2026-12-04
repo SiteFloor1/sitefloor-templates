@@ -1,0 +1,22 @@
+{#- Where's my pair: one field for the order number; the answer in a space already its size. Until an order is found
+    the stages are listed plainly so the page says what the shop's steps are. -#}
+{%- set st = site.status %}
+<section class="cr-status" data-feature="crep-status">
+  <form class="cr-ask" data-cr-form novalidate>
+    <label for="cr-order">Order number</label>
+    <div><input id="cr-order" name="order" data-cr-order autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16"{% if st.example %} placeholder="{{ st.example }}"{% endif %}><button type="submit">Find it</button></div>
+  </form>
+  <div class="cr-got" aria-live="polite">
+    <p class="cr-got-say" data-cr-say>It is on the WhatsApp we sent when your pair arrived.</p>
+    <p class="cr-got-when" data-cr-when>&nbsp;</p>
+    <dl class="cr-got-facts" data-cr-facts hidden>
+      <div><dt>Pair</dt><dd data-cr-pair></dd></div>
+      <div><dt>Work</dt><dd data-cr-work></dd></div>
+      <div><dt>Ready</dt><dd data-cr-ready></dd></div>
+    </dl>
+  </div>
+  <div class="cr-stages">
+    <h2>Every pair goes through</h2>
+    <ol>{% for s in st.stages %}<li data-cr-stage="{{ s.id }}">{{ s.name }}</li>{% endfor %}</ol>
+  </div>
+</section>

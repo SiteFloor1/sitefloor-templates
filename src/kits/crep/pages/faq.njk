@@ -1,0 +1,12 @@
+---
+layout: core/layouts/base.njk
+pageId: faq
+permalink: faq.html
+feature: crep-faq
+eleventyComputed:
+  title: "{{ site.faqPage.title | plain }}"
+  description: "Questions people ask {{ site.business.name }} before they hand a pair over."
+---
+{%- set ph = site.faqPage %}
+{% include "kits/crep/partials/page-head.njk" %}
+{% include "kits/crep/features/crep-faq/crep-faq.njk" %}
