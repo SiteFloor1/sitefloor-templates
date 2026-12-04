@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dunnick Case Study</title>
+<meta name="description" content="Dunnick, a crep cleaner in Leeds: a website that answers how much, how long and are they ready, from the shop's own prices, hours and order sheet.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/fonts/parkinsans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/parkinsans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Layout: the inbox. A crep cleaner's day is the same few messages, all day: how much, how long, are they ready.
+   The page opens on those three, answered live from Dunnick's own prices and hours, beside the shop's upright clip.
+   Then each message a customer sends is a section, set as it was typed, with the part of the site that answers it;
+   the last one ("got any vids?") is the clips themselves. Then what each plan answers, the numbers, and the exit.
+   Ground: Dunnick's off-white; ink; no accent: the colour is in the film. Type: Parkinsans (Dunnick's own), bold or
+   regular; Manrope for Sitefloor. Motion: the clip in the opening (stopped by Pause and by reduced motion); clips
+   below play only when tapped. */
+@font-face { font-family: "Parkinsans"; font-weight: 400; font-display: swap; src: url("media/fonts/parkinsans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Parkinsans"; font-weight: 500; font-display: swap; src: url("media/fonts/parkinsans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Parkinsans"; font-weight: 700; font-display: swap; src: url("media/fonts/parkinsans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 600; font-display: swap; src: url("media/fonts/manrope-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 700; font-display: swap; src: url("media/fonts/manrope-latin-700-normal.woff2") format("woff2"); }
+/* Size-matched stand-ins (the demo's own measurements). */
+@font-face { font-family: "Parkinsans Fallback"; font-weight: 100 449; src: local("Arial"), local("Liberation Sans"); size-adjust: 111.6%; ascent-override: 94.1%; descent-override: 31.4%; line-gap-override: 0%; }
+@font-face { font-family: "Parkinsans Fallback"; font-weight: 450 599; src: local("Arial"), local("Liberation Sans"); size-adjust: 112.9%; ascent-override: 93%; descent-override: 31%; line-gap-override: 0%; }
+@font-face { font-family: "Parkinsans Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); size-adjust: 107.7%; ascent-override: 97.5%; descent-override: 32.5%; line-gap-override: 0%; }
+:root {
+  --ground: #F7F7F5; --white: #FFFFFF; --ink: #111111; --muted: #595957; --line: #C9C9C5; --shade: #E6E6E2;
+  --on-ink: #F7F7F5; --on-ink-soft: #B9B9B5; --ink-line: #3A3A38;
+  --face: "Parkinsans", "Parkinsans Fallback", system-ui, sans-serif;
+  --brand: "Manrope", Arial, sans-serif;
+  --sf-paper: #FBFAF7; --sf-ink: #0E0F11; --sf-tomato: #E8613C; --sf-line: rgba(14,15,17,.12);
+  --edge: clamp(20px, 4vw, 56px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; font-synthesis: none; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.5 var(--face); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: var(--face); font-weight: 700; line-height: 1.02; letter-spacing: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.gut { padding-left: max(var(--edge), env(safe-area-inset-left, 0px)); padding-right: max(var(--edge), env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1440px; margin: 0 auto; }
+/* ------------------------------------------------------------------ Sitefloor bar (shared) */
+.sfbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--sf-paper); color: var(--sf-ink); border-bottom: 1px solid var(--sf-line); }
+.sfbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 66px; gap: 16px; }
+.wm { display: inline-flex; align-items: center; font: 700 22px var(--brand); letter-spacing: -.04em; text-decoration: none; color: var(--sf-ink); }
+.wm svg { margin: 0 1px; }
+.sfbar nav { display: flex; gap: 28px; font-family: var(--brand); font-size: 14px; font-weight: 600; }
+.sfbar nav a { text-decoration: none; color: var(--sf-ink); }
+.sfbar nav a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--sf-ink); }
+.sfbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: var(--sf-ink); color: var(--sf-paper); font: 700 12px var(--brand); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.sfbtn:hover { background: var(--sf-tomato); }
+@media (max-width: 760px) { .sfbar nav { display: none; } }
+@media (max-width: 420px) { .sfbar .sfbtn { display: none; } }
+
+/* ------------------------------------------------------------------ opening: three messages, answered now, beside the clip */
+.open { display: grid; grid-template-columns: minmax(0, 1fr) min(44vw, calc((100svh - 66px) * 9 / 16)); min-height: calc(100svh - 66px); }
+.open-t { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 64px) clamp(32px, 4vw, 56px) max(var(--edge), env(safe-area-inset-left, 0px)); }
+.who { font-size: 17px; }
+.asks { margin: 0; padding: 0; list-style: none; }
+.asks li + li { margin-top: clamp(22px, 2.6vw, 38px); }
+.asks h1, .asks .q { display: block; font-weight: 700; font-size: clamp(46px, 6.2vw, 100px); line-height: .98; }
+.asks .a { display: block; margin-top: 10px; max-width: 34ch; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.4; }
+.asks .a b { font-weight: 700; }
+.foot-t { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; }
+.foot-t .how { max-width: 40ch; font-size: 15.5px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: var(--ink); color: var(--on-ink); font-weight: 500; font-size: 17px; text-decoration: none; }
+.btn:hover { text-decoration: underline; }
+.film { position: relative; margin: 0; background: var(--shade); overflow: hidden; }
+.film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film video { opacity: 0; transition: opacity 1.2s ease; }
+.film video.on { opacity: 1; }
+.pause { position: absolute; right: 0; bottom: 0; min-height: 40px; padding: 0 14px; border: 0; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 500; cursor: pointer; }
+.pause:focus-visible { outline-color: var(--on-ink); outline-offset: -5px; }
+.film figcaption { position: absolute; left: 0; bottom: 0; padding: 10px 14px; background: var(--ground); font-size: 14.5px; }
+@media (max-width: 860px) {
+  .open { grid-template-columns: 1fr; min-height: 0; }
+  .film { order: -1; height: 62svh; min-height: 380px; }
+  .open-t { padding: 28px var(--edge) 40px; gap: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .film video { transition: none; } }
+
+/* ------------------------------------------------------------------ the messages */
+.inbox { padding-top: clamp(72px, 9vw, 140px); }
+.inbox-h { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 64px; align-items: end; padding-bottom: clamp(40px, 5vw, 72px); }
+.inbox-h h2 { font-size: clamp(36px, 4.4vw, 68px); max-width: 16ch; }
+.inbox-h p { max-width: 42ch; font-size: 19px; color: var(--muted); }
+.dm { padding: clamp(36px, 4vw, 56px) 0 clamp(56px, 6vw, 96px); border-top: 1px solid var(--line); }
+.dm h2 { font-size: clamp(40px, 5.6vw, 92px); line-height: 1; max-width: 18ch; }
+.dm h2 q { quotes: none; }
+.dm .sent { margin-top: 12px; font-size: 15.5px; color: var(--muted); }
+.body { display: grid; gap: 28px clamp(32px, 5vw, 80px); margin-top: clamp(32px, 4vw, 56px); align-items: start; }
+.phone .body { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
+.phone.flip .body { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+.phone.flip .still { order: 2; }
+.wide .body { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.still { margin: 0; background: var(--white); box-shadow: 0 0 0 1px var(--line); }
+.say { max-width: 44ch; }
+.say p { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.45; }
+.say p + p { margin-top: 16px; }
+.say .plan { margin-top: 22px; padding-top: 12px; border-top: 2px solid var(--ink); font-size: 16px; font-weight: 500; }
+.say .plan span { font-weight: 400; color: var(--muted); }
+@media (max-width: 860px) {
+  .inbox-h { grid-template-columns: 1fr; }
+  .phone .body, .phone.flip .body, .wide .body { grid-template-columns: 1fr; }
+  .phone.flip .still { order: 0; }
+  .phone .still { max-width: 320px; }
+}
+
+/* the week: pick the day a pair comes in */
+.week { margin-top: 28px; }
+.week h3 { font-size: 22px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 14px; border: 1px solid var(--ink); }
+.days button { min-height: 64px; padding: 8px 4px; border: 0; border-left: 1px solid var(--line); background: transparent; cursor: pointer; line-height: 1.2; font-size: 15.5px; }
+.days button:first-child { border-left: 0; }
+.days button b { display: block; font-size: 17px; font-weight: 700; }
+.days button.shut { color: var(--muted); }
+.days button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.back { margin: 0; padding: 0; list-style: none; }
+.back li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+.back li b { font-weight: 700; text-align: right; }
+.why { margin-top: 14px; min-height: 3em; font-size: 16px; color: var(--muted); }
+@media (max-width: 860px) { .days button { min-height: 58px; font-size: 13.5px; } .days button b { font-size: 15px; } }
+
+/* ------------------------------------------------------------------ got any vids: the clips, large, edge to edge */
+.vids { padding: clamp(36px, 4vw, 56px) 0 0; border-top: 1px solid var(--line); }
+.vids h2 { font-size: clamp(40px, 5.6vw, 92px); line-height: 1; max-width: 18ch; }
+.vids h2 q { quotes: none; }
+.vids .lede { max-width: 48ch; margin-top: 18px; font-size: clamp(19px, 1.5vw, 22px); }
+.reel { display: flex; gap: 4px; margin-top: clamp(32px, 4vw, 56px); }
+.clip { flex: 1 1 0; min-width: 0; margin: 0; }
+.clip button { all: unset; cursor: pointer; display: block; position: relative; width: 100%; height: min(80vh, 780px); overflow: hidden; background: var(--shade); }
+.clip button:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+.clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clip .tag { position: absolute; left: 0; bottom: 0; padding: 9px 14px 10px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 500; }
+.clip figcaption { margin-top: 10px; padding-left: max(var(--edge), env(safe-area-inset-left, 0px)); font-size: 17px; }
+.clip + .clip figcaption { padding-left: 14px; }
+.vids .say { margin-top: 28px; }
+@media (max-width: 860px) {
+  .reel { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .clip { flex: 0 0 78vw; scroll-snap-align: start; }
+  .clip button { height: auto; aspect-ratio: 9 / 16; }
+}
+
+/* ------------------------------------------------------------------ the plans: on ink */
+.plans { margin-top: clamp(72px, 9vw, 140px); background: var(--ink); color: var(--on-ink); padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
+.plans h2 { font-size: clamp(40px, 5vw, 80px); max-width: 16ch; }
+.plans .lede { margin-top: 18px; max-width: 50ch; font-size: 19px; color: var(--on-ink-soft); }
+.tbl { margin-top: 48px; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--ink-line); }
+thead th { font-weight: 700; font-size: 18px; vertical-align: bottom; }
+thead th small { display: block; font-size: 15px; font-weight: 400; color: var(--on-ink-soft); }
+tbody th { font-weight: 500; width: 30%; }
+td.no { color: #8E8E8A; }
+.small { margin-top: 24px; max-width: 72ch; color: var(--on-ink-soft); font-size: 16px; }
+.small b { color: var(--on-ink); font-weight: 500; }
+@media (max-width: 860px) { .tbl { overflow-x: auto; } table { min-width: 600px; } }
+
+/* ------------------------------------------------------------------ measured, and the exit */
+.meas { padding-top: clamp(56px, 7vw, 96px); }
+.meas h2 { font-size: clamp(28px, 2.8vw, 40px); }
+.meas dl { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 40px; }
+.meas dl div { padding: 16px 0; border-top: 2px solid var(--ink); }
+.meas dt { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.meas dd { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+.exit { padding-top: clamp(72px, 9vw, 140px); padding-bottom: clamp(64px, 8vw, 120px); }
+.exit .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: end; }
+.exit h2 { font-size: clamp(48px, 7vw, 112px); max-width: 11ch; }
+.exit p { max-width: 42ch; font-size: 20px; }
+.acts { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 24px; }
+.mail { display: block; margin-top: 24px; font-size: 16px; color: var(--muted); }
+@media (max-width: 860px) { .exit .wrap { grid-template-columns: 1fr; } }
+footer { padding-top: 28px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; font-size: 14px; color: var(--muted); }
+footer p { max-width: 110ch; }
+@media (max-width: 640px) { footer .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="sfbar gut"><div class="wrap">
+  <a class="wm" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su" aria-label="Sitefloor home">sitefl<svg width="28" height="14" viewBox="0 0 42 21" aria-hidden="true"><rect x="1.9" y="1.9" width="38.2" height="17.2" rx="8.6" fill="none" stroke="#0E0F11" stroke-width="3.8"/><circle cx="31.5" cy="10.5" r="5.2" fill="#E8613C"/></svg>r</a>
+  <nav aria-label="Main"><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#live">Features</a><a href="#top" aria-current="page">Work</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#pricing">Pricing</a><a href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#guides">Guides</a></nav>
+  <a class="sfbtn" href="#mockup"><span>Free mockup</span><span aria-hidden="true">→</span></a>
+</div></div>
+
+<main id="top">
+
+<section class="open" aria-labelledby="h-open">
+  <div class="open-t">
+    <p class="who">Dunnick, a crep cleaner in Leeds</p>
+    <ul class="asks">
+      <li><h1 id="h-open">how much?</h1><span class="a">£25 to deep clean leather, £32 for suede. A suede re-dye is £30, a repaint from £60.</span></li>
+      <li><span class="q" aria-hidden="true">how long?</span><span class="sr-only">How long?</span><span class="a" data-live="long">A deep clean is three of the shop's open days from when it comes in.</span></li>
+      <li><span class="q" aria-hidden="true">are they ready?</span><span class="sr-only">Are they ready?</span><span class="a" data-live="ready">Type the order number from the shop's WhatsApp and the site says where the pair is.</span></li>
+    </ul>
+    <div class="foot-t">
+      <p class="how">Answered just now from Dunnick's prices, hours and order sheet, the way its website answers them, all day, before anyone sends a DM.</p>
+      <a class="btn" href="https://sitefloor1.github.io/sitefloor-templates/crep-cleaner/">Walk through the demo</a>
+    </div>
+  </div>
+  <figure class="film">
+    <img src="media/film-tall.webp" width="896" height="1592" alt="" fetchpriority="high">
+    <video muted loop playsinline preload="none" data-src="media/film-tall.mp4" aria-label="A fine brush repainting the side of a white leather trainer, held in the hand" width="896" height="1592"></video>
+    <figcaption>Dunnick's opening clip</figcaption>
+    <button class="pause" type="button" data-pause aria-pressed="false" hidden>Pause</button>
+  </figure>
+</section>
+
+<section class="inbox gut" aria-labelledby="h-inbox"><div class="wrap">
+  <div class="inbox-h">
+    <h2 id="h-inbox">Seven messages, answered before they're sent.</h2>
+    <p>These are the DMs a crep cleaner answers by hand, between brushes, all day. Each one has a place on Dunnick's site that answers it, from the shop's own numbers.</p>
+  </div>
+
+  <article class="dm wide" id="much" aria-labelledby="h-much">
+    <h2 id="h-much"><q>how much for a deep clean on suede?</q></h2>
+    <p class="sent">The first message, nearly every time.</p>
+    <div class="body">
+      <figure class="still"><img src="media/d-builder.webp" width="1440" height="847" alt="A desktop still of Dunnick's clean builder: four photographs of leather, suede, mesh and canvas with suede chosen; service rows with deep clean £32 and suede re-dye £30 filled in, repaint marked not on suede; the sentence Suede, deep clean and suede re-dye: £62. Back by Saturday 12 Dec.; and Send this on WhatsApp" loading="lazy" decoding="async"></figure>
+      <div class="say">
+        <p>Two questions, both tapped. What are they made of: a photograph of each material. What do they need: rows that fill in, each priced for that material. A repaint can't be chosen on suede, and says so.</p>
+        <p>The price and the day come back as one sentence, and the order goes to WhatsApp already written out, line by line.</p>
+        <p class="plan">The clean builder: Signature <span>· the price table: every plan</span></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="dm wide" id="long" aria-labelledby="h-long">
+    <h2 id="h-long"><q>when would i get them back</q></h2>
+    <p class="sent">Asked about every pair.</p>
+    <div class="body">
+      <figure class="still"><img src="media/d-home.webp" width="1440" height="900" alt="A desktop still of Dunnick's first screen: the shop's clip of a brush repainting a white leather trainer, the name and three links in a rail on the left, and one line under it: Repaints, from £60. Back by Wednesday 16 Dec." loading="lazy" decoding="async"></figure>
+      <div class="say">
+        <p>The first screen is the shop's own clip and one line: a service, its price, and the day it comes back. The line moves through four services and works the day out on the visitor's phone.</p>
+        <p>It counts the shop's open days only. Dropped in on a Monday, when Dunnick is shut, the count starts Tuesday. It never promises a day early.</p>
+        <p class="plan">Every plan</p>
+      </div>
+    </div>
+    <div class="week" aria-labelledby="h-week">
+      <h3 id="h-week">Pick the day a pair comes in</h3>
+      <div class="days" role="group" aria-labelledby="h-week" data-days></div>
+      <ul class="back" aria-live="polite" data-back>
+        <li><span>Deep clean</span><b>3 open days</b></li>
+        <li><span>Suede re-dye</span><b>5 open days</b></li>
+        <li><span>Repaint</span><b>7 open days</b></li>
+      </ul>
+      <p class="why" data-why>Dunnick is open Tuesday to Saturday.</p>
+    </div>
+  </article>
+
+  <article class="dm phone" id="ready" aria-labelledby="h-ready">
+    <h2 id="h-ready"><q>are mine ready yet??</q></h2>
+    <p class="sent">Often sent twice.</p>
+    <div class="body">
+      <figure class="still"><img src="media/p-status.webp" width="780" height="1688" alt="A phone still of Where's my pair?: order number D-2418, and Re-dyed and drying until Tuesday, then brushed and protected. Updated 25 minutes ago. Pair: grey suede low-tops, UK 8. Work: deep clean, suede re-dye, protection. Ready: Tuesday, from midday" loading="lazy" decoding="async"></figure>
+      <div class="say">
+        <p>The customer types the order number from the shop's WhatsApp. The site reads the shop's own Google Sheet, one row an order, and says where the pair is, in the shop's words, with when it was last updated and the day it's ready.</p>
+        <p>If a row hasn't been touched in two days, or the number isn't there, or the sheet can't be read, it says so plainly and tells them to message. It never guesses a stage.</p>
+        <p class="plan">Plus and Signature</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="dm phone flip" id="save" aria-labelledby="h-save">
+    <h2 id="h-save"><q>can you save these</q></h2>
+    <p class="sent">Three blurry photos follow, none of the sole.</p>
+    <div class="body">
+      <figure class="still"><img src="media/p-save.webp" width="780" height="961" alt="A phone still of Can you save these?: Send three photos and we'll tell you honestly what will come back and what won't, with a price. One side, in daylight. The sole. The damage, close up. Send us the photos" loading="lazy" decoding="async"></figure>
+      <div class="say">
+        <p>The site says which three photographs the shop needs: one side in daylight, the sole, and the damage close up. The button opens WhatsApp with the shop's first line, ready for them to attach.</p>
+        <p>Above it, the restorations page prices each kind of work from the same list as the builder, and says what the shop won't take on: crumbling midsoles, full re-soles. The site never promises a pair can be saved. The shop answers that.</p>
+        <p class="plan">Plus and Signature</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="dm phone" id="post" aria-labelledby="h-post">
+    <h2 id="h-post"><q>do u do post? i'm in cardiff</q></h2>
+    <p class="sent">Not everyone lives near Kirkgate.</p>
+    <div class="body">
+      <figure class="still"><img src="media/p-slip.webp" width="780" height="1783" alt="A phone still of the packing slip: Dunnick, 14 Kirkgate, Leeds LS1 6BY, with the order number D-2418, a name, the pair, the work and a Cardiff return address filled in, and Print the slip" loading="lazy" decoding="async"></figure>
+      <div class="say">
+        <p>Send by post is five steps, each led by one word: message, pack, post, pay, back. The address and the return postage sit beside them.</p>
+        <p>Underneath is a packing slip to fill in and print. It starts with whatever they chose in the builder, so the box arrives with the order inside it.</p>
+        <p class="plan">Send by post: Plus and Signature <span>· the packing slip: Signature · on Starter the steps sit on Plan your visit</span></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="dm phone flip" id="care" aria-labelledby="h-care">
+    <h2 id="h-care"><q>how do i keep them clean after</q></h2>
+    <p class="sent">The best message: they're coming back.</p>
+    <div class="body">
+      <figure class="still"><img src="media/p-care.webp" width="780" height="2330" alt="A phone still of Aftercare: leather, with a photograph of grained leather, wipe with a damp cloth, let them dry stuffed with paper, never the washing machine; then suede, with a photograph of suede, brush dry dirt one way, re-protect once a month, never water on a fresh stain" loading="lazy" decoding="async"></figure>
+      <div class="say">
+        <p>Aftercare by material, in the shop's words: what to do, and the one thing never to do. Leather never goes in the washing machine; suede never meets water on a fresh stain.</p>
+        <p>The same four photographs as the builder, so a customer recognises their pair.</p>
+        <p class="plan">Plus and Signature</p>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section class="vids" id="vids" aria-labelledby="h-vids">
+  <div class="gut"><div class="wrap">
+    <h2 id="h-vids"><q>got any vids of ur work?</q></h2>
+    <p class="lede">Crep cleaners film everything, upright, for TikTok. Dunnick's site takes those clips as they are and puts them where customers decide: large, side by side, played when tapped.</p>
+  </div></div>
+  <div class="reel">
+    <figure class="clip"><button type="button" data-clip data-src="media/work-1.mp4" aria-pressed="false" aria-label="Play: a fine brush painting the side of a white leather trainer"><img src="media/work-1.webp" width="562" height="1000" alt="A fine brush painting the side of a white leather trainer, held in the hand" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Play</span></button><figcaption>Repaint, white leather</figcaption></figure>
+    <figure class="clip"><button type="button" data-clip data-src="media/work-2.mp4" aria-pressed="false" aria-label="Play: a white trainer on a stand, a brush working at its side panel"><img src="media/work-2.webp" width="540" height="960" alt="A white trainer on a stand, a brush working at its side panel" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Play</span></button><figcaption>Side panel, repainted</figcaption></figure>
+    <figure class="clip"><button type="button" data-clip data-src="media/work-3.mp4" aria-pressed="false" aria-label="Play: the toe and laces of a white leather trainer, freshly painted"><img src="media/work-3.webp" width="720" height="1280" alt="The toe and laces of a white leather trainer, freshly painted, close up" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Play</span></button><figcaption>Toe box, two coats</figcaption></figure>
+  </div>
+  <div class="gut"><div class="wrap">
+    <div class="say">
+      <p>No app and no embed. Nothing plays until it's tapped, so a customer's data goes on the clip they chose.</p>
+      <p class="plan">Our work: Plus and Signature</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="plans gut" aria-labelledby="h-plans"><div class="wrap">
+  <h2 id="h-plans">What each plan answers.</h2>
+  <p class="lede">Every message ends in the same place: WhatsApp, with the order already written. No booking app to pay for, nothing for the customer to download.</p>
+  <div class="tbl" tabindex="0" role="region" aria-label="What each plan answers">
+  <table>
+    <caption class="sr-only">What each plan answers</caption>
+    <thead><tr><th scope="col">The message</th><th scope="col">Starter<small>£99, then £25 a month</small></th><th scope="col">Plus<small>£199, then £30 a month</small></th><th scope="col">Signature<small>£349, then £35 a month</small></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">how much?</th><td>The price table on the home page</td><td>And its own page, with what each service is</td><td>The clean builder</td></tr>
+      <tr><th scope="row">how long?</th><td>The line under the film</td><td>The line under the film</td><td>And the day in the builder and the WhatsApp order</td></tr>
+      <tr><th scope="row">are they ready?</th><td class="no">Not included</td><td>Where's my pair?</td><td>Where's my pair?</td></tr>
+      <tr><th scope="row">can you save these?</th><td class="no">Not included</td><td>The photographs to send, and restorations</td><td>The photographs to send, and restorations</td></tr>
+      <tr><th scope="row">do you do post?</th><td>The steps on Plan your visit</td><td>Send by post</td><td>And the packing slip</td></tr>
+      <tr><th scope="row">how do I keep them clean?</th><td class="no">Not included</td><td>Aftercare by material</td><td>Aftercare by material</td></tr>
+      <tr><th scope="row">got any vids?</th><td class="no">Not included</td><td>Our work</td><td>Our work</td></tr>
+      <tr><th scope="row">Pages</th><td>Home and Plan your visit</td><td>Up to 5, home included</td><td>Up to 20</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">On Plus, pick the four pages your customers ask about most. <b>Bespoke</b> starts from £1,399, quoted after a call, with the monthly fee quoted too: made from scratch for one shop. Every plan has a 12-month minimum, then runs month to month, and any feature can be added on its own.</p>
+</div></section>
+
+<section class="meas gut" aria-labelledby="h-meas"><div class="wrap">
+  <h2 id="h-meas">Measured on a phone</h2>
+  <dl>
+    <div><dt>£0 a month</dt><dd>For the tools behind it: WhatsApp for orders, a Google Sheet for where each pair is.</dd></div>
+    <div><dt>5 KB</dt><dd>The home page itself, compressed; 10 KB of script on top</dd></div>
+    <div><dt>After the page</dt><dd>When the clip starts loading. The still shows first, and the clip never loads on Save-Data.</dd></div>
+    <div><dt>0.02</dt><dd>Layout shift on the worst page, under Google's 0.1</dd></div>
+  </dl>
+</div></section>
+
+<section class="exit gut" id="mockup" aria-labelledby="h-exit"><div class="wrap">
+  <h2 id="h-exit">Send us three clips.</h2>
+  <div>
+    <p>Your price list, your hours, and three clips from your phone: the ones you'd post anyway. We'll make a free mockup of your home page with your clip on the first screen.</p>
+    <div class="acts">
+      <a class="btn" href="https://claude.ai/artifact/MpMWwNkkrqdjdh8h1kt9su#free">Get a free mockup</a>
+      <a href="https://sitefloor1.github.io/sitefloor-templates/crep-cleaner/">Walk through the demo</a>
+    </div>
+    <span class="mail">hello@sitefloor.com</span>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="gut"><div class="wrap">
+  <p>Dunnick is a fictional crep cleaner made to show the Sitefloor crep kit. Its prices, days, hours, orders and address are demo data. Film on Pexels (free licence): Tima Miroshnichenko. Material photographs in the stills on Pexels (free licence): Eva Bronzini, Magda Ehlers, Patrick and Amanda Cavalcante. The stills are of the Dunnick demo, taken on a Saturday morning.</p>
+  <span>© 2026 Sitefloor</span>
+</div></footer>
+
+<script type="module">
+// Dunnick's hours (Tuesday to Friday 10 to 6, Saturday 10 to 5) and the demo's rule for "back by": count the shop's
+// open days from the first moment it can take the pair, never from a day it's shut or after it has closed.
+const HOURS = { 2: [600, 1080], 3: [600, 1080], 4: [600, 1080], 5: [600, 1080], 6: [600, 1020] };
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = (/** @type {Date} */ d) => d.getUTCDay();
+const add = (/** @type {Date} */ d, /** @type {number} */ n) => new Date(d.getTime() + n * 86400000);
+const isOpen = (/** @type {Date} */ d) => day(d) in HOURS;
+const nextOpen = (/** @type {Date} */ d) => { let x = add(d, 1); while (!isOpen(x)) x = add(x, 1); return x; };
+const dropOff = (/** @type {Date} */ d, /** @type {number|undefined} */ mins) => (isOpen(d) && (mins === undefined || mins < HOURS[day(d)][1]) ? d : nextOpen(d));
+const backBy = (/** @type {Date} */ d, /** @type {number} */ n, /** @type {number|undefined} */ mins) => { let x = dropOff(d, mins); for (let i = 0; i < n; i++) x = nextOpen(x); return x; };
+const words = (/** @type {Date} */ d, /** @type {Date} */ today) => { const gap = Math.round((d.getTime() - today.getTime()) / 86400000); return gap >= 1 && gap <= 6 ? DAYS[day(d)] : `${DAYS[day(d)]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };
+
+// Now, in Leeds.
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+const today = new Date(`${parts.year}-${parts.month}-${parts.day}T12:00:00Z`);
+const mins = Number(parts.hour) * 60 + Number(parts.minute);
+
+const long = document.querySelector("[data-live='long']"), ready = document.querySelector("[data-live='ready']");
+if (long) {
+  const drop = dropOff(today, mins), back = words(backBy(today, 3, mins), today);
+  long.innerHTML = drop.getTime() === today.getTime()
+    ? `Drop a pair in today and a deep clean is back by <b>${back}</b>.`
+    : `Dunnick opens ${words(drop, today)} at 10. Drop a pair in then and a deep clean is back by <b>${back}</b>.`;
+}
+if (ready) ready.innerHTML = `Order D-2418 is re-dyed and drying until <b>${words(nextOpen(today), today)}</b>, then brushed and protected.`;
+
+// The week: the next seven days, each a button.
+const row = document.querySelector("[data-days]"), back = document.querySelector("[data-back]"), why = document.querySelector("[data-why]");
+if (row && back && why) {
+  const pick = (/** @type {number} */ i) => {
+    const d = add(today, i), m = i === 0 ? mins : undefined, drop = dropOff(d, m);
+    row.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    const rows = [["Deep clean", 3], ["Suede re-dye", 5], ["Repaint", 7]];
+    back.innerHTML = rows.map(([n, k]) => `<li><span>${n}</span><b>${words(backBy(d, /** @type {number} */ (k), m), today)}</b></li>`).join("");
+    why.textContent = drop.getTime() === d.getTime()
+      ? `In on ${i === 0 ? "today" : DAYS[day(d)]}, while the shop is open: the count starts the next open day.`
+      : !isOpen(d) ? `Dunnick is shut on ${DAYS[day(d)]}s, so the pair is booked in ${DAYS[day(drop)]} and the count starts after that.`
+      : `The shop has closed for today, so the pair is booked in ${words(drop, today)} and the count starts after that.`;
+  };
+  for (let i = 0; i < 7; i++) {
+    const d = add(today, i), b = document.createElement("button");
+    b.type = "button"; b.className = isOpen(d) ? "" : "shut";
+    b.innerHTML = `<b>${i === 0 ? "Today" : DAYS[day(d)].slice(0, 3)}</b>${d.getUTCDate()}`;
+    b.setAttribute("aria-label", `${i === 0 ? "Today, " : ""}${DAYS[day(d)]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}${isOpen(d) ? "" : ", shop shut"}`);
+    b.addEventListener("click", () => pick(i));
+    row.append(b);
+  }
+  pick(0);
+}
+
+// The opening clip: after the page, never with reduced motion or Save-Data; Pause stops it.
+const vid = /** @type {HTMLVideoElement|null} */ (document.querySelector(".film video")), pause = /** @type {HTMLButtonElement|null} */ (document.querySelector("[data-pause]"));
+const nav = /** @type {Navigator & { connection?: { saveData?: boolean } }} */ (navigator);
+if (vid && pause && !matchMedia("(prefers-reduced-motion: reduce)").matches && !nav.connection?.saveData) {
+  const start = () => { vid.addEventListener("playing", () => vid.classList.add("on"), { once: true }); vid.src = vid.dataset.src ?? ""; vid.play().catch(() => {}); pause.hidden = false; };
+  if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
+  pause.addEventListener("click", () => {
+    const stop = pause.getAttribute("aria-pressed") !== "true";
+    pause.setAttribute("aria-pressed", String(stop)); pause.textContent = stop ? "Play" : "Pause";
+    if (stop) vid.pause(); else vid.play().catch(() => {});
+  });
+}
+
+// The clips: a still until tapped; one plays at a time.
+const clips = /** @type {HTMLButtonElement[]} */ ([...document.querySelectorAll("[data-clip]")]);
+const set = (/** @type {HTMLButtonElement} */ b, /** @type {boolean} */ on) => {
+  let v = b.querySelector("video"); const tag = b.querySelector(".tag");
+  if (on && !v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.src = b.dataset.src ?? ""; b.insertBefore(v, tag); }
+  if (v) { if (on) v.play().catch(() => {}); else v.pause(); v.hidden = !on; }
+  b.setAttribute("aria-pressed", String(on));
+  b.setAttribute("aria-label", `${on ? "Stop" : "Play"}: ${b.querySelector("img")?.alt ?? "clip"}`);
+  if (tag) tag.textContent = on ? "Stop" : "Play";
+};
+clips.forEach((b) => b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; clips.forEach((x) => { if (x !== b && x.getAttribute("aria-pressed") === "true") set(x, false); }); set(b, on); }));
+</script>
+
+</body>
+</html>
