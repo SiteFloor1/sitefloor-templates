@@ -1,0 +1,22 @@
+/* Where's my pair: the order number set large, the answer under it, the shop's stages as a plain list. */
+.cr-status { max-width: 760px; }
+.cr-ask label { display: block; font-size: 16px; color: var(--muted); margin-bottom: 6px; }
+.cr-ask div { display: grid; grid-template-columns: 1fr auto; border: 2px solid var(--text); }
+.cr-ask input { border: 0; border-radius: 0; background: transparent; color: var(--text); font: inherit; font-weight: 700; font-size: 34px; line-height: 1.2; padding: 12px 16px; min-width: 0; text-transform: uppercase; }
+.cr-ask input::placeholder { color: var(--muted); font-weight: 400; }
+.cr-ask input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.cr-ask button { border: 0; background: var(--text); color: var(--bg); cursor: pointer; font: inherit; font-weight: 500; font-size: 18px; padding: 0 28px; }
+.cr-got { margin-top: 30px; min-height: 330px; } /* room for a found order, so nothing below moves when it fills */
+.cr-got-say { font-weight: 700; font-size: 26px; line-height: 1.25; margin: 0; max-width: 22em; }
+.cr-got-when { font-size: 15.5px; color: var(--muted); margin: 8px 0 20px; }
+.cr-got-facts { margin: 0; }
+.cr-got-facts > div { display: grid; grid-template-columns: 88px 1fr; padding: 12px 0; border-top: 1px solid var(--line); font-size: 18px; }
+.cr-got-facts > div:last-child { border-bottom: 1px solid var(--line); }
+.cr-got-facts dt { color: var(--muted); }
+.cr-got-facts dd { margin: 0; font-weight: 500; }
+.cr-stages { margin-top: 56px; }
+.cr-stages h2 { font-size: 24px; margin-bottom: 14px; }
+.cr-stages ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 18px; color: var(--muted); }
+.cr-stages li.is-now { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.cr-stages li.is-done { color: var(--text); }
+@media (max-width: 820px) { .cr-got { min-height: 400px; } .cr-ask input { font-size: 26px; padding: 10px 12px; } .cr-ask button { padding: 0 18px; font-size: 17px; } .cr-got-say { font-size: 21px; } }

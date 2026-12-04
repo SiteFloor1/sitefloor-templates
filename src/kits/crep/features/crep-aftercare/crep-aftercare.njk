@@ -1,0 +1,13 @@
+{#- Aftercare by material: the shop's own steps for each upper, and the one thing never to do. -#}
+{%- set a = site.aftercare %}
+<section class="cr-care" data-feature="crep-aftercare">
+  {%- for x in a.items %}
+  {%- set m = site | crepMaterial(x.material) %}
+  <article class="cr-care-m">
+    <h2>{{ m.name }}</h2>
+    <img src="{{ m.photo.src | img }}" alt="{{ m.photo.alt }}" width="{{ m.photo.width }}" height="{{ m.photo.height }}" loading="lazy" decoding="async">
+    <ul>{% for s in x.steps %}<li>{{ s }}</li>{% endfor %}</ul>
+    {%- if x.never %}<p class="cr-never"><b>Never:</b> {{ x.never }}</p>{% endif %}
+  </article>
+  {%- endfor %}
+</section>

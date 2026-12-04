@@ -1,0 +1,12 @@
+---
+layout: core/layouts/base.njk
+pageId: post
+permalink: post.html
+feature: crep-post
+eleventyComputed:
+  title: "{{ site.postPage.title | plain }}"
+  description: "Post a pair to {{ site.business.name }}, {{ site.location.locality }}: the steps, the address and return postage."
+---
+{%- set ph = site.postPage %}
+{% include "kits/crep/partials/page-head.njk" %}
+{% include "kits/crep/features/crep-post/crep-post.njk" %}

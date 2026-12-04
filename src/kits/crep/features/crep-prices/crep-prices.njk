@@ -1,0 +1,15 @@
+{#- Prices by service and material, with the open days each takes. A real table; on a phone each service is a block. -#}
+{%- set c = site.crep %}
+{%- set sec = site.sections.prices or {} %}
+<section id="prices" class="cr-prices" data-feature="crep-prices">
+  <h2{% if pageId != "index" %} class="sr-only"{% endif %}>{{ sec.title or "What it costs" }}</h2>
+  <table>
+    <thead><tr><th scope="col"><span class="sr-only">Service</span></th>{% for m in c.materials %}<th scope="col">{{ m.name }}</th>{% endfor %}<th scope="col">Takes</th></tr></thead>
+    <tbody>
+      {%- for s in c.services %}
+      <tr><th scope="row">{{ s.name }}</th>{% for m in c.materials %}{% set p = s.prices[m.id] %}<td data-m="{{ m.name }}"{% if p is not defined %} class="no"{% endif %}>{% if p is defined %}{{ "from " if s.from }}{{ p | pounds }}{% else %}<span class="sr-only">not offered</span>{% endif %}</td>{% endfor %}<td class="t">{{ s.days }} {{ "day" if s.days == 1 else "days" }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- if pageId == "index" and "crep-prices-page" | enabled %}<p class="cr-more"><a href="{{ 'prices' | href }}"{{ "crep-prices-page" | tierAttr | safe }}>Every service, with what's included</a></p>{% endif %}
+</section>

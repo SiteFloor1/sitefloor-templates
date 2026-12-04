@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**91 of 99 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
+**91 of 100 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -75,6 +75,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/chalden | 2 | 2 |
 | demos/cleaning | 6 | 3 |
 | demos/construction | 40 | 4 |
+| demos/crep-cleaner | 0 | 0 |
 | demos/dessert | 91 | 1 |
 | demos/detailing | 5 | 4 |
 | demos/driving | 15 | 4 |
@@ -1611,6 +1612,12 @@ Clean.
 | TYPE-05 | heading-run | `article.wrap.bd-sv > div.bd-sv-text > div > h2.bd-h3` | basements, extensions, kitchens, listed, lofts, new-builds, whole-house | desktop, phone | “What it includes” mixes style (normal / italic) |
 | TYPE-05 | heading-run | `div.wrap > div.hv-intro > div.hv-lead > h1.hv-h1` | index | desktop, phone | “Build it here first.” mixes style (normal / italic) |
 | TYPE-06 | heading-colour | `#sv-victorian-h` | survey | desktop, phone | “Victorian or Edwardian before 1919” in 2 colours |
+<!-- /site -->
+
+<!-- site demos/crep-cleaner blocking=0 report=0 -->
+### demos/crep-cleaner (Dunnick)
+
+Clean.
 <!-- /site -->
 
 <!-- site demos/dessert blocking=91 report=1 -->

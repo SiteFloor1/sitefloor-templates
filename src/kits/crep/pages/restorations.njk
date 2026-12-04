@@ -1,0 +1,12 @@
+---
+layout: core/layouts/base.njk
+pageId: restorations
+permalink: restorations.html
+feature: crep-restorations
+eleventyComputed:
+  title: "{{ site.restorationsPage.title | plain }}"
+  description: "Restorations at {{ site.business.name }}, {{ site.location.locality }}: repaints, re-dyes and sole work, and what we don't do."
+---
+{%- set ph = site.restorationsPage %}
+{% include "kits/crep/partials/page-head.njk" %}
+{% include "kits/crep/features/crep-restorations/crep-restorations.njk" %}
