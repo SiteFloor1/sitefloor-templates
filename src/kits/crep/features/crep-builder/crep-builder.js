@@ -28,7 +28,8 @@ export function init(root, ctx) {
       if (out) out.textContent = p === null ? `not on ${m.name.toLowerCase()}` : priceWords(p, s.from);
     }
     const q = quote(data.services, material, /** @type {string[]} */ ([...picked]));
-    sum.textContent = quoteWords(m, q, ctx.now().date, ctx.data.hours);
+    const n = ctx.now();
+    sum.textContent = quoteWords(m, q, n.date, ctx.data.hours, n.minutes);
     const msg = q.items.length ? orderMessage(data.order.opener, m, q, data.order.dropOff) : data.order.opener;
     send.href = ctx.waHref(msg);
     send.dataset.waText = msg;

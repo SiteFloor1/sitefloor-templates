@@ -3,7 +3,7 @@
  * The film and the line. The still paints first; once the page has loaded the film for this screen (wide, or the
  * upright cut on phones) starts muted and fades in. Never with reduced motion or Save-Data; stops for Pause and while
  * the tab is hidden. The line under it ([data-cr-line], set by the look's hero) says one service, its price and the
- * day it comes back from the shop's own hours, and moves to the next service every seven seconds; it holds still when
+ * day it comes back from the shop's own hours (counted from the next time the shop is open), and moves to the next service every seven seconds; it holds still when
  * motion is paused or reduced, and its day is always worked out on the visitor's day.
  */
 import { lineFor } from "../../lib/crep.js";
@@ -30,7 +30,7 @@ export function init(root, ctx) {
   const line = /** @type {HTMLElement|null} */ (document.querySelector("[data-cr-line]"));
   const services = data.line.map((/** @type {string} */ id) => data.services.find((/** @type {any} */ s) => s.id === id)).filter(Boolean);
   let at = 0;
-  const say = () => { if (line && services[at]) line.textContent = lineFor(services[at], ctx.now().date, ctx.data.hours); };
+  const say = () => { if (line && services[at]) { const n = ctx.now(); line.textContent = lineFor(services[at], n.date, ctx.data.hours, n.minutes); } };
   say();
   /** @type {number|undefined} */ let timer;
   const turn = () => {

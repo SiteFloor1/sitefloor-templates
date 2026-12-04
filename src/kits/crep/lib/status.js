@@ -14,6 +14,9 @@ import { parseCsv, parseSheetTime } from "../../../core/lib/sheet.js";
 /** Order numbers as the shop writes them: letters, numbers and dashes, any case. @param {unknown} v */
 export const normaliseOrder = (v) => String(v ?? "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16);
 
+/** A row's time may run this far ahead of the visitor's clock before it counts as a typo. */
+const FUTURE_SLACK_MS = 5 * 60_000;
+
 /**
  * @param {string} text @param {string} code @param {number} nowMs @param {string} timeZone @param {number} staleAfterHours @param {Stage[]} stages
  * @returns {Lookup}
@@ -26,11 +29,15 @@ export function pairFromCsv(text, code, nowMs, timeZone, staleAfterHours, stages
   if (["order", "stage", "updated_at"].some((k) => col(k) < 0)) return { ok: false, reason: "unreadable" };
   const want = normaliseOrder(code);
   if (!want) return { ok: false, reason: "unknown" };
-  const row = rows.slice(1).find((r) => normaliseOrder(r[col("order")]) === want);
-  if (!row) return { ok: false, reason: "unknown" };
+  // An order can be on more than one row (a row added per update): the latest readable one speaks for it.
+  const matches = rows.slice(1).filter((r) => normaliseOrder(r[col("order")]) === want);
+  if (!matches.length) return { ok: false, reason: "unknown" };
+  const timed = matches.map((r) => ({ r, at: parseSheetTime(String(r[col("updated_at")] ?? ""), timeZone) })).filter((x) => !Number.isNaN(x.at)).sort((a, b) => b.at - a.at);
+  if (!timed.length) return { ok: false, reason: "unreadable" };
+  const { r: row, at: updated } = timed[0];
   const cell = (/** @type {string} */ k) => (col(k) < 0 ? "" : String(row[col(k)] ?? "").trim());
-  const updated = parseSheetTime(cell("updated_at"), timeZone);
-  if (Number.isNaN(updated)) return { ok: false, reason: "unreadable" };
+  // A time ahead of now is a typo, not news.
+  if (updated - nowMs > FUTURE_SLACK_MS) return { ok: false, reason: "unreadable" };
   if (nowMs - updated > staleAfterHours * 3600_000) return { ok: false, reason: "stale" };
   const stage = stages.find((s) => s.id === cell("stage").toLowerCase());
   if (!stage) return { ok: false, reason: "unreadable" };

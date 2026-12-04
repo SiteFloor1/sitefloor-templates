@@ -15,5 +15,6 @@ on to the next service every seven seconds.
 ## Rules
 - The still paints first; the film loads after the page and never with reduced motion or Save-Data. Pause stops both
   the film and the line (WCAG 2.2.2).
-- "Back by" counts the shop's open days from its own hours, on the visitor's day. Prices are the shop's.
+- "Back by" counts the shop's open days from the next time it is open: on a closed day or after closing, the count
+  starts from the next open day. It is never early. Prices are the shop's.
 - Nothing is ever set on top of the film. No brand logo or name in frame: crop it out or use another clip.

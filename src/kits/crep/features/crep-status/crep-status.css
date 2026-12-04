@@ -6,7 +6,7 @@
 .cr-ask input::placeholder { color: var(--muted); font-weight: 400; }
 .cr-ask input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .cr-ask button { border: 0; background: var(--text); color: var(--bg); cursor: pointer; font: inherit; font-weight: 500; font-size: 18px; padding: 0 28px; }
-.cr-got { margin-top: 30px; min-height: 250px; }
+.cr-got { margin-top: 30px; min-height: 330px; } /* room for a found order, so nothing below moves when it fills */
 .cr-got-say { font-weight: 700; font-size: 26px; line-height: 1.25; margin: 0; max-width: 22em; }
 .cr-got-when { font-size: 15.5px; color: var(--muted); margin: 8px 0 20px; }
 .cr-got-facts { margin: 0; }
@@ -19,4 +19,4 @@
 .cr-stages ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 18px; color: var(--muted); }
 .cr-stages li.is-now { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .cr-stages li.is-done { color: var(--text); }
-@media (max-width: 820px) { .cr-ask input { font-size: 26px; padding: 10px 12px; } .cr-ask button { padding: 0 18px; font-size: 17px; } .cr-got-say { font-size: 21px; } }
+@media (max-width: 820px) { .cr-got { min-height: 400px; } .cr-ask input { font-size: 26px; padding: 10px 12px; } .cr-ask button { padding: 0 18px; font-size: 17px; } .cr-got-say { font-size: 21px; } }

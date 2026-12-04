@@ -73,9 +73,10 @@ test("an order number gives its stage; an unknown one gives a plain sentence and
   const errors = watchErrors(page);
   await page.goto(srv.base + "/status");
   const s = page.locator("[data-feature='crep-status']");
-  await expect(s.locator("[data-cr-say]")).toContainText("Re-dyed this morning");
+  await expect(s.locator("[data-cr-say]")).toContainText(/^Re-dyed and drying until \w+, then brushed and protected\.$/);
   await expect(s.locator("[data-cr-stage='drying']")).toHaveAttribute("aria-current", "step");
-  await expect(s.locator("[data-cr-ready]")).toHaveText("Friday, from midday");
+  // The test day is a Monday (the shop is shut): the next open day is Tuesday, worked out on the day.
+  await expect(s.locator("[data-cr-ready]")).toHaveText("Tuesday, from midday");
   await s.locator("[data-cr-order]").fill("d-0000");
   await s.locator("button[type=submit]").click();
   await expect(s.locator("[data-cr-say]")).toContainText("isn't on our list");

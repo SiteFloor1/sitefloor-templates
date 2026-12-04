@@ -14,4 +14,5 @@ One row per order, published as CSV: `order, pair, work, stage, note, ready, upd
 ## Rules
 - Fails closed: an unknown number, a row not updated within `staleAfterHours`, a stage the site doesn't know or a sheet
   that can't be read shows one plain sentence and no stage. Never a guess.
+- An order on more than one row shows its latest row. A time ahead of now is treated as unreadable.
 - The stages are shown as words, the current one marked; no progress bar.
