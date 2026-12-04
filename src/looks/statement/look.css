@@ -3,7 +3,7 @@
    printed as a statement card that overlaps one wide photograph of the street (dotted leaders, pence, the first year
    under a double rule). Ivory ground and paper; holly green for the header band, the footer and the one filled
    button; pewter hairlines and a pewter frame inside the card. One family, Frank Ruhl Libre: 300 for the headline,
-   400 for reading, 500 for the name in spaced capitals and the totals. Motion: none. Layout: asymmetric, the card
+   400 for reading, 500 for the name and the totals. Motion: none. Layout: asymmetric, the card
    lifted into the photograph, then ruled tables like a printed report.
    ========================================================================= */
 :root {
@@ -48,7 +48,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .st-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--band-muted); }
 .st-brand img { display: block; height: 40px; width: auto; }
 .st-brand .st-seal { width: 46px; height: 46px; flex: none; color: var(--band-muted); }
-.st-word { color: var(--on-band); font-weight: 500; font-size: 19px; letter-spacing: .34em; text-transform: uppercase; }
+.st-word { color: var(--on-band); font-weight: 500; font-size: 25px; line-height: 1; letter-spacing: .005em; }
 .st-nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 30px); font-size: 16px; }
 .st-nav a { color: var(--band-muted); text-decoration: none; padding-block: 6px; }
 .st-nav a:hover, .st-nav a[aria-current="page"] { color: var(--on-band); text-decoration: underline; text-underline-offset: 6px; }
@@ -59,7 +59,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .st-menu .st-close, .st-menu[aria-expanded="true"] .st-open { display: none; }
 .st-menu[aria-expanded="true"] .st-close { display: inline; }
 @media (max-width: 1080px) { .st-nav { display: none; } .st-menu { display: inline-flex; align-items: center; } }
-@media (max-width: 600px) { .st-word { font-size: 15px; letter-spacing: .26em; } .st-brand .st-seal { width: 38px; height: 38px; } }
+@media (max-width: 600px) { .st-word { font-size: 21px; } .st-brand .st-seal { width: 38px; height: 38px; } }
 .st-sheet a { font-family: var(--font-display); font-size: 28px; font-weight: 400; border-bottom: 1px solid var(--line); }
 .st-sheet-now, .st-sheet-addr { color: var(--text); font-size: inherit; font-weight: 400; }
 
@@ -70,7 +70,7 @@ main section.st-hero { padding: 0 0 clamp(16px, 3vw, 40px); }
 .st-photo figcaption { position: absolute; left: 12px; bottom: 8px; font-size: 11px; color: var(--on-photo); opacity: .8; text-shadow: 0 1px 2px var(--photo-scrim); }
 .st-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 520px); gap: clamp(40px, 6vw, 96px); align-items: start; }
 .st-lead-t { padding-top: 52px; }
-.st-kick { margin: 0 0 14px; color: var(--muted); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.st-kick { margin: 0 0 14px; color: var(--muted); font-size: 17px; font-style: italic; }
 .st-lead h1 { margin: 0; font-weight: 300; font-size: clamp(2.4rem, 3.5vw, 3.25rem); line-height: 1.08; letter-spacing: -.012em; max-width: 17ch; }
 .st-sub { margin: 20px 0 0; font-size: 19px; color: var(--muted); max-width: 34ch; }
 .st-reg { margin-top: 18px; font-size: 16px; }
@@ -106,7 +106,7 @@ main header.if-ph { padding-block: clamp(40px, 6vw, 80px) clamp(28px, 4vw, 48px)
 .foot.st-foot { margin-top: clamp(48px, 6vw, 72px); background: var(--band); color: var(--band-muted); padding: 40px 0 36px; font-size: 14px; line-height: 1.55; border: 0; }
 .st-foot a { color: var(--on-band); }
 .st-foot-top { display: grid; grid-template-columns: auto 1fr; gap: 12px 48px; align-items: baseline; padding-bottom: 22px; border-bottom: 1px solid var(--band-line); }
-.st-foot-word { margin: 0; color: var(--on-band); font-weight: 500; font-size: 17px; letter-spacing: .3em; text-transform: uppercase; }
+.st-foot-word { margin: 0; color: var(--on-band); font-weight: 500; font-size: 23px; letter-spacing: .005em; }
 .st-foot address { font-style: normal; }
 .st-foot-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .st-foot-links a { text-decoration: none; } .st-foot-links a:hover { text-decoration: underline; }
@@ -124,3 +124,10 @@ main header.if-ph { padding-block: clamp(40px, 6vw, 80px) clamp(28px, 4vw, 48px)
 @media (max-width: 760px) { .mbar.st-bar { display: grid; } body { padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)); } }
 
 @media print { .nav, .mbar, .foot, .mnav { display: none !important; } body { background: none; } }
+
+/* ---------------------------------------------------------------- shared find-us and visit labels, as a printed report
+   sets them: the row's name in roman 500, sentence case, no spacing; this-moment marks stay still (no motion here). */
+.phero .kick, .pv-board-head span, .where-k { font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.pv-topic h3 { font-size: 19px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text); }
+.hrs tr.today th::after { font-size: 13px; font-style: italic; letter-spacing: 0; text-transform: none; }
+.now .dot { animation: none; }

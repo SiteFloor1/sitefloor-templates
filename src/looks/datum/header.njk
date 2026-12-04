@@ -2,7 +2,7 @@
     then Request with the bloom line under it. On phones, Menu opens the pages full screen. -#}
 <header class="nav dt-nav"><div class="wrap dt-nav-in">
   <a class="dt-brand" href="{{ 'index' | href }}" aria-label="{{ site.business.name }}, home">
-    {%- if site.brand and site.brand.logo %}<img src="{{ site.brand.logo | img }}" alt="" height="24">{% else %}{% include "looks/datum/parts/mark.njk" %}<span class="dt-word">{{ site.business.name.split(" ")[0] | upper }}</span>{% endif %}
+    {%- if site.brand and site.brand.logo %}<img src="{{ site.brand.logo | img }}" alt="" height="24">{% else %}{% include "looks/datum/parts/mark.njk" %}<span class="dt-word">{{ site.business.name.split(" ")[0] }}</span>{% endif %}
   </a>
   <nav class="dt-links" aria-label="Main">
     {%- for item in site.nav | navItems(pageId) %}{% if not item.foot %}
