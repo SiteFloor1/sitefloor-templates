@@ -661,6 +661,8 @@ itself loads after the page and never with reduced motion or Save-Data: wide 177
 Images: four material photographs (720×720 WebP, 35 to 139 KB), lazy. Our work shows three upright stills (15 to
 41 KB, lazy), never wider than 560px on the home page; a clip (0.7 to 2.1 MB) loads only when tapped. Order status, the builder and the packing slip are text
 and CSS: no images; order status makes one request (the shop's sheet) when a number is typed.
+Layout shift (Chrome, CPU slowed 4×, fonts held back 1.2 s), 4 Dec 2026: home 0, order status 0, Send by post
+0.02 at 360 wide as Parkinsans swaps in; the worst page, under Google's 0.1.
 Fallback font size-matched against Liberation Sans in three bands: 400 size-adjust 111.6% (ascent 94.1%, descent
 31.4%), 500 112.9% (93%, 31%), 700 107.7% (97.5%, 32.5%).
 The client fixture (Plus, no builder, slip, clips or aftercare): builds with no demo code; JS 7.5 KB gz, CSS 8.1 KB

@@ -101,6 +101,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Clémence (skin clinic) | case-studies/clemence | beauty | Antic Didone | Baskervville | |
 | Larrick (electrician) | case-studies/corbel | electrician | Encode Sans Expanded | Encode Sans | |
 | Datum Hire (car hire) | case-studies/datum-hire | car-hire | Overpass | Overpass | Overpass Mono |
+| Dunnick (crep cleaner) | case-studies/dunnick | crep-cleaner | Parkinsans | Parkinsans | |
 | Elsden (car storage) | case-studies/elsden | garage | Cardo | Radio Canada | |
 | Fendle (street-food stalls) | case-studies/fendle | stalls | Gabarito | Labrada | |
 | Ostley (tailor) | case-studies/fennick-lowe | tailor | Della Respira | Commissioner | |
