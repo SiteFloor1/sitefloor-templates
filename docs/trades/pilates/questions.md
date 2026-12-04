@@ -12,7 +12,7 @@ and a first-timers' question list. Every class, price, policy and date on a clie
 | I've never done reformer. Which class first? Is there an induction? | `first-class` (the class to book, then the steps); `class-finder` (Plus) |
 | What's on today, and is there a place? | `timetable` (next classes in the hero, the week below); `spaces-left` (Plus) draws the room's reformers |
 | A class is full. Can I get on a list? | `waitlist` (Plus): a WhatsApp message naming the class, day and time |
-| How many people are in a class? | the reformer marks (the room's size) and a question in Plan your visit |
+| How many people are in a class? | free places beside each class ("2 of 6 free", the room's size) and a question in Plan your visit |
 | What does a class cost? Packs? Is there an intro offer? | `intro-card` (Plus) with the studio's own price and Stripe link; packs in the questions |
 | What do I wear? Grip socks? Can I buy them there? | `first-class` steps and the questions |
 | Can I come pregnant, or after a baby? With an injury? | class types (pre and postnatal, in the studio's words); the questions; a private session first |

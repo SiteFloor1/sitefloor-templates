@@ -88,6 +88,8 @@ export function reformerMarks(reformers, left) {
 
 /** "2 left", "1 left", "Full". @param {number} left */
 export const placesWords = (left) => (left <= 0 ? "Full" : `${left} left`);
+/** Places as plain words against the room: "2 of 6 free", or "Full". @param {number} left @param {number} of */
+export const freeWords = (left, of) => (left <= 0 ? "Full" : `${Math.min(left, of)} of ${of} free`);
 
 /**
  * Find your first class: three answers in, the studio's own choice of class out. The studio maps each answer to one
