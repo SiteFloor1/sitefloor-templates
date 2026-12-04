@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**91 of 100 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
+**89 of 100 sites have blocking failures: 1813 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -66,7 +66,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/ballet | 9 | 0 |
 | demos/barber | 0 | 2 |
 | demos/barber-street | 0 | 2 |
-| demos/bridal | 36 | 4 |
+| demos/bridal | 0 | 4 |
 | demos/bridalbeauty | 4 | 4 |
 | demos/cafe | 61 | 5 |
 | demos/cakes | 9 | 4 |
@@ -79,7 +79,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/dessert | 91 | 1 |
 | demos/detailing | 5 | 4 |
 | demos/driving | 15 | 4 |
-| demos/electrician | 39 | 1 |
+| demos/electrician | 0 | 1 |
 | demos/elsden | 8 | 4 |
 | demos/florist | 6 | 1 |
 | demos/florist-social | 3 | 2 |
@@ -1295,51 +1295,15 @@ Clean.
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look staith shows the shared FAQ markup; give it src/looks/staith/features/questions.njk |
 <!-- /site -->
 
-<!-- site demos/bridal blocking=36 report=4 -->
+<!-- site demos/bridal blocking=0 report=4 -->
 ### demos/bridal (Wexley)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `div.wrap.dv-hero-in > div.dv-side > p.dv-now > span.dot` | index | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look dove shows the shared Plan your visit page markup; give it src/looks/dove/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look dove shows the shared FAQ markup; give it src/looks/dove/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look dove shows the shared find-us block markup; give it src/looks/dove/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, brides, fittings, gowns, our-story, team, visit, vouchers | desktop, phone | 8 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#gowns > article.bd-ed > div.bd-ed-credit > p.bd-ed-h` | index | desktop, phone | “Maison Vérane” 0.160em |
-| TYPE-02 | tracked-caps | `#harriet > div > span.b-role` | team | desktop, phone | “Head stylist · Tue–Sat” 0.200em |
-| TYPE-02 | tracked-caps | `#joss > div > span.b-role` | team | desktop, phone | “Stylist · Wed–Sat” 0.200em |
-| TYPE-02 | tracked-caps | `#main > header.ph > div.wrap.ph-in > p.ph-k` | 404, brides, fittings, gowns, vouchers | desktop, phone | “Not found” 0.180em |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > nav.crumb` | our-story, team, work | desktop, phone | “/ A first floor off Sloane Avenue” 0.180em |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | our-story, team, work | desktop, phone | “Our story” 0.180em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > nav.crumb` | visit | desktop, phone | “/ Finding the mews.” 0.180em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.180em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.180em |
-| TYPE-02 | tracked-caps | `#mireille > div > span.b-role` | team | desktop, phone | “The workroom · Tue–Fri” 0.200em |
-| TYPE-02 | tracked-caps | `div.bd-ticket > dl.bd-facts > div > dt` | index | desktop, phone | “Fee” 0.160em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | vouchers | desktop, phone | “After you order” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “6 Vane Mews, SW3 3RX” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Fittings” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > form.bd-finder > label.bd-field > span.bd-k` | gowns | desktop, phone | “Designer” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > ol.bd-show-list > li.bd-show.rv > p.bd-show-kind` | index | desktop, phone | “Sample sale” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.bd-veil-list > li.bd-veil > p.bd-veil-l` | fittings | desktop, phone | “110 cm” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.bd-salon-in > div.bd-salon-t > div.bd-ticket > p.bd-k` | index | desktop, phone | “Your first appointment” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.dv-hero-in > div.dv-mirror > figure.dv-pane.dv-pane-c > figcaption` | index | desktop, phone | “Front” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.dv-hero-in > div.dv-mirror > figure.dv-pane.dv-pane-l > figcaption` | index | desktop, phone | “Side” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.dv-hero-in > div.dv-mirror > figure.dv-pane.dv-pane-r > figcaption` | index | desktop, phone | “The collar” 0.180em |
-| TYPE-02 | tracked-caps | `footer.foot.dv-foot > div.wrap.dv-foot-in > div.dv-foot-name > p.dv-foot-what` | index, 404, brides, fittings, gowns, our-story, privacy, team, visit, vouchers, work | desktop, phone | “Bridal salon, Chelsea” 0.180em |
-| TYPE-02 | tracked-caps | `footer.foot.dv-foot > div.wrap.dv-foot-in > div.dv-foot-name > p.dv-foot-word` | index, 404, brides, fittings, gowns, our-story, privacy, team, visit, vouchers, work | desktop, phone | “Wexley” 0.280em |
-| TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | vouchers | desktop, phone | “Amount” 0.120em |
-| TYPE-02 | tracked-caps | `header.nav.dv-nav > div.wrap.dv-nav-in > a.dv-mark > span.dv-word` | index, 404, brides, fittings, gowns, our-story, privacy, team, visit, vouchers, work | desktop, phone | “Wexley” 0.320em |
-| TYPE-02 | tracked-caps | `header.ph > div.wrap.ph-in > p.ph-k > a` | 404, brides, fittings, gowns, vouchers | desktop, phone | “Wexley” 0.180em |
-| TYPE-02 | tracked-caps | `header.phero > div.wrap > nav.crumb > a` | our-story, team, work | desktop, phone | “Home” 0.180em |
-| TYPE-02 | tracked-caps | `header.phero.pv-hero > div.wrap > nav.crumb > a` | visit | desktop, phone | “Home” 0.180em |
-| TYPE-02 | tracked-caps | `ol.dv-quotes > li > figure.dv-quote.rv > figcaption` | brides | desktop, phone | “Hannah W. · August 2026” 0.160em |
-| TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | fittings | desktop, phone | “The workroom” 0.180em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-04 | thin-on-photo | `#gowns > article.bd-ed > div.bd-ed-credit > p.bd-ed-n` | index | desktop | weight 300 at 63px: “Odile” |
-| TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding the mews.” mixes style (normal / italic) |
 <!-- /site -->
 
 <!-- site demos/bridalbeauty blocking=4 report=4 -->
@@ -1761,51 +1725,12 @@ Clean.
 | TYPE-06 | heading-colour | `#ds-h` | index, book | desktop, phone | “Next free lessons Sample” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/electrician blocking=39 report=1 -->
+<!-- site demos/electrician blocking=0 report=1 -->
 ### demos/electrician (Larrick)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.bh-vis-in.bh-vis-only > div.bh-timer > p.bh-timer-now > span.dot` | visit | desktop, phone | ping forever |
 | MOTION-01 (report) | shared-reveal | `body` | index, ev-charging, lighting, projects, your-project | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#asha > div.bh-person-n > p.bh-eng` | team | desktop, phone | “Electrician, approved · Mon–Sat · 11 yea” 0.200em |
-| TYPE-02 | tracked-caps | `#main > header.ph > div.wrap.ph-in > p.ph-k` | 404, about, ev-charging, lighting, projects, team, visit, work, your-home, your-project | desktop, phone | “Not found” 0.200em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.200em |
-| TYPE-02 | tracked-caps | `#main > section.shot.bh-band > p.wrap.bh-band-cap > span` | index | desktop, phone | “Inside and out” 0.200em |
-| TYPE-02 | tracked-caps | `#questions > div.wrap > div.bh-allq-g > h3.bh-allq-t` | visit | desktop, phone | “Before we start” 0.200em |
-| TYPE-02 | tracked-caps | `#tom > div.bh-person-n > p.bh-eng` | team | desktop, phone | “Lighting designer · Mon–Fri · 16 years” 0.200em |
-| TYPE-02 | tracked-caps | `div.el-villa-stage > div.el-villa-head > button.el-villa-open > span` | index | desktop, phone | “Light the house” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.bh-revs > figure.bh-rev > figcaption.bh-eng` | projects | desktop, phone | “Anna L. · September 2026” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.bh-vc > div.bh-vc-plate > p.bh-eng` | lighting | desktop, phone | “Larrick” 0.240em |
-| TYPE-02 | tracked-caps | `div.wrap.el-board-in > div.el-chart > p.el-chart-h > span` | index | desktop, phone | “Cct” 0.140em |
-| TYPE-02 | tracked-caps | `div[data-feature=scene-keypad].el-keypad > button.el-key > span` | index | desktop, phone | “AWAY” 0.200em |
-| TYPE-02 | tracked-caps | `footer.foot.bh-foot > div.wrap.bh-foot-in > div.bh-foot-name > p.bh-foot-word` | index, 404, about, ev-charging, lighting, privacy, projects, team, visit, work, your-home, your-project | desktop, phone | “Larrick” 0.420em |
-| TYPE-02 | tracked-caps | `form.bh-vc-form > div > fieldset.bh-vc-amts > legend.bh-eng` | lighting | desktop, phone | “Amount” 0.200em |
-| TYPE-02 | tracked-caps | `form.bh-vc-form > div > label.bh-vc-f > span.bh-eng` | lighting | desktop, phone | “For” 0.200em |
-| TYPE-02 | tracked-caps | `header.nav.bh-nav > div.wrap.bh-nav-in > a.bh-mark > b` | index, 404, about, ev-charging, lighting, privacy, projects, team, visit, work, your-home, your-project | desktop, phone | “Larrick” 0.420em |
-| TYPE-02 | tracked-caps | `header.nav.bh-nav > div.wrap.bh-nav-in > a.bh-mark > small` | index, 404, about, ev-charging, lighting, privacy, projects, team, visit, work, your-home, your-project | desktop, phone | “Electrical” 0.340em |
-| TYPE-02 | tracked-caps | `header.ph > div.wrap.ph-in > p.ph-k > a` | 404, about, ev-charging, lighting, projects, team, visit, work, your-home, your-project | desktop, phone | “Larrick” 0.200em |
-| TYPE-02 | tracked-caps | `section.bh-spec-sec > div.wrap.bh-spec > div.bh-spec-b > h2.bh-spec-h` | visit | desktop, phone | “Access” 0.200em |
-| TYPE-02 | tracked-caps | `section[data-feature=gallery].bh-wall-sec > div.wrap > div.bh-keys > button` | work | desktop, phone | “Everything” 0.200em |
-| TYPE-02 | tracked-caps | `table.bh-timer-t > tbody > tr > th` | visit | desktop, phone | “Mon” 0.200em |
-| TYPE-02 | tracked-caps | `table.bh-timer-t > tbody > tr.today > th` | visit | desktop, phone | “Fri” 0.200em |
-| TYPE-02 | tracked-caps | `ul.bh-plinks > li > a > span.bh-eng` | projects | desktop, phone | “Car chargers” 0.200em |
-| TYPE-04 | thin-on-photo | `#house > div.el-villa-stage > div.el-villa-head > h2.el-villa-t` | index | desktop, phone | weight 200 at 60px: “Light” |
-| TYPE-04 | thin-on-photo | `div.el-villa-stage > div.el-villa-head > h2.el-villa-t > em` | index | desktop, phone | weight 200 at 60px: “the house.” |
-| TYPE-04 | thin-on-photo | `section.hero.bh-hero > div.wrap.bh-foot > div.bh-words > h1.bh-h1` | index | desktop, phone | weight 200 at 95px: “Lit to be lived in.” |
-| TYPE-06 | heading-colour | `#dimmer > div.wrap > div.bh-sh.rv > h2.bh-sh-t` | lighting | desktop, phone | “Turn it down.” in 2 colours |
-| TYPE-06 | heading-colour | `#estimate > div.wrap > div.bh-sh.rv > h2.bh-sh-t` | your-project | desktop, phone | “The whole house, roughly.” in 2 colours |
-| TYPE-06 | heading-colour | `#ev-3d > div.wrap > div.bh-sh.rv > h2.bh-sh-t` | ev-charging | desktop, phone | “On your drive, in 3D.” in 2 colours |
-| TYPE-06 | heading-colour | `#house > div.el-villa-stage > div.el-villa-head > h2.el-villa-t` | index | desktop, phone | “Light the house.” in 2 colours |
-| TYPE-06 | heading-colour | `#lights > div.wrap > div.bh-sh.rv > h2.bh-sh-t` | index | desktop, phone | “Every light has a reason.” in 2 colours |
-| TYPE-06 | heading-colour | `#main > header.ph > div.wrap.ph-in > h1.ph-t` | about, ev-charging, lighting, projects, team, visit, your-home, your-project | desktop, phone | “Light, and the wiring behind it” in 2 colours |
-| TYPE-06 | heading-colour | `#reviews > div.wrap > div.bh-sh.rv > h2.bh-sh-t` | projects | desktop, phone | “In their words” in 2 colours |
-| TYPE-06 | heading-colour | `#rooms > div.wrap > div.bh-sh.rv > h2.bh-sh-t` | index | desktop, phone | “Rooms, at night.” in 2 colours |
-| TYPE-06 | heading-colour | `#steps > div.wrap > div.bh-sh.rv > h2.bh-sh-t` | your-project | desktop, phone | “How your project runs.” in 2 colours |
-| TYPE-06 | heading-colour | `#vouchers > div.wrap > div.bh-sh.rv > h2.bh-sh-t` | lighting | desktop, phone | “Give a lighting design” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap.el-bc-in > div > div.bh-sh.rv > h2.bh-sh-t` | your-project | desktop, phone | “Before you call.” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap.el-board-in > div.el-board-t > div.bh-sh.rv > h2.bh-sh-t` | index | desktop, phone | “Everything we do, as it reads on the board.” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap.el-fault-in > div.el-fault-t > div.bh-sh.rv > h2.bh-sh-t` | index | desktop, phone | “Something's wrong? Tell us this.” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/elsden blocking=8 report=4 -->

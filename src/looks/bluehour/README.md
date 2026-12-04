@@ -6,16 +6,16 @@ references and the comparison with every other look are in `sitefloor-internal/d
 - **Palette from a blueberry:** the skin's deep blue `#1C2B43` is the page (clearly blue, never black), its shadowed
   side `#152137` for the darker bands and the footer, slate `#243653` for panels, the pale green-white flesh `#E9ECDC` for text
   (dusty violet `#A4A8CE` for quieter text), and the bloom on the skin `#B3BFE6` as the one colour: the lit key, the
-  chosen light, one phrase per heading. The
+  chosen light. The
   only warm colour is the house's own light, inside the photographs; a full-width warm photograph (`photo-band`)
   breaks the run of blue.
-- **Type:** Encode Sans Expanded 200 for headings (wide hairline, like the engraving on a keypad) and 400 for small
-  engraved capitals (labels, keys, the name); Encode Sans 300–500 for reading. Size-matched fallbacks in `fonts.css`.
+- **Type:** Encode Sans Expanded 200 for headings (wide hairline, like the engraving on a keypad) (400 over photographs) and 400 for small
+  engraved labels in sentence case (labels, keys, the name); Encode Sans 300–500 for reading. Size-matched fallbacks in `fonts.css`.
 - **Hero:** the house edge to edge, the headline at its foot; with the scene keypad (Signature) three engraved keys
   change the photograph (`hero.scenes`, each `{ id, label, line, wide, tall }`). Without it, the first scene alone.
 - **Header:** the name with a small line beneath (`mark = { word, line }`), the pages, "Request a visit" in a square
   outline. Over the house on the home page; on the blue elsewhere. The emergency line (`call-out`) sits above it.
-- **Section openings:** the heading large on the left with one phrase in bloom (`*like this*`), the line small
+- **Section openings:** the heading large on the left in one colour (a `*phrase*` is set like the rest), the line small
   on the right, bottom-aligned. No label above, no rule.
 - **Home:** hero, every light's reason, the house in 3D (Signature, full width), rooms lit, the warm band, the circuit chart with
   the registers, the fault guide, visit. `onPages` moves the rest to the pages when they're on.

@@ -28,7 +28,8 @@ b, strong { font-weight: 600; }
 .wrap { width: min(1440px, 100% - 2 * var(--pad)); }
 main section { padding-block: var(--s4); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.kick, .bd-k, .dv-foot-what, .bd-show-kind, .bd-veil-l, .ph-k, .crumb { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+/* small labels: Mulish 600 in sentence case at a size you can read (AI cues TYPE-02) */
+.kick, .bd-k, .dv-foot-what, .bd-show-kind, .bd-veil-l, .ph-k, .crumb { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .bd-k { display: block; }
 
 /* actions: words with a line under them; Request's line is the dove's violet. One filled button nowhere. */
@@ -49,7 +50,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .dv-emblem { width: 20px; height: 28px; flex: none; }
 .dv-em-o { fill: none; stroke: var(--accent); stroke-width: 1.2; }
 .dv-em-w { fill: none; stroke: var(--text); stroke-width: 1; stroke-linejoin: round; }
-.dv-word { font-family: var(--font-display); font-size: 22px; letter-spacing: .32em; text-transform: uppercase; white-space: nowrap; }
+.dv-word { font-family: var(--font-display); font-size: 28px; letter-spacing: .01em; white-space: nowrap; }
 .dv-links { display: flex; gap: clamp(16px, 2vw, 30px); margin-left: auto; font-size: 13px; letter-spacing: .05em; }
 .dv-links a { text-decoration: none; padding-block: 6px; }
 .dv-links a:hover, .dv-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 8px; }
@@ -59,7 +60,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .dv-menu .dv-close, .dv-menu[aria-expanded="true"] .dv-open { display: none; }
 .dv-menu[aria-expanded="true"] .dv-close { display: inline; }
 @media (max-width: 960px) { .dv-links { display: none; } .dv-req { margin-left: auto; } .dv-menu { display: block; } }
-@media (max-width: 420px) { .dv-word { font-size: 18px; letter-spacing: .24em; } .dv-req { display: none; } .dv-menu { margin-left: auto; } }
+@media (max-width: 420px) { .dv-word { font-size: 24px; } .dv-req { display: none; } .dv-menu { margin-left: auto; } }
 .mnav.dv-sheet { top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); background: var(--bg); }
 .dv-sheet a { font-family: var(--font-display); font-weight: 400; font-size: 34px; border-bottom-color: var(--line); }
 .dv-sheet p { font-weight: 400; }
@@ -71,7 +72,7 @@ main section.dv-hero { padding-block: clamp(20px, 3vw, 44px) clamp(72px, 8vw, 12
 .dv-pane { margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; }
 .dv-pane img { display: block; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; padding: clamp(6px, .7vw, 10px); background: var(--surface); box-shadow: 0 0 0 1px var(--dove), 0 30px 60px -40px var(--shadow); }
 .dv-pane-c img { aspect-ratio: 11 / 16; height: auto; }
-.dv-pane figcaption { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.dv-pane figcaption { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--muted); text-align: center; }
 .dv-pane-l { transform: rotateY(20deg); transform-origin: right center; }
 .dv-pane-r { transform: rotateY(-20deg); transform-origin: left center; }
 .dv-pane-l img, .dv-pane-r img { filter: brightness(.97); }
@@ -116,7 +117,7 @@ main section.dv-hero { padding-block: clamp(20px, 3vw, 44px) clamp(72px, 8vw, 12
 .bd-salon-h { font-size: clamp(34px, 3.8vw, 58px); line-height: 1.05; }
 .bd-ticket { background: var(--surface); }
 .bd-ticket::before { content: ""; position: absolute; top: 22px; right: 24px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px var(--dove); }
-.bd-facts dt { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.bd-facts dt { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); padding-top: 3px; }
 .bd-salon-room img { box-shadow: 0 40px 80px -60px var(--shadow); }
 .bd-sheet .bd-chip { background: var(--surface); border-color: transparent; }
 .bd-sheet .bd-chip:has(input:checked) { border-color: var(--accent); }
@@ -147,7 +148,7 @@ main section.bd-orderby { padding-block: clamp(64px, 7vw, 110px); border-top: 1p
 .dv-quote:nth-child(even) { justify-self: end; text-align: right; }
 .dv-quote blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 48px); line-height: 1.2; }
 .dv-quote blockquote p { margin: 0; }
-.dv-quote figcaption { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.dv-quote figcaption { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .dv-quotes-note { margin: clamp(40px, 5vw, 64px) 0 0; font-size: 13px; color: var(--muted); }
 .qa { border-color: var(--line-2); }
 .qa summary, .qa h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 1.8vw, 24px); }
@@ -170,7 +171,7 @@ main section.bd-orderby { padding-block: clamp(64px, 7vw, 110px); border-top: 1p
 .dv-foot-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start; }
 .dv-foot-name { display: grid; gap: 10px; justify-items: start; }
 .dv-emblem-lg { width: 30px; height: 42px; }
-.dv-foot-word { margin: 0; font-family: var(--font-display); font-size: clamp(30px, 3vw, 44px); letter-spacing: .28em; text-transform: uppercase; }
+.dv-foot-word { margin: 0; font-family: var(--font-display); font-size: clamp(36px, 3.6vw, 52px); letter-spacing: .01em; }
 .dv-foot-what { margin: 0; }
 .dv-foot-a { font-style: normal; line-height: 1.8; }
 .dv-foot-a a { text-decoration-color: var(--line-2); }
@@ -188,3 +189,10 @@ main section.bd-orderby { padding-block: clamp(64px, 7vw, 110px); border-top: 1p
 .dv-bar a { color: var(--surface); text-decoration: none; font-size: 13px; min-height: 44px; display: inline-flex; align-items: center; }
 .dv-bar-where { color: var(--dove) !important; }
 .dv-bar-go { font-weight: 600; text-decoration: underline !important; text-decoration-color: var(--accent-soft) !important; text-underline-offset: 7px; }
+
+/* shared and kit labels the look didn't set yet (team roles, the finder, the gown credit, visit and vouchers), as its
+   own small labels; the gown's name over the photograph at the display face's regular weight; open marks are still */
+.b-role, .bd-field .bd-k, .bd-ed-h, .pv-board-head span, .pv-topic h3, .where-k, .vc-amounts legend { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.bd-ed-n { font-weight: 400; }
+.hrs tr.today th::after { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.dot { animation: none; }
