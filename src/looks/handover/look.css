@@ -2,7 +2,7 @@
    Look: Handover. A builder's site with the calm of the finished house. Limewash ground; the photographs carry the
    colour, all in one grade. The palette is one duck's egg: the shell (a fill only: the key tag, the ground line, the
    chosen control), the shell in shade for links and focus, the umber speckle for text. One hero idea: a photograph
-   of a finished extension that becomes a 3D house on tap. Castoro (one word in italic) against Kumbh Sans.
+   of a finished extension that becomes a 3D house on tap. Castoro, one style per heading, against Kumbh Sans.
    Motion: the hero photo settles once; nothing is tied to the scroll. Design system: sitefloor-internal/docs/design/construction.md.
    ========================================================================= */
 :root {
@@ -32,7 +32,9 @@
 html { background: var(--bg); }
 body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; text-wrap: balance; }
-em, h1 i, h2 i { font-style: italic; }
+em { font-style: italic; }
+/* headings keep one voice: an emphasised word in a heading is set like the rest of it (AI cues TYPE-05) */
+h1 em, h2 em, h3 em, h1 i, h2 i, h3 i { font-style: normal; }
 b, strong { font-weight: 500; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { color: var(--accent); }
@@ -132,3 +134,10 @@ main img { height: auto; }
 
 @media (prefers-reduced-motion: reduce) { .hv-hero .bd-vz-photo { animation: none; } }
 [data-motion="paused"] .hv-hero .bd-vz-photo { animation: none; }
+
+/* ---- shared visit, plan-your-visit and page-title labels: Handover's small Kumbh Sans label, sentence case, umber;
+   the survey page's age line stays part of its heading, on a line of its own; the open mark is still. ---- */
+.kick, .pv-board-head span, .pv-topic h3, .where-k { font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.hrs tr.today th::after { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.bd-sv-h span { display: block; margin-left: 0; font: inherit; color: inherit; }
+.now .dot { animation: none; }

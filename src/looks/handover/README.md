@@ -3,7 +3,7 @@
 A builder's site with the calm of a finished house. Design, references and the approval history:
 `sitefloor-internal/docs/design/construction.md`.
 
-- **Hero:** the extension visualiser (`hero.photo` 16:9, `hero.photoPhone` 4:5), then `hero.title` with one italic word,
+- **Hero:** the extension visualiser (`hero.photo` 16:9, `hero.photoPhone` 4:5), then `hero.title` in one style (a `*word*` in it is set like the rest),
   `hero.intro` under it, and the site code's key strip beside (when "your house, this week" is on).
 - **Header:** the name as a wordmark (an " & " in the name is set in italic), the site code with its key tag, the
   telephone number, and "Menu", which opens every page on any screen. **Phone bar:** white, Call · Site code (WhatsApp
