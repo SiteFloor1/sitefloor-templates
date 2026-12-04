@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**89 of 100 sites have blocking failures: 1813 rows, plus 131 report-only rows.**
+**89 of 101 sites have blocking failures: 1813 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -21,6 +21,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/clemence | 7 | 0 |
 | case-studies/corbel | 31 | 0 |
 | case-studies/datum-hire | 28 | 0 |
+| case-studies/dunnick | 0 | 0 |
 | case-studies/elsden | 3 | 0 |
 | case-studies/fendle | 16 | 0 |
 | case-studies/fennick-lowe | 31 | 0 |
@@ -269,6 +270,12 @@ Clean.
 | TYPE-06 | heading-colour | `#door > div.body.solo > div > h2` | index | desktop, phone | “ArriveDelivered tonight.” in 2 colours |
 | TYPE-06 | heading-colour | `article.stop > div.body > div > h2` | index | desktop, phone | “Detour for the day itselfDriven, quietly.” in 2 colours |
 | TYPE-06 | heading-colour | `article.stop > div.body.solo > div > h2` | index | desktop, phone | “SignalA request, in writing.” in 2 colours |
+<!-- /site -->
+
+<!-- site case-studies/dunnick blocking=0 report=0 -->
+### case-studies/dunnick
+
+Clean.
 <!-- /site -->
 
 <!-- site case-studies/elsden blocking=3 report=0 -->
