@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**91 of 100 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
+**90 of 100 sites have blocking failures: 1797 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -76,7 +76,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/cleaning | 6 | 3 |
 | demos/construction | 40 | 4 |
 | demos/crep-cleaner | 0 | 0 |
-| demos/dessert | 91 | 1 |
+| demos/dessert | 0 | 1 |
 | demos/detailing | 5 | 4 |
 | demos/driving | 15 | 4 |
 | demos/electrician | 39 | 1 |
@@ -1620,103 +1620,12 @@ Clean.
 Clean.
 <!-- /site -->
 
-<!-- site demos/dessert blocking=91 report=1 -->
+<!-- site demos/dessert blocking=0 report=1 -->
 ### demos/dessert (Velvet Spoon)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | MOTION-01 (report) | shared-reveal | `body` | index, cakes, parties, visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#advent > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Twenty-four mornings.” 0.160em |
-| TYPE-02 | tracked-caps | `#box > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Six, twelve or sixteen, placed one by on” 0.160em |
-| TYPE-02 | tracked-caps | `#box-month > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “On the first of every month.” 0.160em |
-| TYPE-02 | tracked-caps | `#collect > div.wrap.co-in > form.co-form > a.btn` | index | desktop, phone | “Ask for this collection” 0.160em |
-| TYPE-02 | tracked-caps | `#desserts > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Every allergen, from our chart.” 0.160em |
-| TYPE-02 | tracked-caps | `#desserts > div.wrap > nav.bk-jump > a` | index | desktop, phone | “Cakes” 0.140em |
-| TYPE-02 | tracked-caps | `#desserts > div.wrap > p.bk-more > a.btn.ghost` | index | desktop, phone | “The full menu, with photos and the aller” 0.160em |
-| TYPE-02 | tracked-caps | `#ellie > h2.ticket > span` | team | desktop, phone | “The counter” 0.120em |
-| TYPE-02 | tracked-caps | `#favours > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “For a wedding, a party, a company.” 0.160em |
-| TYPE-02 | tracked-caps | `#flight > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Five chocolates, in the order to taste t” 0.160em |
-| TYPE-02 | tracked-caps | `#gelato > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Friday 13 November” 0.160em |
-| TYPE-02 | tracked-caps | `#main > header.ph > div.wrap.ph-in > p.ph-k` | 404, cakes, desserts, our-story, parties, team, visit, work | desktop, phone | “Not found” 0.160em |
-| TYPE-02 | tracked-caps | `#main > p.wrap.nf-back > a.go` | 404 | desktop, phone | “Back to the counter” 0.160em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.160em |
-| TYPE-02 | tracked-caps | `#nadia > h2.ticket > span` | team | desktop, phone | “Head chocolatier” 0.120em |
-| TYPE-02 | tracked-caps | `#omar > h2.ticket > span` | team | desktop, phone | “Gelato” 0.120em |
-| TYPE-02 | tracked-caps | `#pay > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Deposits and boxes.” 0.160em |
-| TYPE-02 | tracked-caps | `#post > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Tracked, usually the next day, anywhere ” 0.160em |
-| TYPE-02 | tracked-caps | `#pv-tab-0` | visit | desktop, phone | “Walk” 0.140em |
-| TYPE-02 | tracked-caps | `#pv-tab-1` | visit | desktop, phone | “Bus” 0.140em |
-| TYPE-02 | tracked-caps | `#pv-tab-2` | visit | desktop, phone | “Car” 0.140em |
-| TYPE-02 | tracked-caps | `#questions > div.wrap > h3.cc-qa-topic` | visit | desktop, phone | “Allergies” 0.160em |
-| TYPE-02 | tracked-caps | `#questions > div.wrap > p.cc-more > a.quiet` | index | desktop, phone | “Ask us” 0.160em |
-| TYPE-02 | tracked-caps | `#tubs > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Packed in ice.” 0.160em |
-| TYPE-02 | tracked-caps | `#vote > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Results on Sunday.” 0.160em |
-| TYPE-02 | tracked-caps | `#vouchers > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “Any amount, tied to a box or sent as a p” 0.160em |
-| TYPE-02 | tracked-caps | `#work > div.wrap > div.cc-head > p.cc-hr` | index | desktop, phone | “On a live site these come from the shop'” 0.160em |
-| TYPE-02 | tracked-caps | `#work > div.wrap > p.cc-gal-foot > a.go` | index | desktop, phone | “Every photograph” 0.160em |
-| TYPE-02 | tracked-caps | `a.cc-seal > svg.seal-svg > text.seal-ring > textpath` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop, phone | “VELVET SPOON · CHOCOLATE · GELATO · LEIC” 0.244em |
-| TYPE-02 | tracked-caps | `a[data-feature=pay-link].btn.ghost` | index, cakes, parties | desktop, phone | “Pay for it now” 0.160em |
-| TYPE-02 | tracked-caps | `body > div.mbar.cc-bar > a.cc-bar-go` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | phone | “Order” 0.160em |
-| TYPE-02 | tracked-caps | `body > div.mbar.cc-bar > a.cc-bar-q` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | phone | “Find us” 0.160em |
-| TYPE-02 | tracked-caps | `body > header.nav.cc-ribbon > div.wrap.cc-ribbon-in > a.cc-buy` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop | “Order” 0.160em |
-| TYPE-02 | tracked-caps | `div.bx-side > div.bx-fill > div.bx-acts > button.bx-go` | index | desktop, phone | “Tie the ribbon” 0.160em |
-| TYPE-02 | tracked-caps | `div.bx-side > div.bx-fill > div.bx-acts > button.bx-quiet` | index | desktop, phone | “Empty the box” 0.160em |
-| TYPE-02 | tracked-caps | `div.cc-foot-seal > svg.seal-svg > text.seal-ring > textpath` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop, phone | “VELVET SPOON · CHOCOLATE · GELATO · LEIC” 0.244em |
-| TYPE-02 | tracked-caps | `div.cc-gift-in > form.cc-gift-form > div.vc-fields > label.bx-field` | index | desktop, phone | “A line for the card” 0.160em |
-| TYPE-02 | tracked-caps | `div.cc-hero-in > div.wrap > p.cc-acts > a.go` | index | desktop, phone | “Order for collection” 0.160em |
-| TYPE-02 | tracked-caps | `div.cc-hero-in > div.wrap > p.cc-acts > a.quiet` | index | desktop, phone | “Today's counter” 0.160em |
-| TYPE-02 | tracked-caps | `div.fv-w > div.fv-side > div.fv-qty > label.bx-field` | index | desktop, phone | “Boxes” 0.160em |
-| TYPE-02 | tracked-caps | `div.fv-w > div.fv-side > fieldset.fv-sealf > label.bx-field` | index | desktop, phone | “Around it” 0.160em |
-| TYPE-02 | tracked-caps | `div.fv-w > div.fv-side > fieldset.fv-sealf > legend.bx-field` | index | desktop, phone | “Your seal” 0.160em |
-| TYPE-02 | tracked-caps | `div.pb > form.pb-form > fieldset.pb-boxes > legend.bx-field` | index | desktop, phone | “The box” 0.160em |
-| TYPE-02 | tracked-caps | `div.pb > form.pb-form > label.bx-field > small` | index | desktop, phone | “(optional)” 0.168em |
-| TYPE-02 | tracked-caps | `div.tf > div.tf-board > div.bx-acts > a.bx-go` | index | desktop, phone | “Order this flight” 0.160em |
-| TYPE-02 | tracked-caps | `div.tf > div.tf-board > div.bx-acts > button.bx-quiet` | index | desktop, phone | “Start again” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.av > div.av-side > a.bx-go` | index | desktop, phone | “Order the advent box” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.bk-filters > div.bk-chips > label.bk-chip` | index, desserts | desktop, phone | “Eggless” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > div.cc-gift-in > div.cc-gcard > p.cc-gcard-shop` | index | desktop, phone | “Velvet Spoon” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.cc-gift-in > form.cc-gift-form > a.go` | index | desktop, phone | “Order the voucher” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.cc-visit-in > div.cc-addr > a.go` | index, visit | desktop, phone | “Directions” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.cc-wall-bar > div.cc-wall-chips > button` | work | desktop, phone | “Cakes” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > div.fv-w > div.fv-side > a.bx-go` | index | desktop, phone | “Ask for these” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.fv-w > div.fv-side > label.bx-field` | index | desktop, phone | “Needed by” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.gt > div.gt-side > a.bx-go` | index | desktop, phone | “Order the tub” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.gt > div.gt-side > label.bx-field` | index | desktop, phone | “Collection” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pb > form.pb-form > a.bx-go` | index | desktop, phone | “Send the order” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pb > form.pb-form > label.bx-field` | index | desktop, phone | “For” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.shelf > div.shelf-head > p.shelf-price` | index | desktop, phone | “One scoop £4.20 · Two £5.90 · Three £7.4” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.tf > div.tf-board > label.bx-field` | index | desktop, phone | “Collection” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > dl.cc-arrive-dl > div > dt` | visit | desktop, phone | “Address” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > p.cc-gal-foot > span.ticket > span` | index | desktop, phone | “Instagram” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.cc-rows > li > a.go.pl-btn` | index | desktop, phone | “Pay deposit” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.cc-rows > li > span.cc-rk` | index | desktop, phone | “Deposit” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.cc-size-list > li.rv > span.cc-from` | cakes | desktop, phone | “from £116” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.fv-list > li.fv-c > a.fv-go` | index | desktop, phone | “Vote Caramel” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.cc-order-in > form.cc-form > div.cc-actions > a.btn` | cakes | desktop, phone | “Request on WhatsApp” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.cc-order-in > form.cc-form > div.cc-fields > label.bk-field` | cakes | desktop, phone | “Collection day” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.co-in > div.co-head > div.cc-head > p.cc-hr` | index | desktop, phone | “Choose, pick a time, we confirm on Whats” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.co-in > form.co-form > div.co-when > label.bk-field` | index | desktop, phone | “Day” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.pa-calc-in > div.pa-tool > div.pa-actions > a.btn` | parties | desktop, phone | “Ask about your party” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.pa-calc-in > div.pa-tool > label.pa-guests > span` | parties | desktop, phone | “Guests” 0.160em |
-| TYPE-02 | tracked-caps | `div[data-feature=custom-pages].cc-page > p.wrap.cc-page-o > a.go` | our-story | desktop, phone | “Order” 0.160em |
-| TYPE-02 | tracked-caps | `div[data-feature=shop-film].cc-film > button.motion-pause > span` | index | desktop, phone | “Pause” 0.160em |
-| TYPE-02 | tracked-caps | `div[data-feature=team].wrap.cc-team > p.cc-more > a.go` | team | desktop, phone | “Message the kitchen” 0.160em |
-| TYPE-02 | tracked-caps | `form.cc-gift-form > div.vc-fields > fieldset.cc-amts > legend` | index | desktop, phone | “Amount” 0.160em |
-| TYPE-02 | tracked-caps | `header.nav.cc-ribbon > div.wrap.cc-ribbon-in > button.burger.cc-menu > span.cc-open` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | phone | “Menu” 0.160em |
-| TYPE-02 | tracked-caps | `header.nav.cc-ribbon > div.wrap.cc-ribbon-in > nav.cc-links > a` | index, 404, cakes, desserts, gift, our-story, parties, privacy, team, visit, work | desktop | “Cakes” 0.160em |
-| TYPE-02 | tracked-caps | `header.ph > div.wrap.ph-in > p.ph-k > a` | 404, cakes, desserts, our-story, parties, team, visit, work | desktop, phone | “Velvet Spoon” 0.160em |
-| TYPE-02 | tracked-caps | `li > a.cc-pl-a > span.ticket > span` | index | desktop, phone | “Cakes” 0.120em |
-| TYPE-02 | tracked-caps | `p[data-feature=kitchen-line].kl > span.kl-k` | index | desktop, phone | “From the kitchen” 0.160em |
-| TYPE-02 | tracked-caps | `section[data-feature=dessert-menu].sec-menu-page > div.wrap > nav.bk-jump > a` | desserts | desktop, phone | “Allergen chart” 0.140em |
-| TYPE-02 | tracked-caps | `span.fv-seal > svg.seal-svg > text.seal-ring > textpath` | index | desktop, phone | “VELVET SPOON · CHOCOLATE · GELATO · LEIC” 0.244em |
-| TYPE-02 | tracked-caps | `ul.gt-fl > li > button.gt-f > small` | index | desktop, phone | “Off today” 0.120em |
-| TYPE-02 | tracked-caps | `ul.shelf-row > li.piece > div.piece-ph > span.piece-state` | index | desktop, phone | “6 left today” 0.140em |
-| TYPE-02 | tracked-caps | `ul.shelf-row.gw-row > li.piece > div.piece-ph > span.piece-state` | index | desktop, phone | “Back tomorrow” 0.140em |
-| TYPE-02 | tracked-caps | `ul.shelf-row.gw-row > li.piece > p.ticket > span` | index | desktop, phone | “Coffee bean” 0.120em |
-| TYPE-05 | heading-run | `#ellie > h2.ticket` | team | desktop, phone | “EllieThe counter” mixes weight (400 / 500) |
-| TYPE-05 | heading-run | `#nadia > h2.ticket` | team | desktop, phone | “NadiaHead chocolatier” mixes weight (400 / 500) |
-| TYPE-05 | heading-run | `#omar > h2.ticket` | team | desktop, phone | “OmarGelato” mixes weight (400 / 500) |
-| TYPE-06 | heading-colour | `#main > header.ph > div.wrap.ph-in > h1.ph-t` | cakes, desserts, our-story, parties, team, visit, work | desktop, phone | “Cakes, and bombs.” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/detailing blocking=5 report=4 -->

@@ -17,7 +17,7 @@ The full design system (grid, type scale, spacing, image ratios, motion, copy) i
 A client's accent can replace pistachio; `look.json` lists alternatives and checks contrast.
 
 ## Type
-DM Serif Display, very large, for names only; Archivo for reading, its expanded capitals (wdth 125) for labels and prices.
+DM Serif Display, very large, for names only; Archivo for reading, expanded (wdth 125) and in sentence case for labels and prices; the seal's ring in capitals at the face's own spacing.
 Self-hosted, latin only, with size-matched fallbacks in `fonts.css`.
 
 ## What the look owns
