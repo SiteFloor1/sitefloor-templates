@@ -1,0 +1,12 @@
+---
+layout: core/layouts/base.njk
+pageId: prices
+permalink: prices.html
+feature: crep-prices-page
+eleventyComputed:
+  title: "{{ site.pricesPage.title | plain }}"
+  description: "Prices at {{ site.business.name }}, {{ site.location.locality }}: every service by material, and how long each takes."
+---
+{%- set ph = site.pricesPage %}
+{% include "kits/crep/partials/page-head.njk" %}
+{% include "kits/crep/features/crep-prices-page/crep-prices-page.njk" %}

@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**87 of 99 sites have blocking failures: 1776 rows, plus 131 report-only rows.**
+**87 of 100 sites have blocking failures: 1776 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -75,6 +75,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/chalden | 2 | 2 |
 | demos/cleaning | 6 | 3 |
 | demos/construction | 0 | 4 |
+| demos/crep-cleaner | 0 | 0 |
 | demos/dessert | 91 | 1 |
 | demos/detailing | 5 | 4 |
 | demos/driving | 15 | 4 |
@@ -1571,6 +1572,12 @@ Clean.
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look handover shows the shared FAQ markup; give it src/looks/handover/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look handover shows the shared find-us block markup; give it src/looks/handover/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, reviews, visit, with-your-architect | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
+<!-- /site -->
+
+<!-- site demos/crep-cleaner blocking=0 report=0 -->
+### demos/crep-cleaner (Dunnick)
+
+Clean.
 <!-- /site -->
 
 <!-- site demos/dessert blocking=91 report=1 -->

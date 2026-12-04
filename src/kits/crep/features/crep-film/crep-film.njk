@@ -1,0 +1,11 @@
+{#- The film: the still first (wide, or the upright cut on phones), the film fading in over it once the page has
+    loaded, with a Pause. The look's hero places it and sets the line under it. -#}
+{%- set fm = site.hero.film %}
+<figure class="cr-film" data-feature="crep-film">
+  <picture>
+    <source media="(max-width: 820px)" srcset="{{ fm.tall.poster | img }}" width="{{ fm.tall.width }}" height="{{ fm.tall.height }}">
+    <img src="{{ fm.wide.poster | img }}" alt="" width="{{ fm.wide.width }}" height="{{ fm.wide.height }}" fetchpriority="high" decoding="async">
+  </picture>
+  <video muted loop playsinline preload="none" aria-label="{{ fm.label }}" data-wide="{{ fm.wide.src | img }}" data-tall="{{ fm.tall.src | img }}" width="{{ fm.wide.width }}" height="{{ fm.wide.height }}"></video>
+  {% include "core/partials/motion-pause.njk" %}
+</figure>

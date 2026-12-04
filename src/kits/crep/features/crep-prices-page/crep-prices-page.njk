@@ -1,0 +1,10 @@
+{#- Services and prices: the table, then each service's note in the shop's words, then how to order. -#}
+{%- set c = site.crep %}
+<div data-feature="crep-prices-page">
+{% include "kits/crep/features/crep-prices/crep-prices.njk" %}
+<section class="cr-notes">
+  <h2>What each one is</h2>
+  <dl>{% for s in c.services %}{% if s.note %}<div><dt>{{ s.name }}</dt><dd>{{ s.note }}</dd></div>{% endif %}{% endfor %}</dl>
+  <p class="cr-send"><a class="cr-btn" href="{{ c.order.opener | wa }}" data-wa-text="{{ c.order.opener }}" target="_blank" rel="noopener">Order on WhatsApp</a></p>
+</section>
+</div>

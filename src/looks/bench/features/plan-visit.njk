@@ -1,0 +1,120 @@
+{#- The bench, Plan your visit: the title, then what matters on the way as one ruled list (open now, parking, each
+    journey's time), the journeys as plain steps, a "leave by" helper, parking and access in words, the week, and
+    every question with its answer showing. Works without JavaScript: every journey is listed. -#}
+{%- set v = site.visitInfo %}
+{%- set journeys = v.journeys or [] %}
+{%- set parking = v.parking or [] %}
+<header class="ph cr-ph">
+  <h1>{{ v.title | plain }}</h1>
+  {%- if v.intro %}<p>{{ v.intro }}</p>{% endif %}
+</header>
+
+<div data-feature="plan-visit">
+<section class="pv-board-sec">
+  <ul class="pv-rows pv-board" aria-label="On the way">
+    <li class="pv-row"><span class="pv-what">Opening hours</span><span class="pv-val" data-live-status><span data-status-text>See below</span></span></li>
+    {%- for c in parking %}
+    <li class="pv-row"><span class="pv-what">{{ c.name }}</span><span class="pv-val" data-parking="{{ loop.index0 }}">{% if c.walk is defined %}{{ c.walk }} min walk{% endif %}</span></li>
+    {%- endfor %}
+    {%- for j in journeys %}
+    <li class="pv-row"><span class="pv-what">{{ j.from }}</span><span class="pv-val">{{ j | boardTime }}</span></li>
+    {%- endfor %}
+  </ul>
+  {%- if site.mode == "demo" %}
+  <p class="pv-checked">Example journeys for a fictional shop.</p>
+  {%- elif v.checked %}
+  <p class="pv-checked">Journey times, parking and access checked with {{ site.business.name }} in {{ v.checked | checkedText }}. Driving times are outside rush hour.</p>
+  {%- endif %}
+</section>
+
+{%- if journeys.length %}
+<section class="pv-journeys" aria-labelledby="pv-j-h">
+  <div class="pv-j-top">
+    <h2 id="pv-j-h">Getting here</h2>
+    <div class="pv-tabs" role="tablist" aria-label="Ways to get here" data-pv-tabs hidden>
+      {%- for j in journeys %}
+      <button type="button" role="tab" id="pv-tab-{{ loop.index0 }}" aria-controls="pv-panel-{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}"><span>{{ (j.mode | modeWords).tab }}</span></button>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- for j in journeys %}
+  <div class="pv-panel" id="pv-panel-{{ loop.index0 }}" data-pv-panel>
+    <div class="pv-route">
+      <p class="pv-from"><span><b>{{ j.from }}</b>{% if j.stop %}, get off at {{ j.stop }}{% endif %}</span><em>{% if (j.mode | modeWords).about %}<span class="pv-about">about </span>{% endif %}{{ j.minutes }} min <small>{{ (j.mode | modeWords).verb }}</small></em></p>
+      <ol class="pv-steps">
+        {%- for step in j.steps %}<li>{{ step }}</li>{% endfor %}
+        <li class="pv-end"><b>{{ site.business.name }}</b>, {{ site.location.streetAddress }}, {{ site.location.postcode }}</li>
+      </ol>
+    </div>
+    <a class="pv-map" href="{{ j | directionsFor }}" target="_blank" rel="noopener">Directions in Google Maps</a>
+  </div>
+  {%- endfor %}
+  <div class="pv-leave" data-pv-leave hidden>
+    <label for="pv-appt">Meeting us at a set time? Pick it and we'll say when to set off.</label>
+    <div class="pv-leave-row">
+      <input type="time" id="pv-appt" step="900" data-pv-appt>
+      <ul class="pv-leave-list" data-pv-leave-list aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if parking.length %}
+<section class="pv-facts">
+  <h2>Parking</h2>
+  <ul class="pv-park">
+    {%- for c in parking %}
+    <li class="pv-card">
+      <h3>{{ c.name }}</h3>
+      <p class="pv-park-status" data-parking-card="{{ loop.index0 }}" hidden></p>
+      <p class="pv-charges">{{ c | parkingSummary }}</p>
+      <p class="pv-meta">{% if c.walk is defined %}{{ c.walk }} min walk{% endif %}{% if c.walk is defined and c.price %}, {% endif %}{{ c.price }}</p>
+      {%- if c.note %}<p class="pv-note">{{ c.note }}</p>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+{%- if v.access or v.payment %}
+<section class="pv-facts">
+  {%- if v.access %}
+  <h2>Access</h2>
+  <dl class="bn-access">{% for a in v.access %}<div><dt>{{ a.label }}</dt><dd>{{ "Yes" if a.yes else "No" }}</dd></div>{% endfor %}</dl>
+  {%- if v.accessNote %}<p class="pv-note">{{ v.accessNote }}</p>{% endif %}
+  {%- endif %}
+  {%- if v.payment %}<p class="pv-pay"><b>Paying.</b> {{ v.payment }}</p>{% endif %}
+</section>
+{%- endif %}
+</div>
+
+<section class="cr-hand-more">
+  <h2>Dropping them off</h2>
+  <p>{{ site.handover.dropOff }}</p>
+</section>
+{%- set visitHeading = false %}
+{% include "features/visit/visit.njk" %}
+
+{#- Posting, where the site has no Send by post page; every question, where it has no questions page. On a demo both
+    are built, and each shows only while its page is switched off. -#}
+{%- set postOn = "crep-post" | enabled %}
+{%- if site.mode == "demo" or not postOn %}
+{%- if postOn %}<i class="cr-has"{{ "crep-post" | tierAttr | safe }}></i>{% endif %}
+<section class="cr-hand-more cr-alt" id="post">
+  <h2>Posting them</h2>
+  <p>{{ site.handover.post.text }}</p>
+  {% include "kits/crep/partials/post-steps.njk" %}
+  <p>Send to {{ site.business.name }}, {{ site.location.streetAddress }}, {{ site.location.locality }} {{ site.location.postcode }}. Return postage: {{ site.handover.post.returnPost }}.</p>
+</section>
+{%- endif %}
+{%- set faqOn = "crep-faq" | enabled %}
+{%- set groups = site | questionTopics %}
+{%- if groups.length and (site.mode == "demo" or not faqOn) %}
+{%- if faqOn %}<i class="cr-has"{{ "crep-faq" | tierAttr | safe }}></i>{% endif %}
+<section class="cr-faq cr-alt" id="questions">
+  {%- for t in groups %}
+  <div class="cr-faq-t"><h2>{{ t.topic }}</h2>
+    <dl>{% for item in t.items %}<div><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div>{% endfor %}</dl>
+  </div>
+  {%- endfor %}
+</section>
+{%- endif %}

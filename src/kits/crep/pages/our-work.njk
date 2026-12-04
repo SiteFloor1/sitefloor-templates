@@ -1,0 +1,12 @@
+---
+layout: core/layouts/base.njk
+pageId: our-work
+permalink: our-work.html
+feature: crep-work
+eleventyComputed:
+  title: "{{ site.workPage.title | plain }}"
+  description: "Work by {{ site.business.name }}, {{ site.location.locality }}, filmed at the bench."
+---
+{%- set ph = site.workPage %}
+{% include "kits/crep/partials/page-head.njk" %}
+{% include "kits/crep/features/crep-work/crep-work.njk" %}
