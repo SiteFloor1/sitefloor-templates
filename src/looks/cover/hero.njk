@@ -1,7 +1,7 @@
 {#- The cover. One finished bride full-bleed; the artist's name as the masthead (the page's h1): above her head by
     default, behind it when hero.cutout gives the same photo with only her head and hair kept. The cover lines are the
     real answers, worked by bridalbeauty-cover.js: her date (or the next open Saturday), trial and wedding day for the
-    service she picks, and what time we start. "On the cover" names the look. -#}
+    service she picks, and what time we start (the ceremony time is a plain control under that line, not a word in it). "On the cover" names the look. -#}
 {%- set h = site.hero %}{% set pk = site.packages %}{% set mo = site.morning %}
 {%- set datesOn = "bridalbeauty-dates" | enabled %}{% set startOn = "bridalbeauty-start" | enabled %}
 <section class="hero cv{% if h.cutout %} cv-behind{% else %} cv-above{% endif %}" id="cover" data-feature="bridalbeauty-cover" aria-label="The cover"
@@ -28,7 +28,8 @@
       {%- if startOn %}{% set fm = site | firstMorning %}
       <p class="cv-k">Your morning</p>
       <p class="cv-big"><span data-cv-startlab>We start at </span><span data-cv-start>{{ fm.start }}</span></p>
-      <p class="cv-mid">for <span data-cv-an>{{ fm.ceremony | anClock }}</span> <label class="bb-pick"><span data-cv-cer-text>{{ fm.ceremony }}</span><select data-cv-cer aria-label="Ceremony time">{% for t in mo.ceremony.times %}<option value="{{ t }}"{% if t == mo.ceremony.default %} selected{% endif %}>{{ t | clockWords }}</option>{% endfor %}</select></label> ceremony, <span data-cv-people>{{ "just you" if fm.people == "one" else fm.people + " of you" }}</span></p>
+      <p class="cv-mid">for <span data-cv-an>{{ fm.ceremony | anClock }}</span> <span data-cv-cer-text>{{ fm.ceremony }}</span> ceremony, <span data-cv-people>{{ "just you" if fm.people == "one" else fm.people + " of you" }}</span></p>
+      <p class="cv-set"><label class="cv-f">Ceremony at <select data-cv-cer>{% for t in mo.ceremony.times %}<option value="{{ t }}"{% if t == mo.ceremony.default %} selected{% endif %}>{{ t | clockWords }}</option>{% endfor %}</select></label></p>
       <p class="cv-early" data-cv-early{% if not fm.early %} hidden{% endif %}>Before {{ mo.earlyStart.before | clockWords }}, the early-start fee of {{ mo.earlyStart.fee | gbp }} applies.</p>
       {%- endif %}
       <p class="cv-star"><b>On the cover:</b> {{ h.star }}</p>

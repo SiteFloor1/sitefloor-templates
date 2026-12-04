@@ -1,0 +1,10 @@
+{#- Porter's move-in costs: the monthly rent as a plain labelled field (pounds marked inside it), then the holding
+    deposit, the deposit and the first month within the caps. Logic and hooks are the kit's. -#}
+{%- set rent = site.fees.example or 2000 %}
+{%- set t = rent | tenantSide(site.fees.tenant) %}
+<div class="lm" data-feature="letting-movein"{{ "letting-movein" | tierAttr | safe }}>
+  <label class="lm-q"><span class="lm-q-k">Monthly rent</span><span class="lm-q-in"><span aria-hidden="true">£</span><input data-lm-rent inputmode="numeric" autocomplete="off" value="{{ rent | thousands }}"></span></label>
+  <dl class="lm-rows" data-lm-rows>{% for row in t.rows %}<dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd>{% endfor %}</dl>
+  <p class="lm-total"><span>Before the keys</span><b data-lm-total>{{ t.total }}</b></p>
+  <p class="lm-note" data-lm-note role="status">{{ t.note }}</p>
+</div>

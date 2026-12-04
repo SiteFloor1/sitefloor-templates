@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**91 of 100 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
+**85 of 100 sites have blocking failures: 1857 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -67,7 +67,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/barber | 0 | 2 |
 | demos/barber-street | 0 | 2 |
 | demos/bridal | 36 | 4 |
-| demos/bridalbeauty | 4 | 4 |
+| demos/bridalbeauty | 0 | 4 |
 | demos/cafe | 61 | 5 |
 | demos/cakes | 9 | 4 |
 | demos/car-hire | 67 | 2 |
@@ -94,7 +94,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/keswold | 1 | 0 |
 | demos/larrow | 1 | 3 |
 | demos/law | 13 | 4 |
-| demos/letting | 5 | 1 |
+| demos/letting | 0 | 1 |
 | demos/lingerie | 42 | 4 |
 | demos/maudry | 1 | 3 |
 | demos/mehndi | 5 | 1 |
@@ -104,15 +104,15 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/pilates | 16 | 4 |
 | demos/residences | 2 | 4 |
 | demos/restaurant | 96 | 5 |
-| demos/school | 5 | 2 |
-| demos/skin-clinic | 7 | 4 |
-| demos/smile | 7 | 4 |
+| demos/school | 0 | 2 |
+| demos/skin-clinic | 0 | 4 |
+| demos/smile | 0 | 4 |
 | demos/stalls | 2 | 0 |
 | demos/tailor | 10 | 4 |
 | demos/taroub | 9 | 4 |
 | demos/trainer | 5 | 0 |
 | demos/verriere | 3 | 4 |
-| demos/wealth | 3 | 1 |
+| demos/wealth | 0 | 1 |
 | demos/weddingfilm | 14 | 4 |
 
 <!-- site case-studies/aldous-marr blocking=36 report=0 -->
@@ -1342,19 +1342,15 @@ Clean.
 | TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding the mews.” mixes style (normal / italic) |
 <!-- /site -->
 
-<!-- site demos/bridalbeauty blocking=4 report=4 -->
+<!-- site demos/bridalbeauty blocking=0 report=4 -->
 ### demos/bridalbeauty (Isolde)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | trials, visit | desktop, phone | ping forever |
-| COMP-14 | madlib | `div.cv-l.cv-l-time > p.cv-mid > label.bb-pick > select` | index | desktop, phone | “for a 2pm11am11:30am12pm12:30pm1pm1:30pm2pm2:30pm3pm3:30pm4pm5pm cerem” |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look cover shows the shared Plan your visit page markup; give it src/looks/cover/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look cover shows the shared FAQ markup; give it src/looks/cover/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look cover shows the shared find-us block markup; give it src/looks/cover/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | about, abroad, asian-bridal, bridal, bridal-party, editorial, journal-choosing-your-look, journal-making-it-last, journal-skin-before-the-day, small-weddings, trials, visit | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-19 | giant-numeral | `div.wrap.bb-mo-in > div.bb-mo-out > p.bb-mo-start > b` | morning | desktop | “7:25am” at 168px (cap 160px) |
 <!-- /site -->
 
 <!-- site demos/cafe blocking=61 report=5 -->
@@ -2361,17 +2357,12 @@ Clean.
 | TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding the yard.” mixes style (normal / italic) |
 <!-- /site -->
 
-<!-- site demos/letting blocking=5 report=1 -->
+<!-- site demos/letting blocking=0 report=1 -->
 ### demos/letting (Halvern)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.pt-visit-in > div > p.pt-visit-now > span.dot` | fees, visit | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `dl.lf-list.pt-pv-list > dd > span.pt-pv-now > span.dot` | visit | desktop, phone | ping forever |
-| COMP-14 | madlib | `div[data-feature=letting-movein].lm > label.lm-q > input` | fees | desktop, phone | “For a rent of £ a month” |
-| COMP-14 | madlib | `p.lv-line > span.lv-ln > label.lv-f > select` | valuation | desktop, phone | “My BedroomsStudio12345-bedroom Kind of homeFlatMansion flatMaisonetteH” |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look porter shows the shared FAQ markup; give it src/looks/porter/features/questions.njk |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 <!-- /site -->
 
 <!-- site demos/lingerie blocking=42 report=4 -->
@@ -2668,54 +2659,35 @@ Clean.
 | TYPE-07 | gradient-text | `#menu-book > a.mb-closed > span.mb-cover > span.mb-foil` | index | desktop, phone | “Saffra” |
 <!-- /site -->
 
-<!-- site demos/school blocking=5 report=2 -->
+<!-- site demos/school blocking=0 report=2 -->
 ### demos/school (Mercombe)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.wrap.yl-v-in > div > p.yl-now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look yearline shows the shared Plan your visit page markup; give it src/looks/yearline/features/plan-visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, sixth-form, visit | desktop, phone | 8 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Getting here” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Mercombe” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Admissions” 0.180em |
 <!-- /site -->
 
-<!-- site demos/skin-clinic blocking=7 report=4 -->
+<!-- site demos/skin-clinic blocking=0 report=4 -->
 ### demos/skin-clinic (Clémence)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `body > div.mbar.pm-bar > a.pm-bar-where > span.dot` | index, 404, body-and-massage, bridal, brows-and-lashes, concerns, courses, facials, first-visit, gifts, groups, journal, journal-first-facial, journal-winter-skin, mens, privacy, rituals, rooms, seasons, team, visit, waxing | phone | ping forever |
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look palm shows the shared Plan your visit page markup; give it src/looks/palm/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look palm shows the shared FAQ markup; give it src/looks/palm/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look palm shows the shared find-us block markup; give it src/looks/palm/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, courses, groups, seasons, team, visit | desktop, phone | 11 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “2 Walton Yard, SW3 2HP” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.sk-sd-in > div.sk-sd-side > figure.sk-gift > p.sk-gift-b` | gifts | desktop, phone | “Clémence” 0.420em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
 <!-- /site -->
 
-<!-- site demos/smile blocking=7 report=4 -->
+<!-- site demos/smile blocking=0 report=4 -->
 ### demos/smile (Marlie)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look booth shows the shared Plan your visit page markup; give it src/looks/booth/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look booth shows the shared FAQ markup; give it src/looks/booth/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look booth shows the shared find-us block markup; give it src/looks/booth/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, clinicians, journal, smiles, studio, treatments, visit | desktop, phone | 21 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “4 Calvert Yard, E2 7QX” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding Calvert Yard.” mixes style (normal / italic) |
-| TYPE-06 | heading-colour | `div[data-feature=smile-journey].sm-jy > div.wrap.sm-jy-in > section.sm-jy-t > h2.sm-jy-name` | journey | desktop, phone | “Whitening at home Three visits over five weeks · f” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/stalls blocking=2 report=0 -->
@@ -2794,15 +2766,12 @@ Clean.
 | TYPE-02 | tracked-caps | `#engraving > figure.fr-desk-p > span.fr-engr.fr-engr-caps` | index | desktop, phone | “OTTILIE · 1 MAY” 0.240em |
 <!-- /site -->
 
-<!-- site demos/wealth blocking=3 report=1 -->
+<!-- site demos/wealth blocking=0 report=1 -->
 ### demos/wealth (Lyall Harrow)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.wrap > div > p.fs-pv-now > span.dot` | visit | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `div.wrap.fs-pv-top > div > p.fs-pv-now > span.dot` | visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look foreshore shows the shared FAQ markup; give it src/looks/foreshore/features/questions.njk |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 <!-- /site -->
 
 <!-- site demos/weddingfilm blocking=14 report=4 -->
