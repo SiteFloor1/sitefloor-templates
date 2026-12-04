@@ -50,7 +50,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .dv-emblem { width: 20px; height: 28px; flex: none; }
 .dv-em-o { fill: none; stroke: var(--accent); stroke-width: 1.2; }
 .dv-em-w { fill: none; stroke: var(--text); stroke-width: 1; stroke-linejoin: round; }
-.dv-word { font-family: var(--font-display); font-size: 28px; letter-spacing: .01em; white-space: nowrap; }
+/* the name in the header's home link: capitals, at the 0.06em the rules allow a wordmark */
+.dv-word { font-family: var(--font-display); font-size: 24px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .dv-links { display: flex; gap: clamp(16px, 2vw, 30px); margin-left: auto; font-size: 13px; letter-spacing: .05em; }
 .dv-links a { text-decoration: none; padding-block: 6px; }
 .dv-links a:hover, .dv-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 8px; }
@@ -60,7 +61,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .dv-menu .dv-close, .dv-menu[aria-expanded="true"] .dv-open { display: none; }
 .dv-menu[aria-expanded="true"] .dv-close { display: inline; }
 @media (max-width: 960px) { .dv-links { display: none; } .dv-req { margin-left: auto; } .dv-menu { display: block; } }
-@media (max-width: 420px) { .dv-word { font-size: 24px; } .dv-req { display: none; } .dv-menu { margin-left: auto; } }
+@media (max-width: 420px) { .dv-word { font-size: 19px; } .dv-req { display: none; } .dv-menu { margin-left: auto; } }
 .mnav.dv-sheet { top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); background: var(--bg); }
 .dv-sheet a { font-family: var(--font-display); font-weight: 400; font-size: 34px; border-bottom-color: var(--line); }
 .dv-sheet p { font-weight: 400; }

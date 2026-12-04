@@ -10,7 +10,7 @@ references and the comparison with every other look are in `sitefloor-internal/d
 - **Hero:** the salon's three-way mirror: the gown's front in the middle pane, two other photographs of the same gown
   from one shoot (side, detail) angled in at either side, captioned. `hero.mirror = { label, left, centre, right }`, each
   `{ src, width, height, alt, label }`. The side panes settle into their angle once; never with reduced motion.
-- **Header:** mirror emblem and the name in Gilda Display; pages right; "Appointments" underlined in violet.
+- **Header:** mirror emblem and the name in Gilda Display capitals; pages right; "Appointments" underlined in violet.
 - **Section openings:** the name in Gilda left, its line small right, a hairline above with a short violet start.
 - **Home:** six sections; `onPages` moves the houses, band, reviews (quotes, no stars: `features/reviews.njk`),
   Instagram, vouchers and questions to their own pages.
