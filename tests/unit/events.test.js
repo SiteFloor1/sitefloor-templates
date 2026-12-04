@@ -95,6 +95,24 @@ test("the room is drawn to the number, or says plainly when it doesn't fit", () 
   assert.equal(drawRoom({ length: 12, width: 7 }, 40, "long").floor, null);
 });
 
+test("nothing drawn overlaps the bar, at every guest number the slider allows", () => {
+  // Each table with its chairs, as roomSvg draws them: long tables' chairs 0.35 m off each side (r 0.2), rounds'
+  // 1.25 m from the centre (r 0.2), high tables alone.
+  const reach = (/** @type {any} */ t) => t.shape === "round" ? { x: t.x - 0.55, y: t.y - 0.55, w: 2.9, h: 2.9 }
+    : t.shape === "high" ? { x: t.x, y: t.y, w: 0.7, h: 0.7 }
+    : { x: t.x + 0.25, y: t.y - 0.55, w: Math.ceil(t.seats / 2) * 0.6 - 0.1, h: t.h + 1.1 };
+  const meet = (/** @type {any} */ a, /** @type {any} */ b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const rooms = [{ length: 26, width: 11 }, { length: 30, width: 14 }, { length: 12, width: 7 }, { length: 16, width: 8 }, { length: 20, width: 9.5 }, { length: 40, width: 18 }];
+  for (const room of rooms) for (const layout of /** @type {const} */ (["long", "round", "standing"])) for (let g = 10; g <= 400; g += 10) {
+    const p = drawRoom(room, g, layout), at = `${room.length} × ${room.width} m, ${layout}, ${g} guests`;
+    p.tables.forEach((t, i) => {
+      assert.ok(!meet(reach(t), p.bar), `${at}: table ${i + 1} of ${p.tables.length} runs into the bar`);
+      if (p.floor) assert.ok(!meet(t, p.floor), `${at}: table ${i + 1} is on the dance floor`);
+      assert.ok(t.x >= 0 && t.y >= 0 && t.x + t.w <= p.length && t.y + t.h <= p.width, `${at}: table ${i + 1} is outside the room`);
+    });
+  }
+});
+
 test("proposal codes: cleaned, unknown codes and odd rows refused, stale rows refused", () => {
   assert.equal(cleanCode(" maudry-24 "), "MAUDRY24");
   assert.equal(cleanCode("abc"), "");
