@@ -9,10 +9,10 @@
 <link rel="preload" href="media/fonts/parkinsans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/fonts/parkinsans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: the inbox. A crep cleaner's day is the same few messages, all day: how much, how long, are they ready.
-   The page opens on those three, answered live from Dunnick's own prices and hours, beside the shop's upright clip.
-   Then each message a customer sends is a section, set as it was typed, with the part of the site that answers it;
-   the last one ("got any vids?") is the clips themselves. Then what each plan answers, the numbers, and the exit.
+/* Layout: the counter. A crep cleaner's day is the same three questions: how much, how long, are they ready. The page
+   opens on those three, answered live from Dunnick's own prices and hours, beside the shop's upright clip. Then "the
+   counter, open all night": seven parts of the site, each headed in the shop's voice by what it does, with a still of
+   it; the last is the clips themselves, large. Then what each plan includes, the numbers, and the exit.
    Ground: Dunnick's off-white; ink; no accent: the colour is in the film. Type: Parkinsans (Dunnick's own), bold or
    regular; Manrope for Sitefloor. Motion: the clip in the opening (stopped by Pause and by reduced motion); clips
    below play only when tapped. */
@@ -86,15 +86,13 @@ button { font: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .film video { transition: none; } }
 
-/* ------------------------------------------------------------------ the messages */
+/* ------------------------------------------------------------------ the counter: seven parts of the site */
 .inbox { padding-top: clamp(72px, 9vw, 140px); }
 .inbox-h { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 64px; align-items: end; padding-bottom: clamp(40px, 5vw, 72px); }
 .inbox-h h2 { font-size: clamp(36px, 4.4vw, 68px); max-width: 16ch; }
 .inbox-h p { max-width: 42ch; font-size: 19px; color: var(--muted); }
 .dm { padding: clamp(36px, 4vw, 56px) 0 clamp(56px, 6vw, 96px); border-top: 1px solid var(--line); }
-.dm h2 { font-size: clamp(40px, 5.6vw, 92px); line-height: 1; max-width: 18ch; }
-.dm h2 q { quotes: none; }
-.dm .sent { margin-top: 12px; font-size: 15.5px; color: var(--muted); }
+.dm h2 { font-size: clamp(40px, 5.6vw, 92px); line-height: 1; max-width: 16ch; }
 .body { display: grid; gap: 28px clamp(32px, 5vw, 80px); margin-top: clamp(32px, 4vw, 56px); align-items: start; }
 .phone .body { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
 .phone.flip .body { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
@@ -131,7 +129,6 @@ button { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------ got any vids: the clips, large, edge to edge */
 .vids { padding: clamp(36px, 4vw, 56px) 0 0; border-top: 1px solid var(--line); }
 .vids h2 { font-size: clamp(40px, 5.6vw, 92px); line-height: 1; max-width: 18ch; }
-.vids h2 q { quotes: none; }
 .vids .lede { max-width: 48ch; margin-top: 18px; font-size: clamp(19px, 1.5vw, 22px); }
 .reel { display: flex; gap: 4px; margin-top: clamp(32px, 4vw, 56px); }
 .clip { flex: 1 1 0; min-width: 0; margin: 0; }
@@ -202,7 +199,7 @@ footer p { max-width: 110ch; }
       <li><span class="q" aria-hidden="true">are they ready?</span><span class="sr-only">Are they ready?</span><span class="a" data-live="ready">Type the order number from the shop's WhatsApp and the site says where the pair is.</span></li>
     </ul>
     <div class="foot-t">
-      <p class="how">Answered just now from Dunnick's prices, hours and order sheet, the way its website answers them, all day, before anyone sends a DM.</p>
+      <p class="how">Answered just now from Dunnick's prices, hours and order sheet, the way its website answers them, all day and all night.</p>
       <a class="btn" href="https://sitefloor1.github.io/sitefloor-templates/crep-cleaner/">Walk through the demo</a>
     </div>
   </div>
@@ -216,13 +213,12 @@ footer p { max-width: 110ch; }
 
 <section class="inbox gut" aria-labelledby="h-inbox"><div class="wrap">
   <div class="inbox-h">
-    <h2 id="h-inbox">Seven messages, answered before they're sent.</h2>
-    <p>These are the DMs a crep cleaner answers by hand, between brushes, all day. Each one has a place on Dunnick's site that answers it, from the shop's own numbers.</p>
+    <h2 id="h-inbox">The counter, open all night.</h2>
+    <p>Seven parts of Dunnick's site, each doing a job the shop used to do by hand between brushes. All of them run on the shop's own prices, hours and order sheet.</p>
   </div>
 
   <article class="dm wide" id="much" aria-labelledby="h-much">
-    <h2 id="h-much"><q>how much for a deep clean on suede?</q></h2>
-    <p class="sent">The first message, nearly every time.</p>
+    <h2 id="h-much">A price for every pair.</h2>
     <div class="body">
       <figure class="still"><img src="media/d-builder.webp" width="1440" height="847" alt="A desktop still of Dunnick's clean builder: four photographs of leather, suede, mesh and canvas with suede chosen; service rows with deep clean £32 and suede re-dye £30 filled in, repaint marked not on suede; the sentence Suede, deep clean and suede re-dye: £62. Back by Saturday 12 Dec.; and Send this on WhatsApp" loading="lazy" decoding="async"></figure>
       <div class="say">
@@ -234,13 +230,12 @@ footer p { max-width: 110ch; }
   </article>
 
   <article class="dm wide" id="long" aria-labelledby="h-long">
-    <h2 id="h-long"><q>when would i get them back</q></h2>
-    <p class="sent">Asked about every pair.</p>
+    <h2 id="h-long">Back by a real day.</h2>
     <div class="body">
       <figure class="still"><img src="media/d-home.webp" width="1440" height="900" alt="A desktop still of Dunnick's first screen: the shop's clip of a brush repainting a white leather trainer, the name and three links in a rail on the left, and one line under it: Repaints, from £60. Back by Wednesday 16 Dec." loading="lazy" decoding="async"></figure>
       <div class="say">
         <p>The first screen is the shop's own clip and one line: a service, its price, and the day it comes back. The line moves through four services and works the day out on the visitor's phone.</p>
-        <p>It counts the shop's open days only. Dropped in on a Monday, when Dunnick is shut, the count starts Tuesday. It never promises a day early.</p>
+        <p>It counts the shop's open days only. Asked on a Monday, when Dunnick is shut, the count starts Tuesday. It never promises a day early.</p>
         <p class="plan">Every plan</p>
       </div>
     </div>
@@ -257,8 +252,7 @@ footer p { max-width: 110ch; }
   </article>
 
   <article class="dm phone" id="ready" aria-labelledby="h-ready">
-    <h2 id="h-ready"><q>are mine ready yet??</q></h2>
-    <p class="sent">Often sent twice.</p>
+    <h2 id="h-ready">Where's my pair?</h2>
     <div class="body">
       <figure class="still"><img src="media/p-status.webp" width="780" height="1688" alt="A phone still of Where's my pair?: order number D-2418, and Re-dyed and drying until Tuesday, then brushed and protected. Updated 25 minutes ago. Pair: grey suede low-tops, UK 8. Work: deep clean, suede re-dye, protection. Ready: Tuesday, from midday" loading="lazy" decoding="async"></figure>
       <div class="say">
@@ -270,8 +264,7 @@ footer p { max-width: 110ch; }
   </article>
 
   <article class="dm phone flip" id="save" aria-labelledby="h-save">
-    <h2 id="h-save"><q>can you save these</q></h2>
-    <p class="sent">Three blurry photos follow, none of the sole.</p>
+    <h2 id="h-save">Three photos, then an honest answer.</h2>
     <div class="body">
       <figure class="still"><img src="media/p-save.webp" width="780" height="961" alt="A phone still of Can you save these?: Send three photos and we'll tell you honestly what will come back and what won't, with a price. One side, in daylight. The sole. The damage, close up. Send us the photos" loading="lazy" decoding="async"></figure>
       <div class="say">
@@ -283,8 +276,7 @@ footer p { max-width: 110ch; }
   </article>
 
   <article class="dm phone" id="post" aria-labelledby="h-post">
-    <h2 id="h-post"><q>do u do post? i'm in cardiff</q></h2>
-    <p class="sent">Not everyone lives near Kirkgate.</p>
+    <h2 id="h-post">Posted from anywhere.</h2>
     <div class="body">
       <figure class="still"><img src="media/p-slip.webp" width="780" height="1783" alt="A phone still of the packing slip: Dunnick, 14 Kirkgate, Leeds LS1 6BY, with the order number D-2418, a name, the pair, the work and a Cardiff return address filled in, and Print the slip" loading="lazy" decoding="async"></figure>
       <div class="say">
@@ -296,8 +288,7 @@ footer p { max-width: 110ch; }
   </article>
 
   <article class="dm phone flip" id="care" aria-labelledby="h-care">
-    <h2 id="h-care"><q>how do i keep them clean after</q></h2>
-    <p class="sent">The best message: they're coming back.</p>
+    <h2 id="h-care">Aftercare, by what they're made of.</h2>
     <div class="body">
       <figure class="still"><img src="media/p-care.webp" width="780" height="2330" alt="A phone still of Aftercare: leather, with a photograph of grained leather, wipe with a damp cloth, let them dry stuffed with paper, never the washing machine; then suede, with a photograph of suede, brush dry dirt one way, re-protect once a month, never water on a fresh stain" loading="lazy" decoding="async"></figure>
       <div class="say">
@@ -311,7 +302,7 @@ footer p { max-width: 110ch; }
 
 <section class="vids" id="vids" aria-labelledby="h-vids">
   <div class="gut"><div class="wrap">
-    <h2 id="h-vids"><q>got any vids of ur work?</q></h2>
+    <h2 id="h-vids">The work, filmed at the bench.</h2>
     <p class="lede">Crep cleaners film everything, upright, for TikTok. Dunnick's site takes those clips as they are and puts them where customers decide: large, side by side, played when tapped.</p>
   </div></div>
   <div class="reel">
@@ -328,20 +319,20 @@ footer p { max-width: 110ch; }
 </section>
 
 <section class="plans gut" aria-labelledby="h-plans"><div class="wrap">
-  <h2 id="h-plans">What each plan answers.</h2>
-  <p class="lede">Every message ends in the same place: WhatsApp, with the order already written. No booking app to pay for, nothing for the customer to download.</p>
-  <div class="tbl" tabindex="0" role="region" aria-label="What each plan answers">
+  <h2 id="h-plans">What each plan includes.</h2>
+  <p class="lede">Every part ends in the same place: WhatsApp, with the order already written. No booking app to pay for, nothing for the customer to download.</p>
+  <div class="tbl" tabindex="0" role="region" aria-label="What each plan includes">
   <table>
-    <caption class="sr-only">What each plan answers</caption>
-    <thead><tr><th scope="col">The message</th><th scope="col">Starter<small>£99, then £25 a month</small></th><th scope="col">Plus<small>£199, then £30 a month</small></th><th scope="col">Signature<small>£349, then £35 a month</small></th></tr></thead>
+    <caption class="sr-only">What each plan includes</caption>
+    <thead><tr><th scope="col">On the site</th><th scope="col">Starter<small>£99, then £25 a month</small></th><th scope="col">Plus<small>£199, then £30 a month</small></th><th scope="col">Signature<small>£349, then £35 a month</small></th></tr></thead>
     <tbody>
-      <tr><th scope="row">how much?</th><td>The price table on the home page</td><td>And its own page, with what each service is</td><td>The clean builder</td></tr>
-      <tr><th scope="row">how long?</th><td>The line under the film</td><td>The line under the film</td><td>And the day in the builder and the WhatsApp order</td></tr>
-      <tr><th scope="row">are they ready?</th><td class="no">Not included</td><td>Where's my pair?</td><td>Where's my pair?</td></tr>
-      <tr><th scope="row">can you save these?</th><td class="no">Not included</td><td>The photographs to send, and restorations</td><td>The photographs to send, and restorations</td></tr>
-      <tr><th scope="row">do you do post?</th><td>The steps on Plan your visit</td><td>Send by post</td><td>And the packing slip</td></tr>
-      <tr><th scope="row">how do I keep them clean?</th><td class="no">Not included</td><td>Aftercare by material</td><td>Aftercare by material</td></tr>
-      <tr><th scope="row">got any vids?</th><td class="no">Not included</td><td>Our work</td><td>Our work</td></tr>
+      <tr><th scope="row">Prices</th><td>The price table on the home page</td><td>And its own page, with what each service is</td><td>The clean builder</td></tr>
+      <tr><th scope="row">The back-by day</th><td>The line under the film</td><td>The line under the film</td><td>And the day in the builder and the WhatsApp order</td></tr>
+      <tr><th scope="row">Order status</th><td class="no">Not included</td><td>Where's my pair?</td><td>Where's my pair?</td></tr>
+      <tr><th scope="row">Can you save these?</th><td class="no">Not included</td><td>The photographs to send, and restorations</td><td>The photographs to send, and restorations</td></tr>
+      <tr><th scope="row">Posting</th><td>The steps on Plan your visit</td><td>Send by post</td><td>And the packing slip</td></tr>
+      <tr><th scope="row">Aftercare</th><td class="no">Not included</td><td>Aftercare by material</td><td>Aftercare by material</td></tr>
+      <tr><th scope="row">The clips</th><td class="no">Not included</td><td>Our work</td><td>Our work</td></tr>
       <tr><th scope="row">Pages</th><td>Home and Plan your visit</td><td>Up to 5, home included</td><td>Up to 20</td></tr>
     </tbody>
   </table>
@@ -355,7 +346,7 @@ footer p { max-width: 110ch; }
     <div><dt>£0 a month</dt><dd>For the tools behind it: WhatsApp for orders, a Google Sheet for where each pair is.</dd></div>
     <div><dt>5 KB</dt><dd>The home page itself, compressed; 10 KB of script on top</dd></div>
     <div><dt>After the page</dt><dd>When the clip starts loading. The still shows first, and the clip never loads on Save-Data.</dd></div>
-    <div><dt>0.02</dt><dd>Layout shift on the worst page, under Google's 0.1</dd></div>
+    <div><dt>0.02</dt><dd>Layout shift on the worst page (Send by post, with a slowed phone and late fonts), under Google's 0.1</dd></div>
   </dl>
 </div></section>
 
@@ -415,7 +406,7 @@ if (row && back && why) {
     const rows = [["Deep clean", 3], ["Suede re-dye", 5], ["Repaint", 7]];
     back.innerHTML = rows.map(([n, k]) => `<li><span>${n}</span><b>${words(backBy(d, /** @type {number} */ (k), m), today)}</b></li>`).join("");
     why.textContent = drop.getTime() === d.getTime()
-      ? `In on ${i === 0 ? "today" : DAYS[day(d)]}, while the shop is open: the count starts the next open day.`
+      ? `${i === 0 ? "In today" : `In on ${DAYS[day(d)]}`}, while the shop is open: the count starts the next open day.`
       : !isOpen(d) ? `Dunnick is shut on ${DAYS[day(d)]}s, so the pair is booked in ${DAYS[day(drop)]} and the count starts after that.`
       : `The shop has closed for today, so the pair is booked in ${words(drop, today)} and the count starts after that.`;
   };
@@ -438,7 +429,7 @@ if (vid && pause && !matchMedia("(prefers-reduced-motion: reduce)").matches && !
   if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
   pause.addEventListener("click", () => {
     const stop = pause.getAttribute("aria-pressed") !== "true";
-    pause.setAttribute("aria-pressed", String(stop)); pause.textContent = stop ? "Play" : "Pause";
+    pause.setAttribute("aria-pressed", String(stop));
     if (stop) vid.pause(); else vid.play().catch(() => {});
   });
 }
