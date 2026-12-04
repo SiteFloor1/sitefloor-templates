@@ -162,7 +162,8 @@ export function icsFile(business, dates, stamp, host) {
  * The room drawn for a number of guests: where tables, a dance floor and a bar would go in a rectangular room.
  * A planning guide only. Spacing: long tables 1.2 m wide with 0.6 m a guest a side and 3 m between table centres;
  * rounds of ten, 1.8 m across, on a 3.2 m grid; standing at 0.8 m² a guest. A clear 1 m round the walls; a dance
- * floor at one end when the room is long enough (8 × 8 m from 24 m, 6 × 6 m from 16 m).
+ * floor at one end when the room is long enough (8 × 8 m from 24 m, 6 × 6 m from 16 m). The bar stands along one long
+ * wall; long tables keep their chairs 0.15 m clear of it, so the row nearest that wall sits 0.6 m further in.
  * @param {{ length: number, width: number }} room metres @param {number} guests @param {"long"|"round"|"standing"} layout
  */
 export function drawRoom(room, guests, layout) {
@@ -173,14 +174,16 @@ export function drawRoom(room, guests, layout) {
   /** @type {{ x: number, y: number, w: number, h: number, seats: number, shape: "rect"|"round"|"high" }[]} */ const tables = [];
   let capacity;
   if (layout === "long") {
-    const rows = Math.max(0, Math.floor((usableW - 1.2) / 3) + 1), perSide = Math.max(0, Math.floor((usableL - 0.3) / 0.6));
+    // Chairs reach 0.55 m past a table's edge: against the bar's wall that needs 0.6 m more than the 1 m clearance.
+    const rowsW = usableW - 0.6;
+    const rows = Math.max(0, Math.floor((rowsW - 1.2) / 3) + 1), perSide = Math.max(0, Math.floor((usableL - 0.3) / 0.6));
     capacity = rows * perSide * 2;
     let left = Math.min(guests, capacity);
-    const gap = rows > 1 ? (usableW - 1.2) / (rows - 1) : 0;
+    const gap = rows > 1 ? (rowsW - 1.2) / (rows - 1) : 0;
     for (let r = 0; r < rows && left > 0; r++) {
       const seats = Math.min(left, perSide * 2); left -= seats;
       const len = Math.ceil(seats / 2) * 0.6 + 0.3;
-      tables.push({ x: edge + (usableL - len) / 2, y: edge + (rows > 1 ? r * gap : (usableW - 1.2) / 2), w: len, h: 1.2, seats, shape: "rect" });
+      tables.push({ x: edge + (usableL - len) / 2, y: edge + (rows > 1 ? r * gap : (rowsW - 1.2) / 2), w: len, h: 1.2, seats, shape: "rect" });
     }
   } else if (layout === "round") {
     const cols = Math.max(0, Math.floor(usableL / 3.2)), rows = Math.max(0, Math.floor(usableW / 3.2));
