@@ -32,7 +32,7 @@ The design system follows the structure of the Porsche Design System (grid, type
 | Part | Rule |
 |---|---|
 | Grid | 12 columns ≥ 820px, 4 below; margins `clamp(16px, 4vw, 64px)`; gutters `clamp(16px, 2vw, 32px)`; max 1600px; asymmetric (6/5, 5/6, 7/4) |
-| Type | Libre Caslon Display (names, titles), Libre Caslon Text (reading, italics), Instrument Sans 500 for 11px spaced capitals only. The name up to 21rem against 11px labels |
+| Type | Libre Caslon Display (names, titles), Libre Caslon Text (reading; italic for notes and field names), Instrument Sans 500 in sentence case for what you press. The name up to 21rem against 14–15px notes |
 | Spacing | 8 · 16 · 24 · 40 · 64 · 104 · 168; sections 72–200px apart |
 | Images | Photography only, one shared grade (lifted blacks, warm highlights, softer colour). Hero 16:10 (phone 4:5), portrait 4:5, tiers 1:1, rooms 3:2 |
 | Motion | Once, on load: the room settles over 2.4s, the name rises over 1.6s; colour changes over 1.2s; hovers 0.6s. Nothing tied to the scroll; nothing moves with reduced motion |

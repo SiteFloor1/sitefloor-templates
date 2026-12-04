@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**91 of 100 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
+**90 of 100 sites have blocking failures: 1799 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -84,7 +84,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/florist | 6 | 1 |
 | demos/florist-social | 3 | 2 |
 | demos/garden | 19 | 4 |
-| demos/grand-cafe | 89 | 1 |
+| demos/grand-cafe | 0 | 1 |
 | demos/gym | 10 | 4 |
 | demos/hair | 9 | 4 |
 | demos/holiday-lets | 2 | 0 |
@@ -1883,101 +1883,12 @@ Clean.
 | TYPE-06 | heading-colour | `section.wrap.gd-dp > ol.gd-dp-list > li.gd-dp-s > h2.gd-dp-n` | design-process | desktop, phone | “1 First visit” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/grand-cafe blocking=89 report=1 -->
+<!-- site demos/grand-cafe blocking=0 report=1 -->
 ### demos/grand-cafe (Grenat)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look salon shows the shared FAQ markup; give it src/looks/salon/features/questions.njk |
-| TYPE-02 | tracked-caps | `#book > div.wrap.sa-grid > figure.sa-tea-detail > figcaption` | index, afternoon-tea | desktop, phone | “The second tier, today” 0.220em |
-| TYPE-02 | tracked-caps | `#dress-code > div.wrap > div.dc-card > p.dc-checked` | visit | desktop, phone | “Checked 28 October 2026” 0.220em |
-| TYPE-02 | tracked-caps | `#give > div.wrap > figure.gs-card > p.gs-house` | gifts | desktop, phone | “Grenat” 0.140em |
-| TYPE-02 | tracked-caps | `#give > div.wrap > figure.gs-card > p.gs-what` | gifts | desktop, phone | “Afternoon tea for two” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `#menu > div.sa-filters > details.sa-avoid > summary` | index | desktop, phone | “Allergies” 0.220em |
-| TYPE-02 | tracked-caps | `#menu > footer.sa-carte-foot > p.sa-links > a` | index | desktop, phone | “The whole carte, drinks and allergen cha” 0.220em |
-| TYPE-02 | tracked-caps | `#menu > footer.sa-carte-foot > p.sa-links > a.mpdf.sa-pdf` | index | desktop, phone | “The printed carte (PDF)” 0.220em |
-| TYPE-02 | tracked-caps | `#mn-morning > p.sa-when` | index | desktop, phone | “Every day · 8am–11:30am · last orders 11” 0.220em |
-| TYPE-02 | tracked-caps | `#mn-tab-candlelight` | index | desktop, phone | “Candlelight” 0.220em |
-| TYPE-02 | tracked-caps | `#mn-tab-luncheon` | index | desktop, phone | “Luncheon” 0.220em |
-| TYPE-02 | tracked-caps | `#mn-tab-morning` | index | desktop, phone | “Morning” 0.220em |
-| TYPE-02 | tracked-caps | `#mn-tab-tea` | index | desktop, phone | “Afternoon tea” 0.220em |
-| TYPE-02 | tracked-caps | `#mp-morning > p.sa-when` | menu | desktop, phone | “Every day · 8am–11:30am · last orders 11” 0.220em |
-| TYPE-02 | tracked-caps | `#mp-tab-candlelight` | menu | desktop, phone | “Candlelight” 0.220em |
-| TYPE-02 | tracked-caps | `#mp-tab-chart` | menu | desktop, phone | “Allergen chart” 0.220em |
-| TYPE-02 | tracked-caps | `#mp-tab-drinks` | menu | desktop, phone | “Drinks” 0.220em |
-| TYPE-02 | tracked-caps | `#mp-tab-luncheon` | menu | desktop, phone | “Luncheon” 0.220em |
-| TYPE-02 | tracked-caps | `#mp-tab-morning` | menu | desktop, phone | “Morning” 0.220em |
-| TYPE-02 | tracked-caps | `#mp-tab-tea` | menu | desktop, phone | “Afternoon tea” 0.220em |
-| TYPE-02 | tracked-caps | `#questions > div.wrap > div.sa-q-g > h3` | visit | desktop, phone | “Afternoon tea” 0.220em |
-| TYPE-02 | tracked-caps | `#specials > p.sa-date` | index | desktop, phone | “Friday 13 November” 0.220em |
-| TYPE-02 | tracked-caps | `#tonight > p.sa-tn-walk > a.sa-send` | index | desktop, phone | “On our way” 0.220em |
-| TYPE-02 | tracked-caps | `#visit > div.wrap.sa-visit-grid > div > a.sa-send` | index, visit | desktop, phone | “Directions” 0.220em |
-| TYPE-02 | tracked-caps | `#window > div.wrap > aside.wn-box > label.wn-l` | index | desktop, phone | “Name for the box” 0.220em |
-| TYPE-02 | tracked-caps | `aside.wn-box > ol.wn-steps > li > a.wn-pay` | index | desktop, phone | “Pay £42 by card” 0.220em |
-| TYPE-02 | tracked-caps | `aside.wn-box > ol.wn-steps > li > a.wn-send` | index | desktop, phone | “Send the box” 0.220em |
-| TYPE-02 | tracked-caps | `body > div.mbar.sa-bar > a` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | phone | “Telephone” 0.220em |
-| TYPE-02 | tracked-caps | `body > div.mbar.sa-bar > a.sa-bar-res` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | phone | “Reserve a table” 0.220em |
-| TYPE-02 | tracked-caps | `body > footer.sa-foot > div.wrap > a.by` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “Website by” 0.220em |
-| TYPE-02 | tracked-caps | `body > header.nav.sa-top > div.wrap.sa-top-in > a.sa-res` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “Reserve” 0.220em |
-| TYPE-02 | tracked-caps | `body > header.nav.sa-top > div.wrap.sa-top-in > button.burger.sa-menu` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “Menu” 0.220em |
-| TYPE-02 | tracked-caps | `div.gs-body > ol.gs-steps > li > a.gs-pay` | gifts | desktop, phone | “Pay £136 by card” 0.220em |
-| TYPE-02 | tracked-caps | `div.gs-body > ol.gs-steps > li > a.gs-send` | gifts | desktop, phone | “Send us the names” 0.220em |
-| TYPE-02 | tracked-caps | `div.mu-text > ul.mu-sets > li > span.mu-when` | events | desktop, phone | “Thu–Sat, 7:30pm–10:30pm” 0.220em |
-| TYPE-02 | tracked-caps | `div.sa-filters > div.sa-diets > label > span` | index | desktop, phone | “Everything” 0.220em |
-| TYPE-02 | tracked-caps | `div.ts-body > form.ts-q > fieldset > legend` | afternoon-tea | desktop, phone | “Milk” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.gs-body > form.gs-form > label.gs-l` | gifts | desktop, phone | “A line for the card” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sa-mp-bar > details.sa-avoid > summary` | menu | desktop, phone | “Allergies” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sa-pd-grid > form.sa-card > a.sa-send` | private-dining | desktop, phone | “Send the enquiry” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sa-pd-grid > form.sa-card > label.sa-l` | private-dining | desktop, phone | “Date” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sa-under > p.sa-st > span` | index | desktop, phone | “Open now · closes 11pm” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.ts-body > article.ts-card > p.ts-k` | afternoon-tea | desktop, phone | “For you” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.ts-body > details.ts-lib > summary` | afternoon-tea | desktop, phone | “The whole library” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.yt-occ > div.yt-occ-f > label.yt-l` | index, afternoon-tea | desktop, phone | “The occasion” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.yt-who > div.yt-guests > button.yt-add` | index, afternoon-tea | desktop, phone | “Add a guest” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.yt-who > div.yt-guests > button.yt-g` | index, afternoon-tea | desktop, phone | “Guest 1” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.yt-who > div.yt-guests > button.yt-rm` | index, afternoon-tea | desktop, phone | “Remove guest 1” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.yt-who > div.yt-set > label.yt-l` | index, afternoon-tea | desktop, phone | “Name for the place card” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > ol.sa-pv-j > li > a.sa-link` | visit | desktop, phone | “Directions in Google Maps” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > ol.sa-pv-j > li > p.sa-when` | visit | desktop, phone | “10 minutes walk” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > ol.si-list > li.si-item > span.si-days` | index | desktop, phone | “Every day” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > ol.si-list > li.si-item > span.si-now` | index | desktop, phone | “Now” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.st-list > li.st-item > a.st-ask` | afternoon-tea | desktop, phone | “Ask for a table” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.st-list > li.st-item > p.st-state` | afternoon-tea | desktop, phone | “Next” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.wn-pieces > li.wn-piece > p.wn-a` | index | desktop, phone | “Contains gluten, eggs, milk, tree nuts” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.sa-grid > div.sa-tea-copy > form.sa-card > a.sa-send` | index, afternoon-tea | desktop, phone | “Send to the concierge” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap.sa-grid > div.sa-tea-copy > form.sa-card > label.sa-note` | index, afternoon-tea | desktop, phone | “A note for the concierge” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap.sa-grid > div.sa-tea-copy > p > a.sa-link` | index | desktop, phone | “Afternoon tea, in full” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap.sa-od-grid > aside.sa-card.sa-od-card > div > a.sa-send` | takeaway | desktop, phone | “Send the order” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap.sa-od-grid > aside.sa-card.sa-od-card > div > label.sa-l` | takeaway | desktop, phone | “At” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap.sa-visit-grid > div > p.sa-st > span` | index, visit | desktop, phone | “Open now · closes 11pm” 0.220em |
-| TYPE-02 | tracked-caps | `div.yt-occ > div.yt-cards > p.yt-card > span.yt-card-s` | index, afternoon-tea | desktop, phone | “Afternoon tea” 0.200em |
-| TYPE-02 | tracked-caps | `div.yt-set > fieldset.yt-f > legend > span` | index, afternoon-tea | desktop, phone | “Guest 1” 0.220em |
-| TYPE-02 | tracked-caps | `div.yt-who > div.yt-set > details.yt-avoid > summary` | index, afternoon-tea | desktop, phone | “Allergies” 0.220em |
-| TYPE-02 | tracked-caps | `div.yt-who > div.yt-set > fieldset.yt-f > legend` | index, afternoon-tea | desktop, phone | “Diet” 0.220em |
-| TYPE-02 | tracked-caps | `figure.spl-room > div.spl-in > button.spl-spot > span` | afternoon-tea | desktop, phone | “Among the palms” 0.200em |
-| TYPE-02 | tracked-caps | `footer.sa-foot > div.wrap > a.by > b` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “Sitefloor” 0.220em |
-| TYPE-02 | tracked-caps | `footer.sa-foot > div.wrap > nav.sa-foot-nav > a` | index, 404, afternoon-tea, events, gifts, menu, privacy, private-dining, takeaway, visit | desktop, phone | “Afternoon tea” 0.220em |
-| TYPE-02 | tracked-caps | `li.od-item.sa-cake > div.sa-cake-tx > p.sa-dm > span` | takeaway | desktop, phone | “Contains gluten, eggs, milk, tree nuts” 0.220em |
-| TYPE-02 | tracked-caps | `li.sa-ev-i > div.sa-ev-tx > p.sa-ev-cta > a.sa-send` | events | desktop, phone | “Reserve” 0.220em |
-| TYPE-02 | tracked-caps | `li.sa-ev-i > div.sa-ev-tx > p.sa-ev-cta > button.sa-link` | events | desktop, phone | “Add to calendar” 0.220em |
-| TYPE-02 | tracked-caps | `ol.sa-ev-list > li.sa-ev-i > div.sa-ev-tx > p.sa-when` | events | desktop, phone | “10am until 12pm · £95 a guest” 0.220em |
-| TYPE-02 | tracked-caps | `section.sa-gp-box > div.wrap.sa-gp-box-in > div > a.sa-send` | gifts | desktop, phone | “Fill a box” 0.220em |
-| TYPE-02 | tracked-caps | `section.sa-page-head > div.wrap > p.sa-links > a.mpdf.sa-pdf` | menu | desktop, phone | “The printed carte (PDF)” 0.220em |
-| TYPE-02 | tracked-caps | `ul.mn-list.sa-dishes > li.sa-dish > p.sa-dm > span` | index | desktop, phone | “Contains eggs, fish, milk” 0.220em |
-| TYPE-02 | tracked-caps | `ul.mn-list.sa-dishes > li.sa-dish > p.sa-dm > span.sa-out` | index | desktop, phone | “Sold out today” 0.220em |
-| TYPE-02 | tracked-caps | `ul.sa-dishes > li.sa-dish > p.sa-dm > span` | menu | desktop, phone | “Contains eggs, fish, milk” 0.220em |
-| TYPE-02 | tracked-caps | `ul.sa-rooms > li.sa-room-c > div.sa-room-tx > p.sa-when` | private-dining | desktop, phone | “8–24 guests · minimum spend £1200” 0.220em |
-| TYPE-05 | heading-run | `#gs-h` | gifts | desktop, phone | “Give a sitting.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#main > section.sa-page-head > div.wrap > h1` | afternoon-tea, events, gifts, private-dining, takeaway, visit | desktop, phone | “Afternoon tea.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#questions > div.wrap > div.sa-sh > h2` | visit | desktop, phone | “Before you come.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#sa-tn-h` | index | desktop, phone | “Candlelight tonight.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#salon > div.wrap > div.sa-sh > h2` | afternoon-tea | desktop, phone | “Where would you like to sit?” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#seasons > div.wrap > div.sa-sh > h2` | afternoon-tea | desktop, phone | “Through the year.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#ts-h` | afternoon-tea | desktop, phone | “The tea sommelier.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#window > div.wrap > div.sa-sh > h2` | index | desktop, phone | “The window.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `#yt-h` | index, afternoon-tea | desktop, phone | “Each stand, made for its guest.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
-| TYPE-05 | heading-run | `section.sa-gp-box > div.wrap.sa-gp-box-in > div > h2` | gifts | desktop, phone | “The window.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
 <!-- /site -->
 
 <!-- site demos/gym blocking=10 report=4 -->
