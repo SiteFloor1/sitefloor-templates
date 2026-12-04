@@ -48,7 +48,8 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .st-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--band-muted); }
 .st-brand img { display: block; height: 40px; width: auto; }
 .st-brand .st-seal { width: 46px; height: 46px; flex: none; color: var(--band-muted); }
-.st-word { color: var(--on-band); font-weight: 500; font-size: 25px; line-height: 1; letter-spacing: .005em; }
+/* the name in the header's home link: capitals, as on the statement's letterhead, at the 0.06em the rules allow a wordmark */
+.st-word { color: var(--on-band); font-weight: 500; font-size: 21px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; }
 .st-nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 30px); font-size: 16px; }
 .st-nav a { color: var(--band-muted); text-decoration: none; padding-block: 6px; }
 .st-nav a:hover, .st-nav a[aria-current="page"] { color: var(--on-band); text-decoration: underline; text-underline-offset: 6px; }
@@ -59,7 +60,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .st-menu .st-close, .st-menu[aria-expanded="true"] .st-open { display: none; }
 .st-menu[aria-expanded="true"] .st-close { display: inline; }
 @media (max-width: 1080px) { .st-nav { display: none; } .st-menu { display: inline-flex; align-items: center; } }
-@media (max-width: 600px) { .st-word { font-size: 21px; } .st-brand .st-seal { width: 38px; height: 38px; } }
+@media (max-width: 600px) { .st-word { font-size: 17px; } .st-brand .st-seal { width: 38px; height: 38px; } }
 .st-sheet a { font-family: var(--font-display); font-size: 28px; font-weight: 400; border-bottom: 1px solid var(--line); }
 .st-sheet-now, .st-sheet-addr { color: var(--text); font-size: inherit; font-weight: 400; }
 
