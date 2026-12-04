@@ -33,7 +33,6 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | bluehour | Encode Sans Expanded | Encode Sans |
 | Booth (smile kit, Marlie demo) | Reddit Sans 200/300 (Brygada 1918 italic for the clinician's words) | Reddit Sans 300/400 |
 | cacao | DM Serif Display | Archivo |
-| car-studio | Hanken Grotesk | Hanken Grotesk |
 | carte | Bodoni Moda | Schibsted Grotesk |
 | counter | Gloock | Onest |
 | datum | Red Hat Display | Red Hat Display |
@@ -65,6 +64,7 @@ own demo's fonts (its trade's), so Ottoline and Aldous Marr need no entry. Never
 | staith (Staith, On film) | trade/barber-redo | Bowlby One | Rubik |
 | Skin, Clémence (round 6) | trade/beauty | Antic Didone | Baskervville |
 | Isolde, the cover (round 4) | trade/bridal-beauty | Libre Bodoni | Faustina |
+| Keddon, By hand (car-studio redo, round 2) | trade/car-studio | Anybody | Anybody |
 | Cleaning, Plan (A) | trade/cleaning | Anek Latin | Anek Latin |
 | Dunnick, round 3 (one film, one line) | trade/crep-cleaner | Parkinsans | Parkinsans |
 | Verge (driving) | trade/driving | Lexend | Lexend |
@@ -110,6 +110,7 @@ A case study is a design too: don't reuse these in a new look or another case st
 | Hatheli (mehndi artist) | case-studies/hatheli | mehndi | Rozha One | Source Serif 4 | |
 | Isolde (bridal hair and makeup artist) | case-studies/isolde | bridal-beauty | Libre Bodoni | Faustina | |
 | Isotach (clothing brand) | case-studies/isotach | menswear | Host Grotesk | Rethink Sans | |
+| Keddon (car studio) | case-studies/keddon | car-studio | Anybody | Anybody | |
 | Kerrow (car film) | case-studies/kerrow | car-film | Trirong | Wix Madefor Text | Martian Mono |
 | Keswold (corporate B2B) | case-studies/keswold | corporate | B612 | B612 | |
 | Laleh (florist, social) | case-studies/laleh | florist | Tenor Sans | Spectral | |

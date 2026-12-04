@@ -24,6 +24,7 @@ export default function carKit(eleventyConfig) {
   eleventyConfig.addFilter("carFor", (/** @type {string} */ body) => cars[/** @type {keyof typeof cars} */ (body)] ?? cars.supercar);
   eleventyConfig.addFilter("polyPath", polyPath);
   eleventyConfig.addFilter("money", (/** @type {number} */ n) => `£${n.toLocaleString("en-GB")}`);
+  eleventyConfig.addFilter("carById", (/** @type {any[]} */ list, /** @type {string} */ id) => (list ?? []).find((x) => x.id === id));
   eleventyConfig.addFilter("hoursText", hoursText);
   eleventyConfig.addFilter("job", (/** @type {any[]} */ jobs, /** @type {string} */ id) => jobById(jobs, id));
   eleventyConfig.addFilter("fromPrice", fromPrice);

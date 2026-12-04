@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**92 of 99 sites have blocking failures: 2018 rows, plus 133 report-only rows.**
+**91 of 100 sites have blocking failures: 1888 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -30,6 +30,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/hatheli | 16 | 0 |
 | case-studies/isolde | 8 | 0 |
 | case-studies/isotach | 9 | 0 |
+| case-studies/keddon | 0 | 0 |
 | case-studies/kerrow | 5 | 0 |
 | case-studies/keswold | 3 | 0 |
 | case-studies/laleh | 14 | 0 |
@@ -70,7 +71,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/cafe | 61 | 5 |
 | demos/cakes | 9 | 4 |
 | demos/car-hire | 67 | 2 |
-| demos/car-studio | 130 | 5 |
+| demos/car-studio | 0 | 3 |
 | demos/chalden | 2 | 2 |
 | demos/cleaning | 6 | 3 |
 | demos/construction | 40 | 4 |
@@ -492,6 +493,12 @@ Clean.
 | TYPE-06 | heading-colour | `#st-fit` | index | desktop, phone | “A size from what you already know.” in 2 colours |
 | TYPE-06 | heading-colour | `#st-meas` | index | desktop, phone | “Light enough for a wet platform.” in 2 colours |
 | TYPE-06 | heading-colour | `#st-stock` | index | desktop, phone | “Every size, as the stockroom counts it.” in 2 colours |
+<!-- /site -->
+
+<!-- site case-studies/keddon blocking=0 report=0 -->
+### case-studies/keddon
+
+Clean.
 <!-- /site -->
 
 <!-- site case-studies/kerrow blocking=5 report=0 -->
@@ -1519,146 +1526,14 @@ Clean.
 | TYPE-06 | heading-colour | `section.dt-top.has-photo > div.dt-top-copy > div.wrap > h1.dt-top-h` | chauffeur, long-term, weddings | desktop, phone | “Driven, quietly.” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/car-studio blocking=130 report=5 -->
-### demos/car-studio (Apex Studio)
+<!-- site demos/car-studio blocking=0 report=3 -->
+### demos/car-studio (Keddon)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `#prices > div.wrap > p.upd > span.dot` | index | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `header.nav > div.wrap.nav-in > span.nstat > span.dot` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look car-studio shows the shared Plan your visit page markup; give it src/looks/car-studio/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look car-studio shows the shared FAQ markup; give it src/looks/car-studio/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look car-studio shows the shared find-us block markup; give it src/looks/car-studio/features/visit.njk |
-| LAYOUT-11 (report) | default-markup | `mobile-bar` | site.json | source | look car-studio shows the shared phone bar; give it src/looks/car-studio/mobile-bar.njk |
-| MOTION-01 (report) | shared-reveal | `body` | index, aftercare, detailing, ppf, prices, team, visit, warranty, window-tint, wraps | desktop, phone | 38 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#ceramic > div.ac-go.acp-go > button.btn` | aftercare | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `#ceramic > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “Every year” 0.120em |
-| TYPE-02 | tracked-caps | `#dev > div > span.b-role` | team | desktop, phone | “Owner, tint and PPF · Mon–Sat” 0.200em |
-| TYPE-02 | tracked-caps | `#kasia > div > span.b-role` | team | desktop, phone | “Wrap lead · Tue–Sat” 0.200em |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > nav.crumb` | aftercare, detailing, prices, team, warranty, work, wraps, your-car | desktop, phone | “/ Look after it.” 0.180em |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | aftercare, detailing, prices, team, warranty, work, wraps, your-car | desktop, phone | “Aftercare” 0.240em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pf-hero > div.wrap > nav.crumb` | ppf | desktop, phone | “/ Paint protection film” 0.180em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pf-hero > div.wrap > span.kick` | ppf | desktop, phone | “Paint protection film” 0.240em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > nav.crumb` | visit | desktop, phone | “/ Getting to the studio” 0.180em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.240em |
-| TYPE-02 | tracked-caps | `#main > header.phero.tp-hero > div.wrap > nav.crumb` | window-tint | desktop, phone | “/ Window tint” 0.180em |
-| TYPE-02 | tracked-caps | `#main > header.phero.tp-hero > div.wrap > span.kick` | window-tint | desktop, phone | “Window tint” 0.240em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.240em |
-| TYPE-02 | tracked-caps | `#ola > div > span.b-role` | team | desktop, phone | “Detailing · Mon–Fri” 0.200em |
-| TYPE-02 | tracked-caps | `#ppf > div.ac-go.acp-go > button.btn` | aftercare | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `#ppf > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “First month” 0.120em |
-| TYPE-02 | tracked-caps | `#prices > div.wrap > p.h-cta > a.btn.ghost` | index | desktop, phone | “Every price, with times” 0.160em |
-| TYPE-02 | tracked-caps | `#pv-panel-0 > a.btn.ghost` | visit | desktop, phone | “Directions in Google Maps” 0.160em |
-| TYPE-02 | tracked-caps | `#showroom > div.sr-stage.studio > div.sr-3d > button.sr-go` | index | desktop, phone | “Turn it in 3D” 0.140em |
-| TYPE-02 | tracked-caps | `#showroom > form.sr-panel > div.sr-head > span.kick` | index | desktop, phone | “The Showroom” 0.240em |
-| TYPE-02 | tracked-caps | `#showroom > form.sr-panel > div.sr-total > a.btn.off` | index | desktop, phone | “Send this build” 0.160em |
-| TYPE-02 | tracked-caps | `#sr-tab-tint` | index | desktop, phone | “Tint” 0.140em |
-| TYPE-02 | tracked-caps | `#sr-tab-wheels` | index | desktop, phone | “Wheels” 0.140em |
-| TYPE-02 | tracked-caps | `#sr-tab-wrap` | index | desktop, phone | “Wrap” 0.140em |
-| TYPE-02 | tracked-caps | `#tint > div.ac-go.acp-go > button.btn` | aftercare | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `#tint > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “First month” 0.120em |
-| TYPE-02 | tracked-caps | `#work > div.wrap > div.gal-foot > a.btn` | index | desktop, phone | “See all our work” 0.160em |
-| TYPE-02 | tracked-caps | `#wrap > div.ac-go.acp-go > button.btn` | aftercare | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `#wrap > div.acp-grid > div.acp-stage > h3` | aftercare | desktop, phone | “First month” 0.120em |
-| TYPE-02 | tracked-caps | `body > div.mbar > a.btn` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | phone | “Book on WhatsApp” 0.100em |
-| TYPE-02 | tracked-caps | `body > div.mbar > a.btn.ghost` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | phone | “Call” 0.100em |
-| TYPE-02 | tracked-caps | `body > header.nav > div.wrap.nav-in > a.btn` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop, phone | “Book” 0.160em |
-| TYPE-02 | tracked-caps | `div > div.sh.rv > div > span.kick` | index | desktop, phone | “Before you book” 0.240em |
-| TYPE-02 | tracked-caps | `div.ac-svc > ol.ac-steps > li > span.ac-when` | index | desktop, phone | “Day 1” 0.080em |
-| TYPE-02 | tracked-caps | `div.acp-stage > ol.ac-steps > li > span.ac-when` | aftercare | desktop, phone | “Day 1” 0.080em |
-| TYPE-02 | tracked-caps | `div.ct.rv > div.ct-side > div.ct-go > button.btn` | index | desktop, phone | “Drive the motorway” 0.160em |
-| TYPE-02 | tracked-caps | `div.ct.rv > div.ct-side > div.ct-go > button.btn.ghost` | index | desktop, phone | “Wash it off” 0.160em |
-| TYPE-02 | tracked-caps | `div.ct.rv > figure.ct-stage.studio > div.ct-car > span.ct-tag.ct-tag-l` | index | desktop, phone | “Paint” 0.140em |
-| TYPE-02 | tracked-caps | `div.ct.rv > figure.ct-stage.studio > div.ct-car > span.ct-tag.ct-tag-r` | index | desktop, phone | “Paint + film” 0.140em |
-| TYPE-02 | tracked-caps | `div.dv-inside-head > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Day” 0.100em |
-| TYPE-02 | tracked-caps | `div.dv-main > div.dv-inside > div.dv-inside-head > span.dv-label` | index | desktop, phone | “From the driver's seat” 0.140em |
-| TYPE-02 | tracked-caps | `div.jt > form.jt-find > div.jt-row > button.btn` | your-car | desktop, phone | “Show my car” 0.160em |
-| TYPE-02 | tracked-caps | `div.mf.rv > div.mf-out > div.mf-side > a.btn` | index | desktop, phone | “Ask about my car” 0.160em |
-| TYPE-02 | tracked-caps | `div.mf.rv > div.mf-out > div.mf-side > a.mf-all` | index | desktop, phone | “See every BMW job” 0.140em |
-| TYPE-02 | tracked-caps | `div.mf.rv > div.mf-out > div.mf-side > p.mf-k` | index | desktop, phone | “Our prices for a M3 (saloon, coupé or es” 0.100em |
-| TYPE-02 | tracked-caps | `div.nb.rv > div.nb-board > a.btn > span` | index | desktop, phone | “Ask for Monday” 0.160em |
-| TYPE-02 | tracked-caps | `div.pp.rv > div.pp-stage.studio > div.pp-views > button` | index | desktop, phone | “From above” 0.140em |
-| TYPE-02 | tracked-caps | `div.pp.rv > form.pp-panel > p.pp-sum > span` | index | desktop, phone | “Total” 0.160em |
-| TYPE-02 | tracked-caps | `div.sw.rv > div.sw-pick > p.sw-try > a.btn.ghost` | index | desktop, phone | “See it on the car” 0.160em |
-| TYPE-02 | tracked-caps | `div.sx-top > div.sx-side > div.h-cta > a.btn` | index | desktop, phone | “Book on WhatsApp” 0.160em |
-| TYPE-02 | tracked-caps | `div.sx-top > div.sx-side > div.h-cta > a.btn.ghost` | index | desktop, phone | “Every price” 0.160em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Aftercare” 0.240em |
-| TYPE-02 | tracked-caps | `div.tp-law-in.rv > dl.tp-rules > div > dt` | window-tint | desktop, phone | “If the front is too dark” 0.160em |
-| TYPE-02 | tracked-caps | `div.tp-law-in.rv > dl.tp-rules > div.tp-r-front > dt` | window-tint | desktop, phone | “Front side windows” 0.160em |
-| TYPE-02 | tracked-caps | `div.tp-law-in.rv > dl.tp-rules > div.tp-r-rear > dt` | window-tint | desktop, phone | “Rear side windows and rear screen” 0.160em |
-| TYPE-02 | tracked-caps | `div.tp-law-in.rv > dl.tp-rules > div.tp-r-screen > dt` | window-tint | desktop, phone | “Windscreen” 0.160em |
-| TYPE-02 | tracked-caps | `div.vc-fields > fieldset.vc-amounts > label.vc-other > span` | index | desktop, phone | “Other” 0.140em |
-| TYPE-02 | tracked-caps | `div.wrap > div.ac.rv > div.ac-go > button.btn` | index | desktop, phone | “Add 3 reminders to my calendar” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.cp-pick > label.sr-chip > span` | prices | phone | “Hatchback” 0.100em |
-| TYPE-02 | tracked-caps | `div.wrap > div.menu.rv > div > h3` | index | desktop, phone | “Detailing” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-board > span.nb-k` | index | desktop, phone | “Next free drop-off” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-card > a.btn.ghost` | index | desktop, phone | “Pay the deposit” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-card > p.nb-k.nb-fit` | index | desktop, phone | “Usually done while you wait” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.nb.rv > div.nb-card > span.nb-k` | index | desktop, phone | “Can I wait?” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pp.rv > form.pp-panel > a.btn` | index | desktop, phone | “Ask about this cover” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Apex Studio” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.sh.rv > div > span.kick` | index, ppf, window-tint | desktop, phone | “Aftercare” 0.240em |
-| TYPE-02 | tracked-caps | `div.wrap > div.vc > form.vc-form.rv > a.btn` | index | desktop, phone | “Order on WhatsApp” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > a.btn` | index, visit | desktop, phone | “Open in Google Maps” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > form.qt.rv > div.qt-go > a.btn` | index | desktop, phone | “Get my quote on WhatsApp” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.qs-grid > div > div.qs-more > a.btn` | index | desktop, phone | “Plan your visit” 0.160em |
-| TYPE-02 | tracked-caps | `div.wrap.qs-grid > div > div.qs-more > a.btn.ghost` | index | desktop, phone | “Ask us something else” 0.160em |
-| TYPE-02 | tracked-caps | `div[data-feature=custom-pages].cpg > div.wrap.cpg-in > section.cpg-book.rv > a.btn` | detailing, warranty, wraps | desktop, phone | “Ask about detailing” 0.160em |
-| TYPE-02 | tracked-caps | `div[data-feature=team].wrap > div.team-book.rv > a.btn` | team | desktop, phone | “Book on WhatsApp” 0.160em |
-| TYPE-02 | tracked-caps | `fieldset.dv-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “5% limo” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.dv-set > div.sr-chips > label.sr-chip.nl > span` | index | desktop, phone | “5% limo” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.dv-set > div.sr-chips > label.sr-chip.sheen > span` | index | desktop, phone | “Chameleon blue 72%” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.mf-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Audi” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.pp-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Bonnet” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.qt-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Ceramic coating” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.sr-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Hatchback” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.sr-set > div.sr-chips.sr-swatches > label.sr-sw > span` | index | desktop, phone | “Burgundy” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.sr-set > div.sr-chips.sr-swatches > label.sr-sw.sr-factory > span` | index | desktop, phone | “Factory paint” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.sr-set.off > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Chrome” 0.100em |
-| TYPE-02 | tracked-caps | `fieldset.sw-set > div.sr-chips > label.sr-chip > span` | index | desktop, phone | “Chrome” 0.100em |
-| TYPE-02 | tracked-caps | `figure.ba.rv > div.ba-frame > div.ba-side.ba-after > span.ba-lab` | index | desktop, phone | “Finished” 0.140em |
-| TYPE-02 | tracked-caps | `figure.ba.rv > div.ba-frame > div.ba-side.ba-before > span.ba-lab` | index | desktop, phone | “Mid-wash” 0.140em |
-| TYPE-02 | tracked-caps | `form.pp-panel > fieldset.pp-set > div.sr-chips > button.pp-pack` | index | desktop, phone | “Clear” 0.100em |
-| TYPE-02 | tracked-caps | `form.sr-panel > div.sr-total > p.sr-sum > span` | index | desktop, phone | “Your build” 0.140em |
-| TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | index | desktop, phone | “Amount” 0.120em |
-| TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > a.logo > span` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop, phone | “Apex Studio” 0.320em |
-| TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > nav.links > a` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop | “Aftercare” 0.160em |
-| TYPE-02 | tracked-caps | `header.nav > div.wrap.nav-in > span.nstat > span` | index, 404, aftercare, detailing, ppf, prices, privacy, team, visit, warranty, window-tint, work, wraps, your-car | desktop | “Open now · closes 6pm” 0.100em |
-| TYPE-02 | tracked-caps | `header.phero > div.wrap > nav.crumb > a` | aftercare, detailing, prices, team, warranty, work, wraps, your-car | desktop, phone | “Home” 0.180em |
-| TYPE-02 | tracked-caps | `header.phero.pf-hero > div.wrap > nav.crumb > a` | ppf | desktop, phone | “Home” 0.180em |
-| TYPE-02 | tracked-caps | `header.phero.pv-hero > div.wrap > nav.crumb > a` | visit | desktop, phone | “Home” 0.180em |
-| TYPE-02 | tracked-caps | `header.phero.tp-hero > div.wrap > nav.crumb > a` | window-tint | desktop, phone | “Home” 0.180em |
-| TYPE-02 | tracked-caps | `li.rv > figure > figcaption > span.tp-no` | window-tint | desktop, phone | “Not on the front” 0.100em |
-| TYPE-02 | tracked-caps | `li.rv > figure > figcaption > span.tp-ok` | window-tint | desktop, phone | “Front side windows” 0.100em |
-| TYPE-02 | tracked-caps | `ol.ac-steps > li > span.ac-when > i` | index, aftercare | desktop, phone | “Fri 13 Nov” 0.080em |
-| TYPE-02 | tracked-caps | `section.hero > div.wrap > div.sx-top > p.sx-tag` | index | desktop, phone | “Window tint · Wraps · PPF · Detailing · ” 0.240em |
-| TYPE-02 | tracked-caps | `section.pf-cta > div.wrap > div.h-cta > a.btn` | ppf | desktop, phone | “Plan your film” 0.160em |
-| TYPE-02 | tracked-caps | `section.pf-cta > div.wrap > div.h-cta > a.btn.ghost` | ppf | desktop, phone | “Ask about PPF” 0.160em |
-| TYPE-02 | tracked-caps | `section.phero.notfound > div.wrap > p.h-cta > a.btn` | 404 | desktop, phone | “Back to home” 0.160em |
-| TYPE-02 | tracked-caps | `section.tp-cta > div.wrap > div.h-cta > a.btn` | window-tint | desktop, phone | “Open the Showroom” 0.160em |
-| TYPE-02 | tracked-caps | `section.tp-cta > div.wrap > div.h-cta > a.btn.ghost` | window-tint | desktop, phone | “Ask about tint” 0.160em |
-| TYPE-02 | tracked-caps | `section[data-feature=aftercare].sec-aftercare-page > div.wrap > nav.acp-jump > a` | aftercare | desktop, phone | “Ceramic coating” 0.080em |
-| TYPE-02 | tracked-caps | `section[data-feature=gallery].sec-work > div.wrap > div.work-more > button.btn.ghost` | work | desktop, phone | “Show more” 0.160em |
-| TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | index | desktop, phone | “In the bay” 0.240em |
-| TYPE-02 | tracked-caps | `section[data-feature=price-page].sec-fullprices.cp > div.wrap > div.pp-cta > a.btn` | prices | desktop, phone | “Book on WhatsApp” 0.160em |
-| TYPE-02 | tracked-caps | `section[data-feature=price-page].sec-fullprices.cp > div.wrap > div.pp-cta > a.btn.ghost` | prices | desktop, phone | “Build yours in the Showroom” 0.160em |
-| TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th` | prices, window-tint | desktop, phone | “Job” 0.060em |
-| TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c1` | prices | desktop, phone | “Hatchback” 0.060em |
-| TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c2` | prices | desktop | “Saloon, coupé or estate” 0.060em |
-| TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c4` | prices | desktop | “Van” 0.060em |
-| TYPE-02 | tracked-caps | `table.cp-table > thead > tr > th.cp-c5` | prices | desktop | “Supercar” 0.060em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-04 | thin-on-photo | `section[data-feature=photo-band].shot > div.shot-cap.wrap > p` | index | desktop | weight 300 at 40px: “Every edge wrapped by hand.” |
-| TYPE-06 | heading-colour | `#main > header.phero > div.wrap > h1` | aftercare, detailing, prices, team, warranty, work, wraps, your-car | desktop, phone | “Look after it.” in 2 colours |
-| TYPE-06 | heading-colour | `#main > header.phero.pf-hero > div.wrap > h1` | ppf | desktop, phone | “Paint protection film.” in 2 colours |
-| TYPE-06 | heading-colour | `#main > header.phero.tp-hero > div.wrap > h1` | window-tint | desktop, phone | “Window tint.” in 2 colours |
-| TYPE-06 | heading-colour | `#showroom > form.sr-panel > div.sr-head > h2` | index | desktop, phone | “Your build, priced.” in 2 colours |
-| TYPE-06 | heading-colour | `div > div.sh.rv > div > h2` | index | desktop, phone | “Good to know.” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap > div.sh.rv > div > h2` | index, ppf, window-tint | desktop, phone | “Aftercare, in your calendar.” in 2 colours |
-| TYPE-06 | heading-colour | `section.hero > div.wrap > div.sx-top > h1` | index | desktop, phone | “Build it here.We'll fit it.” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/chalden blocking=2 report=2 -->

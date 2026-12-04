@@ -1,0 +1,6 @@
+{#- By hand section opening: the section's name very condensed and large, its line beside it at normal width; no small
+    label above. `sec` = { kicker, title, intro }; the kicker is not shown, and `*emphasis*` is set plain. -#}
+<div class="bh-sh">
+  <h2 class="bh-sh-t">{{ sec.title | replace("*", "") }}</h2>
+  {%- if sec.intro %}<p class="bh-sh-i">{{ sec.intro }}</p>{% endif %}
+</div>

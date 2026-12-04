@@ -1,0 +1,24 @@
+{#- By hand footer: the name very large and condensed, then the address and how to find the door, the hours, the
+    pages in a row, the photo credits and the Sitefloor credit. -#}
+<footer class="foot bh-foot"><div class="wrap">
+  <p class="bh-foot-name">{{ site.business.name }}</p>
+  <div class="bh-foot-grid">
+    <address class="bh-foot-where">{{ site.location.streetAddress }}<br>{{ site.location.locality }} {{ site.location.postcode }}
+      {%- if site.location.area %}<span>{{ site.location.area }}</span>{% endif %}
+      <a href="tel:{{ site.contact.phone | replace(' ', '') }}">{{ site.contact.phone }}</a>{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}</address>
+    <ul class="bh-foot-hours" aria-label="Opening hours">
+      {%- for row in site.hours | hoursRows %}<li data-day="{{ row.dayIndex }}"><span>{{ row.day }}</span> {{ row.label }}</li>{% endfor %}
+    </ul>
+    <nav class="bh-foot-links" aria-label="Footer">
+      <a href="{{ 'index' | href }}">Home</a>
+      {%- for item in site.nav | navItems(pageId) %}<a href="{{ item.url }}"{{ item.feature | tierAttr | safe }}>{{ item.label }}</a>{% endfor %}
+      {%- if "custom-pages" | enabled %}{% for pg in site.pages %}<a href="{{ pg.slug | href }}"{{ "custom-pages" | tierAttr | safe }}>{{ pg.title | plain }}</a>{% endfor %}{% endif %}
+      <a href="{{ 'privacy' | href }}">Privacy</a>
+    </nav>
+  </div>
+  {%- if site.hero.credit %}<p class="bh-foot-cr">
+    {%- if site.hero.credit is string %}{{ site.hero.credit }}
+    {%- else %}{% for k in site.hero.credit %}{% if k.href %}<a href="{{ k.href }}" rel="noopener">{{ k.text }}</a>{% else %}{{ k.text }}{% endif %}{% endfor %}{% endif -%}
+  </p>{% endif %}
+  <p class="bh-foot-by"><a class="by" href="https://sitefloor.com" rel="noopener">Website by <b>Sitefloor</b></a></p>
+</div></footer>

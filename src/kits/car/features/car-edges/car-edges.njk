@@ -1,0 +1,16 @@
+{#- Where the film stops: for each panel the studio covers, how its edge is finished (in the studio's words) and what
+    clear film costs for that part on one size of car, from the studio's own jobs. A plain list: no script. -#}
+{%- set sec = site.sections.edges %}
+{%- set e = site.edges %}
+{%- set veh = site.vehicles | carById(e.vehicle) %}
+<section id="edges" class="sec-edges" data-feature="car-edges"{{ "car-edges" | tierAttr | safe }}><div class="wrap">
+  {% include "core/partials/section-head.njk" %}
+  <ol class="ed-list">
+    {%- for row in e.panels %}
+    {%- set pn = site.protection.panels | carById(row.panel) %}
+    {%- set j = site.jobs | job(pn.job) %}
+    <li class="ed-row"><b class="ed-part">{{ pn.name }}</b><span class="ed-note">{{ row.note }}</span>{% if j and j.prices[e.vehicle] %}<span class="ed-price">{{ j.prices[e.vehicle] | money }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ol>
+  <p class="ed-for">Clear film, {{ veh.name | lower }}. Other sizes on the prices page.</p>
+</div></section>

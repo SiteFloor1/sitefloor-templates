@@ -510,6 +510,37 @@ Re-audit D-01: the progress needs the file's size from the server. Without it th
 ("1.1 of 2.5 MB"); `scripts/serve.js` sends Content-Length like Cloudflare; a browser test on a throttled connection
 checks the percentage shows. Auditor's measure after the fixes: 4.2 s on typical 4G, 17.4 s on slow 4G.
 
+### 30 Nov 2026 — The look redrawn: By hand (demo Keddon)
+
+Look `car-studio` replaced (Apex Studio → Keddon): one real photograph as the hero, Anybody (one variable file,
+weight and width) in place of Hanken Grotesk; the 3D Showroom and before/after are client-only now (the client fixture
+shows both); new Plus feature `car-edges` (no script).
+Budget, car demo (Signature): JS 43 KB (16 gz), CSS 74.5 KB (15.5 gz), fonts 55.6 KB (Anybody, latin, weight and
+width axes), home page HTML 20.6 KB gz, images 941.3 KB of which 119.1 KB before the first scroll. Client fixture:
+JS 35.4 KB (13.5 gz), CSS 49.5 KB (11.2 gz), fonts 55.6 KB.
+Lighthouse mobile, demo home, one run: performance 98, accessibility 100, layout shift 0.001, first paint 1.5 s,
+largest paint 1.9 s.
+Fallbacks are size-matched from the font file against Liberation Sans: text (wght 400, wdth 100) 110.4%, ascent
+72%, descent 21.7%; headings (wght 800, wdth 58) against Liberation Sans Bold 67.8%, ascent 117.3%, descent 35.4%, so a
+condensed headline breaks on the same words before and after the font loads (the phone layout-shift tests at 360, 390
+and 412 px pass on the demo and the fixture).
+
+### 1 Dec 2026 — In your light (car-light, Signature)
+Three rendered stills of one car in one bay (noon, grey day, night). The first light loads at 1600 or 900 wide
+(106 / 40 KB WebP), with three 360-wide frames for the strip (6–9 KB each); the other two large pictures load only when
+picked or pointed at (`data-src`, not counted by the budget). Script: one small module, no dependencies.
+Budget, car demo (Signature): JS 16.3 KB gz, CSS 15.8 KB gz, fonts 55.6 KB, home page HTML 21.4 KB gz, home images
+1,104 KB of 2,000 (first screen 119 KB of 400).
+Lighthouse mobile, demo home, one run: performance 98, accessibility 100, layout shift 0.001, TBT 130 ms, LCP 1.9 s.
+Layout-shift test (fonts delayed) and the car e2e, accessibility and smoke tests pass.
+
+### 3 Dec 2026 — audit fixes: layout shift on inner pages
+Stand-in fonts re-measured against Anybody (Liberation Sans/Arial metrics): text 107.9%, headings 67.4%. Page intro
+widths now in em, not ch (a ch differs in the stand-in, so intros re-wrapped). The work page's style chips sit in a
+one-line row whose height is kept before the script shows them. CPU slowed 4×, fonts 220 ms late, worst of 3 runs:
+work 0.010 (1280) / 0.010 (1440) / 0.012 (390), was 0.43 / 0.04 / 0.23; PPF, aftercare and your-car 0.012 or less;
+home, prices, tint, visit 0.003 or less.
+
 ## Domestic and commercial cleaning
 _From `docs/trades/cleaning/speed.md`._
 

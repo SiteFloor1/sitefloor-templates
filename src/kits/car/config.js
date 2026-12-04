@@ -75,6 +75,9 @@ export function checkCar(site, err) {
   checkTintWrap(site, err, jobRef);
   checkShowroom(site, err, jobRef, vehicles);
   checkProtection(site.protection, err, jobRef);
+  checkEdges(site.edges, site, err);
+  checkLight(site.light, site, err);
+  checkCredit(site.hero?.credit, err);
   checkServicePages(site, err);
   checkBay(site, err);
   checkModels(site.models, err, jobRef, vehicles);
@@ -348,4 +351,56 @@ function checkTracker(site, err) {
     else if (ids.has(s.id)) err(`${at}.id`, "used twice"); else ids.add(s.id);
     if (!isStr(s.name) || !isStr(s.about)) err(at, "a name and one short sentence");
   });
+}
+
+/** Where the film stops (car-edges): { vehicle, panels: [{ panel, note }] }. @param {any} e @param {any} site @param {Report} err */
+function checkEdges(e, site, err) {
+  if (e === undefined) return;
+  if (!isObj(e)) { err("edges", "{ vehicle, panels: [{ panel, note }] }"); return; }
+  onlyKeys(e, ["vehicle", "panels"], "edges", err);
+  if (!(site.vehicles ?? []).some((/** @type {any} */ v) => v.id === e.vehicle)) err("edges.vehicle", "one of the vehicle ids");
+  const panels = new Set((site.protection?.panels ?? []).map((/** @type {any} */ p) => p.id));
+  if (!Array.isArray(e.panels) || !e.panels.length) { err("edges.panels", "a list of { panel, note }"); return; }
+  const seen = new Set();
+  e.panels.forEach((/** @type {any} */ x, /** @type {number} */ i) => {
+    const at = `edges.panels[${i}]`;
+    if (!isObj(x)) { err(at, "{ panel, note }"); return; }
+    onlyKeys(x, ["panel", "note"], at, err);
+    if (!panels.has(x.panel)) err(`${at}.panel`, "a panel id from protection.panels");
+    else if (seen.has(x.panel)) err(`${at}.panel`, "listed twice");
+    seen.add(x.panel);
+    if (!isStr(x.note)) err(`${at}.note`, "the studio's own words for how the edge is finished");
+  });
+}
+
+/** In your light (car-light): { colour, note?, frames: [{ id, label, note, src, srcSmall, thumb, width, height, alt }], credits? }.
+ * @param {any} l @param {any} site @param {Report} err */
+function checkLight(l, site, err) {
+  if (l === undefined) return;
+  if (!isObj(l)) { err("light", "{ colour, frames, credits? }"); return; }
+  onlyKeys(l, ["colour", "note", "frames", "credits"], "light", err);
+  if (!(site.wrap?.colours ?? []).some((/** @type {any} */ c) => c.id === l.colour)) err("light.colour", "one of the wrap colour ids");
+  if (l.note !== undefined && !isStr(l.note)) err("light.note", "one short sentence");
+  if (!Array.isArray(l.frames) || l.frames.length < 2 || l.frames.length > 4) { err("light.frames", "two to four lights of the same car"); return; }
+  const ids = new Set();
+  l.frames.forEach((/** @type {any} */ f, /** @type {number} */ i) => {
+    const at = `light.frames[${i}]`;
+    if (!isObj(f)) { err(at, "{ id, label, note, src, srcSmall, thumb, width, height, alt }"); return; }
+    onlyKeys(f, ["id", "label", "note", "src", "srcSmall", "thumb", "width", "height", "alt"], at, err);
+    for (const k of ["id", "label", "note", "src", "srcSmall", "thumb", "alt"]) if (!isStr(f[k])) err(`${at}.${k}`, "text");
+    if (ids.has(f.id)) err(`${at}.id`, "used twice");
+    ids.add(f.id);
+    const f0 = l.frames[0];
+    if (!(f.width > 0 && f.height > 0) || f.width !== f0.width || f.height !== f0.height) err(`${at}.width`, "every frame the same size, in pixels");
+  });
+  if (l.credits !== undefined && (!Array.isArray(l.credits) || l.credits.some((/** @type {any} */ k) => !isObj(k) || !isStr(k.text) || (k.href !== undefined && !/^https:\/\//.test(k.href)))))
+    err("light.credits", "a list of { text, href? } (https links)");
+}
+
+/** The photo credit: plain text, or runs of { text, href? } so a licence that asks for links (CC BY-SA) gets them.
+ * @param {any} c @param {Report} err */
+function checkCredit(c, err) {
+  if (c === undefined || isStr(c)) return;
+  if (!Array.isArray(c) || !c.length || c.some((/** @type {any} */ k) => !isObj(k) || !isStr(k.text) || (k.href !== undefined && !/^https:\/\//.test(k.href))))
+    err("hero.credit", "text, or a list of { text, href? } (https links)");
 }

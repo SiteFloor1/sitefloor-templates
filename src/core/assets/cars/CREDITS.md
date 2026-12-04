@@ -26,7 +26,8 @@ the licence (linked), as CC BY asks.
 Downloaded from Sketchfab by the owner and prepared with `tools/car-models/prep.js` (profiles in
 `tools/car-models/profiles.json`): makers' badges, lettering and number plates removed, the paint, glass and wheels
 renamed ("Paint 1", "Rim2", "Glass …"), the interior simplified, WebP textures, meshopt compression. Checked 26 October
-2026. The credit line on the page names the modeller (linked to their profile), says the model was adapted and links
+2026. On 1 December 2026 the SUV's brake-caliper lettering was removed too and its wheel-centre emblems replaced by
+plain caps (`tools/car-models/hubs.js`; `tools/car-models/patch.js suv` re-applies the profile to the prepared file). The credit line on the page names the modeller (linked to their profile), says the model was adapted and links
 the licence, as CC BY asks.
 
 | File | Model | Modeller | Licence |

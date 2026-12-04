@@ -1,0 +1,23 @@
+{#- By hand photo band: "The work". With `photoBand.work` (two or three photographs), each trade's work at a different
+    size, each with its name, one line and a "from" price from the studio's jobs; otherwise the one photograph and its
+    caption, at full width, still. -#}
+{%- set p = site.photoBand %}
+<section class="bh-work{% if p.work %} has-work{% endif %}" data-feature="photo-band"{{ "photo-band" | tierAttr | safe }} aria-label="{{ p.kicker }}"><div class="wrap">
+  {%- if p.work %}
+  <h2 class="bh-sh-t">{{ p.kicker }}</h2>
+  <div class="bh-w">
+    {%- for w in p.work %}{% set j = site.jobs | job(w.job) if w.job else null %}
+    <figure class="bh-w{{ loop.index }}">
+      <img src="{{ w.src | img }}" alt="{{ w.alt }}" loading="lazy" decoding="async" width="{{ w.width }}" height="{{ w.height }}">
+      <figcaption><b>{{ w.title }}</b>{% if j %}<em>from {{ j | fromPrice | money }}</em>{% endif %}<span>{{ w.caption }}</span></figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <picture>
+    {%- if p.srcMobile %}<source media="(max-width:700px)" srcset="{{ p.srcMobile | img }}">{% endif %}
+    <img src="{{ p.src | img }}" alt="{{ p.alt }}" loading="lazy" decoding="async" width="{{ p.width }}" height="{{ p.height }}">
+  </picture>
+  <p class="bh-band-cap">{{ p.caption }}</p>
+  {%- endif %}
+</div></section>

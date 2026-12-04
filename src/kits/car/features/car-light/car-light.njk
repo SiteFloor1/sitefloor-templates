@@ -1,0 +1,30 @@
+{#- In your light: one car in one colour, in two to four lights, the same spot and camera every time. A strip of
+    small frames picks the light; the large picture fades to it. Without script, the first light alone. -#}
+{%- set sec = site.sections.light %}
+{%- set L = site.light %}
+{%- set c = site.wrap.colours | carById(L.colour) %}
+{%- set f0 = L.frames[0] %}
+<section id="light" class="sec-light" data-feature="car-light"{{ "car-light" | tierAttr | safe }}><div class="wrap">
+  {% include "core/partials/section-head.njk" %}
+  <figure class="lt-stage">
+    <div class="lt-pics" style="aspect-ratio:{{ f0.width }}/{{ f0.height }}">
+      {%- for f in L.frames %}
+      <img class="lt-big{% if loop.first %} is-on{% endif %}" data-lt-big="{{ f.id }}"
+        {% if loop.first %}src="{{ f.src | img }}" srcset="{{ f.srcSmall | img }} 900w, {{ f.src | img }} {{ f.width }}w"{% else %}data-src="{{ f.src | img }}" data-srcset="{{ f.srcSmall | img }} 900w, {{ f.src | img }} {{ f.width }}w"{% endif %}
+        sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ f.alt }}" width="{{ f.width }}" height="{{ f.height }}" decoding="async" loading="lazy"{% if not loop.first %} aria-hidden="true"{% endif %}>
+      {%- endfor %}
+    </div>
+    <figcaption class="lt-cap" aria-live="polite"><b data-lt-label>{{ f0.label }}</b> <span data-lt-note>{{ f0.note }}</span></figcaption>
+  </figure>
+  <div class="lt-strip" role="group" aria-label="{{ sec.pick or 'Pick the light' }}" data-lt-strip hidden>
+    {%- for f in L.frames %}
+    <button type="button" class="lt-frame" data-lt="{{ f.id }}" data-label="{{ f.label }}" data-note="{{ f.note }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+      <img src="{{ f.thumb | img }}" alt="" width="360" height="{{ (360 * f.height / f.width) | round }}" loading="lazy" decoding="async"><span>{{ f.label }}</span>
+    </button>
+    {%- endfor %}
+  </div>
+  <p class="lt-for">{{ c.name }} wrap{% if L.note %}. {{ L.note }}{% endif %}</p>
+  {%- if L.credits %}
+  <p class="lt-credit">{% for k in L.credits %}{% if k.href %}<a href="{{ k.href }}" rel="noopener">{{ k.text }}</a>{% else %}{{ k.text }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {%- endif %}
+</div></section>
