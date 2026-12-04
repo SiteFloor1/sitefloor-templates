@@ -6,7 +6,7 @@ history: `sitefloor-internal/docs/design/law-firm.md`.
 - **Hero:** one sentence (`hero.title`) in Marcellus capitals beside a tall photograph of the firm's own room
   (`hero.photo`, 4:5; a panelled library or meeting room). "Speak to a partner" under it, then the SRA digital badge
   (`regulation.badgeFrame`) with the regulated-by line.
-- **Header:** the seal (the firm's initials, blind-embossed) and the name in Marcellus at its own spacing; the pages, the telephone
+- **Header:** the seal (the firm's initials, blind-embossed) and the name in Marcellus capitals, lightly spaced; the pages, the telephone
   number and "Speak to a partner". **Phone bar:** two halves on the full-sun stone; the page keeps room for it.
 - **Home order:** practice index (beside `practice.photo`), discreet arrival (beside `arrival.photo`), speak to a
   partner, regulation plate, visit. People, the photo band and matters move to their pages when those are on;

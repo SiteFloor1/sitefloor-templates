@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**86 of 101 sites have blocking failures: 1808 rows, plus 131 report-only rows.**
+**85 of 101 sites have blocking failures: 1798 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -86,7 +86,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/florist-social | 3 | 2 |
 | demos/garden | 0 | 4 |
 | demos/grand-cafe | 89 | 1 |
-| demos/gym | 10 | 4 |
+| demos/gym | 0 | 4 |
 | demos/hair | 9 | 4 |
 | demos/holiday-lets | 2 | 0 |
 | demos/ifa | 10 | 3 |
@@ -1950,25 +1950,15 @@ Clean.
 | TYPE-05 | heading-run | `section.sa-gp-box > div.wrap.sa-gp-box-in > div > h2` | gifts | desktop, phone | “The window.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
 <!-- /site -->
 
-<!-- site demos/gym blocking=10 report=4 -->
+<!-- site demos/gym blocking=0 report=4 -->
 ### demos/gym (Halde)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look afterdark shows the shared Plan your visit page markup; give it src/looks/afterdark/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look afterdark shows the shared FAQ markup; give it src/looks/afterdark/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look afterdark shows the shared find-us block markup; give it src/looks/afterdark/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | visit | desktop, phone | 5 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “12 Cotton Field Wharf, M4 6EZ” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Classes” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `#gtu-p-rig > div.gtu-w > h2` | club | desktop, phone | “01The rig” mixes weight (400 / 300) |
-| TYPE-06 | heading-colour | `#gtu-p-rig > div.gtu-w > h2` | club | desktop, phone | “01The rig” in 2 colours |
-| TYPE-19 | giant-numeral | `div[data-feature=gym-count].gc > p.gc-n` | index | desktop, phone | “38” at 418px (cap 160px) |
 <!-- /site -->
 
 <!-- site demos/hair blocking=9 report=4 -->

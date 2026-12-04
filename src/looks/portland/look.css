@@ -51,7 +51,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pt-nav-in { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 40px); height: var(--nav-h); }
 .pt-mark { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .pt-mark img { display: block; height: 24px; width: auto; }
-.pt-word { font-family: var(--font-display); font-size: 23px; letter-spacing: .01em; white-space: nowrap; }
+/* the name in the header's home link: capitals, at the 0.06em the rules allow a wordmark */
+.pt-word { font-family: var(--font-display); font-size: 21px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .pt-links { display: flex; gap: clamp(16px, 2.2vw, 36px); margin-left: auto; font-size: 15px; }
 .pt-links a { text-decoration: none; padding-block: 6px; }
 .pt-links a:hover, .pt-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 8px; }
@@ -63,7 +64,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pt-menu[aria-expanded="true"] .pt-close { display: inline; }
 @media (max-width: 1100px) { .pt-tel { display: none; } }
 @media (max-width: 900px) { .pt-links { display: none; } .pt-speak { margin-left: auto; } .pt-menu { display: block; } }
-@media (max-width: 480px) { .pt-word { font-size: 19px; } .pt-speak { display: none; } .pt-menu { margin-left: auto; } .pt-seal { width: 30px; height: 30px; font-size: 11px; } }
+@media (max-width: 480px) { .pt-word { font-size: 16px; } .pt-speak { display: none; } .pt-menu { margin-left: auto; } .pt-seal { width: 30px; height: 30px; font-size: 11px; } }
 .mnav.pt-sheet { top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); background: var(--bg); }
 .pt-sheet a { font-family: var(--font-display); font-weight: 400; font-size: 30px; border-bottom-color: var(--line-2); }
 .pt-sheet p { font-weight: 400; }
