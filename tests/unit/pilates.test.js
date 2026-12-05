@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { classesOn, weekFrom, upcoming, reformerMarks, placesWords, findClass, waitlistText, weekIcs, saidTime, dayName, shortDay } from "../../src/kits/pilates/lib/classes.js";
+import { classesOn, weekFrom, upcoming, reformerMarks, placesWords, freeWords, findClass, waitlistText, weekIcs, saidTime, dayName, shortDay } from "../../src/kits/pilates/lib/classes.js";
 import { placesFromCsv } from "../../src/kits/pilates/lib/places.js";
 import { HOME_PARTS, homeOrderProblem, onPagesProblem } from "../../src/kits/pilates/home.js";
 import { validateSite } from "../../src/core/lib/config.js";
@@ -43,6 +43,9 @@ test("the reformer marks: booked first, free last; unknown places draw nothing",
   assert.equal(reformerMarks(6, -1), null);
   assert.equal(placesWords(0), "Full");
   assert.equal(placesWords(1), "1 left");
+  assert.equal(freeWords(2, 6), "2 of 6 free");
+  assert.equal(freeWords(0, 6), "Full");
+  assert.equal(freeWords(9, 6), "6 of 6 free");
 });
 
 test("times and days are said the way a UK studio says them", () => {

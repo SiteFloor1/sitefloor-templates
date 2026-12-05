@@ -1,7 +1,7 @@
 /* =========================================================================
    Look: Première. A wedding film studio's site as a premiere: an ivory page, the studio's film edge to edge at cinema
-   ratio and in full colour, its chapters printed beneath like a programme, then the day's light as one sentence you
-   can change. The page stays neutral so the film carries the colour; amber (fossil resin, held to the light) gives the
+   ratio and in full colour, its chapters printed beneath like a programme, then the day's light: pick a date and a place
+   and the answer is printed as one sentence. The page stays neutral so the film carries the colour; amber (fossil resin, held to the light) gives the
    one accent and the film's warm grade. Sorts Mill Goudy, roman and italic, for names, statements and the sentence;
    Urbanist for everything else. Motion: the film only, never tied to the scroll. Design system:
    sitefloor-internal/docs/design/wedding-film.md (revisions 1–2).
@@ -111,7 +111,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .wf-light-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2vw; align-items: end; }
 .wf-light-tool { grid-column: 1 / 9; display: grid; gap: 26px; }
 .wf-sentence { font-family: var(--font-display); font-size: clamp(30px, 3.5vw, 52px); line-height: 1.24; margin: 0; text-wrap: pretty; }
-.wf-sentence .wf-pick, .wf-sentence b { font-style: italic; }
+.wf-sentence span, .wf-sentence b { font-style: italic; color: var(--accent); }
+/* the two controls above the statement: Urbanist labels, a hairline under each field, no boxes */
+.pm-lp-pick { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+.pm-lp-f { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.pm-lp-f input, .pm-lp-f select { min-height: 44px; min-width: 14em; padding: 0 2px; border: 0; border-bottom: 1px solid var(--accent); border-radius: 0; background: transparent; color: var(--text); font: 400 18px var(--font-body); }
+.pm-lp-f :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* package builder: an extra's price sits under its name, so the count is the row's last word */
+.wf-opt:has(select) .wf-opt-p { grid-column: 1; grid-row: 2; text-align: left; color: var(--muted); font-size: 14px; }
+.wf-opt:has(select) select { grid-column: 3; grid-row: 1; }
 .wf-facts { font-size: 18px; font-weight: 600; margin: 0; }
 .wf-facts span { font-weight: 400; }
 .wf-advice { color: var(--muted); margin: 0; }
@@ -164,3 +172,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pr-bar a { min-height: 44px; display: inline-flex; align-items: center; color: var(--bg); font-size: 15px; font-weight: 600; text-decoration: none; }
 .pr-bar .pr-bar-wa { color: var(--accent-soft); }
 @media (max-width: 760px) { body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
+
+/* shared visit, plan-your-visit, team and page-title labels: Première labels in Urbanist, sentence case, amber-brown;
+   the open mark is still (the film is the only thing that moves). */
+.kick, .pv-board-head span, .pv-topic h3, .where-k, .b-role { font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.hrs tr.today th::after { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.now .dot { animation: none; }

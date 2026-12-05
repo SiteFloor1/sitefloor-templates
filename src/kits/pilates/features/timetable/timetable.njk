@@ -16,7 +16,6 @@
     <li class="pl-row" data-key="{{ c.key }}">
       <time class="pl-row-t" datetime="{{ c.date }}T{{ c.time }}">{{ c.time | said }}</time>
       <span class="pl-row-c"><b>{{ ct.name }}</b><span>{{ ct.minutes }} min{% if ct.level %} · {{ ct.level }}{% endif %}{% if c.teacher %} · {{ c.teacher }}{% endif %}</span></span>
-      <span class="pl-six" data-tt-marks hidden></span>
       <a class="pl-row-go" href="{{ site | bookText(ct.name, c.date, c.time) | book }}" target="_blank" rel="noopener" data-tt-go>Book</a>
     </li>
     {%- else %}

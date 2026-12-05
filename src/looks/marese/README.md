@@ -6,7 +6,7 @@ mockups; the brief, references, casting rules and plan split are in `sitefloor-i
 - **Palette, one morello cherry:** blossom `#F3ECE8` (page), tissue `#FBF7F4` (panels), stone `#1A0A0C` (ink),
   **oxblood `#4A0F17`** (the fruit: the one signature colour, always in full blocks: the strip, the main action,
   the box, the phone bar), blossom in shade `#D9C2BD` (words on oxblood or photographs).
-- **Type:** Bellefair (display, very large; the logotype in spaced capitals), Karla (everything else).
+- **Type:** Bellefair (display, very large; the logotype very large, in capitals), Karla (everything else).
 - **Header:** an oxblood strip with the shop's line (a CSS-only boutique/online switch on demos with
   `shop.previewModes`), services left, the logotype large and centred, the salon or the shop and *Ask* right, the
   categories beneath. Phones: logotype centred, *Menu* right, categories swipe.

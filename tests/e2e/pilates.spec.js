@@ -30,7 +30,7 @@ test("today's classes run from now, each with the room's reformers and a Book me
   await expect(slots.first().locator(".pl-slot-t")).toHaveText("12.30");
   await expect(slots.first().locator(".pl-slot-c")).toHaveText("Tempo");
   await expect(slots.nth(3).locator(".pl-slot-t")).toHaveText("Tue 20, 7.00");
-  await expect(slots.first().locator(".pl-six")).toHaveAttribute("aria-label", /of 6 reformers booked/);
+  await expect(slots.first().locator(".pl-slot-l")).toHaveText(/^(\d of 6 free|Full)/);
   expect(await waText(slots.first().locator("a"))).toBe("Hello Ottoline, I'd like to book Tempo on Monday 19 October at 12.30.");
   await srv.close();
 });

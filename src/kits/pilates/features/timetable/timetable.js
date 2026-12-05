@@ -2,10 +2,10 @@
 /**
  * The timetable, drawn from the studio's week and the visitor's own clock: the next four classes in the hero, and the
  * week as seven day tabs below. Classes that have started drop off; places come from the studio's sheet when
- * "spaces-left" is on (shared as "places"), drawn as the room's reformers. A full class becomes a waitlist message
+ * "spaces-left" is on (shared as "places"), in words ("2 of 6 free"). A full class becomes a waitlist message
  * when "waitlist" is on. With "your-week" on, each class in the week can be ticked to add to the calendar.
  */
-import { upcoming, weekFrom, saidTime, dayName, shortDay, reformerMarks, placesWords, waitlistText } from "../../lib/classes.js";
+import { upcoming, weekFrom, saidTime, dayName, shortDay, freeWords, waitlistText } from "../../lib/classes.js";
 import { toMinutes } from "../../../../core/lib/hours.js";
 
 /** @typedef {import("../../lib/classes.js").Session} Session */
@@ -27,18 +27,6 @@ export function init(root, ctx) {
   /** @param {Session} s */
   const leftOf = (s) => (places.ok && Object.hasOwn(places.left, s.key) ? places.left[s.key] : null);
 
-  /** The reformers as marks: filled booked, open free. @param {number|null} left */
-  const marks = (left) => {
-    const m = reformerMarks(pl.reformers, left);
-    const box = document.createElement("span");
-    box.className = "pl-six";
-    if (!m) { box.hidden = true; return box; }
-    box.setAttribute("role", "img");
-    const free = m.filter((b) => !b).length;
-    box.setAttribute("aria-label", free ? `${m.length - free} of ${m.length} reformers booked, ${free} free` : `All ${m.length} reformers booked`);
-    for (const booked of m) { const i = document.createElement("i"); if (!booked) i.className = "o"; box.append(i); }
-    return box;
-  };
 
   /** Book, or the waitlist on a full class (or just "Full" without one). @param {Session} s @param {number|null} left @param {string} label */
   const action = (s, left, label) => {
@@ -73,8 +61,8 @@ export function init(root, ctx) {
       t.textContent = s.date === first ? saidTime(s.time) : `${shortDay(s.date)}, ${saidTime(s.time)}`;
       const n = document.createElement("span"); n.className = "pl-slot-c"; n.textContent = c.name;
       const l = document.createElement("span"); l.className = "pl-slot-l";
-      l.textContent = left === null ? `${c.minutes} min` : left === 0 ? (pl.waitlist ? "Full · join the waitlist" : "Full") : placesWords(left);
-      go.replaceChildren(t, n, marks(left), l);
+      l.textContent = left === null ? `${c.minutes} min` : left === 0 ? (pl.waitlist ? "Full · join the waitlist" : "Full") : freeWords(left, pl.reformers);
+      go.replaceChildren(t, n, l);
       li.append(go);
       return li;
     }));
@@ -117,10 +105,10 @@ export function init(root, ctx) {
         const n = document.createElement("span"); n.className = "pl-row-c";
         const b = document.createElement("b"); b.textContent = c.name;
         const x = document.createElement("span");
-        x.textContent = [`${c.minutes} min`, c.level, s.teacher, left === null ? "" : placesWords(left)].filter(Boolean).join(" · ");
+        x.textContent = [`${c.minutes} min`, c.level, s.teacher, left === null ? "" : freeWords(left, pl.reformers)].filter(Boolean).join(" · ");
         n.append(b, x);
         const go = action(s, left, "Book"); go.classList.add("pl-row-go");
-        const parts = [t, n, marks(left), go];
+        const parts = [t, n, go];
         if (pick) {
           const lab = document.createElement("label"); lab.className = "pl-pick";
           const box = document.createElement("input"); box.type = "checkbox"; box.id = `yw-${s.key.replace(/[^0-9]/g, "")}`;
@@ -142,21 +130,18 @@ export function init(root, ctx) {
 
   /** @param {string} d */
   const addDay = (d) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
-  /** The phone bar: the next class, its reformers, and Book (or the waitlist). */
+  /** The phone bar: the next class, and Book with its free places (or the waitlist). */
   const renderBar = () => {
     const name = root.querySelector("[data-tt-bar-name]"), go = /** @type {HTMLAnchorElement|null} */ (root.querySelector("[data-tt-bar-go]"));
-    const box = root.querySelector("[data-tt-marks]");
-    if (!name || !go || !box) throw new Error("phone bar markup missing");
+    if (!name || !go) throw new Error("phone bar markup missing");
     const now = ctx.now();
     const s = upcoming(pl, data.hours, now, 1)[0];
     if (!s) return;
     const left = leftOf(s), c = cls(s.class);
     name.textContent = `${s.date === now.date ? "" : `${shortDay(s.date)}, `}${saidTime(s.time)} ${c.name}`;
-    box.replaceWith(Object.assign(marks(left), { className: "pl-six" }));
-    root.querySelector(".pl-six")?.setAttribute("data-tt-marks", "");
     const a = action(s, left, "Book");
     go.href = a instanceof HTMLAnchorElement ? a.href : go.href;
-    go.textContent = left === 0 ? (pl.waitlist ? "Join the waitlist" : "Full") : left === null ? "Book" : `Book, ${placesWords(left)}`;
+    go.textContent = left === 0 ? (pl.waitlist ? "Join the waitlist" : "Full") : left === null ? "Book" : `Book, ${freeWords(left, pl.reformers)}`;
     go.removeAttribute("data-wa-text");
   };
   const render = () => (mode === "today" ? renderToday() : mode === "bar" ? renderBar() : renderWeek());

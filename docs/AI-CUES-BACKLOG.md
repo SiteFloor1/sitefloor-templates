@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**74 of 101 sites have blocking failures: 1724 rows, plus 131 report-only rows.**
+**70 of 101 sites have blocking failures: 1612 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -75,7 +75,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/car-studio | 0 | 3 |
 | demos/chalden | 2 | 2 |
 | demos/cleaning | 0 | 3 |
-| demos/construction | 40 | 4 |
+| demos/construction | 0 | 4 |
 | demos/crep-cleaner | 0 | 0 |
 | demos/dessert | 91 | 1 |
 | demos/detailing | 0 | 4 |
@@ -96,13 +96,13 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/larrow | 1 | 3 |
 | demos/law | 13 | 4 |
 | demos/letting | 5 | 1 |
-| demos/lingerie | 42 | 4 |
+| demos/lingerie | 0 | 4 |
 | demos/maudry | 0 | 3 |
 | demos/mehndi | 0 | 1 |
 | demos/menswear | 31 | 1 |
 | demos/nail-salon | 0 | 1 |
 | demos/nursery | 0 | 1 |
-| demos/pilates | 16 | 4 |
+| demos/pilates | 0 | 4 |
 | demos/residences | 2 | 4 |
 | demos/restaurant | 96 | 5 |
 | demos/school | 5 | 2 |
@@ -114,7 +114,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/trainer | 0 | 0 |
 | demos/verriere | 0 | 4 |
 | demos/wealth | 3 | 1 |
-| demos/weddingfilm | 14 | 4 |
+| demos/weddingfilm | 0 | 4 |
 
 <!-- site case-studies/aldous-marr blocking=36 report=0 -->
 ### case-studies/aldous-marr
@@ -1488,55 +1488,15 @@ Clean.
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look plumb shows the shared find-us block markup; give it src/looks/plumb/features/visit.njk |
 <!-- /site -->
 
-<!-- site demos/construction blocking=40 report=4 -->
+<!-- site demos/construction blocking=0 report=4 -->
 ### demos/construction (Tolven)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look handover shows the shared Plan your visit page markup; give it src/looks/handover/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look handover shows the shared FAQ markup; give it src/looks/handover/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look handover shows the shared find-us block markup; give it src/looks/handover/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, reviews, visit, with-your-architect | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | with-your-architect | desktop, phone | “Working together” 0.220em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “3 Pellow Yard, Calabria Road, N5 1QX” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “After handover” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `#after-h` | start | desktop, phone | “After you send it” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#b3-h` | how-we-build | desktop, phone | “The build, stage by stage” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#cost-drv` | costs | desktop, phone | “What decides the price” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#cost-how` | costs | desktop, phone | “How we price” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#cost-rates` | costs | desktop, phone | “Our rates” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#cost-sep` | costs | desktop, phone | “Usually paid to others” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#hw-1` | how-we-build | desktop, phone | “The contract” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#hw-2` | how-we-build | desktop, phone | “How you pay” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#hw-3` | how-we-build | desktop, phone | “After handover” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#hw-4` | how-we-build | desktop, phone | “Living at home during the work” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#lf-rules-h` | loft | desktop, phone | “The other rules” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#ls-h` | extension | desktop, phone | “When the light comes in” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#lv-tips` | living | desktop, phone | “From families who stayed in” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#main > header.bd-ph > div.wrap.bd-ph-in > h1.bd-ph-t` | 404, accreditations, costs, extension, how-we-build, living, loft, neighbours-n5-rear, neighbours-nw3-loft, planning, projects, reviews, services, specification, start, survey, team, your-build | desktop, phone | “This page isn't here.” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#main > header.phero > div.wrap > h1` | with-your-architect | desktop, phone | “With your architect” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “The yard” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#map-h` | projects | desktop, phone | “Where we've built” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#nb-hours-h` | neighbours-n5-rear, neighbours-nw3-loft | desktop, phone | “When we work” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#nb-reach-h` | neighbours-n5-rear, neighbours-nw3-loft | desktop, phone | “Reach us” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#pg-h` | extension | desktop, phone | “Against the planning rules” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#pl-help` | planning | desktop, phone | “How we help” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#proj-h` | index | desktop, phone | “Recently handed over” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#reviews > div.wrap > div.hv-sh > h2.bd-h2` | reviews | desktop, phone | “From our clients” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#runs-h` | index | desktop, phone | “How a build runs” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#sb-h` | specification | desktop, phone | “A box of samples” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#sv-victorian-h` | survey | desktop, phone | “Victorian or Edwardian before 1919” mixes face (Castoro / Kumbh Sans) |
-| TYPE-05 | heading-run | `#svp-h` | extensions, listed, new-builds | desktop, phone | “Rear and side extensions we've handed over” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#svpl-h` | basements, extensions, listed, lofts, new-builds, whole-house | desktop, phone | “Planning, at a glance” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#visit > div.wrap > div.hv-sh > h2.bd-h2` | index | desktop, phone | “The yard” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `article.wrap.bd-sv > div.bd-sv-text > div > h2.bd-h3` | basements, extensions, kitchens, listed, lofts, new-builds, whole-house | desktop, phone | “What it includes” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `div.wrap > div.hv-intro > div.hv-lead > h1.hv-h1` | index | desktop, phone | “Build it here first.” mixes style (normal / italic) |
-| TYPE-06 | heading-colour | `#sv-victorian-h` | survey | desktop, phone | “Victorian or Edwardian before 1919” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/crep-cleaner blocking=0 report=0 -->
@@ -2266,57 +2226,15 @@ Clean.
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 <!-- /site -->
 
-<!-- site demos/lingerie blocking=42 report=4 -->
+<!-- site demos/lingerie blocking=0 report=4 -->
 ### demos/lingerie (Marese)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
-| COMP-12 | pulse-dot | `section.hero.mr-hero > div.wrap.mr-hero-t > p.mr-now > span.dot` | index | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look marese shows the shared Plan your visit page markup; give it src/looks/marese/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look marese shows the shared FAQ markup; give it src/looks/marese/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look marese shows the shared find-us block markup; give it src/looks/marese/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, alterations, for-her, team, visit | desktop, phone | 12 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#dates > div.wrap.dates-in > div > label.lx-f.dates-pick` | bridal | desktop, phone | “Your wedding” 0.120em |
-| TYPE-02 | tracked-caps | `#drop > div.dr-t > p.lp-k` | index | desktop, phone | “The next drop” 0.260em |
-| TYPE-02 | tracked-caps | `#main > header.col-head > div.wrap.col-t > p.lp-k` | collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna | desktop, phone | “The collection” 0.260em |
-| TYPE-02 | tracked-caps | `#main > header.lp-head > div.wrap.lp-head-t > p.lp-k` | bridal, care, fitting, for-her, fuller-bust, stockings, story, the-lace, under-the-dress | desktop, phone | “Bridal” 0.260em |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | alterations, team, work | desktop, phone | “Alterations” 0.260em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.260em |
-| TYPE-02 | tracked-caps | `#main > section.hero.mr-hero > div.wrap.mr-hero-t > p.mr-kick` | index | desktop, phone | “Autumn, in noir” 0.300em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.260em |
-| TYPE-02 | tracked-caps | `#main > section.wrap.pp-more > p.lp-k` | piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings | desktop, phone | “More from Calloway” 0.260em |
-| TYPE-02 | tracked-caps | `#odile > div > span.b-role` | team | desktop, phone | “Head fitter · Tue–Sat” 0.200em |
-| TYPE-02 | tracked-caps | `#rose > div > span.b-role` | team | desktop, phone | “Bridal · Thu–Sun” 0.200em |
-| TYPE-02 | tracked-caps | `#wrap > div.wrap.wrp-in > form.lx-form > label.lx-f` | for-her | desktop, phone | “The card” 0.120em |
-| TYPE-02 | tracked-caps | `article.pp.wrap > div.pp-t > p.lp-k > a` | piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings | desktop, phone | “Calloway” 0.260em |
-| TYPE-02 | tracked-caps | `body > div.mr-strip > p.mr-mode > label` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “Boutique” 0.080em |
-| TYPE-02 | tracked-caps | `body > footer.foot.mr-foot > div.wrap.mr-foot-in > p.mr-foot-logo` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “Marese” 0.240em |
-| TYPE-02 | tracked-caps | `body > header.nav.mr-head > div.wrap.mr-head-in > a.mr-logo` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “Marese” 0.240em |
-| TYPE-02 | tracked-caps | `body > header.nav.mr-head > nav.mr-cats > a` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | desktop, phone | “Bridal” 0.180em |
-| TYPE-02 | tracked-caps | `div.bx-t > dl.bx-dl > div > dt` | index | desktop, phone | “On the doorstep” 0.140em |
-| TYPE-02 | tracked-caps | `div.dr-t > p.dr-clock > span.dr-u > small` | index | desktop, phone | “days” 0.120em |
-| TYPE-02 | tracked-caps | `div.ff-body > div.ff-ans > p.ff-ask > span` | fitting, fuller-bust | desktop, phone | “Ask your fitter:” 0.120em |
-| TYPE-02 | tracked-caps | `div.her-t > form.lx-form > div.lx-fields.her-fields > label.lx-f` | index, for-her | desktop, phone | “Budget” 0.120em |
-| TYPE-02 | tracked-caps | `div.her-t > form.lx-form > div.lx-fields.her-fields > label.lx-f.her-card` | index, for-her | desktop, phone | “The card” 0.120em |
-| TYPE-02 | tracked-caps | `div.pp-t > dl.pp-dl > div > dt` | piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings | desktop, phone | “Sizes” 0.140em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “The fitting” 0.260em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “3 Halden Mews, W1J 8BD” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Bridal” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > ul.st-list > li > span.st-city` | story | desktop, phone | “Edinburgh” 0.120em |
-| TYPE-02 | tracked-caps | `div.wrap.fit-in > form.fit-form.lx-form > div.lx-fields > label.lx-f` | bridal, fitting | desktop, phone | “Day” 0.120em |
-| TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | for-her | desktop, phone | “Amount” 0.120em |
-| TYPE-02 | tracked-caps | `header.nav.mr-head > div.wrap.mr-head-in > button.burger.mr-burger > span.mr-open` | index, 404, alterations, bridal, care, collection-calloway, collection-halden, collection-ottoline, collection-seraphine, collection-vesna, fitting, for-her, fuller-bust, passport, piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings, privacy, stockings, story, team, the-lace, under-the-dress, visit, work | phone | “Menu” 0.140em |
-| TYPE-02 | tracked-caps | `section[data-feature=fit-passport].ls-pass.wrap > form.pass-form > label.lx-f` | passport | desktop, phone | “The code” 0.120em |
-| TYPE-02 | tracked-caps | `section[data-feature=fit-passport].ls-pass.wrap > p.lp-k` | passport | desktop, phone | “Marese” 0.260em |
-| TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | index | desktop, phone | “Halden” 0.260em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `#main > header.phero > div.wrap > h1` | alterations, team, work | desktop, phone | “Taken in, while you wait.” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Halden Mews, the oxblood door.” mixes style (normal / italic) |
-| TYPE-06 | heading-colour | `#main > article.pp.wrap > div.pp-t > h1.pp-n` | piece-calloway-balconette, piece-calloway-body, piece-calloway-bralette, piece-calloway-brief, piece-halden-camisole, piece-halden-robe, piece-halden-velvet, piece-ottoline-balconette, piece-ottoline-brief, piece-ottoline-plunge, piece-seraphine-body, piece-seraphine-robe, piece-vesna-belt, piece-vesna-stockings | desktop, phone | “Balconette Smoke” in 2 colours |
-| TYPE-06 | heading-colour | `#main > header.lp-head > div.wrap.lp-head-t > h1.lp-title` | bridal, care, fitting, for-her, fuller-bust, stockings, story, the-lace, under-the-dress | desktop, phone | “For the day, and the night after.” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap.her-in > div.her-t > div.mr-sh > h2.mr-sh-t` | index, for-her | desktop, phone | “Tell us about her. We'll do the rest.” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/maudry blocking=0 report=3 -->
@@ -2392,31 +2310,15 @@ Clean.
 | MOTION-01 (report) | shared-reveal | `body` | visit | desktop, phone | 3 blocks use the shared .rv reveal at core's 0.9s timing |
 <!-- /site -->
 
-<!-- site demos/pilates blocking=16 report=4 -->
+<!-- site demos/pilates blocking=0 report=4 -->
 ### demos/pilates (Ottoline)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-11 | tick-bar | `div.wrap > ol.pl-rows > li.pl-row > span.pl-six` | index | desktop | 6 equal ticks 5×20 |
-| COMP-11 | tick-bar | `div[data-feature=timetable].mbar.du-bar > span.du-bar-t > span.pl-six` | index, class-foundation, class-prenatal, class-sculpt, class-stretch, class-tempo | phone | 6 equal ticks 3×15 |
-| COMP-11 | tick-bar | `ol.pl-rail > li.pl-slot > a.pl-slot-a > span.pl-six` | index | desktop, phone | 6 equal ticks 5×20 |
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look dune shows the shared Plan your visit page markup; give it src/looks/dune/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look dune shows the shared FAQ markup; give it src/looks/dune/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look dune shows the shared find-us block markup; give it src/looks/dune/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, classes, gifts, method, our-studio, private, retreats, team, visit, workshops | desktop, phone | 9 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | our-studio, work | desktop, phone | “The studio” 0.220em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “Classes” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “4 Hesketh Mews, W1U 4RX” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Booking” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `form.vc-form.rv > div.vc-fields > fieldset.vc-amounts > legend` | gifts | desktop, phone | “Amount” 0.120em |
-| TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | visit | desktop, phone | “The front desk” 0.220em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-04 | thin-on-photo | `div.tease > a.tz.rv > span.tz-body > b` | index | desktop | weight 300 at 42px: “Six moves, explained” |
-| TYPE-04 | thin-on-photo | `footer.foot.du-foot > div.wrap.du-foot-in > div.du-foot-name > p.du-foot-word` | visit | desktop | weight 300 at 63px: “Ottoline” |
 <!-- /site -->
 
 <!-- site demos/residences blocking=2 report=4 -->
@@ -2646,27 +2548,13 @@ Clean.
 | TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
 <!-- /site -->
 
-<!-- site demos/weddingfilm blocking=14 report=4 -->
+<!-- site demos/weddingfilm blocking=0 report=4 -->
 ### demos/weddingfilm (Larchmere)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | visit | desktop, phone | ping forever |
-| COMP-14 | madlib | `#bd-x-hour` | packages | desktop, phone | “Another hourNone1 hour2 hours3 hours£250 a hour” |
-| COMP-14 | madlib | `div.wf-light-tool > p.wf-sentence > label.wf-pick > input` | index | desktop, phone | “On Saturday 19 June 2027 at BiburyBiburyEdinburghFalmouthcentral Londo” |
-| COMP-14 | madlib | `div.wf-light-tool > p.wf-sentence > label.wf-pick > select` | index | desktop, phone | “On Saturday 19 June 2027 at BiburyBiburyEdinburghFalmouthcentral Londo” |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look premiere shows the shared Plan your visit page markup; give it src/looks/premiere/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look premiere shows the shared FAQ markup; give it src/looks/premiere/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look premiere shows the shared find-us block markup; give it src/looks/premiere/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, destination, elopements, engagement, planning-around-the-light, studio, team, timelines-that-work, visit | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#ash > div > span.b-role` | team | desktop, phone | “Photographs” 0.200em |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | destination, elopements, engagement, planning-around-the-light, studio, team, timelines-that-work | desktop, phone | “Destination weddings” 0.220em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Meet us” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `#nell > div > span.b-role` | team | desktop, phone | “Films” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Larchmere” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Afterwards” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Larch Yard.” mixes style (normal / italic) |
 <!-- /site -->
