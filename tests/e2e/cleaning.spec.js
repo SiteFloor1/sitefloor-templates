@@ -13,7 +13,7 @@ test("at 1440×900 the first screen shows the word cleaning, the photograph and 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(srv.base + "/");
   await expect(page.locator("h1")).toContainText("Home cleaning in south-west London.");
-  await expect(page.locator("h1")).toContainText("Every room timed, every visit the same.");
+  await expect(page.locator(".pl-h1-sub")).toContainText("Every room timed, every visit the same.");
   for (const sel of [".pl-band img", ".cl-st-say", ".cl-rooms"]) {
     const box = await page.locator(sel).boundingBox();
     expect(box && box.y + box.height, sel).toBeLessThanOrEqual(900);
