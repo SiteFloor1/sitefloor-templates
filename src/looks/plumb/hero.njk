@@ -4,7 +4,9 @@
     photograph comes first, then the headline, then the strip running downward. -#}
 {%- set h = site.hero %}{%- set p = h.photo %}
 <section class="hero pl-hero" aria-label="{{ site.business.name }}"><div class="wrap pl-hero-in">
-  <h1 class="pl-h1">{% for l in h.title.split("|") %}{% if loop.first %}{{ l | plain }}{% else %}<span>{{ l | plain }}</span>{% endif %}{% endfor %}</h1>
+  {%- set pt = h.title.split("|") %}
+  <h1 class="pl-h1">{{ pt[0] | plain }}</h1>
+  {%- if pt[1] %}<p class="pl-h1-sub">{{ pt[1] | plain }}</p>{% endif %}
   <figure class="pl-band"><img src="{{ p.src | img }}" alt="{{ p.alt }}" width="{{ p.width }}" height="{{ p.height }}" fetchpriority="high" decoding="async"{% if p.focus %} style="object-position: {{ p.focus }}"{% endif %}>{% if p.credit %}<figcaption>Photograph: {{ p.credit }}</figcaption>{% endif %}</figure>
   {%- if "cleaning-strip" | enabled %}
   {% include "kits/cleaning/features/cleaning-strip/cleaning-strip.njk" %}
