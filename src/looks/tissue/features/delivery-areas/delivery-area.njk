@@ -1,7 +1,7 @@
 {#- Tissue, one delivery area: its cut-off and charge, the streets we know, the postcode check answering with this
     area's own cut-off, and back to today's bouquets. -#}
 {%- set fee = a.fee if a.fee is defined else site.delivery.fee %}
-{%- set ph = { back: site.deliveryAreas.kicker or "Delivery", backHref: ('delivery' | href), title: a.district + ' *' + a.name + '*', intro: a.line } %}
+{%- set ph = { back: site.deliveryAreas.kicker or "Delivery", backHref: ('delivery' | href), title: a.district + ', ' + a.name, intro: a.line } %}
 {% include "looks/tissue/parts/page-head.njk" %}
 <section class="ts-area"><div class="wrap ts-area-in">
   <dl class="ts-facts">
