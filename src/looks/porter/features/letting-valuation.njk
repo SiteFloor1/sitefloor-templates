@@ -1,0 +1,27 @@
+{#- Porter's "What would my home let for?" (Signature): the owner describes the home in six plain fields (the kit's
+    names, so letting-valuation.js builds the same WhatsApp request); the agent replies with a figure, in writing. The
+    site works out no figure. -#}
+{%- set v = site.valuation %}
+<div class="lv" data-feature="letting-valuation"{{ "letting-valuation" | tierAttr | safe }}>
+  <form class="lv-s" data-lv-form>
+    <div class="pt-lv-grid">
+      <label class="pt-lv-f"><span>Bedrooms</span><select name="beds">{% for n in ["Studio", "1", "2", "3", "4", "5"] %}<option value="{{ '0' if n == 'Studio' else n }}"{% if n == "2" %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+      <label class="pt-lv-f"><span>Kind of home</span><select name="kind">{% for k in v.kinds %}<option>{{ k }}</option>{% endfor %}</select></label>
+      <label class="pt-lv-f"><span>Bathrooms</span><select name="baths">{% for n in ["1", "2", "3", "4"] %}<option>{{ n }}</option>{% endfor %}</select></label>
+      <div class="pt-lv-f pt-lv-size"><label for="lv-size">Size, about</label><span class="pt-lv-pair"><input id="lv-size" name="size" inputmode="numeric" size="4" placeholder="85" autocomplete="off"><select name="unit" aria-label="Unit"><option value="m2">m²</option><option value="sqft">sq ft</option></select></span></div>
+      <label class="pt-lv-f pt-lv-wide"><span>Address</span><input name="address" autocomplete="address-line1" placeholder="House or flat, street"></label>
+      <label class="pt-lv-f"><span>Postcode</span><input name="postcode" autocomplete="postal-code" size="8" placeholder="Postcode"></label>
+    </div>
+    <div class="lv-more">
+      <label>Outside space <select name="outside"><option value="">Not saying</option>{% for x in ["None", "Balcony", "Terrace", "Garden", "Shared garden"] %}<option>{{ x }}</option>{% endfor %}</select></label>
+      <label>Furnished <select name="furnished"><option value="">Not saying</option>{% for x in ["Furnished", "Unfurnished", "Either"] %}<option>{{ x }}</option>{% endfor %}</select></label>
+      <label>Free from <input name="when" placeholder="e.g. March"></label>
+      <label>Service <select name="service"><option value="">Not sure yet</option>{% for s in site.fees.services %}<option>{{ s.name }}</option>{% endfor %}</select></label>
+    </div>
+    <a class="lv-send" data-lv-send href="{{ v.message | wa }}" target="_blank" rel="noopener">Ask {{ site.business.name }} for a figure</a>
+    <p class="lv-fine">Sent to us on WhatsApp; nothing is kept by this page. We don't guess a rent from a form: {{ v.reply }}</p>
+  </form>
+  {%- if v.next and v.next.length %}
+  <section class="lv-next" aria-labelledby="lv-n"><h2 id="lv-n">What happens next</h2><ol>{% for x in v.next %}<li>{{ x }}</li>{% endfor %}</ol></section>
+  {%- endif %}
+</div>
