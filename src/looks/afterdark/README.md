@@ -3,8 +3,7 @@
 For premium gyms and health clubs (kit `gym`). A members' training club after dark.
 
 - **Hero:** one black-and-white portrait running to the page's right edge; the club's count (gym-count: usual, or live
-  from the door) in Epilogue 200 at 240–430px, crossing the portrait's left edge and turning to negative over it
-  (`mix-blend-mode: difference`); under it the count's line, one sentence and one button. On phones the number crosses
+  from the door) in Epilogue 300 at headline size (80–132px), heading its own line on the left; under it the count's line, one sentence and one button. On phones the number crosses
   the portrait's foot.
 - **Mark:** an H drawn with its crossbar rising like a slope (a halde is a slope), then the rest of the name in Epilogue
   300. A name not starting with H gets the H-slope emblem beside it; a client's own logo replaces both.

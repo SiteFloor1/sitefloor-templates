@@ -2,7 +2,7 @@
    Basalt: a running and outerwear house after rain.
    Palette from wet basalt: the rock's grey-black ground, a lighter slab, bone (the pale rock where it's dry),
    ash for secondary words, and the steel sheen of wet rock as the only accent (live states and link lines).
-   Type: Host Grotesk light for names and the few large words; Rethink Sans for everything else. Almost no
+   Type: Host Grotesk light for names and the few large words (500 over photographs); Rethink Sans for everything else. Almost no
    uppercase labels. Grid: one 1320px wrap with a 48px gutter; photographs 4:5 for pieces, 3:4 in the book,
    21:9 for wide bands. Motion: the core's quiet fade-in and the carousels' own scrolling; nothing tied to the scroll.
    ========================================================================= */
@@ -26,6 +26,7 @@ body { background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--font-
 .wrap { width: min(1320px, 100% - 2 * var(--pad)); }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 300; text-wrap: balance; letter-spacing: -.01em; }
 em { font-style: normal; color: var(--muted); }
+h1 em, h2 em, h3 em { color: inherit; }
 main section { padding-block: clamp(72px, 9vw, 128px); }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
@@ -51,13 +52,14 @@ main section { padding-block: clamp(72px, 9vw, 128px); }
 .bs-season { background: var(--season-bg); color: var(--season-fg); font-size: 13px; }
 .bs-season .season { margin: 0; padding: 8px var(--pad); text-align: center; }
 .bs-season .season span { color: var(--muted); }
+.bs-season .season b { font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 13px; }
 .bs-season .season a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); margin-left: 8px; }
 
 /* header: over the hero on the home page, on basalt elsewhere */
 .bs-nav { background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); }
 body[data-page="index"] .bs-nav { position: absolute; top: auto; left: 0; right: 0; z-index: 30; background: transparent; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .bs-nav-in { display: flex; align-items: center; gap: 28px; height: var(--nav-h); }
-.bs-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 500 14px/1 var(--font-display); letter-spacing: .32em; text-transform: uppercase; }
+.bs-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 500 15px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
 .bs-brand svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .bs-brand img { display: block; height: 22px; width: auto; }
 .bs-links { display: flex; gap: 28px; margin-left: auto; font-size: 14px; }
@@ -80,7 +82,7 @@ body[data-page="index"] .bs-nav { position: absolute; top: auto; left: 0; right:
 .bs-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 50%, transparent) 0, transparent 20%, transparent 52%, color-mix(in srgb, var(--bg) 78%, transparent) 100%); pointer-events: none; }
 .bs-hero-foot { position: relative; z-index: 1; display: grid; gap: 22px; padding-block: 120px 34px; }
 @media (min-width: 960px) { .bs-hero-foot { grid-template-columns: 1fr auto; align-items: end; padding-block: 160px 48px; } }
-.bs-hero-t { margin: 0; font-size: clamp(46px, 6.6vw, 108px); line-height: .95; letter-spacing: -.025em; color: var(--on-photo); }
+.bs-hero-t { margin: 0; font-weight: 500; font-size: clamp(46px, 6.6vw, 108px); line-height: .95; letter-spacing: -.025em; color: var(--on-photo); }
 .bs-hero-t span { display: block; }
 .bs-hero-t a { text-decoration: none; }
 
@@ -112,7 +114,9 @@ body[data-page="index"] .bs-nav { position: absolute; top: auto; left: 0; right:
 .wr-piece[data-state="out"] .wr-piece-ph img { filter: brightness(.6); }
 .wr-piece-cap { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding-top: 14px; }
 .wr-piece-cap h3 { margin: 0; font-size: 22px; font-weight: 300; }
-.wr-piece-cap h3 span, .wr-shop-t h2 span, .wr-pp-t h1 span, .wr-fit-tool h2 span, .bs-person h2 span, .wr-slip-n span { color: var(--muted); }
+.wr-slip-n span { color: var(--muted); }
+/* a piece's colourway and a person's role stay in their heading's own colour (AI cues TYPE-06) */
+.wr-piece-cap h3 span, .wr-shop-t h2 span, .wr-pp-t h1 span, .wr-fit-tool h2 span, .bs-person h2 span { color: inherit; }
 .wr-price { font-size: 17px; }
 .wr-stock { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); min-height: 1.6em; }
 .wr-stock b { color: var(--accent); font-weight: 500; }
@@ -229,7 +233,7 @@ body[data-page="index"] .bs-nav { position: absolute; top: auto; left: 0; right:
 .bs-pl-row a::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, var(--photo-scrim)); }
 .bs-pl-k, .bs-pl-t, .bs-pl-go { position: absolute; left: 24px; z-index: 1; }
 .bs-pl-k { bottom: 98px; font-size: 14px; opacity: .8; }
-.bs-pl-t { bottom: 52px; font: 300 clamp(28px, 2.8vw, 40px)/1.1 var(--font-display); }
+.bs-pl-t { bottom: 52px; font: 500 clamp(28px, 2.8vw, 40px)/1.1 var(--font-display); }
 .bs-pl-go { bottom: 22px; font-size: 14px; border-bottom: 1px solid var(--accent); }
 
 /* gallery ("Worn") */
@@ -255,7 +259,7 @@ body[data-page="index"] .bs-nav { position: absolute; top: auto; left: 0; right:
 @media (min-width: 900px) { .bs-gift-in { grid-template-columns: 1fr 1fr; align-items: start; } }
 .bs-gcard { aspect-ratio: 85.6 / 54; max-width: 520px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-2); padding: clamp(18px, 3vw, 28px); display: grid; grid-template-rows: auto 1fr auto auto auto; }
 .bs-gcard p { margin: 0; }
-.bs-gcard-brand { display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--font-display); letter-spacing: .3em; text-transform: uppercase; }
+.bs-gcard-brand { display: flex; align-items: center; gap: 10px; font: 500 16px/1 var(--font-display); letter-spacing: 0; }
 .bs-gcard-brand svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .bs-gcard-amt { align-self: end; font: 300 clamp(40px, 5vw, 64px)/1 var(--font-display); }
 .bs-gcard-to { color: var(--muted); }
@@ -404,7 +408,7 @@ body[data-page="index"] .bs-nav { position: absolute; top: auto; left: 0; right:
 @media (min-width: 900px) { .wr-next-in { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; } .wr-next-pieces { max-width: 480px; justify-self: end; width: 100%; } }
 .wr-next-k { margin: 0; color: var(--accent); }
 .wr-next-t h2 { margin: 4px 0 12px; font-size: clamp(46px, 6vw, 92px); line-height: .95; }
-.wr-next-t h2 span { color: var(--muted); }
+.wr-next-t h2 span { color: inherit; }
 .wr-next-t p { color: var(--muted); max-width: 44ch; }
 .wr-next-when { color: var(--text) !important; font-size: 18px; }
 .wr-next-pieces { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -444,7 +448,7 @@ body[data-page="index"] .bs-nav { position: absolute; top: auto; left: 0; right:
 .wr-cover { background: var(--surface-2); color: var(--text); }
 .wr-cover::after { display: none; }
 .wr-cover-l { justify-content: space-between; padding: clamp(22px, 4vw, 56px); }
-.wr-cover-mark { margin: 0; font: 500 13px/1 var(--font-display); letter-spacing: .34em; }
+.wr-cover-mark { margin: 0; font: 500 17px/1 var(--font-display); letter-spacing: 0; }
 .wr-cover-t { margin: 0; font: 300 clamp(44px, 6.5vw, 104px)/.95 var(--font-display); letter-spacing: -.025em; }
 .wr-cover-s { margin: 0; color: var(--muted); }
 .wr-cover-r { padding: 0; }
@@ -552,3 +556,6 @@ body[data-page="index"] .bs-nav { position: absolute; top: auto; left: 0; right:
 
 /* tiers hidden by the demo's plan switcher stay hidden */
 @media (prefers-reduced-motion: reduce) { .wr-sr-bar i, .wr-contact-grid img { transition: none; } }
+
+/* the shared privacy label in Rethink Sans, sentence case */
+.phero .kick { font: 500 14px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }

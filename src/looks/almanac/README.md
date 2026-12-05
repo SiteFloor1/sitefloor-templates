@@ -1,7 +1,7 @@
 # Almanac (garden kit)
 
-A gardener's almanac. Ivory and ink; the photographs carry the colour. A rose hip gives the accent: one word a screen
-(`*word*` in a heading), the chosen month and focus. Low sun on stone gives `--sun-warm`, the top tone of the sun study.
+A gardener's almanac. Ivory and ink; the photographs carry the colour. A rose hip gives the accent: links, the chosen month
+and focus (a `*word*` in a heading is set like the rest of it, in ink). Low sun on stone gives `--sun-warm`, the top tone of the sun study.
 
 - **Hero:** the year in twelve plants (`the-year`, in `heroParts`): tall photographs side by side, the visitor's month
   open with its name in italic across it. Under it one line: the studio's description (`hero.title`, the page's h1, set

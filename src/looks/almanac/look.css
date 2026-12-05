@@ -1,6 +1,6 @@
 /* =========================================================================
    Look: Almanac. A gardener's almanac. Ivory ground and ink; the photographs carry every other colour (the plants, the
-   stone, the light). The one natural object is a rose hip: its red is the accent, used for one word a screen, the
+   stone, the light). The one natural object is a rose hip: its red is the accent, for links, the
    chosen month and focus; low sun on Cotswold stone gives the warm tone of the sun study. One serif, Alegreya, for
    everything: italic for months, labels and plant names, never small capitals. One hero idea: the year in twelve plants,
    the visitor's month open. Square edges, hairline rules, no pills. Motion is slow and never tied to the scroll.
@@ -159,3 +159,13 @@ main section.gd-ty { padding-bottom: clamp(64px, 7vw, 104px); }
 .sec-ba [data-ba-ready] .ba-frame { aspect-ratio: 3 / 2; }
 .sec-ba .ba-lab { background: none; color: var(--on-photo); font-family: var(--font-display); font-size: 17px; font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; text-shadow: 0 1px 8px var(--photo-scrim); }
 @media (max-width: 760px) { .sec-ba .wrap { grid-template-columns: minmax(0, 1fr); } .sec-ba [data-ba-ready] .ba-frame { aspect-ratio: 4 / 5; } }
+
+/* ---- headings keep one voice: an emphasised word in a heading is set like the rest of it, in ink (AI cues
+   TYPE-05/06); the rose hip stays for links, the chosen month and focus. ---- */
+h1 em, h2 em, h3 em, .al-sh-t em, .gd-ph-t em, .gd-cal-h em { font-style: normal; color: inherit; }
+/* shared visit, plan-your-visit and team labels as an almanac's notes: Alegreya italic, sentence case; the open mark
+   is still */
+.pv-board-head span, .pv-topic h3, .where-k, .b-role { font-family: var(--font-body); font-style: italic; font-weight: 400; font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.hrs tr.today th::after { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.now .dot { animation: none; }
+.gd-dp-no { font-style: inherit; color: inherit; }

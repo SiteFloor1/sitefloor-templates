@@ -10,7 +10,7 @@ catalogue's (sitefloor-internal `audits/ai-cues/CATALOGUE.md`; COPY-21 is the "X
 A site listed here only fails CI once its own files change (its site folder, its look or its case-study folder) and a
 new site fails on its first failure; rows marked "(report)" never fail.
 
-**74 of 101 sites have blocking failures: 1724 rows, plus 131 report-only rows.**
+**68 of 101 sites have blocking failures: 1634 rows, plus 131 report-only rows.**
 
 | Site | Blocking | Report only |
 |---|---|---|
@@ -64,7 +64,7 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | case-studies/wenlow | 4 | 0 |
 | case-studies/wexley | 28 | 0 |
 | case-studies/wrenna | 25 | 0 |
-| demos/ballet | 9 | 0 |
+| demos/ballet | 0 | 0 |
 | demos/barber | 0 | 2 |
 | demos/barber-street | 0 | 2 |
 | demos/bridal | 36 | 4 |
@@ -81,12 +81,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/detailing | 0 | 4 |
 | demos/driving | 15 | 4 |
 | demos/electrician | 39 | 1 |
-| demos/elsden | 8 | 4 |
+| demos/elsden | 0 | 4 |
 | demos/florist | 0 | 1 |
 | demos/florist-social | 0 | 2 |
-| demos/garden | 19 | 4 |
+| demos/garden | 0 | 4 |
 | demos/grand-cafe | 89 | 1 |
-| demos/gym | 10 | 4 |
+| demos/gym | 0 | 4 |
 | demos/hair | 0 | 4 |
 | demos/holiday-lets | 2 | 0 |
 | demos/ifa | 0 | 3 |
@@ -94,12 +94,12 @@ new site fails on its first failure; rows marked "(report)" never fail.
 | demos/kerrow | 2 | 4 |
 | demos/keswold | 1 | 0 |
 | demos/larrow | 1 | 3 |
-| demos/law | 13 | 4 |
+| demos/law | 0 | 4 |
 | demos/letting | 5 | 1 |
 | demos/lingerie | 42 | 4 |
 | demos/maudry | 0 | 3 |
 | demos/mehndi | 0 | 1 |
-| demos/menswear | 31 | 1 |
+| demos/menswear | 0 | 1 |
 | demos/nail-salon | 0 | 1 |
 | demos/nursery | 0 | 1 |
 | demos/pilates | 16 | 4 |
@@ -1268,20 +1268,10 @@ Clean.
 | TYPE-05 | heading-run | `#h-top` | index | desktop, phone | “How old is your dancer?” mixes weight (200 / 700) |
 <!-- /site -->
 
-<!-- site demos/ballet blocking=9 report=0 -->
+<!-- site demos/ballet blocking=0 report=0 -->
 ### demos/ballet (Wrenna)
 
-| Code | Rule | Selector | Pages | Seen at | Example |
-|---|---|---|---|---|---|
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-05 | heading-run | `#main > header.ph.rd-ph > div.wrap.rd-ph-in > h1.rd-ph-t` | 404, camps, classes, exams, fees, handbook, parties, show-day, shows, teachers, timetable, trial, uniform, visit | desktop, phone | “This page isn't here.” mixes weight (200 / 700) |
-| TYPE-05 | heading-run | `#questions > div.wrap > div.rd-sh.rv > h2.rd-sh-t` | index | desktop, phone | “Before the first class.” mixes weight (200 / 700) |
-| TYPE-05 | heading-run | `#rd-h1` | index | desktop, phone | “Ballet, two to eighteen.” mixes weight (200 / 700) |
-| TYPE-05 | heading-run | `#reviews > div.wrap > div.rd-sh.rv > h2.rd-sh-t` | index | desktop, phone | “From our parents.” mixes weight (200 / 700) |
-| TYPE-05 | heading-run | `div.rd-v-top > div.rd-v-say > div.rd-sh.rv > h2.rd-sh-t` | index | desktop, phone | “The studio.” mixes weight (200 / 700) |
-| TYPE-05 | heading-run | `div.wrap.bt-trial-in > div.bt-trial-text > div.rd-sh.rv > h2.rd-sh-t` | index | desktop, phone | “The first class is a trial.” mixes weight (200 / 700) |
-| TYPE-05 | heading-run | `div.wrap.bt-uni-in > div.bt-uni-text > div.rd-sh.rv > h2.rd-sh-t` | index | desktop, phone | “What to wear, class by class.” mixes weight (200 / 700) |
-| TYPE-06 | heading-colour | `#rd-h1` | index | desktop, phone | “Ballet, two to eighteen.” in 2 colours |
+Clean.
 <!-- /site -->
 
 <!-- site demos/barber blocking=0 report=2 -->
@@ -1728,23 +1718,15 @@ Clean.
 | TYPE-06 | heading-colour | `div.wrap.el-fault-in > div.el-fault-t > div.bh-sh.rv > h2.bh-sh-t` | index | desktop, phone | “Something's wrong? Tell us this.” in 2 colours |
 <!-- /site -->
 
-<!-- site demos/elsden blocking=8 report=4 -->
+<!-- site demos/elsden blocking=0 report=4 -->
 ### demos/elsden (Elsden)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look elsden shows the shared Plan your visit page markup; give it src/looks/elsden/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look elsden shows the shared FAQ markup; give it src/looks/elsden/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look elsden shows the shared find-us block markup; give it src/looks/elsden/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, terms, visit | desktop, phone | 10 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.tease > a.tz.rv > span.tz-body > span.kick` | index | desktop, phone | “After dark, rendered from our plan” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Elsden” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Access” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
 <!-- /site -->
 
 <!-- site demos/florist blocking=0 report=1 -->
@@ -1764,34 +1746,15 @@ Clean.
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look tissue shows the shared find-us block markup; give it src/looks/tissue/features/visit.njk |
 <!-- /site -->
 
-<!-- site demos/garden blocking=19 report=4 -->
+<!-- site demos/garden blocking=0 report=4 -->
 ### demos/garden (Tollgarth)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look almanac shows the shared Plan your visit page markup; give it src/looks/almanac/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look almanac shows the shared FAQ markup; give it src/looks/almanac/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look almanac shows the shared find-us block markup; give it src/looks/almanac/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | lighting-and-water, team, visit | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#callum > div > span.b-role` | team | desktop, phone | “Build manager · Mon–Fri” 0.200em |
-| TYPE-02 | tracked-caps | `#ruth > div > span.b-role` | team | desktop, phone | “Garden designer · Mon–Thu” 0.200em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “Studio 2, Orchard Yard, TW9 2QQ” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Care” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `#main > header.ph.gd-ph > div.wrap > h1.gd-ph-t` | calendar, country-gardens, design-process, journal, maintenance, materials, permission, planting, roof-terraces, where-the-sun-falls | desktop, phone | “The garden year” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#main > header.phero > div.wrap > h1` | lighting-and-water, team | desktop, phone | “Lighting and water” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Start your garden” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#sh-h` | index | desktop, phone | “Where the sun falls” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `#sv-h` | index | desktop, phone | “Design, build, care.” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `div.wrap.gd-cal-in > div.gd-cal-m > div.gd-cal-tx > h2.gd-cal-h` | index | desktop, phone | “November is for planting.” mixes style (normal / italic) |
-| TYPE-05 | heading-run | `section.wrap.gd-dp > ol.gd-dp-list > li.gd-dp-s > h2.gd-dp-n` | design-process | desktop, phone | “1 First visit” mixes style (normal / italic) |
-| TYPE-06 | heading-colour | `#main > header.ph.gd-ph > div.wrap > h1.gd-ph-t` | calendar, country-gardens, design-process, journal, maintenance, materials, permission, planting, roof-terraces, where-the-sun-falls | desktop, phone | “The garden year” in 2 colours |
-| TYPE-06 | heading-colour | `#sh-h` | index | desktop, phone | “Where the sun falls” in 2 colours |
-| TYPE-06 | heading-colour | `#sv-h` | index | desktop, phone | “Design, build, care.” in 2 colours |
-| TYPE-06 | heading-colour | `div.wrap.gd-cal-in > div.gd-cal-m > div.gd-cal-tx > h2.gd-cal-h` | index | desktop, phone | “November is for planting.” in 2 colours |
-| TYPE-06 | heading-colour | `section.wrap.gd-dp > ol.gd-dp-list > li.gd-dp-s > h2.gd-dp-n` | design-process | desktop, phone | “1 First visit” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/grand-cafe blocking=89 report=1 -->
@@ -1891,25 +1854,15 @@ Clean.
 | TYPE-05 | heading-run | `section.sa-gp-box > div.wrap.sa-gp-box-in > div > h2` | gifts | desktop, phone | “The window.” mixes style (normal / italic), face (Libre Caslon Display / Libre Caslon Text) |
 <!-- /site -->
 
-<!-- site demos/gym blocking=10 report=4 -->
+<!-- site demos/gym blocking=0 report=4 -->
 ### demos/gym (Halde)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look afterdark shows the shared Plan your visit page markup; give it src/looks/afterdark/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look afterdark shows the shared FAQ markup; give it src/looks/afterdark/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look afterdark shows the shared find-us block markup; give it src/looks/afterdark/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | visit | desktop, phone | 5 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “12 Cotton Field Wharf, M4 6EZ” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Classes” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `#gtu-p-rig > div.gtu-w > h2` | club | desktop, phone | “01The rig” mixes weight (400 / 300) |
-| TYPE-06 | heading-colour | `#gtu-p-rig > div.gtu-w > h2` | club | desktop, phone | “01The rig” in 2 colours |
-| TYPE-19 | giant-numeral | `div[data-feature=gym-count].gc > p.gc-n` | index | desktop, phone | “38” at 418px (cap 160px) |
 <!-- /site -->
 
 <!-- site demos/hair blocking=0 report=4 -->
@@ -2229,28 +2182,15 @@ Clean.
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look logbook shows the shared find-us block markup; give it src/looks/logbook/features/visit.njk |
 <!-- /site -->
 
-<!-- site demos/law blocking=13 report=4 -->
+<!-- site demos/law blocking=0 report=4 -->
 ### demos/law (Calder Wyke)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
-| COMP-12 | pulse-dot | `div.visit > div.hours.rv > p.now > span.dot` | index, visit | desktop, phone | ping forever |
 | COMP-25 (report) | default-markup | `features/plan-visit` | site.json | source | look portland shows the shared Plan your visit page markup; give it src/looks/portland/features/plan-visit.njk |
 | COMP-25 (report) | default-markup | `features/questions` | site.json | source | look portland shows the shared FAQ markup; give it src/looks/portland/features/questions.njk |
 | COMP-25 (report) | default-markup | `features/visit` | site.json | source | look portland shows the shared find-us block markup; give it src/looks/portland/features/visit.njk |
 | MOTION-01 (report) | shared-reveal | `body` | index, our-firm, visit | desktop, phone | 2 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > header.phero > div.wrap > span.kick` | our-firm | desktop, phone | “The firm” 0.220em |
-| TYPE-02 | tracked-caps | `#main > header.phero.pv-hero > div.wrap > span.kick` | visit | desktop, phone | “Plan your visit” 0.220em |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-board.rv > div.pv-board-head > span` | visit | desktop, phone | “4 Wykeham Yard, WC2A 3QZ” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.pv-topics > div.pv-topic > h3` | visit | desktop, phone | “Confidentiality” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap > div.visit > div.where.rv > p.where-k` | index, visit | desktop, phone | “Find us” 0.180em |
-| TYPE-02 | tracked-caps | `div.wrap.lw-reg-in > dl.lw-plate > div.lw-plate-row > dt` | index | desktop, phone | “Complaints” 0.140em |
-| TYPE-02 | tracked-caps | `footer.foot.pt-foot > div.wrap.pt-foot-in > div.pt-foot-name > p` | index, 404, agreements-before-marriage, being-an-executor, buying-a-house-in-london, challenging-a-will, choosing-trustees, companies, complaints, contact, digital-assets, disputes, estates, family, foundations, gather, gifts-to-charity, guides, house, insights, leasehold-checks, living-together, meeting, our-firm, passing-on-a-family-company, people, powers-of-attorney, practice, pricing, privacy, private-wealth, succession, visit, when-someone-dies, wills-property-abroad, words, your-matter | desktop, phone | “Calder Wyke” 0.260em |
-| TYPE-02 | tracked-caps | `header.nav.pt-nav > div.wrap.pt-nav-in > a.pt-mark > span.pt-word` | index, 404, agreements-before-marriage, being-an-executor, buying-a-house-in-london, challenging-a-will, choosing-trustees, companies, complaints, contact, digital-assets, disputes, estates, family, foundations, gather, gifts-to-charity, guides, house, insights, leasehold-checks, living-together, meeting, our-firm, passing-on-a-family-company, people, powers-of-attorney, practice, pricing, privacy, private-wealth, succession, visit, when-someone-dies, wills-property-abroad, words, your-matter | desktop, phone | “Calder Wyke” 0.320em |
-| TYPE-02 | tracked-caps | `section[data-feature=photo-band].shot > div.shot-cap.wrap > span.kick` | people | desktop, phone | “The library” 0.220em |
-| TYPE-02 | tracked-caps | `table.hrs > tbody > tr.today > th` | index, visit | desktop, phone | ::after“Today” 0.140em |
-| TYPE-05 | heading-run | `#main > header.phero.pv-hero > div.wrap > h1` | visit | desktop, phone | “Finding the yard.” mixes style (normal / italic) |
 <!-- /site -->
 
 <!-- site demos/letting blocking=5 report=1 -->
@@ -2337,43 +2277,12 @@ Clean.
 | MOTION-01 (report) | shared-reveal | `body` | index, about, bridal, corporate, darkest-stain, events, natural, parties, styles, terms, travel, visit | desktop, phone | 8 blocks use the shared .rv reveal at core's 0.9s timing |
 <!-- /site -->
 
-<!-- site demos/menswear blocking=31 report=1 -->
+<!-- site demos/menswear blocking=0 report=1 -->
 ### demos/menswear (Isotach)
 
 | Code | Rule | Selector | Pages | Seen at | Example |
 |---|---|---|---|---|---|
 | MOTION-01 (report) | shared-reveal | `body` | index, club, drops, fit, shell-01, shell-02, shell-03, shell-04, shells, visit, wind-01 | desktop, phone | 4 blocks use the shared .rv reveal at core's 0.9s timing |
-| TYPE-02 | tracked-caps | `#main > section.phero > div.wrap > span.kick` | privacy | desktop, phone | “Privacy” 0.220em |
-| TYPE-02 | tracked-caps | `div.wr-spreads > section.wr-spread.wr-colophon > div.wr-page > p.wr-cover-mark` | lookbook | desktop, phone | “ISOTACH” 0.340em |
-| TYPE-02 | tracked-caps | `div.wr-spreads > section.wr-spread.wr-cover > div.wr-page.wr-cover-l > p.wr-cover-mark` | lookbook | desktop, phone | “ISOTACH” 0.340em |
-| TYPE-02 | tracked-caps | `div.wrap > div.bs-gift-in > div.bs-gcard > p.bs-gcard-brand` | index | desktop, phone | “Isotach” 0.300em |
-| TYPE-02 | tracked-caps | `div[data-feature=seasonal].seasons.bs-season > p.season > b` | index, 404, club, drops, fit, lookbook, our-story, privacy, shell-01, shell-02, shell-03, shell-04, shells, team, visit, wind-01, work | desktop, phone | “Drop 04” 0.040em |
-| TYPE-02 | tracked-caps | `header.nav.bs-nav > div.wrap.bs-nav-in > a.bs-brand > span` | index, 404, club, drops, fit, lookbook, our-story, privacy, shell-01, shell-02, shell-03, shell-04, shells, team, visit, wind-01, work | desktop, phone | “Isotach” 0.320em |
-| TYPE-04 | thin-on-photo | `#bs-hero-t > a > span` | index | desktop, phone | weight 300 at 95px: “Shell 04” |
-| TYPE-04 | thin-on-photo | `#bs-hero-t > a > span > em` | index | desktop, phone | weight 300 at 95px: “in black” |
-| TYPE-04 | thin-on-photo | `ul.bs-pl-row > li > a > span.bs-pl-t` | index | desktop | weight 300 at 40px: “In weather” |
-| TYPE-06 | heading-colour | `#ana > h2` | team | desktop, phone | “Ana Patterns” in 2 colours |
-| TYPE-06 | heading-colour | `#bs-hero-t` | index | desktop, phone | “Shell 04in black” in 2 colours |
-| TYPE-06 | heading-colour | `#fit-shell-01-h` | fit, shell-01 | desktop, phone | “Shell 01 Chalk” in 2 colours |
-| TYPE-06 | heading-colour | `#fit-shell-02-h` | fit, shell-02 | desktop, phone | “Shell 02 Fog” in 2 colours |
-| TYPE-06 | heading-colour | `#fit-shell-03-h` | fit, shell-03 | desktop, phone | “Shell 03 Night” in 2 colours |
-| TYPE-06 | heading-colour | `#fit-shell-04-h` | fit, shell-04 | desktop, phone | “Shell 04 Black” in 2 colours |
-| TYPE-06 | heading-colour | `#fit-wind-01-h` | fit, wind-01 | desktop, phone | “Wind 01 Ash” in 2 colours |
-| TYPE-06 | heading-colour | `#jay > h2` | team | desktop, phone | “Jay Sampling” in 2 colours |
-| TYPE-06 | heading-colour | `#main > header.ph.bs-ph > div.wrap.bs-ph-in > h1.bs-ph-t` | club, drops, fit, our-story, shells, team, visit | desktop, phone | “Three runs a week.” in 2 colours |
-| TYPE-06 | heading-colour | `#mei > h2` | team | desktop, phone | “Mei The showroom” in 2 colours |
-| TYPE-06 | heading-colour | `#piece-shell-01 > div.wr-piece-cap > h3` | index | desktop, phone | “Shell 01 Chalk” in 2 colours |
-| TYPE-06 | heading-colour | `#piece-shell-02 > div.wr-piece-cap > h3` | index | desktop, phone | “Shell 02 Fog” in 2 colours |
-| TYPE-06 | heading-colour | `#piece-shell-03 > div.wr-piece-cap > h3` | index | desktop, phone | “Shell 03 Night” in 2 colours |
-| TYPE-06 | heading-colour | `#piece-shell-04 > div.wr-piece-cap > h3` | index | desktop, phone | “Shell 04 Black” in 2 colours |
-| TYPE-06 | heading-colour | `#piece-wind-01 > div.wr-piece-cap > h3` | index | desktop, phone | “Wind 01 Ash” in 2 colours |
-| TYPE-06 | heading-colour | `#shell-01 > div.wrap.wr-shop-in > div.wr-shop-t > h2` | shells | desktop, phone | “Shell 01 Chalk” in 2 colours |
-| TYPE-06 | heading-colour | `#shell-02 > div.wrap.wr-shop-in > div.wr-shop-t > h2` | shells | desktop, phone | “Shell 02 Fog” in 2 colours |
-| TYPE-06 | heading-colour | `#shell-03 > div.wrap.wr-shop-in > div.wr-shop-t > h2` | shells | desktop, phone | “Shell 03 Night” in 2 colours |
-| TYPE-06 | heading-colour | `#shell-04 > div.wrap.wr-shop-in > div.wr-shop-t > h2` | shells | desktop, phone | “Shell 04 Black” in 2 colours |
-| TYPE-06 | heading-colour | `#wind-01 > div.wrap.wr-shop-in > div.wr-shop-t > h2` | shells | desktop, phone | “Wind 01 Ash” in 2 colours |
-| TYPE-06 | heading-colour | `div[data-feature=piece-pages].wr-pp > div.wrap.wr-pp-in > div.wr-pp-t > h1` | shell-01, shell-02, shell-03, shell-04, wind-01 | desktop, phone | “Shell 01 Chalk” in 2 colours |
-| TYPE-06 | heading-colour | `section.wr-next > div.wrap.wr-next-in > div.wr-next-t > h2` | drops | desktop, phone | “Drop 04 Wind” in 2 colours |
 <!-- /site -->
 
 <!-- site demos/nail-salon blocking=0 report=1 -->

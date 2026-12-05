@@ -1,6 +1,6 @@
 /* =========================================================================
    Look: After dark. A members' training club after dark. Black ground; one black-and-white portrait running to the
-   page's right edge; the count so large its number crosses the portrait's edge and turns to negative over it. Heat
+   page's right edge; the count at headline size heading its line (on phones crossing the portrait's foot, negative over it). Heat
    and cold is the warm second act, in colour. Epilogue alone, light and large; one pale stone for dates and quiet
    marks, taken from a wet river stone. Square edges, no shadows, nothing tied to the scroll.
    Design rounds: sitefloor-internal, docs/trades/gym (design/gym).
@@ -64,14 +64,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (min-width: 1081px) { .ad-sheet nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 72px); width: min(1440px, 100%); margin: 0 auto; } .ad-sheet > p { width: min(1440px, 100%); margin-inline: auto; } }
 .ad-sheet p { color: var(--muted); }
 
-/* ---------------------------------------------------------------- the hero: the count crossing the portrait */
+/* ---------------------------------------------------------------- the hero: the live count at the pages' headline size
+   (not a giant numeral), heading its own line on the left; on phones it crosses the portrait's foot and turns negative */
 main section.ad-hero { padding-block: 0; border-top: 0; }
 .ad-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 36% minmax(0, 1fr); grid-template-rows: auto auto 1fr; margin: 8px 0 0 max(var(--pad), (100% - 1440px) / 2); min-height: clamp(600px, 84vh, 800px); }
 .ad-hero-f { grid-column: 2; grid-row: 1 / -1; margin: 0; overflow: hidden; }
 .ad-hero-f img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; }
 .ad-hero .gc { display: contents; }
-.ad-hero .gc-n { position: absolute; z-index: 2; left: calc(36% - .62em); top: 9%; margin: 0; font-weight: 200; font-size: clamp(240px, 29vw, 430px); line-height: .78; letter-spacing: -.07em; color: #fff; mix-blend-mode: difference; pointer-events: none; }
-.ad-hero .gc-lines { grid-column: 1; grid-row: 1; padding: calc(9% + clamp(240px, 29vw, 430px) * .82) 32px 0 0; }
+.ad-hero { --gc-size: clamp(80px, 8.4vw, 132px); }
+.ad-hero .gc-n { position: absolute; z-index: 2; left: 0; top: 9%; margin: 0; font-weight: 300; font-size: var(--gc-size); line-height: .78; letter-spacing: -.07em; color: #fff; mix-blend-mode: difference; pointer-events: none; }
+.ad-hero .gc-lines { grid-column: 1; grid-row: 1; padding: calc(9% + var(--gc-size) * .82 + 24px) 32px 0 0; }
 .ad-hero .gc-line { font-weight: 300; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.25; letter-spacing: -.025em; max-width: 13em; }
 .ad-hero .gc-say { margin-top: 10px; color: var(--muted); }
 .ad-cta { grid-column: 1; grid-row: 2; justify-self: start; margin-top: 28px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--text); color: var(--bg); font-weight: 500; font-size: 15px; text-decoration: none; }
@@ -79,8 +81,9 @@ main section.ad-hero { padding-block: 0; border-top: 0; }
 @media (max-width: 820px) {
   .ad-hero { display: block; width: auto; margin: 0; min-height: 0; }
   .ad-hero-f { height: min(52svh, 480px); }
-  .ad-hero .gc-n { left: 16px; top: calc(min(52svh, 480px) - .5em); font-size: 170px; }
-  .ad-hero .gc-lines { padding: calc(170px * .36 + 12px) var(--pad) 0; }
+  .ad-hero { --gc-size: 96px; }
+  .ad-hero .gc-n { left: 16px; top: calc(min(52svh, 480px) - .5em); }
+  .ad-hero .gc-lines { padding: calc(var(--gc-size) * .36 + 12px) var(--pad) 0; }
   .ad-hero .gc-line { font-size: 22px; max-width: none; }
   .ad-cta { display: none; }
 }
@@ -139,3 +142,10 @@ main > section.ad-hero + section { border-top: 0; padding-top: clamp(56px, 6vw, 
 .ad-bar a { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 15px; text-decoration: none; color: var(--text); }
 .ad-bar .ad-bar-pass { background: var(--text); color: var(--bg); font-weight: 500; }
 @media (max-width: 760px) { body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px)); } }
+
+/* the club page's numbered parts: the number in the heading's own weight and colour; shared page-title, visit and
+   plan-your-visit labels in Epilogue 500, sentence case; the open mark is still */
+.gtu-w h2 .gtu-no { font-weight: inherit; color: inherit; }
+.kick, .pv-board-head span, .pv-topic h3, .where-k { font-family: var(--font-body); font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.hrs tr.today th::after { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.now .dot { animation: none; }
