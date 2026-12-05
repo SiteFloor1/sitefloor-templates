@@ -27,7 +27,7 @@
 html { background: var(--bg); }
 body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.6; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.005em; text-wrap: balance; }
-h1 em, h2 em { font-style: italic; }
+h1 em, h2 em { font-style: inherit; }
 b, strong { font-weight: 600; }
 ::selection { background: var(--text); color: var(--paper); }
 .wrap { width: min(1180px, 100% - 2 * var(--pad)); }
@@ -61,7 +61,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ql-menu[aria-expanded="true"] .ql-close { display: inline; }
 .ql-mark { text-decoration: none; justify-self: center; }
 .ql-mark img { display: block; height: 26px; width: auto; }
-.ql-word { font-family: var(--font-display); font-size: 30px; letter-spacing: .14em; text-transform: uppercase; }
+/* the name in the header's home link: capitals, at the 0.06em the rules allow a wordmark */
+.ql-word { font-family: var(--font-display); font-size: 30px; letter-spacing: .06em; text-transform: uppercase; }
 .ql-chip-s { justify-self: end; min-height: 40px; padding: 0 16px; }
 .mnav.ql-sheet { top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); background: var(--bg); padding: 0; border-top: 1px solid var(--line); }
 .ql-sheet-in { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s3); padding-block: var(--s3) 120px; }
@@ -305,7 +306,7 @@ main .nl-ph + section { padding-top: var(--s3); }
 .ql-acts-h { font-size: 13px; color: var(--dim); }
 /* the shade card, reused: a cream card with a number, an italic name and its line */
 .ql-v-card { background: var(--paper); padding: 26px 28px 22px; box-shadow: 0 1px 0 var(--line-2); }
-.ql-v-no { margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.ql-v-no { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--dim); }
 .ql-v-st { margin: 6px 0 0; font-family: var(--font-display); font-style: italic; font-size: clamp(34px, 4vw, 48px); line-height: 1.02; color: var(--text); }
 .ql-v-pc { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .ql-v-area { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); max-width: 40ch; }
@@ -389,7 +390,7 @@ main .nl-ph + section { padding-top: var(--s3); }
 .ql-qa-list > div { display: grid; grid-template-columns: repeat(10, 1fr); column-gap: 20px; padding-block: 18px; border-top: 1px solid var(--line); }
 .ql-qa-list dt { grid-column: 1 / 5; font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.2; color: var(--text); }
 .ql-qa-list dd { grid-column: 5 / 11; margin: 0; color: var(--muted); max-width: 60ch; }
-.ql-qa-topic { margin: var(--s3) 0 6px; font-family: var(--font-body); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.ql-qa-topic { margin: var(--s3) 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--dim); }
 /* reviews: one large, the rest as a list */
 .ql-rev-lead { margin: 0; max-width: 34ch; }
 .ql-rev-lead blockquote { margin: 0; }
@@ -404,7 +405,7 @@ main .nl-ph + section { padding-top: var(--s3); }
 /* vouchers: amounts as swatch tiles, the voucher as a shade card */
 .ql-vc-in { display: grid; grid-template-columns: repeat(10, 1fr); column-gap: 20px; row-gap: var(--s3); align-items: start; }
 .ql-vc-card { grid-column: 1 / 5; position: sticky; top: calc(var(--nav-h, 64px) + 20px); background: var(--paper); padding: 26px 28px; box-shadow: 0 1px 0 var(--line-2); }
-.ql-vc-k { margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.ql-vc-k { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--dim); }
 .ql-vc-amt { margin: 10px 0 0; font-family: var(--font-display); font-style: italic; font-size: clamp(64px, 8vw, 104px); line-height: .95; color: var(--text); }
 .ql-vc-to { margin: 12px 0 0; font-weight: 600; } .ql-vc-note { margin: 4px 0 0; color: var(--muted); min-height: 1.6em; }
 .ql-vc-small { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--dim); }
@@ -434,7 +435,7 @@ main .ql-band { padding-top: var(--s2); }
 .ql-band-in { position: relative; padding-bottom: 40px; }
 .ql-band img { width: 100%; aspect-ratio: 16 / 7; height: auto; object-fit: cover; display: block; }
 .ql-band-card { position: absolute; left: 28px; bottom: 0; max-width: 360px; background: var(--paper); padding: 18px 22px; box-shadow: 0 1px 0 var(--line-2); }
-.ql-band-k { margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.ql-band-k { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--dim); }
 .ql-band-c { margin: 6px 0 0; font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.2; color: var(--text); }
 /* general pages: one narrow column, steps numbered large */
 .ql-cp-in { padding-bottom: var(--s4); }
@@ -549,3 +550,7 @@ main .ql-band { padding-top: var(--s2); }
 }
 @media (max-width: 420px) { .ql-word { font-size: 24px; } .ql-chip-s { padding: 0 12px; } .nl-cmp-t thead th { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .ql-card { animation: none; } .ql-layer, .ql-chip, .nl-chipbook, .ql-swatch { transition: none; } }
+
+/* the shared privacy label in Plus Jakarta Sans 600, sentence case; open marks are still */
+.phero .kick { font: 600 15px var(--font-body); letter-spacing: 0; text-transform: none; }
+.dot { animation: none; }
