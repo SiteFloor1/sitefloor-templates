@@ -53,7 +53,8 @@ main section { padding-block: var(--s4); }
 main section.pl-hero { padding-block: clamp(20px, 2.4vw, 34px) clamp(40px, 5vw, 72px); }
 .pl-hero-in { display: flex; flex-direction: column; }
 .pl-h1 { margin: 0 0 clamp(16px, 1.8vw, 24px); font-weight: 600; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.06; letter-spacing: -.02em; }
-.pl-h1 span { display: block; font-weight: 400; }
+/* the title's second line is its own short line beneath, not a second weight inside the heading (AI cues TYPE-05) */
+.pl-h1-sub { margin: calc(-1 * clamp(8px, 1vw, 14px)) 0 clamp(16px, 1.8vw, 24px); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.25; color: var(--muted); }
 .pl-band { position: relative; margin: 0; }
 .pl-band img { display: block; width: 100%; height: clamp(220px, 30vh, 300px); object-fit: cover; object-position: 50% 58%; }
 .pl-band figcaption { position: absolute; right: 10px; top: 10px; font-size: .75rem; color: var(--on-photo); text-shadow: 0 1px 2px rgb(0 0 0 / .5); }
@@ -155,3 +156,9 @@ main > section + section { border-top: 1px solid var(--line); }
   .hrs th, .hrs td { padding-block: 7px; }
   .sec-visit { display: none; } /* the office, its hours and the map are one tap away on Plan your visit */
 }
+
+/* the room strip: each room as long as its minutes, with one level hairline across it in place of a minute ruler;
+   the chosen room's time sits in the heading's own colour; the open mark is still */
+.cl-mins { background: linear-gradient(var(--cl-tick5), var(--cl-tick5)) 0 50% / 100% 1px no-repeat; }
+.cl-detail h2 > span { color: inherit; }
+.now .dot { animation: none; }
