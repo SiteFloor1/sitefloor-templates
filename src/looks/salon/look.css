@@ -2,8 +2,8 @@
    Look: Salon — a baroque grand café. The room in a gilt frame with cut corners like a salon mirror, lit for the
    hour: pith cream and gilt by day, rind and velvet by candlelight (the head script sets <html data-mood> before the
    first paint). Palette from a pomegranate on velvet; the dried crown is the gilt, and repeated as a band it is the
-   house's motif. Libre Caslon Display for the name and titles, Libre Caslon Text for reading, small spaced
-   Instrument Sans capitals for labels. Grid 12/4, extreme type contrast, very few words; motion slow and once.
+   house's motif. Libre Caslon Display for the name and titles, Libre Caslon Text for reading and, in italic, for
+   notes beside the titles; Instrument Sans in sentence case for what you press. Grid 12/4, extreme type contrast, very few words; motion slow and once.
    ========================================================================= */
 :root {
   /* day: pith and gilt */
@@ -45,15 +45,22 @@ html, body { background: var(--bg); transition: background-color 1.2s var(--ease
 body { font-size: 1.0625rem; line-height: 1.65; }
 .wrap { width: auto; max-width: 1600px; margin-inline: auto; padding-left: max(var(--m), env(safe-area-inset-left, 0px)); padding-right: max(var(--m), env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
-h2 em, h1 em { font-family: var(--font-body); font-style: italic; letter-spacing: 0; }
+/* a heading keeps one face and style: an emphasised word is set like the rest (AI cues TYPE-05) */
+h2 em, h1 em { font: inherit; letter-spacing: inherit; }
 a { color: inherit; }
 ::selection { background: var(--gilt-hi); color: var(--rind); }
 :focus-visible { outline: 1px solid var(--gilt); outline-offset: 4px; }
 .sa-small { font-size: .88rem; color: var(--muted); }
-.sa-over, .sa-when, .sa-st, .sa-res, .sa-menu, .sa-send, .sa-pay, .sa-tabs button, .sa-l, .sa-note, .sa-bar a, .sa-foot-nav a, .by,
-.yt-guests button, .yt-f legend, .yt-l, .ts-q legend, .ts-k, .gs-l, .gs-what, .mu-when, .dc-checked, .sa-today-off, .sa-date, .si-now, .si-days,
-figcaption, .sa-dm, .sa-avoid summary, .sa-diets span, .sa-chips span, .yt-chips span, .yt-avoid summary, .sa-panel-st {
-  font-family: var(--font-caps); font-weight: 500; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; line-height: 1.5;
+/* Small type, two voices and no spaced capitals: what you press (reserve, send, tabs, filters, the bar) in Instrument
+   Sans 500, sentence case; what you read beside the big titles (times, prices, allergens, captions, field names) in
+   Caslon Text italic, as a printed carte sets its notes. */
+.sa-res, .sa-menu, .sa-send, .sa-pay, .sa-tabs button, .sa-bar a, .sa-foot-nav a, .by,
+.yt-guests button, .sa-avoid summary, .sa-diets span, .sa-chips span, .yt-chips span, .yt-avoid summary {
+  font-family: var(--font-caps); font-weight: 500; font-size: .875rem; letter-spacing: 0; text-transform: none; line-height: 1.5;
+}
+.sa-over, .sa-when, .sa-st, .sa-l, .sa-note, .yt-f legend, .yt-l, .ts-q legend, .ts-k, .gs-l, .gs-what, .mu-when, .dc-checked,
+.sa-today-off, .sa-date, .si-now, .si-days, figcaption, .sa-dm, .sa-panel-st {
+  font-family: var(--font-body); font-style: italic; font-weight: 400; font-size: .9375rem; letter-spacing: 0; text-transform: none; line-height: 1.5;
 }
 .dot { width: 6px; height: 6px; background: var(--accent); animation: none; }
 .is-closed .dot { background: var(--closed); }
@@ -179,7 +186,7 @@ section.sa-hero.hero { padding: 0 0 clamp(8px, 1vw, 16px); min-height: 0; }
   box-shadow: 0 1px 0 rgba(46,9,16,.06), 0 18px 28px -20px rgba(18,7,10,.5); }
 .yt-card::before { content: ""; position: absolute; left: 10px; right: 10px; top: 8px; height: 8px; background: var(--crowns) repeat-x center / 16px 8px; opacity: .8; }
 .yt-card-n { font: italic 400 1.7rem/1.15 var(--font-body); }
-.yt-card-s { font-family: var(--font-caps); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--card-muted); }
+.yt-card-s { font-family: var(--font-body); font-style: italic; font-size: .875rem; letter-spacing: 0; text-transform: none; color: var(--card-muted); }
 .yt-champ { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: center; padding-top: 28px; border-top: 1px solid var(--line); }
 .yt-champ-ph { grid-column: 1 / span 4; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; }
 .yt-champ-ph img { width: 100%; height: 100%; object-fit: cover; }
@@ -245,14 +252,14 @@ section.sa-hero.hero { padding: 0 0 clamp(8px, 1vw, 16px); min-height: 0; }
 .sa-dn { display: flex; justify-content: space-between; gap: 18px; margin: 0; font-size: 1.12rem; }
 .sa-dp { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sa-dd { margin: 2px 0 0; font-style: italic; color: var(--muted); font-size: .98rem; }
-.sa-dm { margin: 4px 0 0; color: var(--dim); display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .62rem; }
+.sa-dm { margin: 4px 0 0; color: var(--dim); display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .875rem; }
 .sa-dm abbr { text-decoration: none; color: var(--text); }
 .sa-out { color: var(--accent); }
 .sa-dish.is-out .sa-dn, .sa-dish[data-state="out"] .sa-dn { color: var(--muted); }
 .sa-carte-foot { border-top: 1px solid var(--line-2); padding-top: 18px; display: grid; gap: 8px; max-width: 70ch; }
 .sa-carte-foot p { margin: 0; }
 .sa-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 6px 0 0; }
-.sa-links a, .sa-links .mpdf.sa-pdf { border: 0; display: inline; min-height: 0; padding: 0 0 3px; background: none; box-shadow: none; color: inherit; font-weight: 500; font-family: var(--font-caps); font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gilt); padding-bottom: 3px; }
+.sa-links a, .sa-links .mpdf.sa-pdf { border: 0; display: inline; min-height: 0; padding: 0 0 3px; background: none; box-shadow: none; color: inherit; font-weight: 500; font-family: var(--font-caps); font-size: .875rem; letter-spacing: 0; text-transform: none; text-decoration: none; border-bottom: 1px solid var(--gilt); padding-bottom: 3px; }
 
 /* the tea sommelier */
 .ts { padding-block: clamp(72px, 9vw, 140px); }
@@ -272,7 +279,7 @@ section.sa-hero.hero { padding: 0 0 clamp(8px, 1vw, 16px); min-height: 0; }
 .ts-name { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; margin: 10px 0 14px; }
 .ts-from, .ts-brew, .ts-pairs { margin: 4px 0 0; font-style: italic; }
 .ts-also { margin: 16px 0 0; color: var(--card-muted); }
-.ts-lib summary { cursor: pointer; font-family: var(--font-caps); font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.ts-lib summary { cursor: pointer; font-family: var(--font-caps); font-weight: 500; font-size: .875rem; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .ts-lib ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .95rem; }
 .ts-lib b { font-weight: 400; font-family: var(--font-display); font-size: 1.1rem; }
 
@@ -290,7 +297,7 @@ section.sa-hero.hero { padding: 0 0 clamp(8px, 1vw, 16px); min-height: 0; }
 .gs-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: gs; }
 .gs-steps li { counter-increment: gs; display: grid; grid-template-columns: 2em 1fr; }
 .gs-steps li::before { content: counter(gs, upper-roman) "."; grid-row: span 2; font-family: var(--font-display); color: var(--gilt); }
-.gs-steps a { width: fit-content; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; font-family: var(--font-caps); font-weight: 500; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; }
+.gs-steps a { width: fit-content; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; font-family: var(--font-caps); font-weight: 500; font-size: .875rem; letter-spacing: 0; text-transform: none; }
 .gs-steps a:hover { color: var(--accent); }
 .gs-steps span { color: var(--muted); font-size: .9rem; font-style: italic; }
 .gs-plain { margin: 0; padding-left: 1.1em; }
@@ -306,7 +313,7 @@ section.sa-hero.hero { padding: 0 0 clamp(8px, 1vw, 16px); min-height: 0; }
 .gs-to span, .gs-from span { font-style: italic; font-size: .55em; color: var(--card-muted); }
 .gs-to b, .gs-from b { font-family: var(--font-display); font-weight: 400; }
 .gs-line { margin: 6px 0; font-style: italic; max-width: 26ch; min-height: 1.4em; }
-.gs-house { margin: 8px 0 0; font-family: var(--font-display); color: var(--gilt); letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; }
+.gs-house { margin: 8px 0 0; font-family: var(--font-display); color: var(--gilt); letter-spacing: 0; text-transform: none; font-size: 1.4rem; }
 
 /* live music */
 .mu { padding-block: clamp(64px, 8vw, 120px); }
@@ -364,7 +371,7 @@ section.sa-visit { padding-block: clamp(72px, 9vw, 140px); border-top: 1px solid
 .sa-chart { border-collapse: collapse; font-size: .9rem; min-width: 760px; }
 .sa-chart th, .sa-chart td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; font-weight: 400; }
 .sa-chart thead th { vertical-align: bottom; height: 130px; }
-.sa-chart thead th span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-caps); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sa-chart thead th span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-caps); font-size: .75rem; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .sa-chart tbody th { text-align: left; }
 .sa-chart-g th { font-family: var(--font-display); font-size: 1.2rem; padding-top: 20px; }
 .sa-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -419,7 +426,7 @@ section.sa-visit { padding-block: clamp(72px, 9vw, 140px); border-top: 1px solid
 .wn-n { font-size: 1.25rem; margin-top: 16px; }
 .wn-p { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
 .wn-d { font-style: italic; font-size: .95rem; }
-.wn-a { font-family: var(--font-caps); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; margin-top: 8px; }
+.wn-a { font-family: var(--font-body); font-style: italic; font-size: .875rem; letter-spacing: 0; text-transform: none; margin-top: 8px; }
 .wn-out { margin: 6px 0 0; font-style: italic; color: var(--gilt-hi); }
 .wn-q { gap: 16px; margin-top: 14px; }
 .wn-q button { width: 40px; height: 40px; border-color: var(--gilt); color: var(--pith); font: 400 1.1rem/1 var(--font-body); transition: background-color .6s var(--ease); }
@@ -432,12 +439,12 @@ section.sa-visit { padding-block: clamp(72px, 9vw, 140px); border-top: 1px solid
 .wn-sizes input { accent-color: var(--velvet); }
 .wn-lines { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; font-style: italic; }
 .wn-left { margin: 10px 0 0; color: var(--card-muted); font-size: .9rem; }
-.wn-l { font-family: var(--font-caps); font-weight: 500; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; color: var(--card-muted); }
+.wn-l { font-family: var(--font-body); font-style: italic; font-weight: 400; font-size: .9375rem; letter-spacing: 0; text-transform: none; color: var(--card-muted); }
 .wn-l select, .wn-l input { font: italic 400 1.05rem/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--velvet); background: none; border: 0; border-bottom: 1px solid var(--gilt); border-radius: 0; padding: 4px 2px; }
 .wn-steps { list-style: none; padding: 0; counter-reset: wn; }
 .wn-steps li { counter-increment: wn; display: flex; gap: 10px; align-items: baseline; }
 .wn-steps li::before { content: counter(wn, upper-roman) "."; font-family: var(--font-display); color: var(--gilt); }
-.wn-steps a { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; font-family: var(--font-caps); font-weight: 500; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; }
+.wn-steps a { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; font-family: var(--font-caps); font-weight: 500; font-size: .875rem; letter-spacing: 0; text-transform: none; }
 .wn-steps a:hover { color: var(--accent); }
 .wn-note { margin: 14px 0 0; font-size: .86rem; font-style: italic; color: var(--card-muted); }
 .wn-plain { grid-column: 1 / -1; }
@@ -448,7 +455,7 @@ section.sa-visit { padding-block: clamp(72px, 9vw, 140px); border-top: 1px solid
 .spl-room { max-width: none; }
 .spl-room img { aspect-ratio: 3 / 2; object-fit: cover; }
 .spl-spot { border: 1px solid var(--gilt); background: var(--cardstock); color: var(--card-text); padding: 8px 14px 7px; min-height: 40px;
-  font-family: var(--font-caps); font-weight: 500; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; box-shadow: 0 10px 30px var(--shadow);
+  font-family: var(--font-caps); font-weight: 500; font-size: .8125rem; letter-spacing: 0; text-transform: none; box-shadow: 0 10px 30px var(--shadow);
   transition: background-color .6s var(--ease), color .6s var(--ease); }
 .spl-spot::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; background: var(--gilt); vertical-align: 1px; }
 .spl-spot[aria-pressed="true"] { background: var(--velvet); color: var(--pith); }
@@ -462,11 +469,11 @@ section.sa-visit { padding-block: clamp(72px, 9vw, 140px); border-top: 1px solid
 .st-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); }
 .st-item { display: grid; align-content: start; gap: 6px; }
 .st-item img { aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 10px; }
-.st-state { margin: 0; min-height: 1.5em; font-family: var(--font-caps); font-weight: 500; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gilt-text); }
+.st-state { margin: 0; min-height: 1.5em; font-family: var(--font-body); font-style: italic; font-weight: 400; font-size: .9375rem; letter-spacing: 0; text-transform: none; color: var(--gilt-text); }
 .st-item h3 { font-size: clamp(1.6rem, 2.4vw, 2.3rem); }
 .st-when { margin: 0; font-style: italic; }
 .st-item > p:not([class]) { margin: 0; max-width: 34ch; }
-.st-ask { width: fit-content; margin-top: 8px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; font-family: var(--font-caps); font-weight: 500; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; }
+.st-ask { width: fit-content; margin-top: 8px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; font-family: var(--font-caps); font-weight: 500; font-size: .875rem; letter-spacing: 0; text-transform: none; }
 .st-ask:hover { color: var(--accent); }
 
 /* candlelight tonight: one engraved line under today's board */
@@ -480,7 +487,7 @@ section.sa-visit { padding-block: clamp(72px, 9vw, 140px); border-top: 1px solid
 .sa-tn-walk label { font-style: italic; }
 .sa-tn-walk select { font: italic 400 1rem/1.4 var(--font-body); color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--gilt); border-radius: 0; padding: 0 2px; }
 .sa-tn-walk .sa-send { margin-top: 0; }
-.sa-link { background: none; border: 0; padding: 0 0 3px; color: inherit; cursor: pointer; text-decoration: none; border-bottom: 1px solid var(--gilt); font-family: var(--font-caps); font-weight: 500; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; }
+.sa-link { background: none; border: 0; padding: 0 0 3px; color: inherit; cursor: pointer; text-decoration: none; border-bottom: 1px solid var(--gilt); font-family: var(--font-caps); font-weight: 500; font-size: .875rem; letter-spacing: 0; text-transform: none; }
 .sa-link:hover { color: var(--accent); }
 
 /* what's on: a printed programme */
@@ -517,7 +524,7 @@ section.sa-visit { padding-block: clamp(72px, 9vw, 140px); border-top: 1px solid
 .sa-qs .sa-sh { margin-bottom: clamp(28px, 3vw, 48px); }
 .sa-q-g { columns: 2 24rem; column-gap: clamp(32px, 5vw, 96px); }
 .sa-q-g + .sa-q-g { margin-top: 40px; }
-.sa-q-g h3 { column-span: all; font-family: var(--font-caps); font-weight: 500; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gilt-text); margin-bottom: 12px; }
+.sa-q-g h3 { column-span: all; font-family: var(--font-body); font-style: italic; font-weight: 400; font-size: 1.125rem; letter-spacing: 0; text-transform: none; color: var(--gilt-text); margin-bottom: 12px; }
 .sa-q { break-inside: avoid; border-bottom: 1px solid var(--line); padding: 14px 0; }
 .sa-q summary { cursor: pointer; font-size: 1.15rem; list-style: none; }
 .sa-q summary::-webkit-details-marker { display: none; }
@@ -593,3 +600,6 @@ section.sa-visit { padding-block: clamp(72px, 9vw, 140px); border-top: 1px solid
   .sa-room::before, .sa-name { animation: none; transform: none; opacity: 1; }
   html, body { transition: none; }
 }
+
+/* the shared privacy page's label, as the carte's notes */
+.phero .kick { font-family: var(--font-body); font-style: italic; font-weight: 400; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--gilt-text); }
